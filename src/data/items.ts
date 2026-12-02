@@ -1,0 +1,46 @@
+import type { FlagName } from './flags';
+
+export interface ItemDef {
+  id: string;
+  name: string;
+  description: string;
+  /** Flag set when the item is first obtained. */
+  flag: FlagName;
+}
+
+/** Master item list from docs/STORY.md. */
+export const ITEMS = {
+  shrine_key: {
+    id: 'shrine_key',
+    name: 'Shrine Key',
+    description: 'Opens the Hero’s Shrine. Slightly chicken-flavoured.',
+    flag: 'has_shrine_key',
+  },
+  sword: { id: 'sword', name: 'Sword', description: 'Attack and cut vines.', flag: 'has_sword' },
+  shield: {
+    id: 'shield',
+    name: 'Shield',
+    description: 'Block and reflect magic.',
+    flag: 'has_shield',
+  },
+  boomerang: {
+    id: 'boomerang',
+    name: 'Boomerang',
+    description: 'Hits far switches, stuns enemies, fetches items.',
+    flag: 'has_boomerang',
+  },
+  lantern: {
+    id: 'lantern',
+    name: 'Lantern',
+    description: 'Lights up dark places. Powered by fireflies.',
+    flag: 'has_lantern',
+  },
+  bombs: {
+    id: 'bombs',
+    name: 'Bombs',
+    description: 'Blow open cracked walls.',
+    flag: 'has_bombs',
+  },
+} as const satisfies Record<string, ItemDef>;
+
+export type ItemId = keyof typeof ITEMS;

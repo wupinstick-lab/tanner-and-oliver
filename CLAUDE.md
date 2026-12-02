@@ -1,0 +1,182 @@
+# CLAUDE.md — Tanner & Oliver (working title)
+
+A 2D top-down adventure game in the style of classic Zelda / Stardew Valley:
+tile-based overworld, rooms/areas connected by transitions, real-time
+movement and combat, NPCs with dialogue, inventory, and save/load.
+
+---
+
+## Game overview
+
+Best friends Tanner and Oliver (both 9, both playable, swap with one button) set out
+to recover three Glow Stones stolen by the grumpy wizard Morty Muks. They find a
+sword and shield, then a lantern for dark areas, and clear three dungeons.
+Tanner is strong (pushes blocks, heavy hits); Oliver is fast (dash, timed puzzles).
+Tone: funny and kid-friendly.
+
+Full story, characters, areas, items, quest order and world flags: see `docs/STORY.md`.
+Read it before writing dialogue, quests, NPCs, items or new areas. Item gating rules
+in STORY.md must never be broken.
+
+---
+
+## Stack
+
+- Engine/framework: Phaser 4 (browser game, WebGL)
+- Language: TypeScript (strict mode)
+- Build tool: Vite
+- Physics: Phaser Arcade Physics
+- Map editor: Tiled, exported as JSON (.tmj) into `/public/assets/maps`
+- Tests: Vitest (for game logic that doesn't need the renderer)
+- Hosting: GitHub Pages, deployed by GitHub Actions on push to `main`
+- Target resolution: 320x180 internal, scaled with integer scaling, `pixelArt: true`
+- Tile size: 16x16 px
+- Target framerate: 60 FPS; use `delta` for all movement and timers
+
+## Commands
+
+- Install: `npm install`
+- Run game (dev server): `npm run dev`
+- Run tests: `npm test`
+- Type-check + lint: `npm run lint` (runs `tsc --noEmit` and ESLint)
+- Build: `npm run build` (output in `/dist`)
+- Preview production build: `npm run preview`
+
+After every change, run `npm run lint` and `npm test` before saying it's done.
+Use Phaser 4 APIs. If unsure whether an API changed from Phaser 3, check the docs
+instead of guessing.
+
+## Deployment (GitHub Pages)
+
+- `vite.config.ts` sets `base: '/tanner-and-oliver/'` so asset paths work on Pages.
+- Load all assets with relative paths from `/public/assets`, never absolute `/assets/...`.
+- `.github/workflows/deploy.yml` builds and publishes `/dist`. Don't edit it unless asked.
+- The game must work in desktop browsers and on phones/tablets (touch controls).
+
+---
+
+## Project structure
+
+```
+/public/assets
+  /sprites /tilesets /audio /fonts /maps   (Tiled .tmj files go in /maps)
+/src
+  main.ts      Phaser game config
+  /scenes      Boot, Preload, Title, World, UI (HUD runs as a parallel scene), Pause
+  /core        state machine, room manager, save system, event bus
+  /entities    player, enemies, NPCs, projectiles, pickups
+  /components  reusable behaviour: health, hitbox, hurtbox, movement, interactable
+  /systems     combat, inventory, dialogue, quests, day/night, audio
+  /ui          HUD, menus, dialogue box, inventory screen
+  /data        JSON/TS data: items, enemies, dialogue, quests, loot tables
+/tests
+```
+
+Put new code where it belongs in this structure. Don't create new top-level folders without asking.
+
+---
+
+## Architecture rules
+
+- **Data-driven content.** Items, enemies, dialogue, quests and shop stock live in `/data`,
+  not hard-coded. Adding an item should not require touching logic code.
+- **Composition over inheritance.** Entities are built from components (Health, Hitbox,
+  Movement, Interactable). Keep inheritance at most 2 levels deep.
+- **Game state machine.** Top-level states: `Title, Playing, Paused, Dialogue, Inventory,
+Cutscene, Transition, GameOver`. Input is routed by the current state only — e.g. the
+  player cannot move or attack during `Dialogue` or `Transition`.
+- **Events/signals for decoupling.** Systems talk through an event bus/signals
+  (`item_collected`, `enemy_died`, `room_entered`, `dialogue_finished`), not direct references
+  across systems.
+- **One source of truth for player state.** HP, inventory, gold, flags, position and
+  quest progress live in a single `GameState`/`PlayerData` object that the save system serialises.
+- **World flags.** Persistent world changes (chest opened, boss beaten, door unlocked) are
+  stored as named flags in `GameState.flags`, never as booleans scattered on objects.
+
+## Gameplay conventions
+
+- Movement: 8-directional, velocity-based, normalised diagonals (no faster diagonal movement).
+- Facing: 4 directions (up/down/left/right) for sprites and interaction checks.
+- Collision: tile collisions from the map's collision layer; entities use separate
+  **hitbox** (deals damage) and **hurtbox** (receives damage) shapes.
+- Damage: on hit → apply knockback, then 0.5–1.0s invulnerability (`INVULNERABLE_MS` in `src/data/constants.ts`) with sprite flicker.
+- Y-sorting: draw entities sorted by their feet (bottom Y) so they overlap correctly.
+- Room transitions: player enters a trigger → state `Transition` → fade/scroll → load the
+  next room → place player at the matching spawn point → state `Playing`.
+- Interaction: one "interact" button; checks the tile/entity in front of the player's facing.
+- Camera: follows player, clamped to room bounds, pixel-snapped (no sub-pixel jitter).
+
+## Art style
+
+- Detailed 16-bit pixel art like A Link to the Past / Blossom Tales, with soft cozy
+  colors and gentle glow effects inspired by Minishoot' Adventures.
+- 16x16 tiles; characters about 16x24 inside 32x32 frames; light from top-left.
+- Sprite sheets: one row per direction (down, left, right, up), PNG + JSON.
+- Use only the palette and techniques in `docs/ART.md`. Read it before adding or
+  changing any art, effects or UI.
+- Never scale or rotate sprites by non-integer amounts; keep `pixelArt: true` and
+  `roundPixels: true`.
+
+## Map conventions
+
+- Layers (bottom → top): `Ground`, `Decor`, `Collision`, `Objects`, `Above` (drawn over player).
+- Spawn points, doors, chests, NPCs and triggers are placed as objects in the `Objects`
+  layer with properties (`target_map`, `target_spawn`, `flag`, `item_id`, `dialogue_id`).
+- Never edit map files by hand-rewriting the whole file. Make targeted changes or ask me
+  to do it in the editor.
+
+## Save system
+
+- Save format: JSON in `localStorage` (key `tanner-and-oliver-save`) with a `version` field.
+- Wrap all `localStorage` reads/writes in try/catch; the game must still run if storage fails.
+- If you change what's saved, bump `version` and add a migration so old saves still load.
+- Never break existing save files without telling me first.
+
+---
+
+## Code style
+
+- TypeScript strict mode; no `any` unless unavoidable (and commented why).
+- Prettier + ESLint formatting.
+- Names: `PascalCase` classes/scenes, `camelCase` variables and functions,
+  `UPPER_SNAKE` constants, `kebab-case` asset file names.
+- Keep pure game logic (damage, inventory, quests, save data) out of Phaser classes
+  so it can be unit-tested with Vitest.
+- No magic numbers: speeds, damage, timers and sizes go in constants or `/data`.
+- Small functions; one job each. Comment _why_, not _what_.
+- Frame-rate independence: multiply movement/timers by delta time.
+
+## Do NOT
+
+- Do not rewrite or reorganise working systems unless I ask.
+- Do not rename files, classes, signals, or data keys without listing every reference you'll update.
+- Do not add new libraries/plugins without asking.
+- Do not delete or regenerate assets, maps, or save files.
+- Do not change the input map, resolution, or tile size.
+- Do not leave debug prints, test hacks, or commented-out code behind.
+- Do not claim something works unless you ran it or its tests.
+
+## How to work in this repo
+
+1. Before coding, read the relevant files and state a short plan (files to touch, approach).
+2. Keep changes small and focused on the request. One feature per change.
+3. After changing code: run the tests, then summarise what changed and how to test it in-game.
+4. If something is ambiguous or would touch more than ~3 files, ask first.
+5. If you find a bug unrelated to the task, mention it — don't fix it silently.
+
+---
+
+## Current status
+
+- Done: project setup (Vite, TypeScript, ESLint/Prettier, Vitest, Pages deploy);
+  integer-scaled 320x180 canvas; game state machine, event bus, GameState, save system
+  with migrations; Title → World (+ UI HUD) → Pause scenes; placeholder test room built
+  in code; 8-way movement for both boys, follower boy, swap (Q/Tab), Y-sorting,
+  camera follow; save on pause.
+- Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
+  Q/Tab swap, Esc/Enter pause).
+- Placeholder art is drawn in code from `src/data/placeholderArt.ts` until real sprites exist.
+- In progress: nothing.
+- Next: touch controls, Tiled map loading + room transitions, sprite animations, sword combat.
+- Known bugs: none known. Note: on portrait phones the canvas is only 1x (strict integer
+  scaling); revisit with touch controls / landscape prompt.

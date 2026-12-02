@@ -1,0 +1,23 @@
+/** Every persistent world flag from docs/STORY.md. Add new flags here, never ad hoc. */
+export const FLAGS = [
+  'prologue_done',
+  'has_shrine_key',
+  'has_sword',
+  'has_shield',
+  'has_boomerang',
+  'd1_cleared',
+  'glowstone_1',
+  'has_lantern',
+  'has_bombs',
+  'd2_cleared',
+  'glowstone_2',
+  'd3_cleared',
+  'glowstone_3',
+  'game_complete',
+] as const;
+
+export type FlagName = (typeof FLAGS)[number];
+
+export function isFlagName(value: string): value is FlagName {
+  return (FLAGS as readonly string[]).includes(value);
+}

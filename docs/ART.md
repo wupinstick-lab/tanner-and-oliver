@@ -1,0 +1,140 @@
+# ART.md — Art Style Guide
+
+## Target look
+
+Detailed 16-bit pixel art in the spirit of **A Link to the Past** and **Blossom Tales**:
+richly shaded tiles, chunky readable characters, lots of small environmental detail.
+Mood and effects borrow from **Minishoot' Adventures**: soft, bright, cozy colors,
+very clear enemies and projectiles, and gentle glowing light effects.
+
+One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow and polish._
+
+---
+
+## Technical rules (must always hold)
+
+- Internal resolution 320x180; integer scaling only; Phaser `pixelArt: true`.
+- Tiles: **16x16**. Characters: drawn about **16x24** inside **32x32 frames**
+  (extra space for sword swings and effects). Bosses: 32x32 up to 96x96.
+- No rotation or scaling of sprites by non-integer amounts (it breaks the pixels).
+  Exceptions: particles and glow effects.
+- Positions are rounded to whole pixels when drawn (camera `roundPixels: true`).
+- All art is PNG with transparent backgrounds. No anti-aliased/blurry edges.
+- Perspective: top-down 3/4 view. You see the tops **and** front faces of walls,
+  houses, cliffs, rocks and characters.
+- Light comes from the **top-left**. Highlights on top-left edges, shadow on bottom-right.
+
+## Pixel art techniques (what makes it look detailed)
+
+- **Shade ramps:** every material uses 4–5 shades (dark → base → light → highlight),
+  not 1–2 flat colors.
+- **Hue shifting:** shadows shift toward blue/purple, highlights toward yellow.
+  Never shade by just adding black or white.
+- **Outlines:** dark _colored_ outlines (deep brown, navy, dark green), not pure black.
+  Characters get a full outline; ground tiles don't.
+- **Drop shadows:** soft dark oval under every character, enemy, tree and pot.
+- **Tile variety:** 3–4 variants of each common tile (grass, path, floor) placed
+  randomly so the ground never looks like a repeating grid.
+- **Edge/transition tiles:** grass-to-path, grass-to-water and cliff edges use proper
+  autotile sets, never hard square seams.
+- **Small details:** flowers, pebbles, grass tufts, cracks, moss, fences, signs, pots,
+  barrels, little animals. Every screen should have something to look at.
+- **Ambient animation:** water shimmer (4 frames), swaying flowers and grass,
+  flickering torches, drifting leaves or fireflies.
+
+## Effects (Minishoot-inspired polish)
+
+- **Glow:** light sources (lantern, torches, crystals, Glow Stones, fireflies) use
+  additive-blend glow sprites; soft and subtle, never neon.
+- **Lantern light:** in dark areas, a darkness overlay with a soft circle of light
+  around the active boy; torches add their own light circles.
+- **Hit feedback:** white flash on hit (2 frames), small knockback, tiny screen shake
+  for heavy hits (Tanner) and bosses only.
+- **Defeat:** enemies pop into sparkles/puffs, never anything gory.
+- **Particles:** dust puffs on Oliver's dash, sparkles on item pickup, leaves when
+  cutting bushes.
+- **Projectiles:** bright, high-contrast and round so they're always easy to see.
+
+---
+
+## Color palette
+
+### Core ramps (dark → light)
+
+| Material        | Colors                                            |
+| --------------- | ------------------------------------------------- |
+| Grass           | `#2d5a27` `#3f7d34` `#5aa845` `#86c95a` `#b8e07a` |
+| Path / dirt     | `#6b4a2f` `#9a6f45` `#c49a63` `#e0c08a` `#f2dcae` |
+| Water           | `#1f3f7a` `#2f64b0` `#4a90d9` `#7cc0f0` `#c8ecff` |
+| Stone           | `#3a3a4f` `#5a5a72` `#8282a0` `#b0b0c8` `#dcdcec` |
+| Wood            | `#4a2c1a` `#6e4428` `#946038` `#b8804e` `#d8a870` |
+| Roof red        | `#5c1f24` `#8e2f33` `#c0453f` `#e0705a`           |
+| Foliage (trees) | `#1f3d2a` `#2e5e38` `#46874a` `#6cb062` `#9ed482` |
+| Skin            | `#7a4a32` `#b8764e` `#e8a878` `#f8d0a8`           |
+| Outline         | `#2a1e2e` (general), `#1c2a3e` (cool areas)       |
+
+### Area moods
+
+| Area                             | Mood              | Key colors                                                         |
+| -------------------------------- | ----------------- | ------------------------------------------------------------------ |
+| Pinebrook Village                | Warm, sunny, cozy | Grass + path ramps, red roofs, flowers in pink/yellow/white        |
+| Whispering Woods / Hero's Shrine | Shady, magical    | Deeper greens, dappled light spots, mossy stone                    |
+| Thornroot Hollow (D1)            | Earthy, overgrown | Browns, moss green, orange-red mushrooms `#e06a3a`                 |
+| Firefly Meadow                   | Evening, soft     | Teal-blue grass at dusk, firefly glow `#f8f08a`                    |
+| Gloomstone Mines (D2)            | Dark, sparkly     | Stone ramp, crystal cyan `#5ce0e8` and violet `#a070e0` glow       |
+| Foggy Peak / Cloud Tower (D3)    | Stormy, magical   | Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`  |
+| The Gloom (everywhere)           | Creeping fog      | Purple-gray overlay `#3c2a5a` at low opacity, drifting fog sprites |
+
+---
+
+## Characters
+
+| Character           | Look                                                                     | Colors                                                                                   |
+| ------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| **Tanner**          | Sturdy build, messy light brown hair, big grin                           | Hair `#a8784a` / `#c89a68` (light brown), blue tunic `#3f7fd1`, brown pants, brown boots |
+| **Oliver**          | Slimmer, spiky dark brown hair, sneakers, scarf that trails when dashing | Hair `#3a2418` / `#5a3a26` (dark brown), red tunic `#c0453f`, gray pants, white sneakers |
+| **Grandpa Bramble** | Long white beard, walking stick, old adventurer's hat                    | Green and brown                                                                          |
+| **Pip**             | Tall, thin, round glasses, rain hat                                      | Yellow raincoat                                                                          |
+| **Morty Muks**      | Short, round, huge hat and cape, grumpy eyebrows                         | Gloom purple, silver trim                                                                |
+
+### Animations (per playable character)
+
+| Animation                       | Frames | Directions |
+| ------------------------------- | ------ | ---------- |
+| Idle (blink/breathe)            | 2–4    | 4          |
+| Walk                            | 6      | 4          |
+| Sword attack                    | 4      | 4          |
+| Shield block                    | 1      | 4          |
+| Hurt                            | 2      | 4          |
+| Item use (boomerang/bomb throw) | 3      | 4          |
+| Tanner: push/lift               | 4      | 4          |
+| Oliver: dash                    | 3      | 4          |
+| Item get (holds item up)        | 1      | down only  |
+| Swap (spin + sparkle)           | 4      | down only  |
+
+Enemies: at least idle/move (2–4 frames) and hurt (1–2 frames). Bosses get full sets.
+
+---
+
+## UI
+
+- Hearts, coin counter, item slots and the active character's name at the top.
+- Dialogue box at the bottom: dark navy `#1c1c2b`, cream border `#e8d7b0`,
+  speaker portrait on the left (32x32 or 48x48, more detailed than the sprite).
+- Font: a clean pixel font (8px or 16px), e.g. a free font from Google Fonts like
+  "Press Start 2P" (16px only) or a custom bitmap font. Text must stay readable on phones.
+- Menus use the same navy and cream; small wood or stone frame details are fine.
+
+---
+
+## Assets and files
+
+- Starting assets: [chosen pack(s) + license]. Check every pack's license before
+  using it; record it in `/public/assets/LICENSES.md`.
+- Custom sprites (Tanner, Oliver, bosses) are drawn in Aseprite (or Piskel)
+  and exported as PNG sprite sheets plus JSON.
+- Sprite sheet layout: one row per direction in the order **down, left, right, up**.
+- File names: `kebab-case`, `<thing>-<action>.png`, e.g. `tanner-walk.png`,
+  `slime-hurt.png`, `tiles-village.png`.
+- Every new asset must match this palette and the techniques above. If something
+  doesn't fit the style, flag it instead of adding it.

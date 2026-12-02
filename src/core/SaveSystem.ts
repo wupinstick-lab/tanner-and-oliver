@@ -1,0 +1,103 @@
+import { SAVE_KEY, SAVE_VERSION } from '../data/constants';
+import { createNewGameState, type GameState } from './GameState';
+
+/** The subset of the Web Storage API we use, so tests can pass a fake. */
+export type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
+
+interface SaveFile {
+  version: number;
+  state: GameState;
+}
+
+type Migration = (state: Record<string, unknown>) => Record<string, unknown>;
+
+/**
+ * MIGRATIONS[n] upgrades a version-n save to version n+1.
+ * When SAVE_VERSION is bumped, add the matching migration here.
+ */
+const MIGRATIONS: Record<number, Migration> = {};
+
+export class SaveSystem {
+  constructor(
+    private readonly storage: StorageLike | null = defaultStorage(),
+    private readonly key = SAVE_KEY,
+    private readonly migrations: Record<number, Migration> = MIGRATIONS,
+    private readonly version = SAVE_VERSION,
+  ) {}
+
+  /** Returns true on success; never throws, so the game runs without storage. */
+  save(state: GameState): boolean {
+    if (!this.storage) return false;
+    const file: SaveFile = { version: this.version, state };
+    try {
+      this.storage.setItem(this.key, JSON.stringify(file));
+      return true;
+    } catch (err) {
+      console.warn('Save failed', err);
+      return false;
+    }
+  }
+
+  /** Returns the saved state, or null if there is none or it can't be read. */
+  load(): GameState | null {
+    let raw: string | null;
+    try {
+      raw = this.storage?.getItem(this.key) ?? null;
+    } catch (err) {
+      console.warn('Load failed', err);
+      return null;
+    }
+    if (raw === null) return null;
+    return parseSave(raw, this.migrations, this.version);
+  }
+
+  hasSave(): boolean {
+    return this.load() !== null;
+  }
+
+  clear(): void {
+    try {
+      this.storage?.removeItem(this.key);
+    } catch (err) {
+      console.warn('Clearing save failed', err);
+    }
+  }
+}
+
+export function parseSave(
+  raw: string,
+  migrations: Record<number, Migration> = MIGRATIONS,
+  version = SAVE_VERSION,
+): GameState | null {
+  let file: unknown;
+  try {
+    file = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!isRecord(file) || typeof file.version !== 'number' || !isRecord(file.state)) return null;
+  // A save from a newer build can't be understood safely.
+  if (file.version > version) return null;
+
+  let state: Record<string, unknown> = file.state;
+  for (let v = file.version; v < version; v++) {
+    const migrate = migrations[v];
+    if (!migrate) return null;
+    state = migrate(state);
+  }
+  // Fill any missing fields from a fresh state so partial saves stay playable.
+  return { ...createNewGameState(), ...(state as Partial<GameState>) };
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function defaultStorage(): StorageLike | null {
+  try {
+    return typeof localStorage === 'undefined' ? null : localStorage;
+  } catch {
+    // Some browsers throw just for touching localStorage when it's disabled.
+    return null;
+  }
+}
