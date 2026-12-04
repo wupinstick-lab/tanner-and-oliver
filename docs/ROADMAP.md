@@ -90,7 +90,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - Done when: Tanner walks smoothly, faces the right way and can't walk through things.
 
 ### 4. First deploy
-- [ ] "Connect this project to my GitHub repo [repo URL], push it, and set up GitHub
+- [x] "Connect this project to my GitHub repo [repo URL], push it, and set up GitHub
   Pages so the game is playable at a link. Tell me any settings I need to change on
   GitHub."
 - On GitHub: Settings → Pages → Source: **GitHub Actions**.
