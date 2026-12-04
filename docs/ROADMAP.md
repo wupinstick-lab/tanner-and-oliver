@@ -1,0 +1,146 @@
+# ROADMAP.md — Tanner & Oliver Build Plan
+
+Work top to bottom. Each numbered step is **one Code tab session**. Tick the box when
+it's done. Prompts in quotes are ready to paste into the Code tab.
+
+## After every session
+- [ ] Play it in the browser (`npm run dev`)
+- [ ] Ask Claude Code to commit: "Commit this with a short message."
+- [ ] Update "Current status" in CLAUDE.md: "Update Current status in CLAUDE.md."
+- [ ] Start a **new** session for the next step
+
+---
+
+## Phase 0 — Setup (one time)
+- [x] Claude Pro + Claude desktop app (Code tab)
+- [x] Git for Windows
+- [x] Claude Code CLI installed (`%USERPROFILE%\.local\bin\claude.exe`)
+- [x] PixelLab MCP connected to the project (`mcp list` shows ✓ Connected)
+- [x] Regenerate PixelLab API key and re-add it (old one was shared in a screenshot)
+- [x] Node.js LTS installed (nodejs.org), then restart the Claude app
+- [ ] Tiled map editor installed (mapeditor.org)
+- [x] GitHub repo created (can be empty)
+- [x] Project folder `C:\Users\wupin\Games\tanner-and-oliver` contains:
+      `CLAUDE.md`, `docs/STORY.md`, `docs/ART.md`, `docs/ROADMAP.md`, `assets-source/`
+
+---
+
+## Phase 1 — Characters (PixelLab)
+Make each character's base sprite first, approve it, then the animations.
+Save everything under `assets-source/<character>/<animation>/` as PNG.
+
+| Character | Size | Base | Armed version | Animations |
+|-----------|------|------|---------------|------------|
+| Tanner | 32x32 frame | [x] | [x] | [x] |
+| Oliver | 32x32 frame | [x] | [x] | [x] |
+| Morty Muks | 32x32 | [x] | — | [x] |
+| Grandpa Bramble | 32x32 | [x] | — | [x] |
+| Pip | 32x32 | [x] | — | [x] |
+| Villagers (baker, farmer, shopkeeper) | 32x32 | [x] | — | [x] |
+| Chicken | 16–32 | [ ] | — | [ ] |
+| Enemies (slime first) | 16–24 | [ ] | — | [ ] |
+| Bosses (King Croakwart, Rocktopus, Gloom Knight) | 32–96 | [ ] | — | [ ] |
+
+Done extras: Morty's magic bolt and reflected bolt (16x16, 4 frames) with 32x32 glow
+sprites; Morty's poof (pack smoke recoloured) and defeated (hand-edited).
+Villager and Morty animations: idle 4 / walk 6 / talk 4 (villagers); Morty float-idle,
+float, cast-spell, hurt, poof, summon-gloom, grumpy-stomp; south only: defeated, happy.
+
+Enemies: use Ninja Adventure monsters where they fit (recolour outlines to ART.md). Still
+to make in PixelLab: thorn snapper (D1), crystal creature (D2), gloom wisp (Foggy Peak),
+Morty's minion caster (D3).
+
+Boys' animations: unarmed idle 4 / walk 6; armed idle 4 / walk 6 / sword 5 /
+shield block 2 / hurt 2 / item throw 3 / Tanner push 4 or Oliver dash 3;
+south only: item get 1 / swap spin 4. Directions: S, E, N, mirror E → W.
+
+Tip: generate the walk first and check it before spending credits on the rest.
+
+---
+
+## Phase 2 — Asset packs
+Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license files.
+- [x] Zelda-like tilesets and sprites — ArMM1998 (OpenGameArt) → main style
+- [x] Ninja Adventure — Pixel-boy (itch.io) → extra enemies, NPCs, items, UI, music, SFX
+- [x] 16x16 DungeonTileset II — 0x72 (itch.io) → dungeon props, tower
+- [x] PVFX Foundry — nerijs (itch.io) → magic and boss effects
+- [x] RPG Audio — Kenney (kenney.nl) → sound effects
+- Avoid the free versions of Mystic Woods and Sprout Lands (no redistribution).
+
+---
+
+## Phase 3 — Foundation
+### 1. Project setup
+- [x] "Set up the project described in CLAUDE.md: Vite, TypeScript, Phaser 4, Vitest,
+  ESLint, the GitHub Pages workflow, and a .gitignore that excludes assets-source/,
+  node_modules/ and dist/. Show me the plan first."
+- Done when: `npm run dev` opens a blank game in the browser and `npm test` passes.
+
+### 2. Import art
+- [ ] "Look through assets-source/. Turn the character animations into sprite sheets in
+  public/assets/sprites/ using the naming rules in docs/ART.md. Pick the tiles from the
+  packs that fit ART.md and copy them to public/assets/tilesets/. List every pack's
+  license in public/assets/LICENSES.md. Show me the plan first."
+- Done when: sprite sheets and tilesets are in `public/assets/` with correct names.
+
+### 3. First test room
+- [ ] "Build a small test room in Pinebrook Village: grass, a path, a few trees and a
+  house. Tanner walks around with his walk and idle animations in 4 directions, collides
+  with trees and the house, and the camera follows him."
+- Done when: Tanner walks smoothly, faces the right way and can't walk through things.
+
+### 4. First deploy
+- [ ] "Connect this project to my GitHub repo [repo URL], push it, and set up GitHub
+  Pages so the game is playable at a link. Tell me any settings I need to change on
+  GitHub."
+- On GitHub: Settings → Pages → Source: **GitHub Actions**.
+- Done when: the game loads from the GitHub Pages link on PC and phone.
+
+---
+
+## Phase 4 — Core systems (one per session)
+- [x] 5. **Swap and follow:** "Add swapping between Tanner and Oliver with one button.
+  The other boy follows the leader. Oliver moves a bit faster."
+- [ ] 6. **Touch controls:** "Add on-screen touch controls for phones and tablets:
+  a joystick, an attack button, an item button and a swap button."
+- [ ] 7. **Combat:** "Add the sword attack with hitboxes, one slime enemy that wanders and
+  chases, knockback, invulnerability flicker, and the hearts HUD. Enemies poof into
+  sparkles when defeated."
+- [ ] 8. **Dialogue:** "Add the dialogue box from ART.md with speaker portraits. Grandpa
+  Bramble stands in the village and says a few lines when the player presses interact."
+- [ ] 9. **Rooms:** "Load maps from Tiled (.tmj) and add room transitions through doors and
+  path edges with a fade, using spawn points."
+- [ ] 10. **Items, flags, save:** "Add the inventory, world flags and save/load in
+  localStorage as described in CLAUDE.md, with a version field. Add a chest that gives
+  an item and stays opened after reloading."
+- [ ] 11. **Character abilities:** "Add Tanner pushing heavy blocks and Oliver's dash,
+  each with a small test puzzle."
+- [ ] 12. **Darkness and lantern:** "Add dark rooms: blocked without the lantern, and a
+  light circle around the active boy with it. Torches add light."
+
+---
+
+## Phase 5 — The story (follow docs/STORY.md)
+Make maps in Tiled (or ask Claude Code to draft them), then ask Claude Code to build
+each part. Check the gating rules in STORY.md every time.
+- [ ] 13. Prologue: storm cutscene, treehouse, tutorial
+- [ ] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
+- [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart
+- [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern
+- [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus
+- [ ] 18. Foggy Peak trail
+- [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
+- [ ] 20. Ending: festival cutscene and credits
+
+Prompt pattern: "Build [part] following docs/STORY.md and docs/ART.md. Show me the plan
+first, then build it in small steps."
+
+---
+
+## Phase 6 — Polish
+- [ ] 21. Title screen, pause menu and game name
+- [ ] 22. Music and sound effects
+- [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md)
+- [ ] 24. Playtest with the kids; write down everything that's confusing or too hard
+- [ ] 25. Fix the playtest list, one item per session
+- [ ] 26. Final deploy and share the link

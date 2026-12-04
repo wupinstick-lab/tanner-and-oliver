@@ -125,6 +125,17 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 - Never edit map files by hand-rewriting the whole file. Make targeted changes or ask me
   to do it in the editor.
 
+### Map sizes
+
+- One screen = 20x11 tiles (320x176 px at 16x16 tiles).
+- Keep every map a whole number of screens wide and tall.
+- Dungeon rooms: 1 screen (20x11), fixed camera.
+- Interiors (houses, shops, caves): 1 screen or smaller.
+- Pinebrook Village: 3x2 screens (60x22 tiles).
+- Overworld areas: 2x2 screens (40x22 tiles).
+- Boss rooms: 1–1.5 screens.
+- Dungeon sizes: about 8, 12 and 15 rooms (dungeons 1, 2 and 3).
+
 ## Save system
 
 - Save format: JSON in `localStorage` (key `tanner-and-oliver-save`) with a `version` field.
@@ -168,6 +179,9 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 
 ## Current status
 
+Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
+they're done, and keep this section in sync with it.
+
 - Done: project setup (Vite, TypeScript, ESLint/Prettier, Vitest, Pages deploy);
   integer-scaled 320x180 canvas; game state machine, event bus, GameState, save system
   with migrations; Title → World (+ UI HUD) → Pause scenes; placeholder test room built
@@ -176,7 +190,17 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
   Q/Tab swap, Esc/Enter pause).
 - Placeholder art is drawn in code from `src/data/placeholderArt.ts` until real sprites exist.
+- Character art (PixelLab, 32x32 frames, `#2a1e2e` outlines) is done and saved in
+  `assets-source/<character>/<animation>/<direction>/frame_NNN.png` (west mirrored from east):
+  Tanner and Oliver (unarmed + armed sets), Grandpa Bramble, Pip, baker, farmer,
+  shopkeeper, Morty Muks (9 animations), plus Morty's 16x16 magic bolt, reflected bolt
+  and their 32x32 additive glow sprites. Not yet in `public/assets/` or the game.
+- `assets-source/` is git-ignored (local only; packs are 166 MB and not all licenses checked).
+  Downloaded packs are in `assets-source/packs/`; dungeontileset-ii and zelda-like-armm1998
+  have no license file, so check them before use.
 - In progress: nothing.
-- Next: touch controls, Tiled map loading + room transitions, sprite animations, sword combat.
+- Next: art import (ROADMAP step 2: sprite sheets + LICENSES.md), touch controls, Tiled map
+  loading + room transitions, sword combat. Art still to make: enemies (pack picks + PixelLab
+  gaps: thorn snapper, crystal creature, gloom wisp, minion caster), bosses, chicken.
 - Known bugs: none known. Note: on portrait phones the canvas is only 1x (strict integer
   scaling); revisit with touch controls / landscape prompt.
