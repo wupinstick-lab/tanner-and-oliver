@@ -190,7 +190,14 @@ they're done, and keep this section in sync with it.
   https://wupinstick-lab.github.io/tanner-and-oliver/ and loads on PC and phone.
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
   Q/Tab swap, Esc/Enter pause).
-- Placeholder art is drawn in code from `src/data/placeholderArt.ts` until real sprites exist.
+- Test room (ROADMAP step 3): one 20x11 screen of Pinebrook Village built in code in
+  `src/data/testRoom.ts` with Ground/Decor/Collision/Above layers: grass variants, autotiled
+  dirt path, the pack's house (brown roof; ART.md wants red, flagged), 4 trees
+  (`tiles-trees.png`, recoloured to the foliage ramp), flowers. Boys walk behind roof and
+  treetops. Tanner/Oliver use real unarmed walk + idle sheets; Grandpa Bramble stands as an
+  idle NPC (no dialogue). Sheets/animations are listed in `src/data/sprites.ts`.
+- Placeholder art in `src/data/placeholderArt.ts` is kept (boy and tile textures unused) until
+  the real sprites are confirmed; drop shadow and HUD hearts still use it.
 - Character art (PixelLab, 32x32 frames, `#2a1e2e` outlines) is done and saved in
   `assets-source/<character>/<animation>/<direction>/frame_NNN.png` (west mirrored from east):
   Tanner and Oliver (unarmed + armed sets), Grandpa Bramble, Pip, baker, farmer,
@@ -199,7 +206,7 @@ they're done, and keep this section in sync with it.
 - Art import done (ROADMAP step 2): 55 character sprite sheets in `public/assets/sprites/`
   (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
-  (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple). Not loaded by the game yet.
+  (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple).
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; all five are CC0 (see `public/assets/LICENSES.md`).
 - In progress: nothing.

@@ -19,11 +19,16 @@ export const SAVE_VERSION = 1;
 
 /** The follower boy walks toward the leader once further away than this (px). */
 export const FOLLOW_DISTANCE = 18;
-/** Arcade body at the boy's feet, inside the 16x24 placeholder sprite (px). */
+/** Character sprite frames are 32x32 (docs/ART.md). */
+export const CHARACTER_FRAME_SIZE = 32;
+/** Arcade body at the boy's feet (px). */
 export const BOY_BODY_WIDTH = 10;
 export const BOY_BODY_HEIGHT = 6;
+/** Solid area at a standing NPC's feet (px). */
+export const NPC_BODY_WIDTH = 12;
+export const NPC_BODY_HEIGHT = 6;
 export const SHADOW_ALPHA = 0.35;
 
-/** Placeholder test room size in tiles, until real Tiled maps exist. */
-export const TEST_ROOM_WIDTH_TILES = 30;
-export const TEST_ROOM_HEIGHT_TILES = 20;
+/** Test room size in tiles: one screen of Pinebrook Village (CLAUDE.md map sizes). */
+export const TEST_ROOM_WIDTH_TILES = 20;
+export const TEST_ROOM_HEIGHT_TILES = 11;

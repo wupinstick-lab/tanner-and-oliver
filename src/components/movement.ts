@@ -29,3 +29,14 @@ export function facingFromInput(input: DirectionInput, current: Facing): Facing 
   if (pressed.length === 0 || pressed.includes(current)) return current;
   return pressed[0] ?? current;
 }
+
+/** One axis must be this many times the other before we call it a straight line. */
+const DOMINANT_AXIS_RATIO = 2;
+
+/** 4-way facing from a velocity, for things moved by code (like the follower boy). */
+export function facingFromVelocity(x: number, y: number, current: Facing): Facing {
+  // A tiny sideways drift shouldn't turn a boy who's clearly walking up or down.
+  if (Math.abs(x) > Math.abs(y) * DOMINANT_AXIS_RATIO) return x < 0 ? 'left' : 'right';
+  if (Math.abs(y) > Math.abs(x) * DOMINANT_AXIS_RATIO) return y < 0 ? 'up' : 'down';
+  return facingFromInput({ up: y < 0, down: y > 0, left: x < 0, right: x > 0 }, current);
+}

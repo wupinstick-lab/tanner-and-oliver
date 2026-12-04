@@ -84,7 +84,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - Done when: sprite sheets and tilesets are in `public/assets/` with correct names.
 
 ### 3. First test room
-- [ ] "Build a small test room in Pinebrook Village: grass, a path, a few trees and a
+- [x] "Build a small test room in Pinebrook Village: grass, a path, a few trees and a
   house. Tanner walks around with his walk and idle animations in 4 directions, collides
   with trees and the house, and the camera follows him."
 - Done when: Tanner walks smoothly, faces the right way and can't walk through things.
