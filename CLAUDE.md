@@ -194,13 +194,16 @@ they're done, and keep this section in sync with it.
   `assets-source/<character>/<animation>/<direction>/frame_NNN.png` (west mirrored from east):
   Tanner and Oliver (unarmed + armed sets), Grandpa Bramble, Pip, baker, farmer,
   shopkeeper, Morty Muks (9 animations), plus Morty's 16x16 magic bolt, reflected bolt
-  and their 32x32 additive glow sprites. Not yet in `public/assets/` or the game.
-- `assets-source/` is git-ignored (local only; packs are 166 MB and not all licenses checked).
-  Downloaded packs are in `assets-source/packs/`; dungeontileset-ii and zelda-like-armm1998
-  have no license file, so check them before use.
+  and their 32x32 additive glow sprites.
+- Art import done (ROADMAP step 2): 55 character sprite sheets in `public/assets/sprites/`
+  (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
+  `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
+  (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple). Not loaded by the game yet.
+- `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
+  `assets-source/packs/`; all five are CC0 (see `public/assets/LICENSES.md`).
 - In progress: nothing.
-- Next: art import (ROADMAP step 2: sprite sheets + LICENSES.md), touch controls, Tiled map
-  loading + room transitions, sword combat. Art still to make: enemies (pack picks + PixelLab
+- Next: touch controls, Tiled map loading + room transitions, sword combat. Tiles still
+  needed: dungeon tiles that fit ART.md (no pack matches), ambient flower animation. Art still to make: enemies (pack picks + PixelLab
   gaps: thorn snapper, crystal creature, gloom wisp, minion caster), bosses, chicken.
 - Known bugs: none known. Note: on portrait phones the canvas is only 1x (strict integer
   scaling); revisit with touch controls / landscape prompt.

@@ -77,7 +77,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - Done when: `npm run dev` opens a blank game in the browser and `npm test` passes.
 
 ### 2. Import art
-- [ ] "Look through assets-source/. Turn the character animations into sprite sheets in
+- [x] "Look through assets-source/. Turn the character animations into sprite sheets in
   public/assets/sprites/ using the naming rules in docs/ART.md. Pick the tiles from the
   packs that fit ART.md and copy them to public/assets/tilesets/. List every pack's
   license in public/assets/LICENSES.md. Show me the plan first."
