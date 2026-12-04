@@ -65,6 +65,12 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - [x] 16x16 DungeonTileset II — 0x72 (itch.io) → dungeon props, tower
 - [x] PVFX Foundry — nerijs (itch.io) → magic and boss effects
 - [x] RPG Audio — Kenney (kenney.nl) → sound effects
+- [x] RPG enemies (updated) — Redshrike (OpenGameArt, CC-BY 3.0) → slimes, mushroom
+  enemies, flame skulls (gloom wisps), armoured knight; recolour outlines to ART.md
+- [x] Top down dungeon tileset — Buch (OpenGameArt, CC-BY 3.0) → Dungeon 3 Cloud Tower,
+  recolour to gloom purple + stone ramps
+- [x] Public Pixel Font — GGBotNet (CC0) → dialogue and HUD text (8px grid)
+- CC-BY packs need their authors named in the game credits (see LICENSES.md).
 - Avoid the free versions of Mystic Woods and Sprout Lands (no redistribution).
 
 ---

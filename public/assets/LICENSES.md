@@ -9,6 +9,9 @@ Record every third-party asset pack here before using it (see `docs/ART.md`).
 | 16x16 DungeonTileset II | 0x72 | https://0x72.itch.io/dungeontileset-ii | CC0 1.0 (stated on the pack page; no license file in the download) | None yet |
 | PVFX Foundry | nerijs | https://nerijs.itch.io/pvfx-foundry | CC0 1.0, only for `effects/**/sprite-sheet.png` and `manifest.json` (LICENSE.txt) | None yet |
 | RPG Audio | Kenney | https://kenney.nl/assets/rpg-audio | CC0 1.0 (License.txt) | None yet |
+| 16x16, 16x24, 32x32 rpg enemies--updated | Stephen "Redshrike" Challener | https://opengameart.org/content/16x16-16x24-32x32-rpg-enemies-updated | CC-BY 3.0 (**credit required**: name Stephen "Redshrike" Challener and link to opengameart.org in the game credits) | None yet |
+| Top down dungeon tileset | Buch | https://opengameart.org/content/top-down-dungeon-tileset | CC-BY 3.0 (**credit required**: name Buch in the game credits) | None yet |
+| Public Pixel Font v1.24 | GGBotNet | https://opengameart.org/content/public-pixel-font (same as https://ggbot.itch.io/public-pixel-font) | CC0 1.0 (License.txt) | None yet |
 
 ## Original art
 
