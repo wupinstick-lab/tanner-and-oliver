@@ -208,10 +208,11 @@ they're done, and keep this section in sync with it.
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
   (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple).
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
-  `assets-source/packs/`; all five are CC0 (see `public/assets/LICENSES.md`).
+  `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
+  enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
 - In progress: nothing.
 - Next: touch controls, Tiled map loading + room transitions, sword combat. Tiles still
-  needed: dungeon tiles that fit ART.md (no pack matches), ambient flower animation. Art still to make: enemies (pack picks + PixelLab
+  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies (pack picks + PixelLab
   gaps: thorn snapper, crystal creature, gloom wisp, minion caster), bosses, chicken.
 - Known bugs: none known. Note: on portrait phones the canvas is only 1x (strict integer
   scaling); revisit with touch controls / landscape prompt.
