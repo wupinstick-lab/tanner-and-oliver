@@ -186,7 +186,8 @@ they're done, and keep this section in sync with it.
   integer-scaled 320x180 canvas; game state machine, event bus, GameState, save system
   with migrations; Title → World (+ UI HUD) → Pause scenes; placeholder test room built
   in code; 8-way movement for both boys, follower boy, swap (Q/Tab), Y-sorting,
-  camera follow; save on pause.
+  camera follow; save on pause; first deploy (ROADMAP step 4): live at
+  https://wupinstick-lab.github.io/tanner-and-oliver/ and loads on PC and phone.
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
   Q/Tab swap, Esc/Enter pause).
 - Placeholder art is drawn in code from `src/data/placeholderArt.ts` until real sprites exist.
