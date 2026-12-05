@@ -2,12 +2,14 @@ import * as Phaser from 'phaser';
 import { HP_PER_HEART } from '../data/constants';
 import { events, getState } from '../core/GameContext';
 import { SMALL_TEXT } from '../ui/textStyles';
+import { TouchControls } from '../ui/TouchControls';
+import { TOUCH_PAUSE_RESERVED_WIDTH } from '../data/touch';
 
 const HEART_SPACING = 9;
 const MARGIN = 4;
 const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
 
-/** HUD drawn over the World scene: hearts, coins and the active boy's name. */
+/** HUD drawn over the World scene: hearts, coins, the active boy's name and touch controls. */
 export class UIScene extends Phaser.Scene {
   private hearts: Phaser.GameObjects.Image[] = [];
   private coinText!: Phaser.GameObjects.Text;
@@ -30,6 +32,13 @@ export class UIScene extends Phaser.Scene {
     ];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
     this.refresh();
+    new TouchControls(this, (visible) => this.placeName(visible));
+  }
+
+  /** The touch pause button sits in the top-right corner, so the name moves left of it. */
+  private placeName(touchVisible: boolean): void {
+    const reserved = touchVisible ? TOUCH_PAUSE_RESERVED_WIDTH : 0;
+    this.nameText.setX(this.scale.width - MARGIN - reserved);
   }
 
   private refresh(): void {

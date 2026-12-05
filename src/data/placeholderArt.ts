@@ -34,6 +34,64 @@ function boy(key: string, hair: number, tunic: number, pants: number): Placehold
   };
 }
 
+const UI_CREAM = 0xe8d7b0;
+
+/** Builds a one-color texture from rows of text, '#' = filled pixel. */
+function pattern(key: string, rows: string[], color: number): PlaceholderTexture {
+  const rects: PlaceholderRect[] = [];
+  rows.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      if (ch === '#') rects.push({ x, y, w: 1, h: 1, color });
+    });
+  });
+  return { key, width: Math.max(...rows.map((r) => r.length)), height: rows.length, rects };
+}
+
+/** Icons for the on-screen touch buttons (src/data/touch.ts). */
+const TOUCH_ICONS: PlaceholderTexture[] = [
+  pattern(
+    'touch-icon-attack',
+    [
+      '....#....',
+      '...###...',
+      '...###...',
+      '...###...',
+      '...###...',
+      '.#######.',
+      '....#....',
+      '....#....',
+      '...###...',
+    ],
+    UI_CREAM,
+  ),
+  pattern(
+    'touch-icon-interact',
+    ['.#######.', '#.......#', '#.#.#.#.#', '#.......#', '.#######.', '..##.....', '..#......'],
+    UI_CREAM,
+  ),
+  pattern(
+    'touch-icon-item',
+    [
+      '...###...',
+      '..#...#..',
+      '...###...',
+      '.#######.',
+      '#.......#',
+      '#..###..#',
+      '#.......#',
+      '#.......#',
+      '.#######.',
+    ],
+    UI_CREAM,
+  ),
+  pattern(
+    'touch-icon-swap',
+    ['..#......', '.########', '..#......', '.........', '......#..', '########.', '......#..'],
+    UI_CREAM,
+  ),
+  pattern('touch-icon-pause', ['##.##', '##.##', '##.##', '##.##', '##.##'], UI_CREAM),
+];
+
 export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   {
     key: 'tile-grass-a',
@@ -110,4 +168,5 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
       { x: 2, y: 6, w: 4, h: 1, color: 0x5c1f24 },
     ],
   },
+  ...TOUCH_ICONS,
 ];

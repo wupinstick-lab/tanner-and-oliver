@@ -9,6 +9,7 @@ export const INPUT_MAP = {
   right: ['D', 'RIGHT'],
   attack: ['J', 'SPACE'],
   interact: ['K', 'E'],
+  item: ['L'],
   swap: ['Q', 'TAB'],
   pause: ['ESC', 'ENTER'],
 } as const;
