@@ -40,3 +40,26 @@ export function facingFromVelocity(x: number, y: number, current: Facing): Facin
   if (Math.abs(y) > Math.abs(x) * DOMINANT_AXIS_RATIO) return y < 0 ? 'up' : 'down';
   return facingFromInput({ up: y < 0, down: y > 0, left: x < 0, right: x > 0 }, current);
 }
+
+const NO_DIRECTION: DirectionInput = { up: false, down: false, left: false, right: false };
+/** The 8 joystick directions in 45° slices, clockwise on screen starting from right. */
+const STICK_SLICES: readonly DirectionInput[] = [
+  { ...NO_DIRECTION, right: true },
+  { ...NO_DIRECTION, right: true, down: true },
+  { ...NO_DIRECTION, down: true },
+  { ...NO_DIRECTION, left: true, down: true },
+  { ...NO_DIRECTION, left: true },
+  { ...NO_DIRECTION, left: true, up: true },
+  { ...NO_DIRECTION, up: true },
+  { ...NO_DIRECTION, right: true, up: true },
+];
+
+/**
+ * Turns a joystick offset into the same 8-way input the keyboard gives, so
+ * velocityFromInput normalises diagonals for touch exactly as it does for keys.
+ */
+export function directionFromStick(dx: number, dy: number, deadZone: number): DirectionInput {
+  if (Math.hypot(dx, dy) < deadZone) return { ...NO_DIRECTION };
+  const slice = Math.round(Math.atan2(dy, dx) / (Math.PI / 4));
+  return { ...(STICK_SLICES[(slice + 8) % 8] ?? NO_DIRECTION) };
+}

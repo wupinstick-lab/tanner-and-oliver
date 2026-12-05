@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { facingFromInput, facingFromVelocity, velocityFromInput } from '../src/components/movement';
+import {
+  directionFromStick,
+  facingFromInput,
+  facingFromVelocity,
+  velocityFromInput,
+} from '../src/components/movement';
 
 const none = { up: false, down: false, left: false, right: false };
 
@@ -54,5 +59,33 @@ describe('facingFromVelocity', () => {
 
   it('ignores a small drift off the main direction', () => {
     expect(facingFromVelocity(100, -5, 'down')).toBe('right');
+  });
+});
+
+describe('directionFromStick', () => {
+  const DEAD = 4;
+
+  it('does nothing inside the dead zone', () => {
+    expect(directionFromStick(2, -2, DEAD)).toEqual(none);
+  });
+
+  it('gives all 8 directions', () => {
+    expect(directionFromStick(10, 0, DEAD)).toEqual({ ...none, right: true });
+    expect(directionFromStick(10, 10, DEAD)).toEqual({ ...none, right: true, down: true });
+    expect(directionFromStick(0, 10, DEAD)).toEqual({ ...none, down: true });
+    expect(directionFromStick(-10, 10, DEAD)).toEqual({ ...none, left: true, down: true });
+    expect(directionFromStick(-10, 0, DEAD)).toEqual({ ...none, left: true });
+    expect(directionFromStick(-10, -10, DEAD)).toEqual({ ...none, left: true, up: true });
+    expect(directionFromStick(0, -10, DEAD)).toEqual({ ...none, up: true });
+    expect(directionFromStick(10, -10, DEAD)).toEqual({ ...none, right: true, up: true });
+  });
+
+  it('snaps a thumb slightly off-axis to the straight direction', () => {
+    expect(directionFromStick(10, 3, DEAD)).toEqual({ ...none, right: true });
+  });
+
+  it('moves at keyboard speed on diagonals', () => {
+    const v = velocityFromInput(directionFromStick(7, 9, DEAD), 100);
+    expect(Math.hypot(v.x, v.y)).toBeCloseTo(100);
   });
 });

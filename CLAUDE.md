@@ -188,8 +188,15 @@ they're done, and keep this section in sync with it.
   in code; 8-way movement for both boys, follower boy, swap (Q/Tab), Y-sorting,
   camera follow; save on pause; first deploy (ROADMAP step 4): live at
   https://wupinstick-lab.github.io/tanner-and-oliver/ and loads on PC and phone.
+- Touch controls (ROADMAP step 6): `src/ui/TouchControls.ts` (run by UIScene) feeds the shared
+  `TouchInput` (`src/core/TouchInput.ts`, read by `Controls`), so touch and keys trigger the
+  same actions. Floating joystick on the left half, Attack/Interact/Item/Swap buttons and a
+  top-right Pause button; layout in `src/data/touch.ts`, icons in `placeholderArt.ts`. Shown on
+  touch-first devices or after any touch; hidden after any key press and outside
+  Playing/Dialogue. Scaling snaps to whole *device* pixels (`src/core/screenFit.ts`), and touch
+  devices held upright get a "Turn your phone sideways" screen (`src/ui/rotatePrompt.ts`).
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
-  Q/Tab swap, Esc/Enter pause).
+  L item (no effect until items exist), Q/Tab swap, Esc/Enter pause).
 - Test room (ROADMAP step 3): one 20x11 screen of Pinebrook Village built in code in
   `src/data/testRoom.ts` with Ground/Decor/Collision/Above layers: grass variants, autotiled
   dirt path, the pack's house (brown roof; ART.md wants red, flagged), 4 trees
@@ -211,8 +218,8 @@ they're done, and keep this section in sync with it.
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
 - In progress: nothing.
-- Next: touch controls, Tiled map loading + room transitions, sword combat. Tiles still
+- Next: sword combat (step 7), dialogue, Tiled map loading + room transitions. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies (pack picks + PixelLab
   gaps: thorn snapper, crystal creature, gloom wisp, minion caster), bosses, chicken.
-- Known bugs: none known. Note: on portrait phones the canvas is only 1x (strict integer
-  scaling); revisit with touch controls / landscape prompt.
+- Known bugs: none known. Touch controls were checked in an emulated phone in the browser
+  preview; still to try on a real phone.

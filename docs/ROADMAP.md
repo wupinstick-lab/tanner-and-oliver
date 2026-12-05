@@ -107,7 +107,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 ## Phase 4 — Core systems (one per session)
 - [x] 5. **Swap and follow:** "Add swapping between Tanner and Oliver with one button.
   The other boy follows the leader. Oliver moves a bit faster."
-- [ ] 6. **Touch controls:** "Add on-screen touch controls for phones and tablets:
+- [x] 6. **Touch controls:** "Add on-screen touch controls for phones and tablets:
   a joystick, an attack button, an item button and a swap button."
 - [ ] 7. **Combat:** "Add the sword attack with hitboxes, one slime enemy that wanders and
   chases, knockback, invulnerability flicker, and the hearts HUD. Enemies poof into
