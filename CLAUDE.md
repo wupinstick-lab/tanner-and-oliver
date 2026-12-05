@@ -222,5 +222,4 @@ they're done, and keep this section in sync with it.
 - Next: sword combat (step 7), dialogue, Tiled map loading + room transitions. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies (pack picks + PixelLab
   gaps: thorn snapper, crystal creature, gloom wisp, minion caster), bosses, chicken.
-- Known bugs: none known. Touch controls were checked in an emulated phone in the browser
-  preview; still to try on a real phone.
+- Known bugs: none known. Touch controls are tested and working on a real phone.
