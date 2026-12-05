@@ -183,18 +183,19 @@ Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there a
 they're done, and keep this section in sync with it.
 
 - Done: project setup (Vite, TypeScript, ESLint/Prettier, Vitest, Pages deploy);
-  integer-scaled 320x180 canvas; game state machine, event bus, GameState, save system
-  with migrations; Title → World (+ UI HUD) → Pause scenes; placeholder test room built
-  in code; 8-way movement for both boys, follower boy, swap (Q/Tab), Y-sorting,
-  camera follow; save on pause; first deploy (ROADMAP step 4): live at
+  320x180 canvas, integer-scaled in device pixels; game state machine, event bus,
+  GameState, save system with migrations; Title → World (+ UI HUD) → Pause scenes;
+  placeholder test room built in code; 8-way movement for both boys, follower boy, swap
+  (Q/Tab), Y-sorting, camera follow; save on pause; first deploy (ROADMAP step 4): live at
   https://wupinstick-lab.github.io/tanner-and-oliver/ and loads on PC and phone.
-- Touch controls (ROADMAP step 6): `src/ui/TouchControls.ts` (run by UIScene) feeds the shared
-  `TouchInput` (`src/core/TouchInput.ts`, read by `Controls`), so touch and keys trigger the
-  same actions. Floating joystick on the left half, Attack/Interact/Item/Swap buttons and a
-  top-right Pause button; layout in `src/data/touch.ts`, icons in `placeholderArt.ts`. Shown on
-  touch-first devices or after any touch; hidden after any key press and outside
-  Playing/Dialogue. Scaling snaps to whole *device* pixels (`src/core/screenFit.ts`), and touch
-  devices held upright get a "Turn your phone sideways" screen (`src/ui/rotatePrompt.ts`).
+- Touch controls (ROADMAP step 6, merged in PR #5 and deployed): `src/ui/TouchControls.ts`
+  (run by UIScene) feeds the shared `TouchInput` (`src/core/TouchInput.ts`, read by
+  `Controls`), so touch and keys trigger the same actions. Floating joystick on the left
+  half, Attack/Interact/Item/Swap buttons and a top-right Pause button; layout in
+  `src/data/touch.ts`, icons in `placeholderArt.ts`. Shown on touch-first devices or after
+  any touch; hidden after any key press and outside Playing/Dialogue. Scaling snaps to whole
+  *device* pixels (`src/core/screenFit.ts`), and touch devices held upright get a "Turn your
+  phone sideways" screen (`src/ui/rotatePrompt.ts`).
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
   L item (no effect until items exist), Q/Tab swap, Esc/Enter pause).
 - Test room (ROADMAP step 3): one 20x11 screen of Pinebrook Village built in code in
