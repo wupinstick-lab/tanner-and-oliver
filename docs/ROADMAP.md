@@ -37,7 +37,7 @@ Save everything under `assets-source/<character>/<animation>/` as PNG.
 | Grandpa Bramble | 32x32 | [x] | — | [x] |
 | Pip | 32x32 | [x] | — | [x] |
 | Villagers (baker, farmer, shopkeeper) | 32x32 | [x] | — | [x] |
-| Chicken | 16–32 | [ ] | — | [ ] |
+| Chicken | 16–32 | [x] | — | [x] |
 | Enemies (slime first) | 16–24 | [ ] | — | [ ] |
 | Bosses (King Croakwart, Rocktopus, Gloom Knight) | 32–96 | [ ] | — | [ ] |
 
@@ -49,6 +49,8 @@ float, cast-spell, hurt, poof, summon-gloom, grumpy-stomp; south only: defeated,
 Slime done (idle 4 / move 4 / hurt 2, south only) plus a Gloom slime recolour.
 Thorn snapper done (turtle; S/E/N + mirrored W: idle 4 / walk 6 / snap 4 / hide 3 / hurt 2;
 south only: flipped 4 / flip back 3).
+Chicken done (16x16 white hen; S/E/N + mirrored W: idle 4 / walk 4 / run 4; south only:
+caught 2 / cough up the key 4) plus a brown hen recolour (Wood ramp).
 Enemies: use Ninja Adventure monsters where they fit (recolour outlines to ART.md). Still
 to make in PixelLab: crystal creature (D2), gloom wisp (Foggy Peak), Morty's minion caster (D3).
 
