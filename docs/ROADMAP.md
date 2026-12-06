@@ -18,7 +18,7 @@ it's done. Prompts in quotes are ready to paste into the Code tab.
 - [x] PixelLab MCP connected to the project (`mcp list` shows ✓ Connected)
 - [x] Regenerate PixelLab API key and re-add it (old one was shared in a screenshot)
 - [x] Node.js LTS installed (nodejs.org), then restart the Claude app
-- [ ] Tiled map editor installed (mapeditor.org)
+- [x] Tiled map editor installed (mapeditor.org)
 - [x] GitHub repo created (can be empty)
 - [x] Project folder `C:\Users\wupin\Games\tanner-and-oliver` contains:
       `CLAUDE.md`, `docs/STORY.md`, `docs/ART.md`, `docs/ROADMAP.md`, `assets-source/`
@@ -127,7 +127,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
   sparkles when defeated."
 - [x] 8. **Dialogue:** "Add the dialogue box from ART.md with speaker portraits. Grandpa
   Bramble stands in the village and says a few lines when the player presses interact."
-- [ ] 9. **Rooms:** "Load maps from Tiled (.tmj) and add room transitions through doors and
+- [x] 9. **Rooms:** "Load maps from Tiled (.tmj) and add room transitions through doors and
   path edges with a fade, using spawn points."
 - [ ] 10. **Items, flags, save:** "Add the inventory, world flags and save/load in
   localStorage as described in CLAUDE.md, with a version field. Add a chest that gives

@@ -29,6 +29,6 @@ export const NPC_BODY_WIDTH = 12;
 export const NPC_BODY_HEIGHT = 6;
 export const SHADOW_ALPHA = 0.35;
 
-/** Test room size in tiles: one screen of Pinebrook Village (CLAUDE.md map sizes). */
-export const TEST_ROOM_WIDTH_TILES = 20;
-export const TEST_ROOM_HEIGHT_TILES = 11;
+/** One screen in tiles; every map is a whole number of screens (CLAUDE.md map sizes). */
+export const SCREEN_WIDTH_TILES = 20;
+export const SCREEN_HEIGHT_TILES = 11;

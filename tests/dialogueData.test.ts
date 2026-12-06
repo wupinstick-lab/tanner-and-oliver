@@ -4,7 +4,8 @@ import { FLAGS } from '../src/data/flags';
 import { PORTRAIT_SIZE, SPEAKERS, isPortraitCrop } from '../src/data/speakers';
 import { DIALOGUE_MAX_CHARS, DIALOGUE_MAX_ROWS } from '../src/data/dialogueBox';
 import { resolveLine, wrapText } from '../src/systems/dialogue';
-import { TEST_ROOM_NPCS } from '../src/data/testRoom';
+import { parseRoomObjects, type TiledMap } from '../src/systems/rooms';
+import testRoomJson from '../public/assets/maps/test-room.tmj?raw';
 
 const BOYS = ['tanner', 'oliver'] as const;
 
@@ -42,7 +43,10 @@ describe('dialogue data', () => {
   });
 
   it('Grandpa has something to say in the test room', () => {
-    const grandpa = TEST_ROOM_NPCS.find((n) => n.id === 'grandpa-bramble');
+    const map = JSON.parse(testRoomJson) as TiledMap;
+    const grandpa = parseRoomObjects(map, 'test-room').npcs.find(
+      (n) => n.character === 'grandpa-bramble',
+    );
     expect(grandpa?.dialogueId).toBe('grandpa_intro');
   });
 

@@ -1,0 +1,313 @@
+import type { Facing } from '../components/movement';
+import { CHARACTER_SPRITES, type CharacterId } from '../data/sprites';
+import { DIALOGUES, type DialogueId } from '../data/dialogue';
+import { ENEMIES, type EnemyId } from '../data/enemies';
+import { ITEMS, type ItemId } from '../data/items';
+import { MAPS, isMapKey, type MapKey } from '../data/maps';
+
+/** The parts of a Tiled JSON map (.tmj) the game reads. */
+export interface TiledProperty {
+  name: string;
+  type?: string;
+  value: unknown;
+}
+
+export interface TiledObject {
+  id: number;
+  name: string;
+  /** Tiled 1.9 wrote the object's class as `class`; 1.10+ writes `type`. */
+  type?: string;
+  class?: string;
+  x: number;
+  y: number;
+  width?: number;
+  height?: number;
+  point?: boolean;
+  properties?: TiledProperty[];
+}
+
+export interface TiledLayer {
+  name: string;
+  type: string;
+  width?: number;
+  height?: number;
+  /** Tile layers: global tile ids row by row, 0 = empty. */
+  data?: number[];
+  objects?: TiledObject[];
+}
+
+export interface TiledMap {
+  width: number;
+  height: number;
+  tilewidth: number;
+  tileheight: number;
+  layers: TiledLayer[];
+}
+
+/** Layer names, bottom to top (CLAUDE.md map conventions). */
+export const MAP_LAYERS = ['Ground', 'Decor', 'Collision', 'Objects', 'Above'] as const;
+
+const FACINGS: readonly Facing[] = ['up', 'down', 'left', 'right'];
+const DEFAULT_FACING: Facing = 'down';
+
+/** Positions are in px. Spawns, NPCs and enemies are placed by their feet, pickups by their centre. */
+export interface Spawn {
+  name: string;
+  x: number;
+  y: number;
+  facing: Facing;
+}
+
+export interface Door {
+  name: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  targetMap: MapKey;
+  targetSpawn: string;
+}
+
+export interface NpcSpot {
+  character: CharacterId;
+  dialogueId?: DialogueId;
+  facing: Facing;
+  x: number;
+  y: number;
+}
+
+export interface EnemySpot {
+  enemyId: EnemyId;
+  x: number;
+  y: number;
+}
+
+export interface PickupSpot {
+  itemId: ItemId;
+  x: number;
+  y: number;
+}
+
+export interface RoomObjects {
+  spawns: Spawn[];
+  doors: Door[];
+  npcs: NpcSpot[];
+  enemies: EnemySpot[];
+  pickups: PickupSpot[];
+}
+
+/** A map read and checked, ready for the World scene. */
+export interface Room {
+  key: MapKey;
+  tileSize: number;
+  widthPx: number;
+  heightPx: number;
+  /** Collision layer by [row][column]; 0 = walkable. */
+  collision: number[][];
+  objects: RoomObjects;
+  defaultSpawn: Spawn;
+}
+
+function fail(where: string, message: string): never {
+  throw new Error(`${where}: ${message}`);
+}
+
+function findLayer(map: TiledMap, name: string, mapName: string): TiledLayer {
+  return map.layers.find((l) => l.name === name) ?? fail(mapName, `missing layer ${name}`);
+}
+
+/** Reads one object's string property, checking it against the allowed values when given. */
+function stringProp<T extends string>(
+  obj: TiledObject,
+  name: string,
+  where: string,
+  allowed?: (value: string) => value is T,
+): T | undefined {
+  const value = obj.properties?.find((p) => p.name === name)?.value;
+  if (value === undefined || value === '') return undefined;
+  if (typeof value !== 'string') fail(where, `${name} must be text`);
+  if (allowed && !allowed(value)) fail(where, `unknown ${name} "${value}"`);
+  return value as T;
+}
+
+function requiredProp<T extends string>(
+  obj: TiledObject,
+  name: string,
+  where: string,
+  allowed?: (value: string) => value is T,
+): T {
+  return stringProp(obj, name, where, allowed) ?? fail(where, `needs a ${name} property`);
+}
+
+const isFacing = (v: string): v is Facing => (FACINGS as readonly string[]).includes(v);
+const isCharacter = (v: string): v is CharacterId => Object.hasOwn(CHARACTER_SPRITES, v);
+const isDialogue = (v: string): v is DialogueId => Object.hasOwn(DIALOGUES, v);
+const isEnemy = (v: string): v is EnemyId => Object.hasOwn(ENEMIES, v);
+const isItem = (v: string): v is ItemId => Object.hasOwn(ITEMS, v);
+
+/**
+ * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies and pickups. Throws
+ * with the map and object named if a value is missing or unknown, so a typo in Tiled
+ * shows up straight away instead of as an empty room.
+ */
+export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
+  const layer = findLayer(map, 'Objects', mapName);
+  const out: RoomObjects = { spawns: [], doors: [], npcs: [], enemies: [], pickups: [] };
+  for (const obj of layer.objects ?? []) {
+    const kind = obj.type || obj.class || '';
+    const where = `${mapName} object ${obj.id} "${obj.name}"`;
+    const { x, y } = obj;
+    switch (kind) {
+      case 'spawn':
+        if (!obj.name) fail(where, 'a spawn needs a name');
+        out.spawns.push({ name: obj.name, x, y, facing: facingOf(obj, where) });
+        break;
+      case 'door': {
+        const width = obj.width ?? 0;
+        const height = obj.height ?? 0;
+        if (obj.point || width <= 0 || height <= 0) fail(where, 'a door must be a rectangle');
+        out.doors.push({
+          name: obj.name,
+          x,
+          y,
+          width,
+          height,
+          targetMap: requiredProp(obj, 'target_map', where, isMapKey),
+          targetSpawn: requiredProp(obj, 'target_spawn', where),
+        });
+        break;
+      }
+      case 'npc':
+        out.npcs.push({
+          character: requiredProp(obj, 'character', where, isCharacter),
+          dialogueId: stringProp(obj, 'dialogue_id', where, isDialogue),
+          facing: facingOf(obj, where),
+          x,
+          y,
+        });
+        break;
+      case 'enemy':
+        out.enemies.push({ enemyId: requiredProp(obj, 'enemy_id', where, isEnemy), x, y });
+        break;
+      case 'pickup':
+        out.pickups.push({ itemId: requiredProp(obj, 'item_id', where, isItem), x, y });
+        break;
+      default:
+        fail(where, `unknown object type "${kind}"`);
+    }
+  }
+  const names = out.spawns.map((s) => s.name);
+  const duplicate = names.find((n, i) => names.indexOf(n) !== i);
+  if (duplicate) fail(mapName, `two spawns are called "${duplicate}"`);
+  return out;
+}
+
+function facingOf(obj: TiledObject, where: string): Facing {
+  return stringProp(obj, 'facing', where, isFacing) ?? DEFAULT_FACING;
+}
+
+/** The Collision layer as rows of tile ids (0 = walkable). */
+export function collisionGrid(map: TiledMap, mapName: string): number[][] {
+  const data = findLayer(map, 'Collision', mapName).data ?? fail(mapName, 'Collision has no tiles');
+  if (data.length !== map.width * map.height) fail(mapName, 'Collision is the wrong size');
+  return Array.from({ length: map.height }, (_, row) =>
+    data.slice(row * map.width, (row + 1) * map.width),
+  );
+}
+
+/** Reads and checks a whole map. */
+export function parseRoom(key: MapKey, map: TiledMap): Room {
+  if (map.tilewidth !== map.tileheight) fail(key, 'tiles must be square');
+  const objects = parseRoomObjects(map, key);
+  const spawnName = MAPS[key].defaultSpawn;
+  const defaultSpawn =
+    objects.spawns.find((s) => s.name === spawnName) ??
+    fail(key, `default spawn "${spawnName}" is missing`);
+  return {
+    key,
+    tileSize: map.tilewidth,
+    widthPx: map.width * map.tilewidth,
+    heightPx: map.height * map.tileheight,
+    collision: collisionGrid(map, key),
+    objects,
+    defaultSpawn,
+  };
+}
+
+/** True if a feet position (px) is inside the room and not on a solid tile. */
+export function isWalkable(
+  room: Pick<Room, 'collision' | 'tileSize'>,
+  x: number,
+  y: number,
+): boolean {
+  const tile = room.collision[Math.floor(y / room.tileSize)]?.[Math.floor(x / room.tileSize)];
+  return tile === 0;
+}
+
+/** The door whose rectangle the leader's feet are in, if any. */
+export function doorAt(doors: readonly Door[], x: number, y: number): Door | undefined {
+  return doors.find((d) => x >= d.x && x < d.x + d.width && y >= d.y && y < d.y + d.height);
+}
+
+export interface StartPosition {
+  room: Room;
+  x: number;
+  y: number;
+  /** Set when a spawn point was used; a saved position keeps the scene's own facing. */
+  facing?: Facing;
+}
+
+/**
+ * Where the boys appear. Coming through a door: that door's target spawn. Loading a save:
+ * the saved position if it's still walkable (a map edit may have put a wall there),
+ * otherwise the room's default spawn. A save naming a room that no longer exists starts
+ * on the start map.
+ */
+export function resolveStart(
+  savedRoom: string,
+  savedPosition: { x: number; y: number },
+  getRoom: (key: MapKey) => Room,
+  startMap: MapKey,
+  arrivalSpawn?: string,
+): StartPosition {
+  const atSpawn = (room: Room, spawn: Spawn): StartPosition => ({
+    room,
+    x: spawn.x,
+    y: spawn.y,
+    facing: spawn.facing,
+  });
+  if (!isMapKey(savedRoom)) {
+    const room = getRoom(startMap);
+    return atSpawn(room, room.defaultSpawn);
+  }
+  const room = getRoom(savedRoom);
+  const spawn = arrivalSpawn && room.objects.spawns.find((s) => s.name === arrivalSpawn);
+  if (spawn) return atSpawn(room, spawn);
+  if (isWalkable(room, savedPosition.x, savedPosition.y)) {
+    return { room, x: savedPosition.x, y: savedPosition.y };
+  }
+  return atSpawn(room, room.defaultSpawn);
+}
+
+const FACING_STEP: Record<Facing, { x: number; y: number }> = {
+  up: { x: 0, y: -1 },
+  down: { x: 0, y: 1 },
+  left: { x: -1, y: 0 },
+  right: { x: 1, y: 0 },
+};
+
+/**
+ * Where the follower stands on arrival: a step behind the leader, or on the leader's spot
+ * if that would be inside a wall or outside the room.
+ */
+export function spotBehind(
+  room: Pick<Room, 'collision' | 'tileSize'>,
+  x: number,
+  y: number,
+  facing: Facing,
+  distance: number,
+): { x: number; y: number } {
+  const step = FACING_STEP[facing];
+  const behind = { x: x - step.x * distance, y: y - step.y * distance };
+  return isWalkable(room, behind.x, behind.y) ? behind : { x, y };
+}
