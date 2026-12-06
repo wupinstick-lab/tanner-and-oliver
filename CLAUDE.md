@@ -196,6 +196,15 @@ they're done, and keep this section in sync with it.
   any touch; hidden after any key press and outside Playing/Dialogue. Scaling snaps to whole
   *device* pixels (`src/core/screenFit.ts`), and touch devices held upright get a "Turn your
   phone sideways" screen (`src/ui/rotatePrompt.ts`).
+- Combat (ROADMAP step 7, merged in PR #8): sword swing for the leader with a 14x14 hitbox in
+  front (`systems/combat.ts`, numbers in `src/data/combat.ts`); Tanner hits for 2 with more
+  knockback and a tiny screen shake, Oliver for 1. Attacking needs `has_sword`; with it the
+  boys use their armed sheets. Slime enemy (`src/data/enemies.ts`, `src/entities/Slime.ts`,
+  brain in `systems/slimeBrain.ts`): hops, chases the leader, white hit flash, knockback,
+  sparkle poof on defeat (`enemy_died`). Touching a slime costs half a heart, knocks the
+  leader back and gives `INVULNERABLE_MS` of flicker (only the leader can be hurt;
+  `boy_hurt` event). At 0 hearts the team fades out and is revived at the spawn (placeholder
+  until a Game Over screen). The test room has 2 slimes and a sword pickup (`addItem`).
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
   L item (no effect until items exist), Q/Tab swap, Esc/Enter pause).
 - Test room (ROADMAP step 3): one 20x11 screen of Pinebrook Village built in code in
@@ -210,16 +219,21 @@ they're done, and keep this section in sync with it.
   `assets-source/<character>/<animation>/<direction>/frame_NNN.png` (west mirrored from east):
   Tanner and Oliver (unarmed + armed sets), Grandpa Bramble, Pip, baker, farmer,
   shopkeeper, Morty Muks (9 animations), plus Morty's 16x16 magic bolt, reflected bolt
-  and their 32x32 additive glow sprites.
+  and their 32x32 additive glow sprites. Slime (PixelLab Custom character, south only,
+  16x16 body in 32x32 frames, feet at row 25): idle 4 / move 4 / hurt 2 in
+  `assets-source/slime/`, and a Gloom slime recolour (purples) in `assets-source/slime-gloom/`
+  (not in the game yet).
 - Art import done (ROADMAP step 2): 55 character sprite sheets in `public/assets/sprites/`
   (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
-  (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple).
+  (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple). Since then:
+  one-row `slime-{idle,move,hurt}` sheets and `item-sword.png` (Ninja Adventure, recoloured).
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
 - In progress: nothing.
-- Next: sword combat (step 7), dialogue, Tiled map loading + room transitions. Tiles still
-  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies (pack picks + PixelLab
+- Next: dialogue (step 8), Tiled map loading + room transitions (step 9). Tiles still
+  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies besides the slime (pack picks + PixelLab
   gaps: thorn snapper, crystal creature, gloom wisp, minion caster), bosses, chicken.
-- Known bugs: none known. Touch controls are tested and working on a real phone.
+- Known bugs: none known. Touch controls are tested and working on a real phone. Art note:
+  the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
