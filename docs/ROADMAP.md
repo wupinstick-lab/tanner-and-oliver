@@ -46,6 +46,7 @@ sprites; Morty's poof (pack smoke recoloured) and defeated (hand-edited).
 Villager and Morty animations: idle 4 / walk 6 / talk 4 (villagers); Morty float-idle,
 float, cast-spell, hurt, poof, summon-gloom, grumpy-stomp; south only: defeated, happy.
 
+Slime done (idle 4 / move 4 / hurt 2, south only) plus a Gloom slime recolour.
 Enemies: use Ninja Adventure monsters where they fit (recolour outlines to ART.md). Still
 to make in PixelLab: thorn snapper (D1), crystal creature (D2), gloom wisp (Foggy Peak),
 Morty's minion caster (D3).
@@ -109,7 +110,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
   The other boy follows the leader. Oliver moves a bit faster."
 - [x] 6. **Touch controls:** "Add on-screen touch controls for phones and tablets:
   a joystick, an attack button, an item button and a swap button."
-- [ ] 7. **Combat:** "Add the sword attack with hitboxes, one slime enemy that wanders and
+- [x] 7. **Combat:** "Add the sword attack with hitboxes, one slime enemy that wanders and
   chases, knockback, invulnerability flicker, and the hearts HUD. Enemies poof into
   sparkles when defeated."
 - [ ] 8. **Dialogue:** "Add the dialogue box from ART.md with speaker portraits. Grandpa
