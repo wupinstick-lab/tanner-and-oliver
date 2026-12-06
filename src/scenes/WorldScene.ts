@@ -4,6 +4,7 @@ import {
   BOY_BODY_WIDTH,
   CHARACTER_FRAME_SIZE,
   FOLLOW_DISTANCE,
+  INVULNERABLE_MS,
   NPC_BODY_HEIGHT,
   NPC_BODY_WIDTH,
   OLIVER_SPEED,
@@ -13,19 +14,60 @@ import {
   TEST_ROOM_WIDTH_TILES,
   TILE_SIZE,
 } from '../data/constants';
+import {
+  BOY_BODY_CENTER_Y,
+  BOY_COMBAT,
+  BOY_HURTBOX,
+  BOY_KNOCKBACK_SPEED,
+  DEFEAT_FADE_MS,
+  FLICKER_INTERVAL_MS,
+  KNOCKBACK_MS,
+  PICKUP_SIZE,
+  POOF,
+  SCREEN_SHAKE_INTENSITY,
+  SCREEN_SHAKE_MS,
+  SWING_MS,
+  SWORD_ACTIVE_FROM_MS,
+  SWORD_ACTIVE_TO_MS,
+  SWORD_REACH,
+  SWORD_WIDTH,
+} from '../data/combat';
 import { Controls } from '../core/Controls';
 import { events, getState, modes, saves } from '../core/GameContext';
-import { swapBoy, type BoyId } from '../core/GameState';
+import { addItem, hasFlag, swapBoy, type BoyId } from '../core/GameState';
 import {
   facingFromInput,
   facingFromVelocity,
   velocityFromInput,
   type Facing,
 } from '../components/movement';
+import {
+  applyDamage,
+  createInvulnerability,
+  flickerVisible,
+  isDefeated,
+  isInvulnerable,
+  startInvulnerability,
+  tickInvulnerability,
+} from '../components/health';
+import {
+  boxAtFeet,
+  knockbackVelocity,
+  rectsOverlap,
+  reviveTeam,
+  swordHitbox,
+  type Rect,
+} from '../systems/combat';
 import { CHARACTER_SPRITES, animationKey, type CharacterSprite } from '../data/sprites';
+import { ENEMIES } from '../data/enemies';
+import { ITEMS, type ItemId } from '../data/items';
+import { Slime } from '../entities/Slime';
 import {
   EMPTY_TILE,
+  TEST_ROOM_ENEMIES,
   TEST_ROOM_NPCS,
+  TEST_ROOM_PICKUPS,
+  TEST_ROOM_SPAWN,
   TEST_ROOM_TILESETS,
   buildTestRoomLayers,
   resolveStartPosition,
@@ -33,6 +75,7 @@ import {
 } from '../data/testRoom';
 
 const SPEEDS: Record<BoyId, number> = { tanner: TANNER_SPEED, oliver: OLIVER_SPEED };
+const SWORD = { reach: SWORD_REACH, width: SWORD_WIDTH, bodyCenterY: BOY_BODY_CENTER_Y };
 
 /**
  * Characters Y-sort with depth = feet y (0 to room height). Ground and Decor draw below
@@ -48,15 +91,32 @@ interface Boy {
   sprite: Phaser.Physics.Arcade.Sprite;
   shadow: Phaser.GameObjects.Image;
   facing: Facing;
+  /** Time left in the current sword swing; 0 when not swinging. */
+  swingMs: number;
+  /** Time left being pushed back after getting hurt; input is ignored meanwhile. */
+  knockbackMs: number;
+}
+
+interface Pickup {
+  item: ItemId;
+  image: Phaser.GameObjects.Image;
+  shadow: Phaser.GameObjects.Image;
 }
 
 /**
  * The overworld. For now: one screen of Pinebrook Village built in code from real tiles
- * (rooms will come from Tiled maps later), both boys, Grandpa Bramble, swapping, and pausing.
+ * (rooms will come from Tiled maps later), both boys, Grandpa Bramble, slimes to fight,
+ * the sword lying on the ground, swapping, and pausing.
  */
 export class WorldScene extends Phaser.Scene {
   private controls!: Controls;
   private boys!: Record<BoyId, Boy>;
+  private slimes: Slime[] = [];
+  private pickups: Pickup[] = [];
+  /** Hearts are shared, so the short invulnerability after a hit is shared too. */
+  private teamInvulnerability = createInvulnerability();
+  /** Slimes already hit by the current swing; one swing hits each slime once. */
+  private hitThisSwing = new Set<Slime>();
 
   constructor() {
     super('World');
@@ -64,6 +124,10 @@ export class WorldScene extends Phaser.Scene {
 
   create(): void {
     this.controls = new Controls(this);
+    this.slimes = [];
+    this.pickups = [];
+    this.teamInvulnerability = createInvulnerability();
+    this.hitThisSwing.clear();
     const { solid, collision } = this.buildTestRoom();
     const npcBlockers = TEST_ROOM_NPCS.map((npc) => this.createNpc(npc));
 
@@ -80,6 +144,16 @@ export class WorldScene extends Phaser.Scene {
       for (const blocker of npcBlockers) this.physics.add.collider(boy.sprite, blocker);
     }
 
+    for (const spot of TEST_ROOM_ENEMIES) {
+      const slime = new Slime(this, ENEMIES[spot.enemy], spot.x, spot.y);
+      this.physics.add.collider(slime.sprite, solid);
+      for (const blocker of npcBlockers) this.physics.add.collider(slime.sprite, blocker);
+      this.slimes.push(slime);
+    }
+    for (const spot of TEST_ROOM_PICKUPS) {
+      if (!state.inventory.includes(spot.item)) this.createPickup(spot.item, spot.x, spot.y);
+    }
+
     const roomW = TEST_ROOM_WIDTH_TILES * TILE_SIZE;
     const roomH = TEST_ROOM_HEIGHT_TILES * TILE_SIZE;
     this.physics.world.setBounds(0, 0, roomW, roomH);
@@ -90,7 +164,7 @@ export class WorldScene extends Phaser.Scene {
     events.emit('room_entered', { room: state.room });
   }
 
-  override update(): void {
+  override update(_time: number, delta: number): void {
     if (!modes.acceptsGameplayInput) {
       this.controls.clearPresses();
       return;
@@ -100,14 +174,23 @@ export class WorldScene extends Phaser.Scene {
       this.pauseGame();
       return;
     }
-    if (this.controls.justPressed('swap')) this.swap();
+    const leader = this.leader;
+    const busy = leader.swingMs > 0 || leader.knockbackMs > 0;
+    if (this.controls.justPressed('swap') && !busy) this.swap();
+    if (this.controls.justPressed('attack') && !busy && this.hasSword) this.startSwing();
 
+    this.tickTimers(delta);
     this.moveLeader();
     this.moveFollower();
+    this.checkSwordHits();
+    for (const slime of this.slimes) slime.update(delta, this.leader.sprite);
+    this.checkSlimeTouch();
+    this.checkPickups();
     for (const boy of Object.values(this.boys)) {
       this.animateBoy(boy);
       this.syncDepthAndShadow(boy);
     }
+    this.leader.sprite.setVisible(flickerVisible(this.teamInvulnerability, FLICKER_INTERVAL_MS));
 
     const state = getState();
     state.position.x = Math.round(this.leader.sprite.x);
@@ -120,6 +203,10 @@ export class WorldScene extends Phaser.Scene {
 
   private get follower(): Boy {
     return this.boys[getState().activeBoy === 'tanner' ? 'oliver' : 'tanner'];
+  }
+
+  private get hasSword(): boolean {
+    return hasFlag(getState(), 'has_sword');
   }
 
   /**
@@ -168,7 +255,7 @@ export class WorldScene extends Phaser.Scene {
     body.setSize(BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
     body.setOffset((CHARACTER_FRAME_SIZE - BOY_BODY_WIDTH) / 2, art.feetY - BOY_BODY_HEIGHT);
     body.setCollideWorldBounds(true);
-    const boy: Boy = { id, art, sprite, shadow, facing: 'down' };
+    const boy: Boy = { id, art, sprite, shadow, facing: 'down', swingMs: 0, knockbackMs: 0 };
     this.animateBoy(boy);
     return boy;
   }
@@ -194,8 +281,25 @@ export class WorldScene extends Phaser.Scene {
     return blocker;
   }
 
+  /** An item lying on the ground, drawn at its centre with a shadow under it. */
+  private createPickup(item: ItemId, x: number, y: number): void {
+    const def = ITEMS[item];
+    if (!('icon' in def)) throw new Error(`Item ${item} has no icon to show on the ground`);
+    const shadow = this.add
+      .image(x, y + PICKUP_SIZE / 2, 'shadow')
+      .setAlpha(SHADOW_ALPHA)
+      .setDepth(y - 0.5);
+    const image = this.add.image(x, y, def.icon).setDepth(y);
+    this.pickups.push({ item, image, shadow });
+  }
+
   private moveLeader(): void {
     const boy = this.leader;
+    if (boy.knockbackMs > 0) return; // keeps the knockback velocity set when hurt
+    if (boy.swingMs > 0) {
+      boy.sprite.setVelocity(0, 0);
+      return;
+    }
     const input = this.controls.direction();
     const v = velocityFromInput(input, SPEEDS[boy.id]);
     boy.sprite.setVelocity(v.x, v.y);
@@ -217,11 +321,155 @@ export class WorldScene extends Phaser.Scene {
     boy.facing = facingFromVelocity(dx, dy, boy.facing);
   }
 
-  /** Walk while moving, idle (breathing) while standing, facing the right way. */
+  private tickTimers(delta: number): void {
+    tickInvulnerability(this.teamInvulnerability, delta);
+    for (const boy of Object.values(this.boys)) {
+      boy.swingMs = Math.max(0, boy.swingMs - delta);
+      boy.knockbackMs = Math.max(0, boy.knockbackMs - delta);
+    }
+  }
+
+  private startSwing(): void {
+    const boy = this.leader;
+    const armed = boy.art.armed;
+    if (!armed) return;
+    boy.swingMs = SWING_MS;
+    this.hitThisSwing.clear();
+    boy.sprite.setVelocity(0, 0);
+    boy.sprite.play(animationKey(armed.swing, boy.facing));
+  }
+
+  /** The blade only hurts in the middle of the swing; each slime is hit once per swing. */
+  private checkSwordHits(): void {
+    const boy = this.leader;
+    const elapsed = SWING_MS - boy.swingMs;
+    if (boy.swingMs <= 0 || elapsed < SWORD_ACTIVE_FROM_MS || elapsed > SWORD_ACTIVE_TO_MS) return;
+    const blade = swordHitbox(boy.sprite.x, boy.sprite.y, boy.facing, SWORD);
+    for (const slime of [...this.slimes]) {
+      if (this.hitThisSwing.has(slime) || !rectsOverlap(blade, slime.hurtbox)) continue;
+      this.hitThisSwing.add(slime);
+      this.hitSlime(boy, slime);
+    }
+  }
+
+  private hitSlime(boy: Boy, slime: Slime): void {
+    const combat = BOY_COMBAT[boy.id];
+    const push = knockbackVelocity(boy.sprite, slime.feet, combat.knockbackSpeed);
+    const defeated = slime.hit(combat.damage, push);
+    if (combat.shakesScreen) this.cameras.main.shake(SCREEN_SHAKE_MS, SCREEN_SHAKE_INTENSITY);
+    if (!defeated) return;
+    this.poof(slime.feet.x, slime.feet.y - slime.def.hurtbox.height / 2);
+    slime.destroy();
+    this.slimes = this.slimes.filter((s) => s !== slime);
+    events.emit('enemy_died', { enemyId: slime.def.id });
+  }
+
+  /** Only the leader can be hurt; the follower walks through slimes like a Zelda companion. */
+  private checkSlimeTouch(): void {
+    if (isInvulnerable(this.teamInvulnerability)) return;
+    const boy = this.leader;
+    const body = this.hurtboxOf(boy);
+    const slime = this.slimes.find((s) => s.canHurt && rectsOverlap(body, s.hurtbox));
+    if (slime) this.hurtLeader(slime.def.contactDamage, slime.feet);
+  }
+
+  private hurtLeader(damage: number, from: { x: number; y: number }): void {
+    const boy = this.leader;
+    const state = getState();
+    applyDamage(state, damage);
+    events.emit('boy_hurt', { boy: boy.id, damage });
+    events.emit('stats_changed', undefined);
+
+    startInvulnerability(this.teamInvulnerability, INVULNERABLE_MS);
+    boy.swingMs = 0;
+    boy.knockbackMs = KNOCKBACK_MS;
+    const push = knockbackVelocity(from, boy.sprite, BOY_KNOCKBACK_SPEED);
+    boy.sprite.setVelocity(push.x, push.y);
+    if (this.hasSword && boy.art.armed) {
+      boy.sprite.play(animationKey(boy.art.armed.hurt, boy.facing));
+    }
+    if (isDefeated(state)) this.startDefeat();
+  }
+
+  /** Out of hearts: fade out, refill the hearts, put the boys back at the start, fade in. */
+  private startDefeat(): void {
+    if (!modes.transition('Transition')) return;
+    for (const boy of Object.values(this.boys)) boy.sprite.setVelocity(0, 0);
+    for (const slime of this.slimes) slime.stop();
+    const camera = this.cameras.main;
+    camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      const state = getState();
+      reviveTeam(state, TEST_ROOM_SPAWN);
+      this.leader.sprite.setPosition(state.position.x, state.position.y);
+      this.follower.sprite.setPosition(state.position.x - FOLLOW_DISTANCE, state.position.y);
+      for (const boy of Object.values(this.boys)) {
+        boy.swingMs = 0;
+        boy.knockbackMs = 0;
+        boy.sprite.setVisible(true);
+        this.animateBoy(boy);
+        this.syncDepthAndShadow(boy);
+      }
+      startInvulnerability(this.teamInvulnerability, INVULNERABLE_MS);
+      events.emit('stats_changed', undefined);
+      camera.fadeIn(DEFEAT_FADE_MS);
+      modes.transition('Playing');
+    });
+    camera.fadeOut(DEFEAT_FADE_MS);
+  }
+
+  private checkPickups(): void {
+    const body = this.hurtboxOf(this.leader);
+    for (const pickup of [...this.pickups]) {
+      const { x, y } = pickup.image;
+      const area = {
+        x: x - PICKUP_SIZE / 2,
+        y: y - PICKUP_SIZE / 2,
+        width: PICKUP_SIZE,
+        height: PICKUP_SIZE,
+      };
+      if (!rectsOverlap(body, area)) continue;
+      if (addItem(getState(), pickup.item)) {
+        events.emit('item_collected', { id: pickup.item });
+        events.emit('stats_changed', undefined);
+      }
+      this.poof(x, y);
+      pickup.image.destroy();
+      pickup.shadow.destroy();
+      this.pickups = this.pickups.filter((p) => p !== pickup);
+    }
+  }
+
+  private hurtboxOf(boy: Boy): Rect {
+    return boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_HURTBOX.width, BOY_HURTBOX.height);
+  }
+
+  /** A burst of soft sparkles (ART.md: enemies pop into sparkles, never anything gory). */
+  private poof(x: number, y: number): void {
+    const emitter = this.add.particles(x, y, 'sparkle', {
+      speed: { min: POOF.speedMin, max: POOF.speedMax },
+      lifespan: POOF.lifespanMs,
+      alpha: { start: 1, end: 0 },
+      tint: [...POOF.tints],
+      blendMode: Phaser.BlendModes.ADD,
+      emitting: false,
+    });
+    emitter.setDepth(ABOVE_DEPTH - 1);
+    emitter.explode(POOF.count);
+    this.time.delayedCall(POOF.lifespanMs, () => emitter.destroy());
+  }
+
+  /**
+   * Walk while moving, idle (breathing) while standing, facing the right way. With the
+   * sword the boys use their armed sheets. A swing or a hurt reaction plays to its end.
+   */
   private animateBoy(boy: Boy): void {
+    if (boy.swingMs > 0 || boy.knockbackMs > 0) return;
+    const armed = this.hasSword ? boy.art.armed : undefined;
+    const idle = armed?.idle ?? boy.art.idle;
+    const walk = armed?.walk ?? boy.art.walk;
     const body = boy.sprite.body as Phaser.Physics.Arcade.Body;
     const moving = body.velocity.x !== 0 || body.velocity.y !== 0;
-    const sheet = moving && boy.art.walk ? boy.art.walk : boy.art.idle;
+    const sheet = moving && walk ? walk : idle;
     boy.sprite.play(animationKey(sheet, boy.facing), true);
   }
 
@@ -232,6 +480,7 @@ export class WorldScene extends Phaser.Scene {
 
   private swap(): void {
     this.leader.sprite.setVelocity(0, 0);
+    this.leader.sprite.setVisible(true);
     const active = swapBoy(getState());
     this.cameras.main.startFollow(this.leader.sprite, true);
     events.emit('boy_swapped', { active });
@@ -241,8 +490,12 @@ export class WorldScene extends Phaser.Scene {
     if (!modes.transition('Paused')) return;
     for (const boy of Object.values(this.boys)) {
       boy.sprite.setVelocity(0, 0);
+      boy.swingMs = 0;
+      boy.knockbackMs = 0;
+      boy.sprite.setVisible(true);
       this.animateBoy(boy);
     }
+    for (const slime of this.slimes) slime.stop();
     saves.save(getState());
     this.scene.launch('Pause');
     this.scene.pause();

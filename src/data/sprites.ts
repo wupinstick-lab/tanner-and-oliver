@@ -1,11 +1,12 @@
 import type { Facing } from '../components/movement';
+import { BOY_HURT_FPS, SWING_FPS } from './combat';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
 export const SHEET_DIRECTIONS: readonly Facing[] = ['down', 'left', 'right', 'up'];
 
 /**
  * One sprite sheet: `<key>.png` + `<key>.json` in public/assets/sprites. Its atlas frames
- * are named `<animation>-<direction>-<n>`; we make one looping animation per direction,
+ * are named `<animation>-<direction>-<n>`; we make one animation per direction,
  * keyed `<key>-<direction>` (e.g. `tanner-walk-down`).
  */
 export interface SpriteSheetDef {
@@ -13,29 +14,95 @@ export interface SpriteSheetDef {
   animation: string;
   frames: number;
   fps: number;
+  /** Rows in the sheet; defaults to all four. Enemies that only face the viewer have 'down'. */
+  directions?: readonly Facing[];
+  /** Plays once and stops on the last frame (attacks, hurt) instead of looping. */
+  once?: boolean;
 }
 
 const WALK_FPS = 10;
 const IDLE_FPS = 5;
+const SLIME_IDLE_FPS = 6;
+const SLIME_MOVE_FPS = 10;
+const SLIME_HURT_FPS = 8;
+const FACES_VIEWER: readonly Facing[] = ['down'];
+
+/** The sword-and-shield sheets each boy uses once he has the sword. */
+function armedSheets(boy: string): SpriteSheetDef[] {
+  return [
+    { key: `${boy}-idle-armed`, animation: 'idle-armed', frames: 4, fps: IDLE_FPS },
+    { key: `${boy}-walk-armed`, animation: 'walk-armed', frames: 6, fps: WALK_FPS },
+    {
+      key: `${boy}-sword-swing-armed`,
+      animation: 'sword-swing-armed',
+      frames: 5,
+      fps: SWING_FPS,
+      once: true,
+    },
+    { key: `${boy}-hurt-armed`, animation: 'hurt-armed', frames: 2, fps: BOY_HURT_FPS, once: true },
+  ];
+}
 
 export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   { key: 'tanner-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'tanner-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
+  ...armedSheets('tanner'),
   { key: 'oliver-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'oliver-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
+  ...armedSheets('oliver'),
   { key: 'grandpa-bramble-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
+  {
+    key: 'slime-idle',
+    animation: 'idle',
+    frames: 4,
+    fps: SLIME_IDLE_FPS,
+    directions: FACES_VIEWER,
+  },
+  {
+    key: 'slime-move',
+    animation: 'move',
+    frames: 4,
+    fps: SLIME_MOVE_FPS,
+    directions: FACES_VIEWER,
+  },
+  {
+    key: 'slime-hurt',
+    animation: 'hurt',
+    frames: 2,
+    fps: SLIME_HURT_FPS,
+    directions: FACES_VIEWER,
+    once: true,
+  },
 ];
+
+/** Sheets a boy switches to once he has the sword (`has_sword`). */
+export interface ArmedSprites {
+  idle: string;
+  walk: string;
+  swing: string;
+  hurt: string;
+}
 
 export interface CharacterSprite {
   idle: string;
   walk?: string;
+  armed?: ArmedSprites;
   /** Pixel row inside the 32x32 frame where the feet touch the ground (used as the origin). */
   feetY: number;
 }
 
+function armed(boy: string): ArmedSprites {
+  return {
+    idle: `${boy}-idle-armed`,
+    walk: `${boy}-walk-armed`,
+    swing: `${boy}-sword-swing-armed`,
+    hurt: `${boy}-hurt-armed`,
+  };
+}
+
 export const CHARACTER_SPRITES = {
-  tanner: { idle: 'tanner-idle', walk: 'tanner-walk', feetY: 27 },
-  oliver: { idle: 'oliver-idle', walk: 'oliver-walk', feetY: 27 },
+  tanner: { idle: 'tanner-idle', walk: 'tanner-walk', armed: armed('tanner'), feetY: 27 },
+  oliver: { idle: 'oliver-idle', walk: 'oliver-walk', armed: armed('oliver'), feetY: 27 },
   // Grandpa is taller than the boys (hat and walking stick), so his feet sit lower.
   'grandpa-bramble': { idle: 'grandpa-bramble-idle', feetY: 30 },
 } as const satisfies Record<string, CharacterSprite>;

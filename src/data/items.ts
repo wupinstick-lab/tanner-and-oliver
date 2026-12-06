@@ -6,6 +6,8 @@ export interface ItemDef {
   description: string;
   /** Flag set when the item is first obtained. */
   flag: FlagName;
+  /** Texture key of its picture, `public/assets/sprites/<icon>.png`, for items that have one. */
+  icon?: string;
 }
 
 /** Master item list from docs/STORY.md. */
@@ -16,7 +18,13 @@ export const ITEMS = {
     description: 'Opens the Hero’s Shrine. Slightly chicken-flavoured.',
     flag: 'has_shrine_key',
   },
-  sword: { id: 'sword', name: 'Sword', description: 'Attack and cut vines.', flag: 'has_sword' },
+  sword: {
+    id: 'sword',
+    name: 'Sword',
+    description: 'Attack and cut vines.',
+    flag: 'has_sword',
+    icon: 'item-sword',
+  },
   shield: {
     id: 'shield',
     name: 'Shield',

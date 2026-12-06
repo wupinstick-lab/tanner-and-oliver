@@ -6,7 +6,9 @@ import {
   GRASS_TILES,
   PATH_EDGE_TILES,
   TEST_ROOM_LAYOUT,
+  TEST_ROOM_ENEMIES,
   TEST_ROOM_NPCS,
+  TEST_ROOM_PICKUPS,
   TEST_ROOM_SPAWN,
   buildTestRoomLayers,
   isWalkable,
@@ -71,6 +73,11 @@ describe('buildTestRoomLayers', () => {
     expect(isWalkable(room.collision, TEST_ROOM_SPAWN.x, TEST_ROOM_SPAWN.y, TILE_SIZE)).toBe(true);
     for (const npc of TEST_ROOM_NPCS)
       expect(isWalkable(room.collision, npc.x, npc.y, TILE_SIZE)).toBe(true);
+  });
+
+  it('places the slimes and the sword pickup on open ground', () => {
+    for (const thing of [...TEST_ROOM_ENEMIES, ...TEST_ROOM_PICKUPS])
+      expect(isWalkable(room.collision, thing.x, thing.y, TILE_SIZE)).toBe(true);
   });
 
   it('builds the same room every time', () => {
