@@ -24,13 +24,14 @@ export const ITEMS = {
     name: 'Sword',
     description: 'Attack and cut vines.',
     flag: 'has_sword',
-    icon: 'item-sword',
+    icon: 'item-hero-sword',
   },
   shield: {
     id: 'shield',
     name: 'Shield',
     description: 'Block and reflect magic.',
     flag: 'has_shield',
+    icon: 'item-hero-shield',
   },
   boomerang: {
     id: 'boomerang',
