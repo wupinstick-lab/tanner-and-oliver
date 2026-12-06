@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
 import { TEST_ROOM_TILESETS } from '../data/testRoom';
+import { ITEMS } from '../data/items';
 
 /** Loads all game assets, then builds animations and the remaining placeholder textures. */
 export class PreloadScene extends Phaser.Scene {
@@ -19,6 +20,9 @@ export class PreloadScene extends Phaser.Scene {
       );
     }
     for (const { key } of TEST_ROOM_TILESETS) this.load.image(key, `assets/tilesets/${key}.png`);
+    for (const item of Object.values(ITEMS)) {
+      if ('icon' in item) this.load.image(item.icon, `assets/sprites/${item.icon}.png`);
+    }
   }
 
   create(): void {
@@ -29,7 +33,7 @@ export class PreloadScene extends Phaser.Scene {
 
   private createAnimations(): void {
     for (const sheet of SPRITE_SHEETS) {
-      for (const facing of SHEET_DIRECTIONS) {
+      for (const facing of sheet.directions ?? SHEET_DIRECTIONS) {
         this.anims.create({
           key: animationKey(sheet.key, facing),
           frames: this.anims.generateFrameNames(sheet.key, {
@@ -38,7 +42,7 @@ export class PreloadScene extends Phaser.Scene {
             end: sheet.frames - 1,
           }),
           frameRate: sheet.fps,
-          repeat: -1,
+          repeat: sheet.once ? 0 : -1,
         });
       }
     }

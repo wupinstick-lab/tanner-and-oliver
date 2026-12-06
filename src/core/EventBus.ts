@@ -9,6 +9,7 @@ export interface GameEvents {
   room_entered: { room: string };
   dialogue_finished: { dialogueId: string };
   boy_swapped: { active: BoyId };
+  boy_hurt: { boy: BoyId; damage: number };
   stats_changed: undefined;
   mode_changed: { from: GameMode; to: GameMode };
 }

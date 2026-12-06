@@ -1,6 +1,8 @@
 import type { Facing } from '../components/movement';
 import { TEST_ROOM_HEIGHT_TILES, TEST_ROOM_WIDTH_TILES } from './constants';
 import type { CharacterId } from './sprites';
+import type { EnemyId } from './enemies';
+import type { ItemId } from './items';
 
 /**
  * The test room: one screen of Pinebrook Village, built in code from real tiles until
@@ -112,6 +114,20 @@ export const TEST_ROOM_LAYOUT = {
 export const TEST_ROOM_SPAWN = { x: 160, y: 120 };
 export const TEST_ROOM_NPCS: readonly RoomObject[] = [
   { id: 'grandpa-bramble', x: 104, y: 100, facing: 'down' },
+];
+
+/** Enemies, placed by their feet (px). */
+export const TEST_ROOM_ENEMIES: readonly { enemy: EnemyId; x: number; y: number }[] = [
+  { enemy: 'slime', x: 272, y: 72 },
+  { enemy: 'slime', x: 296, y: 150 },
+];
+
+/**
+ * Items lying on the ground, by their centre (px). The sword really comes from the Hero's
+ * Shrine (docs/STORY.md); it lies here so combat can be tried before that exists.
+ */
+export const TEST_ROOM_PICKUPS: readonly { item: ItemId; x: number; y: number }[] = [
+  { item: 'sword', x: 208, y: 96 },
 ];
 
 export interface RoomLayers {

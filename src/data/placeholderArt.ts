@@ -168,5 +168,7 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
       { x: 2, y: 6, w: 4, h: 1, color: 0x5c1f24 },
     ],
   },
+  // White so the poof can tint each sparkle (see POOF.tints in src/data/combat.ts).
+  pattern('sparkle', ['.#.', '###', '.#.'], 0xffffff),
   ...TOUCH_ICONS,
 ];
