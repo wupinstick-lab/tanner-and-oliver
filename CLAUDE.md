@@ -239,7 +239,7 @@ they're done, and keep this section in sync with it.
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
 - In progress: nothing.
 - Next: dialogue (step 8), Tiled map loading + room transitions (step 9). Tiles still
-  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies besides the slime and thorn snapper (pack picks +
-  PixelLab gaps: crystal creature, gloom wisp, minion caster), bosses.
+  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
+  bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
 - Known bugs: none known. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
