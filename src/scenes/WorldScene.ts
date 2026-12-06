@@ -58,10 +58,26 @@ import {
   swordHitbox,
   type Rect,
 } from '../systems/combat';
-import { CHARACTER_SPRITES, animationKey, type CharacterSprite } from '../data/sprites';
+import {
+  CHARACTER_SPRITES,
+  animationKey,
+  type CharacterId,
+  type CharacterSprite,
+} from '../data/sprites';
 import { ENEMIES } from '../data/enemies';
 import { ITEMS, type ItemId } from '../data/items';
 import { Slime } from '../entities/Slime';
+import {
+  NPC_TALK_HEIGHT,
+  NPC_TALK_WIDTH,
+  TALK_BUBBLE_BOB,
+  TALK_BUBBLE_OFFSET_Y,
+  TALK_REACH,
+  TALK_WIDTH,
+} from '../data/dialogueBox';
+import type { DialogueId } from '../data/dialogue';
+import type { SpeakerId } from '../data/speakers';
+import { oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
 import {
   EMPTY_TILE,
   TEST_ROOM_ENEMIES,
@@ -76,6 +92,11 @@ import {
 
 const SPEEDS: Record<BoyId, number> = { tanner: TANNER_SPEED, oliver: OLIVER_SPEED };
 const SWORD = { reach: SWORD_REACH, width: SWORD_WIDTH, bodyCenterY: BOY_BODY_CENTER_Y };
+const TALK: TalkShape = {
+  front: { reach: TALK_REACH, width: TALK_WIDTH, bodyCenterY: BOY_BODY_CENTER_Y },
+  npcWidth: NPC_TALK_WIDTH,
+  npcHeight: NPC_TALK_HEIGHT,
+};
 
 /**
  * Characters Y-sort with depth = feet y (0 to room height). Ground and Decor draw below
@@ -97,6 +118,17 @@ interface Boy {
   knockbackMs: number;
 }
 
+/** A character standing in the room. Feet at (x, y), like the boys. */
+interface Npc {
+  id: CharacterId;
+  x: number;
+  y: number;
+  art: CharacterSprite;
+  sprite: Phaser.GameObjects.Sprite;
+  facing: Facing;
+  dialogueId?: DialogueId;
+}
+
 interface Pickup {
   item: ItemId;
   image: Phaser.GameObjects.Image;
@@ -113,6 +145,11 @@ export class WorldScene extends Phaser.Scene {
   private boys!: Record<BoyId, Boy>;
   private slimes: Slime[] = [];
   private pickups: Pickup[] = [];
+  private npcs: Npc[] = [];
+  /** The "!" shown over an NPC the leader can talk to. */
+  private talkBubble!: Phaser.GameObjects.Image;
+  /** Game frame in which the last conversation closed. */
+  private talkEndedFrame = -1;
   /** Hearts are shared, so the short invulnerability after a hit is shared too. */
   private teamInvulnerability = createInvulnerability();
   /** Slimes already hit by the current swing; one swing hits each slime once. */
@@ -126,10 +163,22 @@ export class WorldScene extends Phaser.Scene {
     this.controls = new Controls(this);
     this.slimes = [];
     this.pickups = [];
+    this.npcs = [];
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
     const { solid, collision } = this.buildTestRoom();
     const npcBlockers = TEST_ROOM_NPCS.map((npc) => this.createNpc(npc));
+    this.talkBubble = this.add
+      .image(0, 0, 'talk-bubble')
+      .setOrigin(0.5, 1)
+      .setDepth(ABOVE_DEPTH + 1)
+      .setVisible(false);
+    this.talkEndedFrame = -1;
+    const offs = [
+      events.on('dialogue_speaking', ({ speaker }) => this.showSpeaking(speaker)),
+      events.on('dialogue_finished', () => (this.talkEndedFrame = this.game.loop.frame)),
+    ];
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
     const state = getState();
     const { x, y } = resolveStartPosition(state.position, collision, TILE_SIZE);
@@ -169,6 +218,9 @@ export class WorldScene extends Phaser.Scene {
       this.controls.clearPresses();
       return;
     }
+    // Phaser updates the UI scene before this one, so the press that just closed the
+    // dialogue box is still waiting here; drop it so it doesn't start the talk again.
+    if (this.game.loop.frame === this.talkEndedFrame) this.controls.justPressed('interact');
 
     if (this.controls.justPressed('pause')) {
       this.pauseGame();
@@ -178,6 +230,11 @@ export class WorldScene extends Phaser.Scene {
     const busy = leader.swingMs > 0 || leader.knockbackMs > 0;
     if (this.controls.justPressed('swap') && !busy) this.swap();
     if (this.controls.justPressed('attack') && !busy && this.hasSword) this.startSwing();
+    const talkTo = busy ? undefined : this.talkableNpc();
+    if (this.controls.justPressed('interact') && talkTo) {
+      this.startTalk(talkTo);
+      return;
+    }
 
     this.tickTimers(delta);
     this.moveLeader();
@@ -191,6 +248,7 @@ export class WorldScene extends Phaser.Scene {
       this.syncDepthAndShadow(boy);
     }
     this.leader.sprite.setVisible(flickerVisible(this.teamInvulnerability, FLICKER_INTERVAL_MS));
+    this.updateTalkBubble(talkTo);
 
     const state = getState();
     state.position.x = Math.round(this.leader.sprite.x);
@@ -270,6 +328,15 @@ export class WorldScene extends Phaser.Scene {
     const sprite = this.add.sprite(npc.x, npc.y, art.idle).setDepth(npc.y);
     this.placeAtFeet(sprite, art);
     sprite.play(animationKey(art.idle, npc.facing));
+    this.npcs.push({
+      id: npc.id,
+      x: npc.x,
+      y: npc.y,
+      art,
+      sprite,
+      facing: npc.facing,
+      dialogueId: npc.dialogueId,
+    });
 
     const blocker = this.add.zone(
       npc.x,
@@ -488,6 +555,14 @@ export class WorldScene extends Phaser.Scene {
 
   private pauseGame(): void {
     if (!modes.transition('Paused')) return;
+    this.freezeAction();
+    saves.save(getState());
+    this.scene.launch('Pause');
+    this.scene.pause();
+  }
+
+  /** Stops the boys and slimes where they are (for pausing and talking). */
+  private freezeAction(): void {
     for (const boy of Object.values(this.boys)) {
       boy.sprite.setVelocity(0, 0);
       boy.swingMs = 0;
@@ -496,8 +571,38 @@ export class WorldScene extends Phaser.Scene {
       this.animateBoy(boy);
     }
     for (const slime of this.slimes) slime.stop();
-    saves.save(getState());
-    this.scene.launch('Pause');
-    this.scene.pause();
+  }
+
+  /** The NPC with something to say that the leader is facing up close, if any. */
+  private talkableNpc(): Npc | undefined {
+    const { sprite, facing } = this.leader;
+    const talkers = this.npcs.filter((npc) => npc.dialogueId !== undefined);
+    return talkTarget(sprite.x, sprite.y, facing, talkers, TALK);
+  }
+
+  private updateTalkBubble(npc: Npc | undefined): void {
+    this.talkBubble.setVisible(npc !== undefined);
+    if (!npc) return;
+    // Bob by a whole pixel at a time so the bubble stays crisp.
+    const bob = Math.floor(this.time.now / TALK_BUBBLE_BOB.ms) % 2;
+    this.talkBubble.setPosition(npc.x, npc.y - TALK_BUBBLE_OFFSET_Y - bob * TALK_BUBBLE_BOB.px);
+  }
+
+  /** Grandpa turns to face the boy, and the dialogue box takes over (Dialogue state). */
+  private startTalk(npc: Npc): void {
+    if (!npc.dialogueId || !modes.transition('Dialogue')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    npc.facing = oppositeFacing(this.leader.facing);
+    npc.sprite.play(animationKey(npc.art.idle, npc.facing));
+    events.emit('dialogue_started', { dialogueId: npc.dialogueId });
+  }
+
+  /** The speaking NPC plays their talk animation while their line types out. */
+  private showSpeaking(speaker: SpeakerId | null): void {
+    for (const npc of this.npcs) {
+      const sheet = npc.id === speaker && npc.art.talk ? npc.art.talk : npc.art.idle;
+      npc.sprite.play(animationKey(sheet, npc.facing), true);
+    }
   }
 }

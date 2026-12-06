@@ -3,6 +3,8 @@ import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
 import { TEST_ROOM_TILESETS } from '../data/testRoom';
 import { ITEMS } from '../data/items';
+import { DIALOGUE_FONT_FAMILY } from '../data/dialogueBox';
+import { registerPortraits } from '../ui/portraits';
 
 /** Loads all game assets, then builds animations and the remaining placeholder textures. */
 export class PreloadScene extends Phaser.Scene {
@@ -23,11 +25,13 @@ export class PreloadScene extends Phaser.Scene {
     for (const item of Object.values(ITEMS)) {
       if ('icon' in item) this.load.image(item.icon, `assets/sprites/${item.icon}.png`);
     }
+    this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');
   }
 
   create(): void {
     this.createAnimations();
     this.createPlaceholderTextures();
+    registerPortraits(this.textures);
     this.scene.start('Title');
   }
 

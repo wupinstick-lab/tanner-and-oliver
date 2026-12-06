@@ -35,6 +35,7 @@ function boy(key: string, hair: number, tunic: number, pants: number): Placehold
 }
 
 const UI_CREAM = 0xe8d7b0;
+const UI_NAVY = 0x1c1c2b;
 
 /** Builds a one-color texture from rows of text, '#' = filled pixel. */
 function pattern(key: string, rows: string[], color: number): PlaceholderTexture {
@@ -42,6 +43,18 @@ function pattern(key: string, rows: string[], color: number): PlaceholderTexture
   rows.forEach((row, y) => {
     [...row].forEach((ch, x) => {
       if (ch === '#') rects.push({ x, y, w: 1, h: 1, color });
+    });
+  });
+  return { key, width: Math.max(...rows.map((r) => r.length)), height: rows.length, rects };
+}
+
+/** Builds a texture from rows of text, each character mapped to a color ('.' = empty). */
+function pixels(key: string, rows: string[], colors: Record<string, number>): PlaceholderTexture {
+  const rects: PlaceholderRect[] = [];
+  rows.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      const color = colors[ch];
+      if (color !== undefined) rects.push({ x, y, w: 1, h: 1, color });
     });
   });
   return { key, width: Math.max(...rows.map((r) => r.length)), height: rows.length, rects };
@@ -170,5 +183,22 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   },
   // White so the poof can tint each sparkle (see POOF.tints in src/data/combat.ts).
   pattern('sparkle', ['.#.', '###', '.#.'], 0xffffff),
+  // "!" bubble over an NPC a boy can talk to, and the dialogue box's "more" arrow.
+  pixels(
+    'talk-bubble',
+    [
+      '.ooooooo.',
+      'occc#ccco',
+      'occc#ccco',
+      'occc#ccco',
+      'occccccco',
+      'occc#ccco',
+      '.ooocooo.',
+      '...oco...',
+      '....o....',
+    ],
+    { o: OUTLINE, c: UI_CREAM, '#': UI_NAVY },
+  ),
+  pattern('dialogue-arrow', ['#####', '.###.', '..#..'], UI_CREAM),
   ...TOUCH_ICONS,
 ];

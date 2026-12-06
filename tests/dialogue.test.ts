@@ -1,0 +1,102 @@
+import { describe, expect, it } from 'vitest';
+import { DialogueRunner, finishConversation, resolveLine, wrapText } from '../src/systems/dialogue';
+import { createNewGameState, hasFlag } from '../src/core/GameState';
+import type { Conversation } from '../src/data/dialogue';
+
+// 1000 letters a second = 1 letter per millisecond, so the numbers stay exact.
+const options = { charsPerSecond: 1000, maxChars: 12 };
+
+const convo: Conversation = {
+  lines: [
+    { speaker: 'grandpa-bramble', text: 'Hello there boys' },
+    { byBoy: { tanner: 'Snacks?', oliver: 'Race you!' } },
+  ],
+  setsFlag: 'prologue_done',
+};
+
+describe('wrapText', () => {
+  it('wraps on spaces without going over the row width', () => {
+    expect(wrapText('the quick brown fox jumps', 10)).toEqual(['the quick', 'brown fox', 'jumps']);
+  });
+
+  it('keeps a word that exactly fills a row', () => {
+    expect(wrapText('abcde fghij', 5)).toEqual(['abcde', 'fghij']);
+  });
+
+  it('splits a word longer than a row', () => {
+    expect(wrapText('hi abcdefgh', 5)).toEqual(['hi', 'abcde', 'fgh']);
+  });
+
+  it('ignores extra spaces', () => {
+    expect(wrapText('  a   b  ', 5)).toEqual(['a b']);
+  });
+});
+
+describe('resolveLine', () => {
+  it('keeps a normal speaker', () => {
+    expect(resolveLine({ speaker: 'oliver', text: 'Hi' }, 'tanner')).toEqual({
+      speaker: 'oliver',
+      text: 'Hi',
+    });
+  });
+
+  it("picks the leading boy's own reply", () => {
+    const line = { byBoy: { tanner: 'Snacks?', oliver: 'Race you!' } };
+    expect(resolveLine(line, 'tanner')).toEqual({ speaker: 'tanner', text: 'Snacks?' });
+    expect(resolveLine(line, 'oliver')).toEqual({ speaker: 'oliver', text: 'Race you!' });
+  });
+});
+
+describe('DialogueRunner', () => {
+  it('types letters over time, frame-rate independent', () => {
+    const run = new DialogueRunner(convo, 'tanner', options);
+    expect(run.visibleRows).toEqual([]);
+    run.update(3);
+    expect(run.visibleRows).toEqual(['Hel']);
+    for (let i = 0; i < 8; i++) run.update(1);
+    expect(run.visibleRows).toEqual(['Hello there']);
+    run.update(1);
+    expect(run.visibleRows).toEqual(['Hello there', 'b']);
+  });
+
+  it('shows the whole line on the first press, then moves on', () => {
+    const run = new DialogueRunner(convo, 'tanner', options);
+    run.update(1);
+    expect(run.advance()).toBe('revealed');
+    expect(run.lineComplete).toBe(true);
+    expect(run.visibleRows).toEqual(['Hello there', 'boys']);
+    expect(run.hasMoreLines).toBe(true);
+    expect(run.advance()).toBe('next');
+    expect(run.line.speaker).toBe('tanner');
+    expect(run.visibleRows).toEqual([]);
+  });
+
+  it('finishes after the last line and stops typing', () => {
+    const run = new DialogueRunner(convo, 'oliver', options);
+    run.advance();
+    run.advance();
+    expect(run.line).toEqual({ speaker: 'oliver', rows: ['Race you!'] });
+    expect(run.hasMoreLines).toBe(false);
+    run.update(10_000);
+    expect(run.advance()).toBe('finished');
+    expect(run.finished).toBe(true);
+  });
+
+  it('rejects an empty conversation', () => {
+    expect(() => new DialogueRunner({ lines: [] }, 'tanner', options)).toThrow();
+  });
+});
+
+describe('finishConversation', () => {
+  it('sets the conversation flag', () => {
+    const state = createNewGameState();
+    finishConversation(state, convo);
+    expect(hasFlag(state, 'prologue_done')).toBe(true);
+  });
+
+  it('changes nothing when there is no flag', () => {
+    const state = createNewGameState();
+    finishConversation(state, { lines: convo.lines });
+    expect(state.flags).toEqual({});
+  });
+});

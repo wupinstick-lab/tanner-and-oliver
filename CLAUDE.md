@@ -205,6 +205,20 @@ they're done, and keep this section in sync with it.
   leader back and gives `INVULNERABLE_MS` of flicker (only the leader can be hurt;
   `boy_hurt` event). At 0 hearts the team fades out and is revived at the spawn (placeholder
   until a Game Over screen). The test room has 2 slimes and a sword pickup (`addItem`).
+- Dialogue (ROADMAP step 8): conversations in `src/data/dialogue/` keyed by `dialogue_id`
+  (lines have a `speaker` + `text`, or `byBoy` for the leading boy's own reply; optional
+  `setsFlag` at the end). Pure logic in `systems/dialogue.ts` (`DialogueRunner`: typing,
+  Interact reveals the line then advances; `wrapText`) and `systems/interaction.ts`
+  (`talkTarget` box in front of the leader). `src/ui/DialogueBox.ts` (run by UIScene): navy
+  box with cream border at the bottom, name tab, 32x32 portrait, bouncing "more" arrow, Public
+  Pixel font (`public/assets/fonts/`). Layout and speeds in `src/data/dialogueBox.ts`.
+  Portraits are 16x16 face crops of the south idle frame at 2x (`src/data/speakers.ts`; swap
+  in real art with `{ texture }`). World shows a "!" bubble over a talkable NPC the leader
+  faces; Interact switches to `Dialogue` (boys and slimes freeze), the NPC turns to face the
+  boy and plays its talk animation while its line types (`dialogue_started`,
+  `dialogue_speaking`, `dialogue_finished` events). During Dialogue only the touch Interact
+  button shows and a tap anywhere advances. Grandpa says `grandpa_intro` (no flag yet).
+  Note: Phaser updates scenes top-down, so UIScene runs before WorldScene each frame.
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
   L item (no effect until items exist), Q/Tab swap, Esc/Enter pause).
 - Test room (ROADMAP step 3): one 20x11 screen of Pinebrook Village built in code in
@@ -238,7 +252,7 @@ they're done, and keep this section in sync with it.
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
 - In progress: nothing.
-- Next: dialogue (step 8), Tiled map loading + room transitions (step 9). Tiles still
+- Next: Tiled map loading + room transitions (step 9). Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
 - Known bugs: none known. Touch controls are tested and working on a real phone. Art note:
