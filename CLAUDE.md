@@ -222,7 +222,9 @@ they're done, and keep this section in sync with it.
   and their 32x32 additive glow sprites. Slime (PixelLab Custom character, south only,
   16x16 body in 32x32 frames, feet at row 25): idle 4 / move 4 / hurt 2 in
   `assets-source/slime/`, and a Gloom slime recolour (purples) in `assets-source/slime-gloom/`
-  (not in the game yet).
+  (not in the game yet). Thorn snapper (turtle, PixelLab Custom character, feet at row 24) in
+  `assets-source/thorn-snapper/`: S/E/N/W idle 4 / walk 6 / snap 4 / hide 3 / hurt 2, south
+  only flipped 4 / flip-back 3 (not in the game yet; old plant design in `old/`).
 - Art import done (ROADMAP step 2): 55 character sprite sheets in `public/assets/sprites/`
   (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
@@ -233,7 +235,7 @@ they're done, and keep this section in sync with it.
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
 - In progress: nothing.
 - Next: dialogue (step 8), Tiled map loading + room transitions (step 9). Tiles still
-  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies besides the slime (pack picks + PixelLab
-  gaps: thorn snapper, crystal creature, gloom wisp, minion caster), bosses, chicken.
+  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies besides the slime and thorn snapper (pack picks +
+  PixelLab gaps: crystal creature, gloom wisp, minion caster), bosses, chicken.
 - Known bugs: none known. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
