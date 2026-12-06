@@ -38,7 +38,15 @@ Save everything under `assets-source/<character>/<animation>/` as PNG.
 | Pip | 32x32 | [x] | — | [x] |
 | Villagers (baker, farmer, shopkeeper) | 32x32 | [x] | — | [x] |
 | Chicken | 16–32 | [x] | — | [x] |
-| Enemies (slime first) | 16–24 | [ ] | — | [ ] |
+| Slime (green) | 16x16 | [x] | — | [x] |
+| Gloom slime (recolour) | 16x16 | [x] | — | [x] |
+| Thorn snapper | 16x16 | [x] | — | [x] |
+| Puffshroom | 16x16 | [ ] | — | [ ] |
+| Dusk bat | 16x16 | [ ] | — | [ ] |
+| Rock beetle | 16x16 | [ ] | — | [ ] |
+| Crystal bat | 16x16 | [ ] | — | [ ] |
+| Fog wisp | 16x16 | [ ] | — | [ ] |
+| Storm puff | 24x24 | [ ] | — | [ ] |
 | Bosses (King Croakwart, Rocktopus, Gloom Knight) | 32–96 | [ ] | — | [ ] |
 
 Done extras: Morty's magic bolt and reflected bolt (16x16, 4 frames) with 32x32 glow
@@ -51,8 +59,9 @@ Thorn snapper done (turtle; S/E/N + mirrored W: idle 4 / walk 6 / snap 4 / hide 
 south only: flipped 4 / flip back 3).
 Chicken done (16x16 white hen; S/E/N + mirrored W: idle 4 / walk 4 / run 4; south only:
 caught 2 / cough up the key 4) plus a brown hen recolour (Wood ramp).
-Enemies: use Ninja Adventure monsters where they fit (recolour outlines to ART.md). Still
-to make in PixelLab: crystal creature (D2), gloom wisp (Foggy Peak), Morty's minion caster (D3).
+Enemies: the roster, behaviour and areas are in the Enemies section of docs/STORY.md. Check
+the packs first (Ninja Adventure, Redshrike; recolour outlines to ART.md), otherwise make
+them in PixelLab.
 
 Boys' animations: unarmed idle 4 / walk 6; armed idle 4 / walk 6 / sword 5 /
 shield block 2 / hurt 2 / item throw 3 / Tanner push 4 or Oliver dash 3;
