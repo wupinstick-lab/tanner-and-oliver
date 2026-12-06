@@ -1,0 +1,108 @@
+import { describe, expect, it } from 'vitest';
+import { SCREEN_HEIGHT_TILES, SCREEN_WIDTH_TILES, TILE_SIZE } from '../src/data/constants';
+import { MAPS, MAP_TILESETS, START_MAP, type MapKey } from '../src/data/maps';
+import { MAP_LAYERS, isWalkable, parseRoom, type TiledMap } from '../src/systems/rooms';
+
+/** The real map files, exactly as the game loads them. */
+const files = import.meta.glob<string>('../public/assets/maps/*.tmj', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+const raw = Object.fromEntries(
+  Object.entries(files).map(([path, text]) => [
+    path.replace(/^.*\//, '').replace('.tmj', ''),
+    JSON.parse(text) as TiledMap & { tilesets: { name: string; image: string }[] },
+  ]),
+);
+const keys = Object.keys(MAPS) as MapKey[];
+const rooms = Object.fromEntries(keys.map((k) => [k, parseRoom(k, raw[k]!)])) as Record<
+  MapKey,
+  ReturnType<typeof parseRoom>
+>;
+
+describe('map files', () => {
+  it('has a .tmj file for every map in src/data/maps.ts, and no others', () => {
+    expect(Object.keys(raw).sort()).toEqual([...keys].sort());
+    expect(keys).toContain(START_MAP);
+  });
+
+  it.each(keys)('%s is made of whole 20x11 screens of 16px tiles', (key) => {
+    const map = raw[key]!;
+    expect(map.tilewidth).toBe(TILE_SIZE);
+    expect(map.tileheight).toBe(TILE_SIZE);
+    expect(map.width % SCREEN_WIDTH_TILES).toBe(0);
+    expect(map.height % SCREEN_HEIGHT_TILES).toBe(0);
+    expect(map.width).toBeGreaterThan(0);
+    expect(map.height).toBeGreaterThan(0);
+  });
+
+  it.each(keys)('%s has all five layers in order', (key) => {
+    expect(raw[key]!.layers.map((l) => l.name)).toEqual([...MAP_LAYERS]);
+  });
+
+  it.each(keys)('%s embeds the tilesets listed in maps.ts, with relative images', (key) => {
+    const tilesets = raw[key]!.tilesets;
+    expect(tilesets.map((t) => t.name)).toEqual([...MAPS[key].tilesets]);
+    for (const t of tilesets) {
+      expect(t.image).toBe(`../tilesets/${t.name}.png`);
+      expect(MAP_TILESETS).toContain(t.name);
+    }
+  });
+
+  it.each(keys)('%s places spawns, NPCs, enemies and pickups on open ground', (key) => {
+    const room = rooms[key];
+    const { spawns, npcs, enemies, pickups } = room.objects;
+    for (const thing of [...spawns, ...npcs, ...enemies, ...pickups]) {
+      expect(isWalkable(room, thing.x, thing.y), `${key} ${JSON.stringify(thing)}`).toBe(true);
+    }
+  });
+
+  it('points every door at a map and spawn that exist', () => {
+    for (const key of keys) {
+      for (const door of rooms[key].objects.doors) {
+        const target = rooms[door.targetMap];
+        const names = target.objects.spawns.map((s) => s.name);
+        expect(names, `${key} door ${door.name}`).toContain(door.targetSpawn);
+      }
+    }
+  });
+
+  it('gives every door a way back', () => {
+    for (const key of keys) {
+      for (const door of rooms[key].objects.doors) {
+        const back = rooms[door.targetMap].objects.doors.some((d) => d.targetMap === key);
+        expect(back, `${key} door ${door.name} -> ${door.targetMap}`).toBe(true);
+      }
+    }
+  });
+
+  it('never drops the boys back into a door they just came through', () => {
+    for (const key of keys) {
+      for (const door of rooms[key].objects.doors) {
+        const target = rooms[door.targetMap];
+        const spawn = target.objects.spawns.find((s) => s.name === door.targetSpawn)!;
+        const inDoor = target.objects.doors.some(
+          (d) =>
+            spawn.x >= d.x && spawn.x < d.x + d.width && spawn.y >= d.y && spawn.y < d.y + d.height,
+        );
+        expect(inDoor, `${door.targetMap} spawn ${spawn.name}`).toBe(false);
+      }
+    }
+  });
+});
+
+describe('test-room', () => {
+  const room = rooms['test-room'];
+
+  it('keeps Grandpa, the 2 slimes and the sword', () => {
+    expect(room.objects.npcs.map((n) => n.character)).toEqual(['grandpa-bramble']);
+    expect(room.objects.enemies.map((e) => e.enemyId)).toEqual(['slime', 'slime']);
+    expect(room.objects.pickups.map((p) => p.itemId)).toEqual(['sword']);
+  });
+
+  it("lets the boys walk into the house's doorway", () => {
+    const door = room.objects.doors.find((d) => d.targetMap === 'grandpa-house')!;
+    expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
+  });
+});

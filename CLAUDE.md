@@ -185,7 +185,7 @@ they're done, and keep this section in sync with it.
 - Done: project setup (Vite, TypeScript, ESLint/Prettier, Vitest, Pages deploy);
   320x180 canvas, integer-scaled in device pixels; game state machine, event bus,
   GameState, save system with migrations; Title → World (+ UI HUD) → Pause scenes;
-  placeholder test room built in code; 8-way movement for both boys, follower boy, swap
+  test room (now a Tiled map, see Rooms); 8-way movement for both boys, follower boy, swap
   (Q/Tab), Y-sorting, camera follow; save on pause; first deploy (ROADMAP step 4): live at
   https://wupinstick-lab.github.io/tanner-and-oliver/ and loads on PC and phone.
 - Touch controls (ROADMAP step 6, merged in PR #5 and deployed): `src/ui/TouchControls.ts`
@@ -221,12 +221,27 @@ they're done, and keep this section in sync with it.
   Note: Phaser updates scenes top-down, so UIScene runs before WorldScene each frame.
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
   L item (no effect until items exist), Q/Tab swap, Esc/Enter pause).
-- Test room (ROADMAP step 3): one 20x11 screen of Pinebrook Village built in code in
-  `src/data/testRoom.ts` with Ground/Decor/Collision/Above layers: grass variants, autotiled
-  dirt path, the pack's house (brown roof; ART.md wants red, flagged), 4 trees
-  (`tiles-trees.png`, recoloured to the foliage ramp), flowers. Boys walk behind roof and
-  treetops. Tanner/Oliver use real unarmed walk + idle sheets; Grandpa Bramble stands as an
-  idle NPC (no dialogue). Sheets/animations are listed in `src/data/sprites.ts`.
+- Rooms (ROADMAP step 9): maps are Tiled `.tmj` files in `public/assets/maps/` (tilesets
+  embedded, relative image paths), listed in `src/data/maps.ts` (tilesets per map, default
+  spawn, `START_MAP`). Edit them in Tiled (installed at `C:\Program Files\Tiled`); never
+  rewrite a map file by hand. Three maps, 20x11 each: `test-room` (the old code-built test
+  room tile for tile: grass variants, autotiled path, the pack's house (brown roof; ART.md
+  wants red, flagged), 4 trees, flowers, Grandpa, 2 slimes, the sword), `test-room-east` (the
+  path continues east; 1 slime) and `grandpa-house` (interior from `tiles-interior.png`,
+  entered through the house door). Objects layer types: `spawn` (name, optional `facing`),
+  `door` (rectangle, `target_map` + `target_spawn`; a path edge is a thin door strip along the
+  edge), `npc` (`character`, `dialogue_id`, `facing`), `enemy` (`enemy_id`), `pickup`
+  (`item_id`). Pure logic in `systems/rooms.ts` (parse and check objects, `doorAt`,
+  `resolveStart`, `spotBehind`). WorldScene builds the room from the map; walking into a door
+  → `Transition`, freeze, fade out, `scene.restart({ arriveAt })` in the new room (UIScene
+  keeps running), leader at the spawn facing its way, follower behind, fade in → `Playing`.
+  Doors stay shut until the leader stands outside every door, and being knocked back into
+  one doesn't count. A saved position that isn't walkable falls back to the room's default
+  spawn; an unknown saved room starts at `START_MAP`. Defeat revives at the current room's
+  default spawn. `tests/maps.test.ts` checks the real map files (whole screens, five
+  layers, door targets exist, every door has a way back).
+- Tanner/Oliver use real unarmed walk + idle sheets. Sheets/animations are listed in
+  `src/data/sprites.ts`.
 - Placeholder art in `src/data/placeholderArt.ts` is kept (boy and tile textures unused) until
   the real sprites are confirmed; drop shadow and HUD hearts still use it.
 - Character art (PixelLab, 32x32 frames, `#2a1e2e` outlines) is done and saved in
@@ -251,8 +266,8 @@ they're done, and keep this section in sync with it.
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
-- In progress: Tiled map loading + room transitions (step 9).
-- Next: items, flags and save (step 10). Tiles still
+- Next: items, flags and save (step 10). Later: a Zelda-style scroll at path edges instead
+  of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
 - Known bugs: none known. Touch controls are tested and working on a real phone. Art note:

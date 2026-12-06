@@ -10,9 +10,6 @@ import {
   OLIVER_SPEED,
   SHADOW_ALPHA,
   TANNER_SPEED,
-  TEST_ROOM_HEIGHT_TILES,
-  TEST_ROOM_WIDTH_TILES,
-  TILE_SIZE,
 } from '../data/constants';
 import {
   BOY_BODY_CENTER_Y,
@@ -78,17 +75,17 @@ import {
 import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 import { oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
+import { MAPS, ROOM_FADE_MS, START_MAP, type MapKey } from '../data/maps';
 import {
-  EMPTY_TILE,
-  TEST_ROOM_ENEMIES,
-  TEST_ROOM_NPCS,
-  TEST_ROOM_PICKUPS,
-  TEST_ROOM_SPAWN,
-  TEST_ROOM_TILESETS,
-  buildTestRoomLayers,
-  resolveStartPosition,
-  type RoomObject,
-} from '../data/testRoom';
+  doorAt,
+  parseRoom,
+  resolveStart,
+  spotBehind,
+  type Door,
+  type NpcSpot,
+  type Room,
+  type TiledMap,
+} from '../systems/rooms';
 
 const SPEEDS: Record<BoyId, number> = { tanner: TANNER_SPEED, oliver: OLIVER_SPEED };
 const SWORD = { reach: SWORD_REACH, width: SWORD_WIDTH, bodyCenterY: BOY_BODY_CENTER_Y };
@@ -105,6 +102,14 @@ const TALK: TalkShape = {
 const GROUND_DEPTH = -2;
 const DECOR_DEPTH = -1;
 const ABOVE_DEPTH = 10_000;
+/** Tiled leaves empty cells as index -1 in Phaser's layer data. */
+const EMPTY_TILE = -1;
+
+/** Passed to scene.restart() when the boys walk through a door. */
+interface WorldSceneData {
+  /** Spawn point in the new room (state.room) to arrive at. */
+  arriveAt?: string;
+}
 
 interface Boy {
   id: BoyId;
@@ -136,9 +141,9 @@ interface Pickup {
 }
 
 /**
- * The overworld. For now: one screen of Pinebrook Village built in code from real tiles
- * (rooms will come from Tiled maps later), both boys, Grandpa Bramble, slimes to fight,
- * the sword lying on the ground, swapping, and pausing.
+ * The world: one room at a time, loaded from its Tiled map (state.room), with both boys,
+ * the room's NPCs, slimes and pickups, swapping, pausing, and doors to other rooms. Going
+ * through a door fades out and restarts this scene in the new room.
  */
 export class WorldScene extends Phaser.Scene {
   private controls!: Controls;
@@ -154,20 +159,41 @@ export class WorldScene extends Phaser.Scene {
   private teamInvulnerability = createInvulnerability();
   /** Slimes already hit by the current swing; one swing hits each slime once. */
   private hitThisSwing = new Set<Slime>();
+  private room!: Room;
+  /**
+   * Doors stay shut until the leader stands outside every door, so arriving on (or next
+   * to) a doorway never bounces the boys straight back.
+   */
+  private doorsArmed = false;
 
   constructor() {
     super('World');
   }
 
-  create(): void {
+  create(data: WorldSceneData = {}): void {
     this.controls = new Controls(this);
     this.slimes = [];
     this.pickups = [];
     this.npcs = [];
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
-    const { solid, collision } = this.buildTestRoom();
-    const npcBlockers = TEST_ROOM_NPCS.map((npc) => this.createNpc(npc));
+    this.doorsArmed = false;
+
+    const state = getState();
+    const start = resolveStart(
+      state.room,
+      state.position,
+      (key) => this.loadRoom(key),
+      START_MAP,
+      data.arriveAt,
+    );
+    this.room = start.room;
+    state.room = start.room.key;
+    state.position = { x: start.x, y: start.y };
+
+    const solid = this.buildRoom();
+    const objects = this.room.objects;
+    const npcBlockers = objects.npcs.map((npc) => this.createNpc(npc));
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -180,36 +206,38 @@ export class WorldScene extends Phaser.Scene {
     ];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
-    const state = getState();
-    const { x, y } = resolveStartPosition(state.position, collision, TILE_SIZE);
-    const followerX = x - FOLLOW_DISTANCE;
+    const { x, y } = start;
+    const facing = start.facing ?? 'down';
+    const behind = spotBehind(this.room, x, y, facing, FOLLOW_DISTANCE);
     const tannerLeads = state.activeBoy === 'tanner';
+    const [tannerAt, oliverAt] = tannerLeads ? [{ x, y }, behind] : [behind, { x, y }];
     this.boys = {
-      tanner: this.createBoy('tanner', tannerLeads ? x : followerX, y),
-      oliver: this.createBoy('oliver', tannerLeads ? followerX : x, y),
+      tanner: this.createBoy('tanner', tannerAt.x, tannerAt.y, facing),
+      oliver: this.createBoy('oliver', oliverAt.x, oliverAt.y, facing),
     };
     for (const boy of Object.values(this.boys)) {
       this.physics.add.collider(boy.sprite, solid);
       for (const blocker of npcBlockers) this.physics.add.collider(boy.sprite, blocker);
     }
 
-    for (const spot of TEST_ROOM_ENEMIES) {
-      const slime = new Slime(this, ENEMIES[spot.enemy], spot.x, spot.y);
+    for (const spot of objects.enemies) {
+      const slime = new Slime(this, ENEMIES[spot.enemyId], spot.x, spot.y);
       this.physics.add.collider(slime.sprite, solid);
       for (const blocker of npcBlockers) this.physics.add.collider(slime.sprite, blocker);
       this.slimes.push(slime);
     }
-    for (const spot of TEST_ROOM_PICKUPS) {
-      if (!state.inventory.includes(spot.item)) this.createPickup(spot.item, spot.x, spot.y);
+    for (const spot of objects.pickups) {
+      if (!state.inventory.includes(spot.itemId)) this.createPickup(spot.itemId, spot.x, spot.y);
     }
 
-    const roomW = TEST_ROOM_WIDTH_TILES * TILE_SIZE;
-    const roomH = TEST_ROOM_HEIGHT_TILES * TILE_SIZE;
-    this.physics.world.setBounds(0, 0, roomW, roomH);
-    this.cameras.main.setBounds(0, 0, roomW, roomH);
+    const { widthPx, heightPx } = this.room;
+    this.physics.world.setBounds(0, 0, widthPx, heightPx);
+    this.cameras.main.setBounds(0, 0, widthPx, heightPx);
     this.cameras.main.startFollow(this.leader.sprite, true);
 
-    this.scene.launch('UI');
+    // The HUD keeps running through room changes; launching it again would restart it.
+    if (!this.scene.isActive('UI')) this.scene.launch('UI');
+    if (data.arriveAt !== undefined) this.fadeInArrival();
     events.emit('room_entered', { room: state.room });
   }
 
@@ -249,6 +277,7 @@ export class WorldScene extends Phaser.Scene {
     }
     this.leader.sprite.setVisible(flickerVisible(this.teamInvulnerability, FLICKER_INTERVAL_MS));
     this.updateTalkBubble(talkTo);
+    if (this.checkDoors()) return;
 
     const state = getState();
     state.position.x = Math.round(this.leader.sprite.x);
@@ -267,36 +296,40 @@ export class WorldScene extends Phaser.Scene {
     return hasFlag(getState(), 'has_sword');
   }
 
+  /** Reads and checks a map that PreloadScene loaded into the tilemap cache. */
+  private loadRoom(key: MapKey): Room {
+    const entry = this.cache.tilemap.get(key) as { data: TiledMap } | undefined;
+    if (!entry) throw new Error(`Map ${key} is not loaded`);
+    return parseRoom(key, entry.data);
+  }
+
   /**
-   * Builds the room's tile layers (CLAUDE.md order: Ground, Decor, Collision, Above).
-   * Returns the invisible Collision layer for physics and its raw data for spawn checks.
+   * Builds the current room's tile layers from its Tiled map (CLAUDE.md order: Ground,
+   * Decor, Collision, Above). Returns the invisible Collision layer for physics.
    */
-  private buildTestRoom(): { solid: Phaser.Tilemaps.TilemapLayer; collision: number[][] } {
-    const layers = buildTestRoomLayers();
-    const map = this.make.tilemap({
-      tileWidth: TILE_SIZE,
-      tileHeight: TILE_SIZE,
-      width: TEST_ROOM_WIDTH_TILES,
-      height: TEST_ROOM_HEIGHT_TILES,
-    });
-    const tilesets = TEST_ROOM_TILESETS.map(({ key, firstIndex }) => {
-      const tileset = map.addTilesetImage(key, key, TILE_SIZE, TILE_SIZE, 0, 0, firstIndex);
-      if (!tileset) throw new Error(`Tileset ${key} is not loaded`);
+  private buildRoom(): Phaser.Tilemaps.TilemapLayer {
+    const key = this.room.key;
+    const map = this.make.tilemap({ key });
+    const tilesets = MAPS[key].tilesets.map((name) => {
+      const tileset = map.addTilesetImage(name, name);
+      if (!tileset) throw new Error(`Tileset ${name} in map ${key} is not loaded`);
       return tileset;
     });
 
-    const makeLayer = (name: string, data: number[][], depth: number) => {
-      const layer = map.createBlankLayer(name, tilesets);
-      if (!layer) throw new Error(`Could not create layer ${name}`);
-      layer.putTilesAt(data, 0, 0).setDepth(depth);
-      return layer;
+    const makeLayer = (name: string, depth: number) => {
+      // gpu is off (the default), so this is a plain TilemapLayer, which collisions need.
+      const layer = map.createLayer(name, tilesets);
+      if (!(layer instanceof Phaser.Tilemaps.TilemapLayer)) {
+        throw new Error(`Map ${key} has no layer ${name}`);
+      }
+      return layer.setDepth(depth);
     };
-    makeLayer('Ground', layers.ground, GROUND_DEPTH);
-    makeLayer('Decor', layers.decor, DECOR_DEPTH);
-    const solid = makeLayer('Collision', layers.collision, DECOR_DEPTH).setVisible(false);
+    makeLayer('Ground', GROUND_DEPTH);
+    makeLayer('Decor', DECOR_DEPTH);
+    const solid = makeLayer('Collision', DECOR_DEPTH).setVisible(false);
     solid.setCollisionByExclusion([EMPTY_TILE]);
-    makeLayer('Above', layers.above, ABOVE_DEPTH);
-    return { solid, collision: layers.collision };
+    makeLayer('Above', ABOVE_DEPTH);
+    return solid;
   }
 
   /** Puts the sprite's feet at (x, y) so depth = y gives correct Y-sorting. */
@@ -304,7 +337,7 @@ export class WorldScene extends Phaser.Scene {
     sprite.setOrigin(0.5, art.feetY / CHARACTER_FRAME_SIZE);
   }
 
-  private createBoy(id: BoyId, x: number, y: number): Boy {
+  private createBoy(id: BoyId, x: number, y: number, facing: Facing): Boy {
     const art: CharacterSprite = CHARACTER_SPRITES[id];
     const shadow = this.add.image(x, y, 'shadow').setAlpha(SHADOW_ALPHA);
     const sprite = this.physics.add.sprite(x, y, art.idle);
@@ -313,14 +346,15 @@ export class WorldScene extends Phaser.Scene {
     body.setSize(BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
     body.setOffset((CHARACTER_FRAME_SIZE - BOY_BODY_WIDTH) / 2, art.feetY - BOY_BODY_HEIGHT);
     body.setCollideWorldBounds(true);
-    const boy: Boy = { id, art, sprite, shadow, facing: 'down', swingMs: 0, knockbackMs: 0 };
+    const boy: Boy = { id, art, sprite, shadow, facing, swingMs: 0, knockbackMs: 0 };
     this.animateBoy(boy);
+    this.syncDepthAndShadow(boy);
     return boy;
   }
 
   /** A character who stands still on its idle animation and blocks the boys. */
-  private createNpc(npc: RoomObject): Phaser.GameObjects.Zone {
-    const art: CharacterSprite = CHARACTER_SPRITES[npc.id];
+  private createNpc(npc: NpcSpot): Phaser.GameObjects.Zone {
+    const art: CharacterSprite = CHARACTER_SPRITES[npc.character];
     this.add
       .image(npc.x, npc.y - 1, 'shadow')
       .setAlpha(SHADOW_ALPHA)
@@ -329,7 +363,7 @@ export class WorldScene extends Phaser.Scene {
     this.placeAtFeet(sprite, art);
     sprite.play(animationKey(art.idle, npc.facing));
     this.npcs.push({
-      id: npc.id,
+      id: npc.character,
       x: npc.x,
       y: npc.y,
       art,
@@ -466,7 +500,8 @@ export class WorldScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       const state = getState();
-      reviveTeam(state, TEST_ROOM_SPAWN);
+      const { x, y } = this.room.defaultSpawn;
+      reviveTeam(state, { x, y });
       this.leader.sprite.setPosition(state.position.x, state.position.y);
       this.follower.sprite.setPosition(state.position.x - FOLLOW_DISTANCE, state.position.y);
       for (const boy of Object.values(this.boys)) {
@@ -482,6 +517,45 @@ export class WorldScene extends Phaser.Scene {
       modes.transition('Playing');
     });
     camera.fadeOut(DEFEAT_FADE_MS);
+  }
+
+  /**
+   * Starts a room change when the leader walks into a door. Being knocked back into one
+   * doesn't count: a slime next to a doorway shouldn't throw the boys out of the room.
+   */
+  private checkDoors(): boolean {
+    const { x, y } = this.leader.sprite;
+    const door = doorAt(this.room.objects.doors, x, y);
+    if (this.leader.knockbackMs > 0 && door) this.doorsArmed = false;
+    if (!this.doorsArmed) {
+      this.doorsArmed = door === undefined;
+      return false;
+    }
+    if (!door) return false;
+    this.goThroughDoor(door);
+    return true;
+  }
+
+  /**
+   * Transition: freeze, fade out, then restart this scene in the target room at the
+   * target spawn. The UI scene keeps running. The new scene fades in (fadeInArrival).
+   */
+  private goThroughDoor(door: Door): void {
+    if (!modes.transition('Transition')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    const camera = this.cameras.main;
+    camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      getState().room = door.targetMap;
+      this.scene.restart({ arriveAt: door.targetSpawn } satisfies WorldSceneData);
+    });
+    camera.fadeOut(ROOM_FADE_MS);
+  }
+
+  private fadeInArrival(): void {
+    const camera = this.cameras.main;
+    camera.once(Phaser.Cameras.Scene2D.Events.FADE_IN_COMPLETE, () => modes.transition('Playing'));
+    camera.fadeIn(ROOM_FADE_MS);
   }
 
   private checkPickups(): void {
@@ -561,7 +635,7 @@ export class WorldScene extends Phaser.Scene {
     this.scene.pause();
   }
 
-  /** Stops the boys and slimes where they are (for pausing and talking). */
+  /** Stops the boys and slimes where they are (for pausing, talking and room changes). */
   private freezeAction(): void {
     for (const boy of Object.values(this.boys)) {
       boy.sprite.setVelocity(0, 0);
