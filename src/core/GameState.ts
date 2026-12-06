@@ -50,6 +50,11 @@ export function addItem(state: GameState, id: ItemId): boolean {
   return true;
 }
 
+/** The items in `ids` the team doesn't own yet. */
+export function missingItems(state: GameState, ids: readonly ItemId[]): ItemId[] {
+  return ids.filter((id) => !state.inventory.includes(id));
+}
+
 export function swapBoy(state: GameState): BoyId {
   state.activeBoy = state.activeBoy === 'tanner' ? 'oliver' : 'tanner';
   return state.activeBoy;

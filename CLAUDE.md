@@ -204,7 +204,7 @@ they're done, and keep this section in sync with it.
   sparkle poof on defeat (`enemy_died`). Touching a slime costs half a heart, knocks the
   leader back and gives `INVULNERABLE_MS` of flicker (only the leader can be hurt;
   `boy_hurt` event). At 0 hearts the team fades out and is revived at the spawn (placeholder
-  until a Game Over screen). The test room has 2 slimes and a sword pickup (`addItem`).
+  until a Game Over screen). The test room has 2 slimes and the sword-and-shield pickup.
 - Dialogue (ROADMAP step 8, merged in PR #13): conversations in `src/data/dialogue/` keyed by `dialogue_id`
   (lines have a `speaker` + `text`, or `byBoy` for the leading boy's own reply; optional
   `setsFlag` at the end). Pure logic in `systems/dialogue.ts` (`DialogueRunner`: typing,
@@ -226,12 +226,12 @@ they're done, and keep this section in sync with it.
   spawn, `START_MAP`). Edit them in Tiled (installed at `C:\Program Files\Tiled`); never
   rewrite a map file by hand. Three maps, 20x11 each: `test-room` (the old code-built test
   room tile for tile: grass variants, autotiled path, the pack's house (brown roof; ART.md
-  wants red, flagged), 4 trees, flowers, Grandpa, 2 slimes, the sword), `test-room-east` (the
+  wants red, flagged), 4 trees, flowers, Grandpa, 2 slimes, the sword-and-shield), `test-room-east` (the
   path continues east; 1 slime) and `grandpa-house` (interior from `tiles-interior.png`,
   entered through the house door). Objects layer types: `spawn` (name, optional `facing`),
   `door` (rectangle, `target_map` + `target_spawn`; a path edge is a thin door strip along the
   edge), `npc` (`character`, `dialogue_id`, `facing`), `enemy` (`enemy_id`), `pickup`
-  (`item_id`). Pure logic in `systems/rooms.ts` (parse and check objects, `doorAt`,
+  (`pickup_id`). Pure logic in `systems/rooms.ts` (parse and check objects, `doorAt`,
   `resolveStart`, `spotBehind`). WorldScene builds the room from the map; walking into a door
   → `Transition`, freeze, fade out, `scene.restart({ arriveAt })` in the new room (UIScene
   keeps running), leader at the spawn facing its way, follower behind, fade in → `Playing`.
@@ -262,7 +262,16 @@ they're done, and keep this section in sync with it.
   (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
   (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple). Since then:
-  one-row `slime-{idle,move,hurt}` sheets and `item-sword.png` (Ninja Adventure, recoloured).
+  one-row `slime-{idle,move,hurt}` sheets and `item-sword.png` (Ninja Adventure, recoloured;
+  no longer shown on the ground).
+- Pickups: things lying in a room are listed in `src/data/pickups.ts` (items given, picture,
+  touch size, ground point for the shadow, optional shine). One pickup can give several
+  items; it shows while any of them is missing and gives only the missing ones. The Hero's
+  Gear `sword-and-shield` (PixelLab Pixen, 24x24, colour-matched to Tanner's armed sprite)
+  gives `sword` + `shield` and plays a 4-frame shine (`item-sword-and-shield-shine`) every
+  2.5 s. It lies in the test room until the Hero's Shrine exists. Source art, the 32x32
+  shrine pedestal (with and without the item) and all drafts are in
+  `assets-source/items/sword-and-shield/`.
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.

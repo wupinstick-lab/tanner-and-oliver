@@ -19,7 +19,6 @@ import {
   DEFEAT_FADE_MS,
   FLICKER_INTERVAL_MS,
   KNOCKBACK_MS,
-  PICKUP_SIZE,
   POOF,
   SCREEN_SHAKE_INTENSITY,
   SCREEN_SHAKE_MS,
@@ -31,7 +30,7 @@ import {
 } from '../data/combat';
 import { Controls } from '../core/Controls';
 import { events, getState, modes, saves } from '../core/GameContext';
-import { addItem, hasFlag, swapBoy, type BoyId } from '../core/GameState';
+import { addItem, hasFlag, missingItems, swapBoy, type BoyId } from '../core/GameState';
 import {
   facingFromInput,
   facingFromVelocity,
@@ -62,7 +61,7 @@ import {
   type CharacterSprite,
 } from '../data/sprites';
 import { ENEMIES } from '../data/enemies';
-import { ITEMS, type ItemId } from '../data/items';
+import { PICKUPS, type PickupId } from '../data/pickups';
 import { Slime } from '../entities/Slime';
 import {
   NPC_TALK_HEIGHT,
@@ -135,9 +134,11 @@ interface Npc {
 }
 
 interface Pickup {
-  item: ItemId;
-  image: Phaser.GameObjects.Image;
+  id: PickupId;
+  image: Phaser.GameObjects.Sprite;
   shadow: Phaser.GameObjects.Image;
+  /** Plays the shine now and then; stopped when the pickup is taken. */
+  shine?: Phaser.Time.TimerEvent;
 }
 
 /**
@@ -227,7 +228,8 @@ export class WorldScene extends Phaser.Scene {
       this.slimes.push(slime);
     }
     for (const spot of objects.pickups) {
-      if (!state.inventory.includes(spot.itemId)) this.createPickup(spot.itemId, spot.x, spot.y);
+      const { items } = PICKUPS[spot.pickupId];
+      if (missingItems(state, items).length > 0) this.createPickup(spot.pickupId, spot.x, spot.y);
     }
 
     const { widthPx, heightPx } = this.room;
@@ -382,16 +384,30 @@ export class WorldScene extends Phaser.Scene {
     return blocker;
   }
 
-  /** An item lying on the ground, drawn at its centre with a shadow under it. */
-  private createPickup(item: ItemId, x: number, y: number): void {
-    const def = ITEMS[item];
-    if (!('icon' in def)) throw new Error(`Item ${item} has no icon to show on the ground`);
+  /**
+   * Something lying on the ground, drawn at its centre with a shadow where it touches the
+   * ground. Y-sorted by that ground point, and shines now and then if it has a shine.
+   */
+  private createPickup(id: PickupId, x: number, y: number): void {
+    const def = PICKUPS[id];
+    const groundY = y + def.groundY;
     const shadow = this.add
-      .image(x, y + PICKUP_SIZE / 2, 'shadow')
+      .image(x, groundY, 'shadow')
       .setAlpha(SHADOW_ALPHA)
-      .setDepth(y - 0.5);
-    const image = this.add.image(x, y, def.icon).setDepth(y);
-    this.pickups.push({ item, image, shadow });
+      .setDepth(groundY - 0.5);
+    const image = this.add.sprite(x, y, def.icon).setDepth(groundY);
+    const pickup: Pickup = { id, image, shadow };
+    if ('shine' in def) {
+      const shineKey = animationKey(def.shine.sheet, 'down');
+      // After a shine, show the still picture again until the next one.
+      image.on(Phaser.Animations.Events.ANIMATION_COMPLETE, () => image.setTexture(def.icon));
+      pickup.shine = this.time.addEvent({
+        delay: def.shine.everyMs,
+        loop: true,
+        callback: () => image.play(shineKey),
+      });
+    }
+    this.pickups.push(pickup);
   }
 
   private moveLeader(): void {
@@ -562,18 +578,17 @@ export class WorldScene extends Phaser.Scene {
     const body = this.hurtboxOf(this.leader);
     for (const pickup of [...this.pickups]) {
       const { x, y } = pickup.image;
-      const area = {
-        x: x - PICKUP_SIZE / 2,
-        y: y - PICKUP_SIZE / 2,
-        width: PICKUP_SIZE,
-        height: PICKUP_SIZE,
-      };
+      const { size, items } = PICKUPS[pickup.id];
+      const area = { x: x - size / 2, y: y - size / 2, width: size, height: size };
       if (!rectsOverlap(body, area)) continue;
-      if (addItem(getState(), pickup.item)) {
-        events.emit('item_collected', { id: pickup.item });
-        events.emit('stats_changed', undefined);
+      const state = getState();
+      for (const item of missingItems(state, items)) {
+        addItem(state, item);
+        events.emit('item_collected', { id: item });
       }
+      events.emit('stats_changed', undefined);
       this.poof(x, y);
+      pickup.shine?.remove();
       pickup.image.destroy();
       pickup.shadow.destroy();
       this.pickups = this.pickups.filter((p) => p !== pickup);

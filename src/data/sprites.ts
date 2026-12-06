@@ -1,5 +1,6 @@
 import type { Facing } from '../components/movement';
 import { BOY_HURT_FPS, SWING_FPS } from './combat';
+import { PICKUP_SHINE_FPS } from './pickups';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
 export const SHEET_DIRECTIONS: readonly Facing[] = ['down', 'left', 'right', 'up'];
@@ -72,6 +73,14 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     animation: 'hurt',
     frames: 2,
     fps: SLIME_HURT_FPS,
+    directions: FACES_VIEWER,
+    once: true,
+  },
+  {
+    key: 'item-sword-and-shield-shine',
+    animation: 'shine',
+    frames: 4,
+    fps: PICKUP_SHINE_FPS,
     directions: FACES_VIEWER,
     once: true,
   },
