@@ -51,3 +51,9 @@ export const STICK_REST_ALPHA = 0.35;
 
 /** The controls show in these modes; elsewhere (e.g. Paused) a tap means something else. */
 export const TOUCH_VISIBLE_MODES: readonly GameMode[] = ['Playing', 'Dialogue'];
+
+/**
+ * While talking only these buttons show (the rest would cover the dialogue box and do
+ * nothing), and a tap anywhere else on the screen also counts as Interact.
+ */
+export const TOUCH_DIALOGUE_ACTIONS: readonly InputAction[] = ['interact'];

@@ -12,6 +12,7 @@ import {
   STICK_REST_Y,
   STICK_ZONE_MAX_X,
   TOUCH_BUTTONS,
+  TOUCH_DIALOGUE_ACTIONS,
   TOUCH_FILL_ALPHA,
   TOUCH_FILL_PRESSED_ALPHA,
   TOUCH_HIT_MARGIN,
@@ -48,6 +49,10 @@ export class TouchControls {
   private stickX = STICK_REST_X;
   private stickY = STICK_REST_Y;
   private visible = false;
+  /** In Dialogue: only the dialogue buttons show and a tap anywhere means Interact. */
+  private talking = false;
+  /** The finger tapping the screen to advance dialogue, released with it. */
+  private tapPointerId: number | null = null;
   /** A tap that un-pauses must not also press the button under it, so skip that frame. */
   private shownOnFrame = -1;
 
@@ -89,17 +94,27 @@ export class TouchControls {
 
   private refreshVisibility(force = false): void {
     const visible = touch.enabled && TOUCH_VISIBLE_MODES.includes(modes.current);
-    if (visible === this.visible && !force) return;
+    const talking = modes.current === 'Dialogue';
+    if (visible === this.visible && talking === this.talking && !force) return;
+    const visibilityChanged = visible !== this.visible || force;
+    if (visible && !this.visible) this.shownOnFrame = this.scene.game.loop.frame;
+    // Let go of everything when the controls hide or the talk starts/ends, so a held
+    // joystick or button doesn't carry over into the next mode.
+    this.releaseEverything();
     this.visible = visible;
-    if (visible) this.shownOnFrame = this.scene.game.loop.frame;
-    else this.releaseEverything();
-    this.stickBase.setVisible(visible);
-    this.stickKnob.setVisible(visible);
+    this.talking = talking;
+    this.stickBase.setVisible(visible && !talking);
+    this.stickKnob.setVisible(visible && !talking);
     for (const b of this.buttons) {
-      b.graphics.setVisible(visible);
-      b.icon.setVisible(visible);
+      const shown = this.isButtonShown(b);
+      b.graphics.setVisible(shown);
+      b.icon.setVisible(shown);
     }
-    this.onVisibilityChange(visible);
+    if (visibilityChanged) this.onVisibilityChange(visible);
+  }
+
+  private isButtonShown(b: ButtonView): boolean {
+    return this.visible && (!this.talking || TOUCH_DIALOGUE_ACTIONS.includes(b.def.action));
   }
 
   private handleDown(pointer: Phaser.Input.Pointer): void {
@@ -117,6 +132,12 @@ export class TouchControls {
       button.pointerId = pointer.id;
       touch.press(button.def.action);
       this.drawButton(button);
+      return;
+    }
+    if (this.talking) {
+      if (this.tapPointerId !== null) return;
+      this.tapPointerId = pointer.id;
+      touch.press('interact');
       return;
     }
     if (pointer.x < STICK_ZONE_MAX_X && this.stickPointerId === null) {
@@ -141,6 +162,10 @@ export class TouchControls {
 
   private handleUp(pointer: Phaser.Input.Pointer): void {
     if (pointer.id === this.stickPointerId) this.releaseStick();
+    if (pointer.id === this.tapPointerId) {
+      this.tapPointerId = null;
+      touch.release('interact');
+    }
     for (const b of this.buttons) {
       if (b.pointerId !== pointer.id) continue;
       b.pointerId = null;
@@ -151,7 +176,9 @@ export class TouchControls {
 
   private buttonAt(x: number, y: number): ButtonView | undefined {
     return this.buttons.find(
-      (b) => Math.hypot(x - b.def.x, y - b.def.y) <= b.def.radius + TOUCH_HIT_MARGIN,
+      (b) =>
+        this.isButtonShown(b) &&
+        Math.hypot(x - b.def.x, y - b.def.y) <= b.def.radius + TOUCH_HIT_MARGIN,
     );
   }
 
@@ -179,6 +206,7 @@ export class TouchControls {
 
   private releaseEverything(): void {
     this.releaseStick();
+    this.tapPointerId = null;
     for (const b of this.buttons) {
       b.pointerId = null;
       this.drawButton(b);

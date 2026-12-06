@@ -22,6 +22,7 @@ export interface SpriteSheetDef {
 
 const WALK_FPS = 10;
 const IDLE_FPS = 5;
+const TALK_FPS = 8;
 const SLIME_IDLE_FPS = 6;
 const SLIME_MOVE_FPS = 10;
 const SLIME_HURT_FPS = 8;
@@ -51,6 +52,7 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   { key: 'oliver-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
   ...armedSheets('oliver'),
   { key: 'grandpa-bramble-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
+  { key: 'grandpa-bramble-talk', animation: 'talk', frames: 4, fps: TALK_FPS },
   {
     key: 'slime-idle',
     animation: 'idle',
@@ -86,6 +88,8 @@ export interface ArmedSprites {
 export interface CharacterSprite {
   idle: string;
   walk?: string;
+  /** Plays while this character's dialogue line is typing out. */
+  talk?: string;
   armed?: ArmedSprites;
   /** Pixel row inside the 32x32 frame where the feet touch the ground (used as the origin). */
   feetY: number;
@@ -104,7 +108,7 @@ export const CHARACTER_SPRITES = {
   tanner: { idle: 'tanner-idle', walk: 'tanner-walk', armed: armed('tanner'), feetY: 27 },
   oliver: { idle: 'oliver-idle', walk: 'oliver-walk', armed: armed('oliver'), feetY: 27 },
   // Grandpa is taller than the boys (hat and walking stick), so his feet sit lower.
-  'grandpa-bramble': { idle: 'grandpa-bramble-idle', feetY: 30 },
+  'grandpa-bramble': { idle: 'grandpa-bramble-idle', talk: 'grandpa-bramble-talk', feetY: 30 },
 } as const satisfies Record<string, CharacterSprite>;
 
 export type CharacterId = keyof typeof CHARACTER_SPRITES;

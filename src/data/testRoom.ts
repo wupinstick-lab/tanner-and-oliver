@@ -3,6 +3,7 @@ import { TEST_ROOM_HEIGHT_TILES, TEST_ROOM_WIDTH_TILES } from './constants';
 import type { CharacterId } from './sprites';
 import type { EnemyId } from './enemies';
 import type { ItemId } from './items';
+import type { DialogueId } from './dialogue';
 
 /**
  * The test room: one screen of Pinebrook Village, built in code from real tiles until
@@ -83,6 +84,8 @@ export interface RoomObject {
   x: number;
   y: number;
   facing: Facing;
+  /** What they say when a boy talks to them (src/data/dialogue). */
+  dialogueId?: DialogueId;
 }
 
 /** Where things go, in tiles. */
@@ -113,7 +116,7 @@ export const TEST_ROOM_LAYOUT = {
 /** Objects layer: where the boys start (px, at the feet) and who stands around. */
 export const TEST_ROOM_SPAWN = { x: 160, y: 120 };
 export const TEST_ROOM_NPCS: readonly RoomObject[] = [
-  { id: 'grandpa-bramble', x: 104, y: 100, facing: 'down' },
+  { id: 'grandpa-bramble', x: 104, y: 100, facing: 'down', dialogueId: 'grandpa_intro' },
 ];
 
 /** Enemies, placed by their feet (px). */

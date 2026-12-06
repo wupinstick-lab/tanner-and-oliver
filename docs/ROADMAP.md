@@ -125,7 +125,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - [x] 7. **Combat:** "Add the sword attack with hitboxes, one slime enemy that wanders and
   chases, knockback, invulnerability flicker, and the hearts HUD. Enemies poof into
   sparkles when defeated."
-- [ ] 8. **Dialogue:** "Add the dialogue box from ART.md with speaker portraits. Grandpa
+- [x] 8. **Dialogue:** "Add the dialogue box from ART.md with speaker portraits. Grandpa
   Bramble stands in the village and says a few lines when the player presses interact."
 - [ ] 9. **Rooms:** "Load maps from Tiled (.tmj) and add room transitions through doors and
   path edges with a fade, using spawn points."

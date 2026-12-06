@@ -1,13 +1,18 @@
 import type { BoyId } from './GameState';
 import type { GameMode } from './GameStateMachine';
 import type { ItemId } from '../data/items';
+import type { DialogueId } from '../data/dialogue';
+import type { SpeakerId } from '../data/speakers';
 
 /** Every event the game's systems use to talk to each other, with its payload. */
 export interface GameEvents {
   item_collected: { id: ItemId };
   enemy_died: { enemyId: string };
   room_entered: { room: string };
-  dialogue_finished: { dialogueId: string };
+  dialogue_started: { dialogueId: DialogueId };
+  /** Who is talking right now (their line is typing out), or null when nobody is. */
+  dialogue_speaking: { speaker: SpeakerId | null };
+  dialogue_finished: { dialogueId: DialogueId };
   boy_swapped: { active: BoyId };
   boy_hurt: { boy: BoyId; damage: number };
   stats_changed: undefined;
