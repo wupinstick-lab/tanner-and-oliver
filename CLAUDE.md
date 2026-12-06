@@ -205,7 +205,7 @@ they're done, and keep this section in sync with it.
   leader back and gives `INVULNERABLE_MS` of flicker (only the leader can be hurt;
   `boy_hurt` event). At 0 hearts the team fades out and is revived at the spawn (placeholder
   until a Game Over screen). The test room has 2 slimes and a sword pickup (`addItem`).
-- Dialogue (ROADMAP step 8): conversations in `src/data/dialogue/` keyed by `dialogue_id`
+- Dialogue (ROADMAP step 8, merged in PR #13): conversations in `src/data/dialogue/` keyed by `dialogue_id`
   (lines have a `speaker` + `text`, or `byBoy` for the leading boy's own reply; optional
   `setsFlag` at the end). Pure logic in `systems/dialogue.ts` (`DialogueRunner`: typing,
   Interact reveals the line then advances; `wrapText`) and `systems/interaction.ts`
@@ -251,8 +251,8 @@ they're done, and keep this section in sync with it.
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
-- In progress: nothing.
-- Next: Tiled map loading + room transitions (step 9). Tiles still
+- In progress: Tiled map loading + room transitions (step 9).
+- Next: items, flags and save (step 10). Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
 - Known bugs: none known. Touch controls are tested and working on a real phone. Art note:
