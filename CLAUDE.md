@@ -224,7 +224,11 @@ they're done, and keep this section in sync with it.
   `assets-source/slime/`, and a Gloom slime recolour (purples) in `assets-source/slime-gloom/`
   (not in the game yet). Thorn snapper (turtle, PixelLab Custom character, feet at row 24) in
   `assets-source/thorn-snapper/`: S/E/N/W idle 4 / walk 6 / snap 4 / hide 3 / hurt 2, south
-  only flipped 4 / flip-back 3 (not in the game yet; old plant design in `old/`).
+  only flipped 4 / flip-back 3 (not in the game yet; old plant design in `old/`). Runaway
+  chicken (16x16 white hen, PixelLab Custom character, feet at row 25, feathers use the new
+  "White feathers" ramp in ART.md) in `assets-source/chicken/`: S/E/N/W idle 4 / walk 4 /
+  run 4, south only caught 2 / cough-key 4; brown hen recolour (Wood ramp) in
+  `assets-source/chicken-brown/` (neither in the game yet).
 - Art import done (ROADMAP step 2): 55 character sprite sheets in `public/assets/sprites/`
   (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
@@ -236,6 +240,6 @@ they're done, and keep this section in sync with it.
 - In progress: nothing.
 - Next: dialogue (step 8), Tiled map loading + room transitions (step 9). Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: enemies besides the slime and thorn snapper (pack picks +
-  PixelLab gaps: crystal creature, gloom wisp, minion caster), bosses, chicken.
+  PixelLab gaps: crystal creature, gloom wisp, minion caster), bosses.
 - Known bugs: none known. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
