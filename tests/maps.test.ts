@@ -95,10 +95,10 @@ describe('map files', () => {
 describe('test-room', () => {
   const room = rooms['test-room'];
 
-  it('keeps Grandpa, the 2 slimes and the sword', () => {
+  it('keeps Grandpa, the 2 slimes and the sword-and-shield', () => {
     expect(room.objects.npcs.map((n) => n.character)).toEqual(['grandpa-bramble']);
     expect(room.objects.enemies.map((e) => e.enemyId)).toEqual(['slime', 'slime']);
-    expect(room.objects.pickups.map((p) => p.itemId)).toEqual(['sword']);
+    expect(room.objects.pickups.map((p) => p.pickupId)).toEqual(['sword-and-shield']);
   });
 
   it("lets the boys walk into the house's doorway", () => {

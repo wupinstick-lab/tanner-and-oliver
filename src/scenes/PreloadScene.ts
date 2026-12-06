@@ -3,6 +3,7 @@ import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
 import { MAPS, MAP_TILESETS } from '../data/maps';
 import { ITEMS } from '../data/items';
+import { PICKUPS } from '../data/pickups';
 import { DIALOGUE_FONT_FAMILY } from '../data/dialogueBox';
 import { registerPortraits } from '../ui/portraits';
 
@@ -26,6 +27,8 @@ export class PreloadScene extends Phaser.Scene {
     for (const item of Object.values(ITEMS)) {
       if ('icon' in item) this.load.image(item.icon, `assets/sprites/${item.icon}.png`);
     }
+    for (const { icon } of Object.values(PICKUPS))
+      this.load.image(icon, `assets/sprites/${icon}.png`);
     this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');
   }
 

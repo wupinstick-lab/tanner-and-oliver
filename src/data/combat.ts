@@ -32,8 +32,6 @@ export const BOY_BODY_CENTER_Y = 8;
 
 /** The part of a boy that enemies can touch: his whole body above the feet (px). */
 export const BOY_HURTBOX = { width: 10, height: 16 } as const;
-/** Area around an item on the ground that the leader walks into to pick it up (px). */
-export const PICKUP_SIZE = 12;
 
 /** Getting hurt: the boy is pushed away from the enemy for a moment, then flickers. */
 export const BOY_KNOCKBACK_SPEED = 160;

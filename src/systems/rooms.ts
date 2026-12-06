@@ -2,7 +2,7 @@ import type { Facing } from '../components/movement';
 import { CHARACTER_SPRITES, type CharacterId } from '../data/sprites';
 import { DIALOGUES, type DialogueId } from '../data/dialogue';
 import { ENEMIES, type EnemyId } from '../data/enemies';
-import { ITEMS, type ItemId } from '../data/items';
+import { PICKUPS, type PickupId } from '../data/pickups';
 import { MAPS, isMapKey, type MapKey } from '../data/maps';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
@@ -83,7 +83,7 @@ export interface EnemySpot {
 }
 
 export interface PickupSpot {
-  itemId: ItemId;
+  pickupId: PickupId;
   x: number;
   y: number;
 }
@@ -143,7 +143,7 @@ const isFacing = (v: string): v is Facing => (FACINGS as readonly string[]).incl
 const isCharacter = (v: string): v is CharacterId => Object.hasOwn(CHARACTER_SPRITES, v);
 const isDialogue = (v: string): v is DialogueId => Object.hasOwn(DIALOGUES, v);
 const isEnemy = (v: string): v is EnemyId => Object.hasOwn(ENEMIES, v);
-const isItem = (v: string): v is ItemId => Object.hasOwn(ITEMS, v);
+const isPickup = (v: string): v is PickupId => Object.hasOwn(PICKUPS, v);
 
 /**
  * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies and pickups. Throws
@@ -190,7 +190,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.enemies.push({ enemyId: requiredProp(obj, 'enemy_id', where, isEnemy), x, y });
         break;
       case 'pickup':
-        out.pickups.push({ itemId: requiredProp(obj, 'item_id', where, isItem), x, y });
+        out.pickups.push({ pickupId: requiredProp(obj, 'pickup_id', where, isPickup), x, y });
         break;
       default:
         fail(where, `unknown object type "${kind}"`);

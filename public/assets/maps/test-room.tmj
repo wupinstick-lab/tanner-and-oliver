@@ -246,7 +246,7 @@
     },
     {
      "id": 9,
-     "name": "sword",
+     "name": "sword-and-shield",
      "type": "pickup",
      "x": 208,
      "y": 96,
@@ -257,9 +257,9 @@
      "visible": true,
      "properties": [
       {
-       "name": "item_id",
+       "name": "pickup_id",
        "type": "string",
-       "value": "sword"
+       "value": "sword-and-shield"
       }
      ]
     }

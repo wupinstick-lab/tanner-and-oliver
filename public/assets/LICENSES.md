@@ -17,4 +17,4 @@ Record every third-party asset pack here before using it (see `docs/ART.md`).
 
 | Asset | Made with | Notes |
 |-------|-----------|-------|
-| All character sprites in `sprites/` (Tanner, Oliver, Morty Muks, Grandpa Bramble, Pip, baker, farmer, shopkeeper), Morty's magic bolts and glows | PixelLab (generated for this project, then hand-edited) | Use is covered by PixelLab's Terms of Service: https://pixellab.ai/termsofservice. `morty-poof.png` is recoloured smoke from one of the CC0 packs above, and `morty-defeated.png` is hand-edited. |
+| All character sprites in `sprites/` (Tanner, Oliver, Morty Muks, Grandpa Bramble, Pip, baker, farmer, shopkeeper), Morty's magic bolts and glows, `item-sword-and-shield` and its shine | PixelLab (generated for this project, then hand-edited) | Use is covered by PixelLab's Terms of Service: https://pixellab.ai/termsofservice. `morty-poof.png` is recoloured smoke from one of the CC0 packs above, and `morty-defeated.png` is hand-edited. |

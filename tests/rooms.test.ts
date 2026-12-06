@@ -85,7 +85,7 @@ describe('parseRoomObjects', () => {
         x: 3,
         y: 4,
         point: true,
-        properties: [str('item_id', 'sword')],
+        properties: [str('pickup_id', 'sword-and-shield')],
       },
     ]);
     expect(parseRoomObjects(map, 'm')).toEqual({
@@ -105,7 +105,7 @@ describe('parseRoomObjects', () => {
         { character: 'grandpa-bramble', dialogueId: 'grandpa_intro', facing: 'left', x: 10, y: 30 },
       ],
       enemies: [{ enemyId: 'slime', x: 1, y: 2 }],
-      pickups: [{ itemId: 'sword', x: 3, y: 4 }],
+      pickups: [{ pickupId: 'sword-and-shield', x: 3, y: 4 }],
     });
   });
 
@@ -122,8 +122,8 @@ describe('parseRoomObjects', () => {
     expect(() => parseRoomObjects(bad([str('enemy_id', 'dragon')], 'enemy'), 'm')).toThrow(
       /enemy_id/,
     );
-    expect(() => parseRoomObjects(bad([str('item_id', 'laser')], 'pickup'), 'm')).toThrow(
-      /item_id/,
+    expect(() => parseRoomObjects(bad([str('pickup_id', 'laser')], 'pickup'), 'm')).toThrow(
+      /pickup_id/,
     );
     expect(() => parseRoomObjects(bad([str('facing', 'sideways')], 'spawn'), 'm')).toThrow(
       /facing/,

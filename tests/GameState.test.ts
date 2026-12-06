@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { addItem, createNewGameState, hasFlag, setFlag, swapBoy } from '../src/core/GameState';
+import {
+  addItem,
+  createNewGameState,
+  hasFlag,
+  missingItems,
+  setFlag,
+  swapBoy,
+} from '../src/core/GameState';
 import { FLAGS, isFlagName } from '../src/data/flags';
 import { ITEMS } from '../src/data/items';
 
@@ -9,6 +16,14 @@ describe('GameState', () => {
     expect(hasFlag(state, 'prologue_done')).toBe(false);
     setFlag(state, 'prologue_done');
     expect(hasFlag(state, 'prologue_done')).toBe(true);
+  });
+
+  it('lists only the items the team does not own yet', () => {
+    const state = createNewGameState();
+    addItem(state, 'sword');
+    expect(missingItems(state, ['sword', 'shield'])).toEqual(['shield']);
+    addItem(state, 'shield');
+    expect(missingItems(state, ['sword', 'shield'])).toEqual([]);
   });
 
   it('adding an item sets its flag, and only adds it once', () => {
