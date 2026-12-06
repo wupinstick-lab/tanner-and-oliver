@@ -99,7 +99,7 @@ describe('parseSave', () => {
 
   it('drops items and flags this build does not know', () => {
     const raw = JSON.stringify({
-      version: 1,
+      version: 2,
       state: {
         inventory: ['sword', 'laser', 7],
         flags: { has_sword: true, old_flag: true, has_shield: 'yes' },
@@ -114,6 +114,26 @@ describe('parseSave', () => {
     const raw = JSON.stringify({ version: 1, state: { inventory: 'sword', flags: [] } });
     expect(parseSave(raw)?.inventory).toEqual([]);
     expect(parseSave(raw)?.flags).toEqual({});
+  });
+
+  it('gives a version 1 save that has the sword the shield too', () => {
+    const raw = JSON.stringify({
+      version: 1,
+      state: { inventory: ['sword'], flags: { has_sword: true } },
+    });
+    const state = parseSave(raw);
+    expect(state?.inventory).toEqual(['sword', 'shield']);
+    expect(state?.flags).toEqual({ has_sword: true, has_shield: true });
+  });
+
+  it('leaves version 1 saves without the sword, or with both, as they were', () => {
+    const none = parseSave(JSON.stringify({ version: 1, state: { inventory: [] } }));
+    expect(none?.inventory).toEqual([]);
+    const both = { inventory: ['sword', 'shield'], flags: { has_sword: true, has_shield: true } };
+    expect(parseSave(JSON.stringify({ version: 1, state: both }))?.inventory).toEqual([
+      'sword',
+      'shield',
+    ]);
   });
 
   it('fills missing fields from a fresh state', () => {

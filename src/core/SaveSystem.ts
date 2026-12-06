@@ -17,7 +17,27 @@ type Migration = (state: Record<string, unknown>) => Record<string, unknown>;
  * MIGRATIONS[n] upgrades a version-n save to version n+1.
  * When SAVE_VERSION is bumped, add the matching migration here.
  */
-const MIGRATIONS: Record<number, Migration> = {};
+const MIGRATIONS: Record<number, Migration> = {
+  1: giveShieldWithSword,
+};
+
+/**
+ * Version 1 → 2. Before the Hero's Gear pickup, the test room had a sword on its own, so
+ * old saves can have the sword without the shield. The two now always come together, and
+ * a team with only the sword looked fully armed while the gear still lay on the ground.
+ */
+export function giveShieldWithSword(state: Record<string, unknown>): Record<string, unknown> {
+  const { inventory, flags } = state;
+  if (!Array.isArray(inventory) || !inventory.includes('sword') || inventory.includes('shield')) {
+    return state;
+  }
+  const oldFlags = typeof flags === 'object' && flags !== null ? flags : {};
+  return {
+    ...state,
+    inventory: [...(inventory as unknown[]), 'shield'],
+    flags: { ...oldFlags, has_shield: true },
+  };
+}
 
 export class SaveSystem {
   constructor(

@@ -263,7 +263,7 @@ they're done, and keep this section in sync with it.
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
   (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple). Since then:
   one-row `slime-{idle,move,hurt}` sheets and `item-sword.png` (Ninja Adventure, recoloured;
-  no longer shown on the ground).
+  no longer used anywhere).
 - Pickups: things lying in a room are listed in `src/data/pickups.ts` (items given, picture,
   touch size, ground point for the shadow, optional shine). One pickup can give several
   items; it shows while any of them is missing and gives only the missing ones. The Hero's
@@ -282,14 +282,17 @@ they're done, and keep this section in sync with it.
   with the treasure over his head, and `src/ui/TreasureBanner.ts` shows "You got the ...!"
   for `ITEM_GET_MS` (`chest_opened` event), then `Playing`. Chests with their flag set are
   drawn open. The game now saves on entering a room, on picking something up and on opening
-  a chest (as well as on pause). The save format is unchanged (version 1); loading drops
-  item ids and flag names the build doesn't know. The Pause screen lists the team's items
+  a chest (as well as on pause). Loading drops item ids and flag names the build doesn't
+  know. Save version 2: the 1 → 2 migration gives the shield to old saves that have the
+  sword without it (from before the Hero's Gear pickup). The Pause screen lists the team's items
   (picture + name). Test room: a big chest with the Shrine Key (icon `item-shrine-key`,
   PixelLab) bottom-left and a small chest with 10 coins on the path; the Shrine Key really
   comes from the chicken (STORY.md), so move it when Quest 1 is built. Chest and key art
   (PixelLab Pixen, snapped to ART.md ramps incl. the new Gold ramp) and drafts are in
   `assets-source/items/chests/` and `assets-source/items/shrine-key/`. The coin is a code
-  placeholder in `placeholderArt.ts`; the shield has no picture yet.
+  placeholder in `placeholderArt.ts`. Sword and shield icons (`item-hero-sword`,
+  `item-hero-shield`, PixelLab edits of the Hero's Gear) replace the old Ninja Adventure
+  `item-sword.png`, which is no longer used.
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
