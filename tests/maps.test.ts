@@ -50,12 +50,17 @@ describe('map files', () => {
     }
   });
 
-  it.each(keys)('%s places spawns, NPCs, enemies and pickups on open ground', (key) => {
+  it.each(keys)('%s places spawns, NPCs, enemies, pickups and chests on open ground', (key) => {
     const room = rooms[key];
-    const { spawns, npcs, enemies, pickups } = room.objects;
-    for (const thing of [...spawns, ...npcs, ...enemies, ...pickups]) {
+    const { spawns, npcs, enemies, pickups, chests } = room.objects;
+    for (const thing of [...spawns, ...npcs, ...enemies, ...pickups, ...chests]) {
       expect(isWalkable(room, thing.x, thing.y), `${key} ${JSON.stringify(thing)}`).toBe(true);
     }
+  });
+
+  it('gives every chest in the game its own flag', () => {
+    const flags = keys.flatMap((key) => rooms[key].objects.chests.map((c) => c.flag));
+    expect(new Set(flags).size).toBe(flags.length);
   });
 
   it('points every door at a map and spawn that exist', () => {
@@ -99,6 +104,13 @@ describe('test-room', () => {
     expect(room.objects.npcs.map((n) => n.character)).toEqual(['grandpa-bramble']);
     expect(room.objects.enemies.map((e) => e.enemyId)).toEqual(['slime', 'slime']);
     expect(room.objects.pickups.map((p) => p.pickupId)).toEqual(['sword-and-shield']);
+  });
+
+  it('has a big chest with the Shrine Key and a small chest with coins', () => {
+    expect(room.objects.chests.map((c) => [c.size, c.contents])).toEqual([
+      ['big', { kind: 'item', item: 'shrine_key' }],
+      ['small', { kind: 'coins', amount: 10 }],
+    ]);
   });
 
   it("lets the boys walk into the house's doorway", () => {

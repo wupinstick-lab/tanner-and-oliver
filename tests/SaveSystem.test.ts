@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { SaveSystem, parseSave, type StorageLike } from '../src/core/SaveSystem';
-import { addItem, createNewGameState } from '../src/core/GameState';
+import { addItem, createNewGameState, hasFlag } from '../src/core/GameState';
+import { openChest } from '../src/systems/chests';
 
 function memoryStorage(): StorageLike {
   const data = new Map<string, string>();
@@ -27,6 +28,21 @@ describe('SaveSystem', () => {
 
     expect(saves.save(state)).toBe(true);
     expect(saves.load()).toEqual(state);
+  });
+
+  it('keeps an opened chest open and its treasure owned after reloading', () => {
+    const storage = memoryStorage();
+    const state = createNewGameState();
+    openChest(state, {
+      flag: 'chest_test_room_key',
+      contents: { kind: 'item', item: 'shrine_key' },
+    });
+    new SaveSystem(storage).save(state);
+
+    // A new SaveSystem on the same storage is what a page reload does.
+    const loaded = new SaveSystem(storage).load()!;
+    expect(hasFlag(loaded, 'chest_test_room_key')).toBe(true);
+    expect(loaded.inventory).toContain('shrine_key');
   });
 
   it('returns null when there is no save', () => {
@@ -79,6 +95,25 @@ describe('parseSave', () => {
   it('rejects a save when a migration step is missing', () => {
     const raw = JSON.stringify({ version: 1, state: {} });
     expect(parseSave(raw, {}, 2)).toBeNull();
+  });
+
+  it('drops items and flags this build does not know', () => {
+    const raw = JSON.stringify({
+      version: 1,
+      state: {
+        inventory: ['sword', 'laser', 7],
+        flags: { has_sword: true, old_flag: true, has_shield: 'yes' },
+      },
+    });
+    const state = parseSave(raw);
+    expect(state?.inventory).toEqual(['sword']);
+    expect(state?.flags).toEqual({ has_sword: true });
+  });
+
+  it('starts empty when inventory or flags are the wrong shape', () => {
+    const raw = JSON.stringify({ version: 1, state: { inventory: 'sword', flags: [] } });
+    expect(parseSave(raw)?.inventory).toEqual([]);
+    expect(parseSave(raw)?.flags).toEqual({});
   });
 
   it('fills missing fields from a fresh state', () => {

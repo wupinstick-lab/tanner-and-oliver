@@ -262,6 +262,64 @@
        "value": "sword-and-shield"
       }
      ]
+    },
+    {
+     "id": 10,
+     "name": "big-chest",
+     "type": "chest",
+     "x": 56,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "chest_test_room_key"
+      },
+      {
+       "name": "item_id",
+       "type": "string",
+       "value": "shrine_key"
+      },
+      {
+       "name": "size",
+       "type": "string",
+       "value": "big"
+      }
+     ]
+    },
+    {
+     "id": 11,
+     "name": "small-chest",
+     "type": "chest",
+     "x": 120,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "coins",
+       "type": "int",
+       "value": 10
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "chest_test_room_coins"
+      },
+      {
+       "name": "size",
+       "type": "string",
+       "value": "small"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -294,7 +352,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 3,
+ "nextobjectid": 12,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

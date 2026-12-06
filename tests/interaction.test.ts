@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { oppositeFacing, talkTarget, type TalkShape } from '../src/systems/interaction';
+import {
+  frontTarget,
+  oppositeFacing,
+  talkTarget,
+  type TalkShape,
+} from '../src/systems/interaction';
 
 const shape: TalkShape = {
   front: { reach: 10, width: 12, bodyCenterY: 8 },
@@ -42,5 +47,22 @@ describe('oppositeFacing', () => {
     expect(oppositeFacing('down')).toBe('up');
     expect(oppositeFacing('left')).toBe('right');
     expect(oppositeFacing('right')).toBe('left');
+  });
+});
+
+describe('frontTarget', () => {
+  const small = { x: 100, y: 100, width: 16, height: 14 };
+  const big = { x: 100, y: 100, width: 30, height: 24 };
+  const sizeOf = (t: { width: number; height: number }) => t;
+
+  it('uses each thing’s own size', () => {
+    // Facing right from 28 px to the left: only the wide chest reaches the boy's front box.
+    expect(frontTarget(72, 100, 'right', [small], shape.front, sizeOf)).toBeUndefined();
+    expect(frontTarget(72, 100, 'right', [big], shape.front, sizeOf)).toBe(big);
+  });
+
+  it('finds a chest the boy faces from below', () => {
+    expect(frontTarget(100, 106, 'up', [small], shape.front, sizeOf)).toBe(small);
+    expect(frontTarget(100, 106, 'down', [small], shape.front, sizeOf)).toBeUndefined();
   });
 });

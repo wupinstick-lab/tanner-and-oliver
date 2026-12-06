@@ -3,10 +3,13 @@ import type { GameMode } from './GameStateMachine';
 import type { ItemId } from '../data/items';
 import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
+import type { ChestContents } from '../data/chests';
 
 /** Every event the game's systems use to talk to each other, with its payload. */
 export interface GameEvents {
   item_collected: { id: ItemId };
+  /** A chest was opened; the HUD shows what was inside. */
+  chest_opened: { contents: ChestContents };
   enemy_died: { enemyId: string };
   room_entered: { room: string };
   dialogue_started: { dialogueId: DialogueId };

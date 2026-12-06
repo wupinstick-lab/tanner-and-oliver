@@ -6,14 +6,15 @@ import { TouchControls } from '../ui/TouchControls';
 import { TOUCH_PAUSE_RESERVED_WIDTH } from '../data/touch';
 import { Controls } from '../core/Controls';
 import { DialogueBox } from '../ui/DialogueBox';
+import { TreasureBanner } from '../ui/TreasureBanner';
 
 const HEART_SPACING = 9;
 const MARGIN = 4;
 const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
 
 /**
- * HUD drawn over the World scene: hearts, coins, the active boy's name, the dialogue box
- * and touch controls.
+ * HUD drawn over the World scene: hearts, coins, the active boy's name, the dialogue box,
+ * the "You got ...!" banner and touch controls.
  */
 export class UIScene extends Phaser.Scene {
   private hearts: Phaser.GameObjects.Image[] = [];
@@ -39,6 +40,7 @@ export class UIScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
     this.refresh();
     this.dialogueBox = new DialogueBox(this, new Controls(this));
+    new TreasureBanner(this);
     new TouchControls(this, (visible) => this.placeName(visible));
   }
 

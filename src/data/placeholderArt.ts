@@ -200,5 +200,20 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
     { o: OUTLINE, c: UI_CREAM, '#': UI_NAVY },
   ),
   pattern('dialogue-arrow', ['#####', '.###.', '..#..'], UI_CREAM),
+  // Coins from a chest, held up over the boy's head (Gold ramp in docs/ART.md).
+  pixels(
+    'coin',
+    [
+      '..oooo..',
+      '.ohhyyo.',
+      'ohyyyddo',
+      'ohyddydo',
+      'oyyddyso',
+      'oydyydso',
+      '.oddsso.',
+      '..oooo..',
+    ],
+    { o: OUTLINE, h: 0xfff0a0, y: 0xf0c850, d: 0xd89a32, s: 0xa8642a },
+  ),
   ...TOUCH_ICONS,
 ];

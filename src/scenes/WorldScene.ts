@@ -73,13 +73,16 @@ import {
 } from '../data/dialogueBox';
 import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
-import { oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
+import { frontTarget, oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
+import { CHEST_SIZES, ITEM_GET_ICON_OFFSET_Y, ITEM_GET_MS, type ChestLook } from '../data/chests';
+import { isChestOpen, openChest, treasureIcon } from '../systems/chests';
 import { MAPS, ROOM_FADE_MS, START_MAP, type MapKey } from '../data/maps';
 import {
   doorAt,
   parseRoom,
   resolveStart,
   spotBehind,
+  type ChestSpot,
   type Door,
   type NpcSpot,
   type Room,
@@ -101,6 +104,8 @@ const TALK: TalkShape = {
 const GROUND_DEPTH = -2;
 const DECOR_DEPTH = -1;
 const ABOVE_DEPTH = 10_000;
+/** Space between the top of a chest and the "!" bubble over it (px). */
+const CHEST_BUBBLE_GAP = 2;
 /** Tiled leaves empty cells as index -1 in Phaser's layer data. */
 const EMPTY_TILE = -1;
 
@@ -141,6 +146,20 @@ interface Pickup {
   shine?: Phaser.Time.TimerEvent;
 }
 
+/** A chest in the room, drawn standing on its ground point. */
+interface Chest {
+  spot: ChestSpot;
+  look: ChestLook;
+  image: Phaser.GameObjects.Image;
+}
+
+/** Something the "!" bubble can float over: a point and how tall the thing is. */
+interface BubbleSpot {
+  x: number;
+  y: number;
+  height: number;
+}
+
 /**
  * The world: one room at a time, loaded from its Tiled map (state.room), with both boys,
  * the room's NPCs, slimes and pickups, swapping, pausing, and doors to other rooms. Going
@@ -152,6 +171,7 @@ export class WorldScene extends Phaser.Scene {
   private slimes: Slime[] = [];
   private pickups: Pickup[] = [];
   private npcs: Npc[] = [];
+  private chests: Chest[] = [];
   /** The "!" shown over an NPC the leader can talk to. */
   private talkBubble!: Phaser.GameObjects.Image;
   /** Game frame in which the last conversation closed. */
@@ -176,6 +196,7 @@ export class WorldScene extends Phaser.Scene {
     this.slimes = [];
     this.pickups = [];
     this.npcs = [];
+    this.chests = [];
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
     this.doorsArmed = false;
@@ -194,7 +215,11 @@ export class WorldScene extends Phaser.Scene {
 
     const solid = this.buildRoom();
     const objects = this.room.objects;
-    const npcBlockers = objects.npcs.map((npc) => this.createNpc(npc));
+    // Boys and slimes walk around NPCs and chests.
+    const blockers = [
+      ...objects.npcs.map((npc) => this.createNpc(npc)),
+      ...objects.chests.map((chest) => this.createChest(chest)),
+    ];
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -209,7 +234,16 @@ export class WorldScene extends Phaser.Scene {
 
     const { x, y } = start;
     const facing = start.facing ?? 'down';
-    const behind = spotBehind(this.room, x, y, facing, FOLLOW_DISTANCE);
+    const behind = spotBehind(this.room, x, y, facing, FOLLOW_DISTANCE, (bx, by) =>
+      this.chests.some(({ spot, look }) =>
+        rectsOverlap(boxAtFeet(spot.x, spot.y, look.bodyWidth, look.bodyHeight), {
+          x: bx,
+          y: by,
+          width: 1,
+          height: 1,
+        }),
+      ),
+    );
     const tannerLeads = state.activeBoy === 'tanner';
     const [tannerAt, oliverAt] = tannerLeads ? [{ x, y }, behind] : [behind, { x, y }];
     this.boys = {
@@ -218,13 +252,13 @@ export class WorldScene extends Phaser.Scene {
     };
     for (const boy of Object.values(this.boys)) {
       this.physics.add.collider(boy.sprite, solid);
-      for (const blocker of npcBlockers) this.physics.add.collider(boy.sprite, blocker);
+      for (const blocker of blockers) this.physics.add.collider(boy.sprite, blocker);
     }
 
     for (const spot of objects.enemies) {
       const slime = new Slime(this, ENEMIES[spot.enemyId], spot.x, spot.y);
       this.physics.add.collider(slime.sprite, solid);
-      for (const blocker of npcBlockers) this.physics.add.collider(slime.sprite, blocker);
+      for (const blocker of blockers) this.physics.add.collider(slime.sprite, blocker);
       this.slimes.push(slime);
     }
     for (const spot of objects.pickups) {
@@ -241,6 +275,8 @@ export class WorldScene extends Phaser.Scene {
     if (!this.scene.isActive('UI')) this.scene.launch('UI');
     if (data.arriveAt !== undefined) this.fadeInArrival();
     events.emit('room_entered', { room: state.room });
+    // Saving on arrival means a reload never loses more than the current room.
+    saves.save(state);
   }
 
   override update(_time: number, delta: number): void {
@@ -261,9 +297,16 @@ export class WorldScene extends Phaser.Scene {
     if (this.controls.justPressed('swap') && !busy) this.swap();
     if (this.controls.justPressed('attack') && !busy && this.hasSword) this.startSwing();
     const talkTo = busy ? undefined : this.talkableNpc();
-    if (this.controls.justPressed('interact') && talkTo) {
-      this.startTalk(talkTo);
-      return;
+    const chest = busy || talkTo ? undefined : this.openableChest();
+    if (this.controls.justPressed('interact')) {
+      if (talkTo) {
+        this.startTalk(talkTo);
+        return;
+      }
+      if (chest) {
+        this.openChestInFront(chest);
+        return;
+      }
     }
 
     this.tickTimers(delta);
@@ -278,7 +321,7 @@ export class WorldScene extends Phaser.Scene {
       this.syncDepthAndShadow(boy);
     }
     this.leader.sprite.setVisible(flickerVisible(this.teamInvulnerability, FLICKER_INTERVAL_MS));
-    this.updateTalkBubble(talkTo);
+    this.updateTalkBubble(talkTo ?? (chest && this.chestBubbleSpot(chest)));
     if (this.checkDoors()) return;
 
     const state = getState();
@@ -408,6 +451,26 @@ export class WorldScene extends Phaser.Scene {
       });
     }
     this.pickups.push(pickup);
+  }
+
+  /** A chest standing on its ground point, shown open if its flag is already set. */
+  private createChest(spot: ChestSpot): Phaser.GameObjects.Zone {
+    const look: ChestLook = CHEST_SIZES[spot.size];
+    const { x, y } = spot;
+    this.add
+      .image(x, y - 1, 'shadow')
+      .setScale(look.shadowScale)
+      .setAlpha(SHADOW_ALPHA)
+      .setDepth(y - 0.5);
+    const texture = isChestOpen(getState(), spot) ? look.open : look.closed;
+    const image = this.add.image(x, y, texture).setDepth(y);
+    // The ground row sits on the map point; pictures differ in height, so use this one's.
+    image.setOrigin(0.5, look.groundY / image.height);
+    this.chests.push({ spot, look, image });
+
+    const blocker = this.add.zone(x, y - look.bodyHeight / 2, look.bodyWidth, look.bodyHeight);
+    this.physics.add.existing(blocker, true);
+    return blocker;
   }
 
   private moveLeader(): void {
@@ -587,6 +650,7 @@ export class WorldScene extends Phaser.Scene {
         events.emit('item_collected', { id: item });
       }
       events.emit('stats_changed', undefined);
+      saves.save(state);
       this.poof(x, y);
       pickup.shine?.remove();
       pickup.image.destroy();
@@ -669,12 +733,72 @@ export class WorldScene extends Phaser.Scene {
     return talkTarget(sprite.x, sprite.y, facing, talkers, TALK);
   }
 
-  private updateTalkBubble(npc: Npc | undefined): void {
-    this.talkBubble.setVisible(npc !== undefined);
-    if (!npc) return;
+  private updateTalkBubble(over: Npc | BubbleSpot | undefined): void {
+    this.talkBubble.setVisible(over !== undefined);
+    if (!over) return;
+    const height = 'height' in over ? over.height : TALK_BUBBLE_OFFSET_Y;
     // Bob by a whole pixel at a time so the bubble stays crisp.
     const bob = Math.floor(this.time.now / TALK_BUBBLE_BOB.ms) % 2;
-    this.talkBubble.setPosition(npc.x, npc.y - TALK_BUBBLE_OFFSET_Y - bob * TALK_BUBBLE_BOB.px);
+    this.talkBubble.setPosition(over.x, over.y - height - bob * TALK_BUBBLE_BOB.px);
+  }
+
+  /** The closed chest the leader is facing up close, if any. */
+  private openableChest(): Chest | undefined {
+    const { sprite, facing } = this.leader;
+    const state = getState();
+    const closed = this.chests.filter((c) => !isChestOpen(state, c.spot));
+    const atFeet = closed.map((chest) => ({ x: chest.spot.x, y: chest.spot.y, chest }));
+    const found = frontTarget(sprite.x, sprite.y, facing, atFeet, TALK.front, ({ chest }) => ({
+      width: chest.look.openWidth,
+      height: chest.look.openHeight,
+    }));
+    return found?.chest;
+  }
+
+  private chestBubbleSpot(chest: Chest): BubbleSpot {
+    return { x: chest.spot.x, y: chest.spot.y, height: chest.look.height + CHEST_BUBBLE_GAP };
+  }
+
+  /**
+   * Cutscene: the lid opens with a sparkle, the treasure goes into the shared inventory
+   * (saved straight away), and the leader turns round and holds it up over his head while
+   * the HUD says what it is. Then play goes on.
+   */
+  private openChestInFront(chest: Chest): void {
+    if (!modes.transition('Cutscene')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    const state = getState();
+    if (!openChest(state, chest.spot)) {
+      modes.transition('Playing');
+      return;
+    }
+    chest.image.setTexture(chest.look.open);
+    this.poof(chest.spot.x, chest.spot.y - chest.look.height / 2);
+    const { contents } = chest.spot;
+    if (contents.kind === 'item') events.emit('item_collected', { id: contents.item });
+    events.emit('stats_changed', undefined);
+    events.emit('chest_opened', { contents });
+    saves.save(state);
+    this.holdUpTreasure(treasureIcon(contents));
+  }
+
+  private holdUpTreasure(icon: string | undefined): void {
+    const boy = this.leader;
+    boy.facing = 'down';
+    if (boy.art.itemHold) boy.sprite.play(animationKey(boy.art.itemHold, 'down'));
+    const { x, y } = boy.sprite;
+    const held = icon
+      ? this.add
+          .image(x, y - ITEM_GET_ICON_OFFSET_Y, icon)
+          .setOrigin(0.5, 1)
+          .setDepth(ABOVE_DEPTH - 1)
+      : undefined;
+    this.time.delayedCall(ITEM_GET_MS, () => {
+      held?.destroy();
+      modes.transition('Playing');
+      this.animateBoy(boy);
+    });
   }
 
   /** Grandpa turns to face the boy, and the dialogue box takes over (Dialogue state). */

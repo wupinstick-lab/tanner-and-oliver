@@ -272,12 +272,31 @@ they're done, and keep this section in sync with it.
   2.5 s. It lies in the test room until the Hero's Shrine exists. Source art, the 32x32
   shrine pedestal (with and without the item) and all drafts are in
   `assets-source/items/sword-and-shield/`.
+- Items, flags, save (ROADMAP step 10): chests are Tiled `chest` objects (point at the middle
+  of the chest's bottom edge) with `flag` (listed in `FLAGS`, one per chest, named
+  `chest_<map>_<what>`), `item_id` or `coins` (int), and `size` `small` (default, 16x16, iron)
+  or `big` (32x32, gold, for key items). Looks and sizes in `src/data/chests.ts`, rules in
+  `systems/chests.ts` (`openChest` sets the flag and gives the contents once). Chests are
+  solid; the "!" bubble shows over a closed chest the leader faces, Interact opens it:
+  `Cutscene`, lid opens with sparkles, the leader faces the viewer in his `item-hold` frame
+  with the treasure over his head, and `src/ui/TreasureBanner.ts` shows "You got the ...!"
+  for `ITEM_GET_MS` (`chest_opened` event), then `Playing`. Chests with their flag set are
+  drawn open. The game now saves on entering a room, on picking something up and on opening
+  a chest (as well as on pause). The save format is unchanged (version 1); loading drops
+  item ids and flag names the build doesn't know. The Pause screen lists the team's items
+  (picture + name). Test room: a big chest with the Shrine Key (icon `item-shrine-key`,
+  PixelLab) bottom-left and a small chest with 10 coins on the path; the Shrine Key really
+  comes from the chicken (STORY.md), so move it when Quest 1 is built. Chest and key art
+  (PixelLab Pixen, snapped to ART.md ramps incl. the new Gold ramp) and drafts are in
+  `assets-source/items/chests/` and `assets-source/items/shrine-key/`. The coin is a code
+  placeholder in `placeholderArt.ts`; the shield has no picture yet.
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
-- Next: items, flags and save (step 10). Later: a Zelda-style scroll at path edges instead
+- Next: character abilities (step 11). Later: a Zelda-style scroll at path edges instead
   of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
-- Known bugs: none known. Touch controls are tested and working on a real phone. Art note:
+- Known bugs: `test-room-east.tmj` has `nextobjectid` 3 but already uses id 3, so Tiled would
+  give the next new object a duplicate id (fixed in `test-room.tmj`). Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.

@@ -129,7 +129,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
   Bramble stands in the village and says a few lines when the player presses interact."
 - [x] 9. **Rooms:** "Load maps from Tiled (.tmj) and add room transitions through doors and
   path edges with a fade, using spawn points."
-- [ ] 10. **Items, flags, save:** "Add the inventory, world flags and save/load in
+- [x] 10. **Items, flags, save:** "Add the inventory, world flags and save/load in
   localStorage as described in CLAUDE.md, with a version field. Add a chest that gives
   an item and stays opened after reloading."
 - [ ] 11. **Character abilities:** "Add Tanner pushing heavy blocks and Oliver's dash,

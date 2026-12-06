@@ -17,6 +17,7 @@ export const ITEMS = {
     name: 'Shrine Key',
     description: 'Opens the Hero’s Shrine. Slightly chicken-flavoured.',
     flag: 'has_shrine_key',
+    icon: 'item-shrine-key',
   },
   sword: {
     id: 'sword',
@@ -52,3 +53,7 @@ export const ITEMS = {
 } as const satisfies Record<string, ItemDef>;
 
 export type ItemId = keyof typeof ITEMS;
+
+export function isItemId(value: string): value is ItemId {
+  return Object.hasOwn(ITEMS, value);
+}
