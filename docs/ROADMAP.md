@@ -47,9 +47,10 @@ Villager and Morty animations: idle 4 / walk 6 / talk 4 (villagers); Morty float
 float, cast-spell, hurt, poof, summon-gloom, grumpy-stomp; south only: defeated, happy.
 
 Slime done (idle 4 / move 4 / hurt 2, south only) plus a Gloom slime recolour.
+Thorn snapper done (turtle; S/E/N + mirrored W: idle 4 / walk 6 / snap 4 / hide 3 / hurt 2;
+south only: flipped 4 / flip back 3).
 Enemies: use Ninja Adventure monsters where they fit (recolour outlines to ART.md). Still
-to make in PixelLab: thorn snapper (D1), crystal creature (D2), gloom wisp (Foggy Peak),
-Morty's minion caster (D3).
+to make in PixelLab: crystal creature (D2), gloom wisp (Foggy Peak), Morty's minion caster (D3).
 
 Boys' animations: unarmed idle 4 / walk 6; armed idle 4 / walk 6 / sword 5 /
 shield block 2 / hurt 2 / item throw 3 / Tanner push 4 or Oliver dash 3;
