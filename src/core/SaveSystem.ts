@@ -1,5 +1,7 @@
 import { SAVE_KEY, SAVE_VERSION } from '../data/constants';
 import { createNewGameState, type GameState } from './GameState';
+import { isFlagName } from '../data/flags';
+import { isItemId } from '../data/items';
 
 /** The subset of the Web Storage API we use, so tests can pass a fake. */
 export type StorageLike = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -86,7 +88,27 @@ export function parseSave(
     state = migrate(state);
   }
   // Fill any missing fields from a fresh state so partial saves stay playable.
-  return { ...createNewGameState(), ...(state as Partial<GameState>) };
+  return dropUnknown({ ...createNewGameState(), ...(state as Partial<GameState>) });
+}
+
+/**
+ * Drops items and flags this build doesn't know (renamed or removed since the save was
+ * made, or a hand-edited save), so nothing downstream meets an id it can't look up.
+ */
+function dropUnknown(state: GameState): GameState {
+  const inventory: unknown = state.inventory;
+  const flags: unknown = state.flags;
+  state.inventory = Array.isArray(inventory)
+    ? inventory.filter(
+        (id): id is GameState['inventory'][number] => typeof id === 'string' && isItemId(id),
+      )
+    : [];
+  state.flags = isRecord(flags)
+    ? Object.fromEntries(
+        Object.entries(flags).filter(([name, on]) => isFlagName(name) && typeof on === 'boolean'),
+      )
+    : {};
+  return state;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

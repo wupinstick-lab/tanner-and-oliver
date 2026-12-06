@@ -28,14 +28,31 @@ export function talkTarget<T extends Talkable>(
   npcs: readonly T[],
   shape: TalkShape,
 ): T | undefined {
-  const box = talkBox(x, y, facing, shape);
+  const size = { width: shape.npcWidth, height: shape.npcHeight };
+  return frontTarget(x, y, facing, npcs, shape.front, () => size);
+}
+
+/**
+ * The nearest thing in front of a boy standing at (x, y), if any. Each thing stands on
+ * its (x, y) with the area `sizeOf` gives it, e.g. a chest's front.
+ */
+export function frontTarget<T extends Talkable>(
+  x: number,
+  y: number,
+  facing: Facing,
+  things: readonly T[],
+  front: SwordShape,
+  sizeOf: (thing: T) => { width: number; height: number },
+): T | undefined {
+  const box = swordHitbox(x, y, facing, front);
   let best: T | undefined;
   let bestDist = Infinity;
-  for (const npc of npcs) {
-    if (!rectsOverlap(box, boxAtFeet(npc.x, npc.y, shape.npcWidth, shape.npcHeight))) continue;
-    const dist = Math.hypot(npc.x - x, npc.y - y);
+  for (const thing of things) {
+    const { width, height } = sizeOf(thing);
+    if (!rectsOverlap(box, boxAtFeet(thing.x, thing.y, width, height))) continue;
+    const dist = Math.hypot(thing.x - x, thing.y - y);
     if (dist < bestDist) {
-      best = npc;
+      best = thing;
       bestDist = dist;
     }
   }

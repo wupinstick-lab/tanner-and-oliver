@@ -72,6 +72,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 | Foliage (trees) | `#1f3d2a` `#2e5e38` `#46874a` `#6cb062` `#9ed482` |
 | Skin            | `#7a4a32` `#b8764e` `#e8a878` `#f8d0a8`           |
 | White feathers  | `#8282a0` `#b0b0c8` `#dcdcec` `#f8f2e4`           |
+| Gold (trim)     | `#6a3c2a` `#a8642a` `#d89a32` `#f0c850` `#fff0a0` |
 | Outline         | `#2a1e2e` (general), `#1c2a3e` (cool areas)       |
 
 ### Area moods

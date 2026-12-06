@@ -3,6 +3,14 @@ import { CHARACTER_SPRITES, type CharacterId } from '../data/sprites';
 import { DIALOGUES, type DialogueId } from '../data/dialogue';
 import { ENEMIES, type EnemyId } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
+import {
+  DEFAULT_CHEST_SIZE,
+  isChestSize,
+  type ChestContents,
+  type ChestSize,
+} from '../data/chests';
+import { isFlagName, type FlagName } from '../data/flags';
+import { isItemId } from '../data/items';
 import { MAPS, isMapKey, type MapKey } from '../data/maps';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
@@ -50,7 +58,10 @@ export const MAP_LAYERS = ['Ground', 'Decor', 'Collision', 'Objects', 'Above'] a
 const FACINGS: readonly Facing[] = ['up', 'down', 'left', 'right'];
 const DEFAULT_FACING: Facing = 'down';
 
-/** Positions are in px. Spawns, NPCs and enemies are placed by their feet, pickups by their centre. */
+/**
+ * Positions are in px. Spawns, NPCs and enemies are placed by their feet, pickups by their
+ * centre, chests by the middle of their bottom edge.
+ */
 export interface Spawn {
   name: string;
   x: number;
@@ -88,12 +99,22 @@ export interface PickupSpot {
   y: number;
 }
 
+/** A chest. Its flag is set once it's opened, so it stays open (and empty) for good. */
+export interface ChestSpot {
+  flag: FlagName;
+  size: ChestSize;
+  contents: ChestContents;
+  x: number;
+  y: number;
+}
+
 export interface RoomObjects {
   spawns: Spawn[];
   doors: Door[];
   npcs: NpcSpot[];
   enemies: EnemySpot[];
   pickups: PickupSpot[];
+  chests: ChestSpot[];
 }
 
 /** A map read and checked, ready for the World scene. */
@@ -130,6 +151,16 @@ function stringProp<T extends string>(
   return value as T;
 }
 
+/** Reads one object's whole-number property (above 0), if it has one. */
+function countProp(obj: TiledObject, name: string, where: string): number | undefined {
+  const value = obj.properties?.find((p) => p.name === name)?.value;
+  if (value === undefined || value === '') return undefined;
+  if (typeof value !== 'number' || !Number.isInteger(value) || value <= 0) {
+    fail(where, `${name} must be a whole number above 0`);
+  }
+  return value;
+}
+
 function requiredProp<T extends string>(
   obj: TiledObject,
   name: string,
@@ -145,14 +176,31 @@ const isDialogue = (v: string): v is DialogueId => Object.hasOwn(DIALOGUES, v);
 const isEnemy = (v: string): v is EnemyId => Object.hasOwn(ENEMIES, v);
 const isPickup = (v: string): v is PickupId => Object.hasOwn(PICKUPS, v);
 
+/** A chest holds an `item_id` or some `coins`, never both. */
+function chestContents(obj: TiledObject, where: string): ChestContents {
+  const item = stringProp(obj, 'item_id', where, isItemId);
+  const coins = countProp(obj, 'coins', where);
+  if (item && coins) fail(where, 'a chest holds an item_id or coins, not both');
+  if (item) return { kind: 'item', item };
+  if (coins) return { kind: 'coins', amount: coins };
+  return fail(where, 'a chest needs an item_id or coins property');
+}
+
 /**
- * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies and pickups. Throws
+ * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups and chests. Throws
  * with the map and object named if a value is missing or unknown, so a typo in Tiled
  * shows up straight away instead of as an empty room.
  */
 export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   const layer = findLayer(map, 'Objects', mapName);
-  const out: RoomObjects = { spawns: [], doors: [], npcs: [], enemies: [], pickups: [] };
+  const out: RoomObjects = {
+    spawns: [],
+    doors: [],
+    npcs: [],
+    enemies: [],
+    pickups: [],
+    chests: [],
+  };
   for (const obj of layer.objects ?? []) {
     const kind = obj.type || obj.class || '';
     const where = `${mapName} object ${obj.id} "${obj.name}"`;
@@ -192,6 +240,15 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       case 'pickup':
         out.pickups.push({ pickupId: requiredProp(obj, 'pickup_id', where, isPickup), x, y });
         break;
+      case 'chest':
+        out.chests.push({
+          flag: requiredProp(obj, 'flag', where, isFlagName),
+          size: stringProp(obj, 'size', where, isChestSize) ?? DEFAULT_CHEST_SIZE,
+          contents: chestContents(obj, where),
+          x,
+          y,
+        });
+        break;
       default:
         fail(where, `unknown object type "${kind}"`);
     }
@@ -199,6 +256,9 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   const names = out.spawns.map((s) => s.name);
   const duplicate = names.find((n, i) => names.indexOf(n) !== i);
   if (duplicate) fail(mapName, `two spawns are called "${duplicate}"`);
+  const flags = out.chests.map((c) => c.flag);
+  const shared = flags.find((f, i) => flags.indexOf(f) !== i);
+  if (shared) fail(mapName, `two chests use the flag "${shared}"`);
   return out;
 }
 
@@ -298,7 +358,8 @@ const FACING_STEP: Record<Facing, { x: number; y: number }> = {
 
 /**
  * Where the follower stands on arrival: a step behind the leader, or on the leader's spot
- * if that would be inside a wall or outside the room.
+ * if that would be inside a wall, outside the room, or somewhere `isBlocked` says no
+ * (e.g. inside a chest).
  */
 export function spotBehind(
   room: Pick<Room, 'collision' | 'tileSize'>,
@@ -306,8 +367,10 @@ export function spotBehind(
   y: number,
   facing: Facing,
   distance: number,
+  isBlocked: (x: number, y: number) => boolean = () => false,
 ): { x: number; y: number } {
   const step = FACING_STEP[facing];
   const behind = { x: x - step.x * distance, y: y - step.y * distance };
-  return isWalkable(room, behind.x, behind.y) ? behind : { x, y };
+  const free = isWalkable(room, behind.x, behind.y) && !isBlocked(behind.x, behind.y);
+  return free ? behind : { x, y };
 }

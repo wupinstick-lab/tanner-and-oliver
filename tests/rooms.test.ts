@@ -8,6 +8,7 @@ import {
   type Room,
   type TiledMap,
   type TiledObject,
+  type TiledProperty,
 } from '../src/systems/rooms';
 import type { MapKey } from '../src/data/maps';
 
@@ -31,6 +32,18 @@ function makeMap(objects: TiledObject[]): TiledMap {
     ],
   };
 }
+
+const int = (name: string, value: number) => ({ name, type: 'int', value });
+
+const chest = (id: number, properties: TiledProperty[]): TiledObject => ({
+  id,
+  name: 'chest',
+  type: 'chest',
+  x: 32,
+  y: 48,
+  point: true,
+  properties,
+});
 
 const spawn = (id: number, name: string, x: number, y: number, facing?: string): TiledObject => ({
   id,
@@ -106,6 +119,7 @@ describe('parseRoomObjects', () => {
       ],
       enemies: [{ enemyId: 'slime', x: 1, y: 2 }],
       pickups: [{ pickupId: 'sword-and-shield', x: 3, y: 4 }],
+      chests: [],
     });
   });
 
@@ -128,7 +142,7 @@ describe('parseRoomObjects', () => {
     expect(() => parseRoomObjects(bad([str('facing', 'sideways')], 'spawn'), 'm')).toThrow(
       /facing/,
     );
-    expect(() => parseRoomObjects(bad([], 'chest'), 'm')).toThrow(/unknown object type/);
+    expect(() => parseRoomObjects(bad([], 'barrel'), 'm')).toThrow(/unknown object type/);
   });
 
   it('rejects a door without a known target map, or drawn as a point', () => {
@@ -153,6 +167,58 @@ describe('parseRoomObjects', () => {
     expect(() =>
       parseRoomObjects(door([str('target_map', 'test-room'), str('target_spawn', 'a')], true), 'm'),
     ).toThrow(/rectangle/);
+  });
+
+  it('reads chests with an item or coins, small unless told otherwise', () => {
+    const map = makeMap([
+      chest(1, [
+        str('flag', 'chest_test_room_key'),
+        str('item_id', 'shrine_key'),
+        str('size', 'big'),
+      ]),
+      chest(2, [str('flag', 'chest_test_room_coins'), int('coins', 10)]),
+    ]);
+    expect(parseRoomObjects(map, 'm').chests).toEqual([
+      {
+        flag: 'chest_test_room_key',
+        size: 'big',
+        contents: { kind: 'item', item: 'shrine_key' },
+        x: 32,
+        y: 48,
+      },
+      {
+        flag: 'chest_test_room_coins',
+        size: 'small',
+        contents: { kind: 'coins', amount: 10 },
+        x: 32,
+        y: 48,
+      },
+    ]);
+  });
+
+  it('rejects a chest with a bad flag, size or contents', () => {
+    const one = (properties: TiledProperty[]) => makeMap([chest(9, properties)]);
+    const flag = str('flag', 'chest_test_room_key');
+    expect(() => parseRoomObjects(one([str('item_id', 'sword')]), 'm')).toThrow(/needs a flag/);
+    expect(() =>
+      parseRoomObjects(one([str('flag', 'treasure'), str('item_id', 'sword')]), 'm'),
+    ).toThrow(/unknown flag "treasure"/);
+    expect(() => parseRoomObjects(one([flag]), 'm')).toThrow(/item_id or coins/);
+    expect(() =>
+      parseRoomObjects(one([flag, str('item_id', 'sword'), int('coins', 5)]), 'm'),
+    ).toThrow(/not both/);
+    expect(() => parseRoomObjects(one([flag, str('item_id', 'laser')]), 'm')).toThrow(/item_id/);
+    expect(() => parseRoomObjects(one([flag, int('coins', 0)]), 'm')).toThrow(/whole number/);
+    expect(() => parseRoomObjects(one([flag, int('coins', 5), str('size', 'huge')]), 'm')).toThrow(
+      /unknown size/,
+    );
+  });
+
+  it('rejects two chests with the same flag', () => {
+    const props = [str('flag', 'chest_test_room_key'), str('item_id', 'sword')];
+    expect(() => parseRoomObjects(makeMap([chest(1, props), chest(2, props)]), 'm')).toThrow(
+      /two chests use the flag "chest_test_room_key"/,
+    );
   });
 
   it('rejects two spawns with the same name', () => {
@@ -244,5 +310,10 @@ describe('spotBehind', () => {
   it('uses the leader spot when behind is solid or outside', () => {
     expect(spotBehind(room, 24, 20, 'down', 18)).toEqual({ x: 24, y: 20 });
     expect(spotBehind(room, 8, 40, 'right', 18)).toEqual({ x: 8, y: 40 });
+  });
+  it('uses the leader spot when something else (a chest) is behind', () => {
+    const chestAt = (x: number, y: number) => x === 24 && y === 22;
+    expect(spotBehind(room, 24, 40, 'down', 18, chestAt)).toEqual({ x: 24, y: 40 });
+    expect(spotBehind(room, 24, 40, 'left', 18, chestAt)).toEqual({ x: 42, y: 40 });
   });
 });

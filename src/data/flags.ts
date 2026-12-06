@@ -14,6 +14,9 @@ export const FLAGS = [
   'd3_cleared',
   'glowstone_3',
   'game_complete',
+  // Chests stay open once opened: one flag per chest, named chest_<map>_<what>.
+  'chest_test_room_key',
+  'chest_test_room_coins',
 ] as const;
 
 export type FlagName = (typeof FLAGS)[number];

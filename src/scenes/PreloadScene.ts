@@ -4,6 +4,7 @@ import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
 import { MAPS, MAP_TILESETS } from '../data/maps';
 import { ITEMS } from '../data/items';
 import { PICKUPS } from '../data/pickups';
+import { CHEST_SIZES } from '../data/chests';
 import { DIALOGUE_FONT_FAMILY } from '../data/dialogueBox';
 import { registerPortraits } from '../ui/portraits';
 
@@ -29,6 +30,9 @@ export class PreloadScene extends Phaser.Scene {
     }
     for (const { icon } of Object.values(PICKUPS))
       this.load.image(icon, `assets/sprites/${icon}.png`);
+    for (const look of Object.values(CHEST_SIZES)) {
+      for (const key of [look.closed, look.open]) this.load.image(key, `assets/sprites/${key}.png`);
+    }
     this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');
   }
 
