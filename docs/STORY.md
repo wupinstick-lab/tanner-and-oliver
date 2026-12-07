@@ -217,3 +217,21 @@ Fog wisp (lantern, Foggy Peak), Storm puff (shield reflect, D3).
 - Dungeon 2 needs `d1_cleared` and `has_lantern`.
 - Dungeon 3 needs `d2_cleared`, `has_bombs` and `has_lantern`.
 - Every puzzle must be solvable with items the player is guaranteed to have at that point.
+
+---
+
+## Sequel seeds
+Small details to plant in this game. The plan for all three games is in `docs/TRILOGY.md`.
+
+- A painting in Grandpa Bramble's house of young Grandpa with a pirate friend.
+- Grandpa's rambling stories sometimes mention "Old Squall."
+- An old rowboat tied up near the lighthouse that Grandpa won't talk about.
+- At the very end, a hint that something in the Gloom is still stirring.
+
+### Post-credits scene
+- After the festival, the boys and Morty watch his fireworks from the lighthouse.
+- The lighthouse beam sweeps the sea and lights up a tattered pirate ship far out on the
+  water. It disappears into the fog.
+- Pip finds a glowing, wave-shaped piece of an old compass stuck in the lighthouse lamp.
+- Grandpa goes quiet: "I haven't seen that in fifty years."
+- "To be continued..."
