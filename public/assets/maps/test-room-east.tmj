@@ -134,6 +134,48 @@
        "value": "slime"
       }
      ]
+    },
+    {
+     "id": 4,
+     "name": "north-edge",
+     "type": "spawn",
+     "x": 192,
+     "y": 24,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "name": "north-edge",
+     "type": "door",
+     "x": 160,
+     "y": 0,
+     "width": 64,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "test-puzzle"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-edge"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -166,7 +208,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 3,
+ "nextobjectid": 6,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

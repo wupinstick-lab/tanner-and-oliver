@@ -1,3 +1,4 @@
+import type { BoyId } from '../core/GameState';
 import type { GameMode } from '../core/GameStateMachine';
 import type { InputAction } from './input';
 
@@ -12,6 +13,8 @@ export interface TouchButton {
   y: number;
   radius: number;
   icon: string;
+  /** Shown only while this boy leads (his own ability). */
+  onlyBoy?: BoyId;
 }
 
 /** Extra invisible margin around each button so near-misses still count. */
@@ -22,6 +25,7 @@ export const TOUCH_BUTTONS: readonly TouchButton[] = [
   { action: 'interact', x: 296, y: 112, radius: 12, icon: 'touch-icon-interact' },
   { action: 'item', x: 262, y: 120, radius: 12, icon: 'touch-icon-item' },
   { action: 'swap', x: 253, y: 156, radius: 12, icon: 'touch-icon-swap' },
+  { action: 'dash', x: 227, y: 137, radius: 12, icon: 'touch-icon-dash', onlyBoy: 'oliver' },
   { action: 'pause', x: 308, y: 12, radius: 8, icon: 'touch-icon-pause' },
 ];
 

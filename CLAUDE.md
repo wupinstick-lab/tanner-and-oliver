@@ -220,7 +220,7 @@ they're done, and keep this section in sync with it.
   button shows and a tap anywhere advances. Grandpa says `grandpa_intro` (no flag yet).
   Note: Phaser updates scenes top-down, so UIScene runs before WorldScene each frame.
 - Input map: `src/data/input.ts` (WASD/arrows move, J/Space attack, K/E interact,
-  L item (no effect until items exist), Q/Tab swap, Esc/Enter pause).
+  L item (no effect until items exist), Q/Tab swap, Shift dash, Esc/Enter pause).
 - Rooms (ROADMAP step 9): maps are Tiled `.tmj` files in `public/assets/maps/` (tilesets
   embedded, relative image paths), listed in `src/data/maps.ts` (tilesets per map, default
   spawn, `START_MAP`). Edit them in Tiled (installed at `C:\Program Files\Tiled`); never
@@ -296,10 +296,22 @@ they're done, and keep this section in sync with it.
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
-- Next: character abilities (step 11). Later: a Zelda-style scroll at path edges instead
+- Dash (ROADMAP step 11, first half): only Oliver, Shift or a touch button shown while he
+  leads; about 64 px, with dust, and slimes can't hurt him meanwhile. Numbers in
+  `src/data/dash.ts`, logic in `systems/dash.ts`. Tiled `gap` rectangles block walking but
+  not dashing; coming down in one puts him back where he took off, unhurt. After a crossing
+  Tanner reappears beside him. Gaps are drawn in code (placeholder). Test puzzle:
+  `test-puzzle.tmj`, through the top edge of `test-room-east`, with a coin chest.
+- Block pushing (ROADMAP step 11, second half): only Tanner; hold one direction against a
+  block and it slides a tile. Tiled `block` (optional `flag`), `switch` (`flag`) and `gate`
+  (`flag`) objects, tile-aligned; covering every switch of a flag sets it and opens its
+  gates for good (flags named `puzzle_<map>_<what>`). Unsolved blocks reset on re-entry.
+  `systems/blocks.ts`, `entities/PushPuzzle.ts`, numbers in `src/data/blocks.ts`, art is a
+  code placeholder. Test puzzle: `test-push.tmj`, through the left edge of `test-puzzle`.
+- Next: darkness and lantern (step 12). Pulling, lifting rocks/pots and timed switches are
+  needed before Dungeon 1. Later: a Zelda-style scroll at path edges instead
   of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
-- Known bugs: `test-room-east.tmj` has `nextobjectid` 3 but already uses id 3, so Tiled would
-  give the next new object a duplicate id (fixed in `test-room.tmj`). Touch controls are tested and working on a real phone. Art note:
+- Known bugs: none. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.

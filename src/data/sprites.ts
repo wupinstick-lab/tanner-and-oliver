@@ -1,6 +1,8 @@
 import type { Facing } from '../components/movement';
 import { BOY_HURT_FPS, SWING_FPS } from './combat';
 import { PICKUP_SHINE_FPS } from './pickups';
+import { DASH_FPS } from './dash';
+import { PUSH_FPS } from './blocks';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
 export const SHEET_DIRECTIONS: readonly Facing[] = ['down', 'left', 'right', 'up'];
@@ -61,10 +63,14 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   { key: 'tanner-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'tanner-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
   ...armedSheets('tanner'),
+  { key: 'tanner-push', animation: 'push', frames: 4, fps: PUSH_FPS },
+  { key: 'tanner-push-armed', animation: 'push-armed', frames: 4, fps: PUSH_FPS },
   itemHoldSheet('tanner'),
   { key: 'oliver-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'oliver-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
   ...armedSheets('oliver'),
+  { key: 'oliver-dash', animation: 'dash', frames: 3, fps: DASH_FPS, once: true },
+  { key: 'oliver-dash-armed', animation: 'dash-armed', frames: 3, fps: DASH_FPS, once: true },
   itemHoldSheet('oliver'),
   { key: 'grandpa-bramble-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'grandpa-bramble-talk', animation: 'talk', frames: 4, fps: TALK_FPS },
@@ -106,6 +112,8 @@ export interface ArmedSprites {
   walk: string;
   swing: string;
   hurt: string;
+  dash?: string;
+  push?: string;
 }
 
 export interface CharacterSprite {
@@ -113,6 +121,10 @@ export interface CharacterSprite {
   walk?: string;
   /** Plays while this character's dialogue line is typing out. */
   talk?: string;
+  /** Only the boy who can dash has this. */
+  dash?: string;
+  /** Only the boy who can push blocks has this. */
+  push?: string;
   armed?: ArmedSprites;
   /** Holding a treasure up (faces the viewer only). */
   itemHold?: string;
@@ -133,14 +145,16 @@ export const CHARACTER_SPRITES = {
   tanner: {
     idle: 'tanner-idle',
     walk: 'tanner-walk',
-    armed: armed('tanner'),
+    armed: { ...armed('tanner'), push: 'tanner-push-armed' },
+    push: 'tanner-push',
     itemHold: 'tanner-item-hold',
     feetY: 27,
   },
   oliver: {
     idle: 'oliver-idle',
     walk: 'oliver-walk',
-    armed: armed('oliver'),
+    armed: { ...armed('oliver'), dash: 'oliver-dash-armed' },
+    dash: 'oliver-dash',
     itemHold: 'oliver-item-hold',
     feetY: 27,
   },

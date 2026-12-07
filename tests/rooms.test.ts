@@ -120,6 +120,10 @@ describe('parseRoomObjects', () => {
       enemies: [{ enemyId: 'slime', x: 1, y: 2 }],
       pickups: [{ pickupId: 'sword-and-shield', x: 3, y: 4 }],
       chests: [],
+      gaps: [],
+      blocks: [],
+      switches: [],
+      gates: [],
     });
   });
 
@@ -167,6 +171,24 @@ describe('parseRoomObjects', () => {
     expect(() =>
       parseRoomObjects(door([str('target_map', 'test-room'), str('target_spawn', 'a')], true), 'm'),
     ).toThrow(/rectangle/);
+  });
+
+  it('reads gaps as rectangles and rejects one drawn as a point', () => {
+    const gap: TiledObject = { id: 1, name: 'pit', type: 'gap', x: 16, y: 16, width: 32, height: 8 };
+    expect(parseRoomObjects(makeMap([gap]), 'm').gaps).toEqual([
+      { x: 16, y: 16, width: 32, height: 8 },
+    ]);
+    expect(() => parseRoomObjects(makeMap([{ ...gap, point: true }]), 'm')).toThrow(/rectangle/);
+  });
+
+  it('reads blocks, switches and gates, and rejects a gate nothing opens', () => {
+    const flag = str('flag', 'puzzle_test_push_gate');
+    const at = { name: '', x: 16, y: 16, width: 16, height: 16, properties: [flag] };
+    const gate: TiledObject = { ...at, id: 1, type: 'gate' };
+    const map = makeMap([gate, { ...at, id: 2, type: 'switch' }, { ...at, id: 3, type: 'block' }]);
+    const room = parseRoomObjects(map, 'm');
+    expect([room.gates.length, room.switches.length, room.blocks.length]).toEqual([1, 1, 1]);
+    expect(() => parseRoomObjects(makeMap([gate]), 'm')).toThrow(/no switch/);
   });
 
   it('reads chests with an item or coins, small unless told otherwise', () => {

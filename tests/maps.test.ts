@@ -58,6 +58,23 @@ describe('map files', () => {
     }
   });
 
+  it.each(keys)('%s puts nothing in a gap', (key) => {
+    const { spawns, npcs, enemies, pickups, chests, gaps } = rooms[key].objects;
+    for (const { x, y } of [...spawns, ...npcs, ...enemies, ...pickups, ...chests]) {
+      const inGap = gaps.some(
+        (g) => x >= g.x && x < g.x + g.width && y >= g.y && y < g.y + g.height,
+      );
+      expect(inGap, `${key} at ${x},${y}`).toBe(false);
+    }
+  });
+
+  it.each(keys)('%s lines its blocks and switches up with the tiles', (key) => {
+    const { blocks, switches } = rooms[key].objects;
+    for (const { x, y } of [...blocks, ...switches]) {
+      expect([x % TILE_SIZE, y % TILE_SIZE]).toEqual([0, 0]);
+    }
+  });
+
   it('gives every chest in the game its own flag', () => {
     const flags = keys.flatMap((key) => rooms[key].objects.chests.map((c) => c.flag));
     expect(new Set(flags).size).toBe(flags.length);

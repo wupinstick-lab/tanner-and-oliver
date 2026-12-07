@@ -102,6 +102,11 @@ const TOUCH_ICONS: PlaceholderTexture[] = [
     ['..#......', '.########', '..#......', '.........', '......#..', '########.', '......#..'],
     UI_CREAM,
   ),
+  pattern(
+    'touch-icon-dash',
+    ['#...#....', '.#...#...', '..#...#..', '...#...#.', '..#...#..', '.#...#...', '#...#....'],
+    UI_CREAM,
+  ),
   pattern('touch-icon-pause', ['##.##', '##.##', '##.##', '##.##', '##.##'], UI_CREAM),
 ];
 
@@ -215,5 +220,50 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
     ],
     { o: OUTLINE, h: 0xfff0a0, y: 0xf0c850, d: 0xd89a32, s: 0xa8642a },
   ),
+  // Push puzzle (Stone, Wood and Gold ramps in docs/ART.md).
+  {
+    key: 'block',
+    width: 16,
+    height: 16,
+    rects: [
+      { x: 0, y: 0, w: 16, h: 16, color: OUTLINE },
+      { x: 1, y: 1, w: 14, h: 9, color: 0x8282a0 },
+      { x: 1, y: 1, w: 14, h: 1, color: 0xb0b0c8 },
+      { x: 1, y: 1, w: 1, h: 9, color: 0xb0b0c8 },
+      { x: 1, y: 10, w: 14, h: 5, color: 0x5a5a72 },
+      { x: 1, y: 14, w: 14, h: 1, color: 0x3a3a4f },
+    ],
+  },
+  {
+    key: 'switch-up',
+    width: 16,
+    height: 16,
+    rects: [
+      { x: 1, y: 1, w: 14, h: 14, color: 0x3a3a4f },
+      { x: 3, y: 3, w: 10, h: 10, color: 0xd89a32 },
+      { x: 3, y: 3, w: 10, h: 2, color: 0xf0c850 },
+    ],
+  },
+  {
+    key: 'switch-down',
+    width: 16,
+    height: 16,
+    rects: [
+      { x: 1, y: 1, w: 14, h: 14, color: 0x3a3a4f },
+      { x: 3, y: 3, w: 10, h: 10, color: 0x6a3c2a },
+    ],
+  },
+  {
+    key: 'gate',
+    width: 16,
+    height: 16,
+    rects: [
+      { x: 2, y: 0, w: 4, h: 16, color: 0x6e4428 },
+      { x: 10, y: 0, w: 4, h: 16, color: 0x6e4428 },
+      { x: 2, y: 0, w: 1, h: 16, color: 0xb8804e },
+      { x: 10, y: 0, w: 1, h: 16, color: 0xb8804e },
+      { x: 0, y: 6, w: 16, h: 3, color: 0x4a2c1a },
+    ],
+  },
   ...TOUCH_ICONS,
 ];

@@ -1,4 +1,5 @@
 import type { Facing } from '../components/movement';
+import type { Rect } from './combat';
 import { CHARACTER_SPRITES, type CharacterId } from '../data/sprites';
 import { DIALOGUES, type DialogueId } from '../data/dialogue';
 import { ENEMIES, type EnemyId } from '../data/enemies';
@@ -108,6 +109,25 @@ export interface ChestSpot {
   y: number;
 }
 
+/** A floor switch (one tile). Blocks on every switch of a flag set that flag. */
+export interface SwitchSpot {
+  flag: FlagName;
+  x: number;
+  y: number;
+}
+
+/** A heavy block (one tile). With a `flag`, it starts on that switch once solved. */
+export interface BlockSpot {
+  flag?: FlagName;
+  x: number;
+  y: number;
+}
+
+/** A barrier that is gone once its flag is set. */
+export interface GateSpot extends Rect {
+  flag: FlagName;
+}
+
 export interface RoomObjects {
   spawns: Spawn[];
   doors: Door[];
@@ -115,6 +135,11 @@ export interface RoomObjects {
   enemies: EnemySpot[];
   pickups: PickupSpot[];
   chests: ChestSpot[];
+  /** Pits that stop walking but can be dashed over. */
+  gaps: Rect[];
+  blocks: BlockSpot[];
+  switches: SwitchSpot[];
+  gates: GateSpot[];
 }
 
 /** A map read and checked, ready for the World scene. */
@@ -187,7 +212,8 @@ function chestContents(obj: TiledObject, where: string): ChestContents {
 }
 
 /**
- * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups and chests. Throws
+ * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups, chests and
+ * gaps, blocks, switches and gates. Throws
  * with the map and object named if a value is missing or unknown, so a typo in Tiled
  * shows up straight away instead of as an empty room.
  */
@@ -200,6 +226,10 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     enemies: [],
     pickups: [],
     chests: [],
+    gaps: [],
+    blocks: [],
+    switches: [],
+    gates: [],
   };
   for (const obj of layer.objects ?? []) {
     const kind = obj.type || obj.class || '';
@@ -223,6 +253,25 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           targetMap: requiredProp(obj, 'target_map', where, isMapKey),
           targetSpawn: requiredProp(obj, 'target_spawn', where),
         });
+        break;
+      }
+      case 'gap': {
+        const { width = 0, height = 0 } = obj;
+        if (obj.point || width <= 0 || height <= 0) fail(where, 'a gap must be a rectangle');
+        out.gaps.push({ x, y, width, height });
+        break;
+      }
+      case 'block':
+        out.blocks.push({ flag: stringProp(obj, 'flag', where, isFlagName), x, y });
+        break;
+      case 'switch':
+        out.switches.push({ flag: requiredProp(obj, 'flag', where, isFlagName), x, y });
+        break;
+      case 'gate': {
+        const { width = 0, height = 0 } = obj;
+        if (obj.point || width <= 0 || height <= 0) fail(where, 'a gate must be a rectangle');
+        const flag = requiredProp(obj, 'flag', where, isFlagName);
+        out.gates.push({ flag, x, y, width, height });
         break;
       }
       case 'npc':
@@ -253,6 +302,8 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         fail(where, `unknown object type "${kind}"`);
     }
   }
+  const unopenable = out.gates.find((g) => !out.switches.some((s) => s.flag === g.flag));
+  if (unopenable) fail(mapName, `no switch opens the gate with flag "${unopenable.flag}"`);
   const names = out.spawns.map((s) => s.name);
   const duplicate = names.find((n, i) => names.indexOf(n) !== i);
   if (duplicate) fail(mapName, `two spawns are called "${duplicate}"`);
