@@ -68,6 +68,13 @@ describe('map files', () => {
     }
   });
 
+  it.each(keys)('%s lines its blocks and switches up with the tiles', (key) => {
+    const { blocks, switches } = rooms[key].objects;
+    for (const { x, y } of [...blocks, ...switches]) {
+      expect([x % TILE_SIZE, y % TILE_SIZE]).toEqual([0, 0]);
+    }
+  });
+
   it('gives every chest in the game its own flag', () => {
     const flags = keys.flatMap((key) => rooms[key].objects.chests.map((c) => c.flag));
     expect(new Set(flags).size).toBe(flags.length);

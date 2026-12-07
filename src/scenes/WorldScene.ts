@@ -74,6 +74,9 @@ import {
 import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
 import { Slime } from '../entities/Slime';
+import { PushPuzzle } from '../entities/PushPuzzle';
+import { PUSH_BOY } from '../data/blocks';
+import { pushDirection } from '../systems/blocks';
 import {
   NPC_TALK_HEIGHT,
   NPC_TALK_WIDTH,
@@ -197,6 +200,9 @@ export class WorldScene extends Phaser.Scene {
   /** Slimes already hit by the current swing; one swing hits each slime once. */
   private hitThisSwing = new Set<Slime>();
   private room!: Room;
+  private puzzle!: PushPuzzle;
+  /** Set while Tanner is leaning on a block, for his push animation. */
+  private pushing = false;
   /**
    * Doors stay shut until the leader stands outside every door, so arriving on (or next
    * to) a doorway never bounces the boys straight back.
@@ -216,6 +222,7 @@ export class WorldScene extends Phaser.Scene {
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
     this.doorsArmed = false;
+    this.pushing = false;
 
     const state = getState();
     const start = resolveStart(
@@ -236,6 +243,8 @@ export class WorldScene extends Phaser.Scene {
       ...objects.npcs.map((npc) => this.createNpc(npc)),
       ...objects.chests.map((chest) => this.createChest(chest)),
     ];
+    this.puzzle = new PushPuzzle(this, this.room, state);
+    blockers.push(...this.puzzle.solids);
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -248,9 +257,14 @@ export class WorldScene extends Phaser.Scene {
     ];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
-    const { x, y } = start;
-    const facing = start.facing ?? 'down';
+    // Blocks reset when a room loads, so one may now be where the game was saved.
+    const body = (bx: number, by: number) =>
+      boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    const buried = this.puzzle.covers(body(start.x, start.y));
+    const { x, y } = buried ? this.room.defaultSpawn : start;
+    const facing = (buried ? this.room.defaultSpawn.facing : start.facing) ?? 'down';
     const behind = spotBehind(this.room, x, y, facing, FOLLOW_DISTANCE, (bx, by) =>
+      this.puzzle.covers(body(bx, by)) ||
       this.chests.some(({ spot, look }) =>
         rectsOverlap(boxAtFeet(spot.x, spot.y, look.bodyWidth, look.bodyHeight), {
           x: bx,
@@ -337,6 +351,7 @@ export class WorldScene extends Phaser.Scene {
     this.tickTimers(delta);
     this.moveLeader();
     this.moveFollower();
+    this.updatePuzzle(delta, occupied);
     this.checkSwordHits();
     for (const slime of this.slimes) slime.update(delta, this.leader.sprite);
     this.checkSlimeTouch();
@@ -541,6 +556,46 @@ export class WorldScene extends Phaser.Scene {
     const speed = SPEEDS[this.leader.id];
     boy.sprite.setVelocity((dx / dist) * speed, (dy / dist) * speed);
     boy.facing = facingFromVelocity(dx, dy, boy.facing);
+  }
+
+  private updatePuzzle(delta: number, occupied: boolean): void {
+    const boy = this.leader;
+    const direction = pushDirection(this.controls.direction());
+    const canPush = boy.id === PUSH_BOY && !occupied && boy.swingMs <= 0;
+    const pusher =
+      canPush && direction
+        ? {
+            feet: boy.sprite,
+            body: { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT },
+            direction,
+          }
+        : undefined;
+    this.pushing = this.puzzle.update(delta, pusher, () => this.takenSpots());
+
+    const state = getState();
+    const opened = this.puzzle.solve(state);
+    if (opened.length === 0) return;
+    for (const { x, y } of opened) this.poof(x, y);
+    saves.save(state);
+  }
+
+  /** Where a block mustn't slide: people, slimes, chests, pickups, gaps and doorways. */
+  private takenSpots(): Rect[] {
+    const { gaps, doors, npcs, chests } = this.room.objects;
+    return [
+      ...gaps,
+      ...doors,
+      ...Object.values(this.boys).map((boy) =>
+        boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT),
+      ),
+      ...this.slimes.map((slime) => slime.hurtbox),
+      ...npcs.map((npc) => boxAtFeet(npc.x, npc.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT)),
+      ...chests.map((chest) => {
+        const look = CHEST_SIZES[chest.size];
+        return boxAtFeet(chest.x, chest.y, look.bodyWidth, look.bodyHeight);
+      }),
+      ...this.pickups.map(({ image }) => image.getBounds()),
+    ];
   }
 
   private tickTimers(delta: number): void {
@@ -820,7 +875,8 @@ export class WorldScene extends Phaser.Scene {
     const walk = armed?.walk ?? boy.art.walk;
     const body = boy.sprite.body as Phaser.Physics.Arcade.Body;
     const moving = body.velocity.x !== 0 || body.velocity.y !== 0;
-    const sheet = moving && walk ? walk : idle;
+    const push = this.pushing && boy === this.leader ? (armed?.push ?? boy.art.push) : undefined;
+    const sheet = push ?? (moving && walk ? walk : idle);
     boy.sprite.play(animationKey(sheet, boy.facing), true);
   }
 
@@ -847,6 +903,7 @@ export class WorldScene extends Phaser.Scene {
 
   /** Stops the boys and slimes where they are (for pausing, talking and room changes). */
   private freezeAction(): void {
+    this.pushing = false;
     // Finish a dash first, so nobody is left hanging over a gap.
     if (this.leader.dashMs > 0) {
       this.endDash(this.leader);

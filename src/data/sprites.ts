@@ -2,6 +2,7 @@ import type { Facing } from '../components/movement';
 import { BOY_HURT_FPS, SWING_FPS } from './combat';
 import { PICKUP_SHINE_FPS } from './pickups';
 import { DASH_FPS } from './dash';
+import { PUSH_FPS } from './blocks';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
 export const SHEET_DIRECTIONS: readonly Facing[] = ['down', 'left', 'right', 'up'];
@@ -62,6 +63,8 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   { key: 'tanner-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'tanner-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
   ...armedSheets('tanner'),
+  { key: 'tanner-push', animation: 'push', frames: 4, fps: PUSH_FPS },
+  { key: 'tanner-push-armed', animation: 'push-armed', frames: 4, fps: PUSH_FPS },
   itemHoldSheet('tanner'),
   { key: 'oliver-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'oliver-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
@@ -110,6 +113,7 @@ export interface ArmedSprites {
   swing: string;
   hurt: string;
   dash?: string;
+  push?: string;
 }
 
 export interface CharacterSprite {
@@ -119,6 +123,8 @@ export interface CharacterSprite {
   talk?: string;
   /** Only the boy who can dash has this. */
   dash?: string;
+  /** Only the boy who can push blocks has this. */
+  push?: string;
   armed?: ArmedSprites;
   /** Holding a treasure up (faces the viewer only). */
   itemHold?: string;
@@ -139,7 +145,8 @@ export const CHARACTER_SPRITES = {
   tanner: {
     idle: 'tanner-idle',
     walk: 'tanner-walk',
-    armed: armed('tanner'),
+    armed: { ...armed('tanner'), push: 'tanner-push-armed' },
+    push: 'tanner-push',
     itemHold: 'tanner-item-hold',
     feetY: 27,
   },

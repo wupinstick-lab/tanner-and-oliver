@@ -302,8 +302,14 @@ they're done, and keep this section in sync with it.
   not dashing; coming down in one puts him back where he took off, unhurt. After a crossing
   Tanner reappears beside him. Gaps are drawn in code (placeholder). Test puzzle:
   `test-puzzle.tmj`, through the top edge of `test-room-east`, with a coin chest.
-- Next: Tanner's block pushing (rest of step 11): `block`, `switch` and `gate` map objects.
-  Pulling, lifting rocks/pots and timed switches are needed before Dungeon 1. Later: a Zelda-style scroll at path edges instead
+- Block pushing (ROADMAP step 11, second half): only Tanner; hold one direction against a
+  block and it slides a tile. Tiled `block` (optional `flag`), `switch` (`flag`) and `gate`
+  (`flag`) objects, tile-aligned; covering every switch of a flag sets it and opens its
+  gates for good (flags named `puzzle_<map>_<what>`). Unsolved blocks reset on re-entry.
+  `systems/blocks.ts`, `entities/PushPuzzle.ts`, numbers in `src/data/blocks.ts`, art is a
+  code placeholder. Test puzzle: `test-push.tmj`, through the left edge of `test-puzzle`.
+- Next: darkness and lantern (step 12). Pulling, lifting rocks/pots and timed switches are
+  needed before Dungeon 1. Later: a Zelda-style scroll at path edges instead
   of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
