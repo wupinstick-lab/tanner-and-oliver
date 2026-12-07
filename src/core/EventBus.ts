@@ -4,6 +4,7 @@ import type { ItemId } from '../data/items';
 import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 import type { ChestContents } from '../data/chests';
+import type { FlagName } from '../data/flags';
 
 /** Every event the game's systems use to talk to each other, with its payload. */
 export interface GameEvents {
@@ -11,6 +12,8 @@ export interface GameEvents {
   /** A chest was opened; the HUD shows what was inside. */
   chest_opened: { contents: ChestContents };
   enemy_died: { enemyId: string };
+  /** The lantern lit a torch (its world flag is now set). */
+  torch_lit: { flag: FlagName };
   room_entered: { room: string };
   dialogue_started: { dialogueId: DialogueId };
   /** Who is talking right now (their line is typing out), or null when nobody is. */

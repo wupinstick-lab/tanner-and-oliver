@@ -8,6 +8,7 @@ export const MAPS = {
   'test-room-east': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'west-edge' },
   'test-puzzle': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'south-edge' },
   'test-push': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'east-edge' },
+  'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-interior'], defaultSpawn: 'entrance' },
 } as const satisfies Record<string, { tilesets: readonly string[]; defaultSpawn: string }>;
 
@@ -27,3 +28,7 @@ export const MAP_TILESETS: readonly string[] = [
 
 /** Fade out and back in when walking through a door. */
 export const ROOM_FADE_MS = 250;
+
+/** A boy who won't go through a door (e.g. into the dark) backs out this far (px), this fast. */
+export const DOOR_BACK_OFF_PX = 12;
+export const DOOR_BACK_OFF_MS = 220;

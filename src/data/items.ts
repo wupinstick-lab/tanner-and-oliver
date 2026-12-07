@@ -44,6 +44,7 @@ export const ITEMS = {
     name: 'Lantern',
     description: 'Lights up dark places. Powered by fireflies.',
     flag: 'has_lantern',
+    icon: 'item-lantern',
   },
   bombs: {
     id: 'bombs',

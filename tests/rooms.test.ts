@@ -124,6 +124,10 @@ describe('parseRoomObjects', () => {
       blocks: [],
       switches: [],
       gates: [],
+      torches: [],
+      torchGates: [],
+      glows: [],
+      crystals: [],
     });
   });
 
@@ -174,7 +178,15 @@ describe('parseRoomObjects', () => {
   });
 
   it('reads gaps as rectangles and rejects one drawn as a point', () => {
-    const gap: TiledObject = { id: 1, name: 'pit', type: 'gap', x: 16, y: 16, width: 32, height: 8 };
+    const gap: TiledObject = {
+      id: 1,
+      name: 'pit',
+      type: 'gap',
+      x: 16,
+      y: 16,
+      width: 32,
+      height: 8,
+    };
     expect(parseRoomObjects(makeMap([gap]), 'm').gaps).toEqual([
       { x: 16, y: 16, width: 32, height: 8 },
     ]);
@@ -203,6 +215,7 @@ describe('parseRoomObjects', () => {
     expect(parseRoomObjects(map, 'm').chests).toEqual([
       {
         flag: 'chest_test_room_key',
+        needsTorches: [],
         size: 'big',
         contents: { kind: 'item', item: 'shrine_key' },
         x: 32,
@@ -210,6 +223,7 @@ describe('parseRoomObjects', () => {
       },
       {
         flag: 'chest_test_room_coins',
+        needsTorches: [],
         size: 'small',
         contents: { kind: 'coins', amount: 10 },
         x: 32,
@@ -337,5 +351,150 @@ describe('spotBehind', () => {
     const chestAt = (x: number, y: number) => x === 24 && y === 22;
     expect(spotBehind(room, 24, 40, 'down', 18, chestAt)).toEqual({ x: 24, y: 40 });
     expect(spotBehind(room, 24, 40, 'left', 18, chestAt)).toEqual({ x: 42, y: 40 });
+  });
+});
+
+describe('dark rooms, torches and glows', () => {
+  const bool = (name: string, value: boolean) => ({ name, type: 'bool', value });
+  const torch = (id: number, name: string, x = 8): TiledObject => ({
+    id,
+    name,
+    type: 'torch',
+    x,
+    y: 40,
+    point: true,
+  });
+  const gate = (id: number, properties: TiledProperty[]): TiledObject => ({
+    id,
+    name: '',
+    type: 'gate',
+    x: 32,
+    y: 16,
+    width: 16,
+    height: 32,
+    properties,
+  });
+
+  it('reads the map-level dark property, lit when missing', () => {
+    const lit = makeMap([spawn(1, 'start', 24, 40)]);
+    const dark = { ...lit, properties: [bool('dark', true)] };
+    expect(parseRoom('test-room', lit).dark).toBe(false);
+    expect(parseRoom('test-room', dark).dark).toBe(true);
+    const wrong = { ...lit, properties: [str('dark', 'yes')] };
+    expect(() => parseRoom('test-room', wrong)).toThrow('dark property must be a bool');
+  });
+
+  it('reads torches by name, with their flag from the map', () => {
+    const map = makeMap([torch(1, 'a'), torch(2, 'b', 24)]);
+    expect(parseRoomObjects(map, 'test-dark').torches).toEqual([
+      { name: 'a', flag: 'torch_test_dark_a', x: 8, y: 40 },
+      { name: 'b', flag: 'torch_test_dark_b', x: 24, y: 40 },
+    ]);
+  });
+
+  it('rejects a torch whose flag is not in FLAGS, a nameless torch and two of one name', () => {
+    expect(() => parseRoomObjects(makeMap([torch(1, 'z')]), 'test-dark')).toThrow(
+      'add the flag "torch_test_dark_z" to FLAGS',
+    );
+    expect(() => parseRoomObjects(makeMap([torch(1, '')]), 'test-dark')).toThrow('needs a name');
+    expect(() => parseRoomObjects(makeMap([torch(1, 'a'), torch(2, 'a')]), 'test-dark')).toThrow(
+      'two torches are called "a"',
+    );
+  });
+
+  it('reads gates and chests that need torches, even ones placed before the torches', () => {
+    const map = makeMap([
+      gate(1, [str('needs_torches', 'a, b')]),
+      chest(2, [str('flag', 'chest_test_dark_coins'), int('coins', 5), str('needs_torches', 'b')]),
+      torch(3, 'a'),
+      torch(4, 'b', 24),
+    ]);
+    const objects = parseRoomObjects(map, 'test-dark');
+    expect(objects.torchGates).toEqual([
+      { torches: ['torch_test_dark_a', 'torch_test_dark_b'], x: 32, y: 16, width: 16, height: 32 },
+    ]);
+    expect(objects.gates).toEqual([]);
+    expect(objects.chests[0]?.needsTorches).toEqual(['torch_test_dark_b']);
+  });
+
+  it('rejects a torch list naming a missing torch, or a gate with both kinds of opener', () => {
+    const missing = makeMap([gate(1, [str('needs_torches', 'a,q')]), torch(2, 'a')]);
+    expect(() => parseRoomObjects(missing, 'test-dark')).toThrow(
+      'torch "q" that isn\'t in the room',
+    );
+    const both = makeMap([
+      gate(1, [str('needs_torches', 'a'), str('flag', 'puzzle_test_push_gate')]),
+      torch(2, 'a'),
+    ]);
+    expect(() => parseRoomObjects(both, 'test-dark')).toThrow('not both');
+    expect(() => parseRoomObjects(makeMap([gate(1, [])]), 'test-dark')).toThrow(
+      'needs a flag or a needs_torches',
+    );
+  });
+
+  it('collects glows from any object, small unless told otherwise', () => {
+    const map = makeMap([
+      {
+        id: 1,
+        name: 'crystal',
+        type: 'glow',
+        x: 40,
+        y: 20,
+        point: true,
+        properties: [str('glow', 'crystal')],
+      },
+      chest(2, [str('flag', 'chest_test_dark_coins'), int('coins', 5), str('glow', 'gold')]),
+      {
+        id: 3,
+        name: 'pool',
+        type: 'glow',
+        x: 0,
+        y: 0,
+        width: 16,
+        height: 8,
+        properties: [str('glow', 'violet'), str('glow_size', 'medium')],
+      },
+    ]);
+    expect(parseRoomObjects(map, 'm').glows).toEqual([
+      { color: 'crystal', size: 'small', x: 40, y: 20 },
+      { color: 'gold', size: 'small', x: 32, y: 48 },
+      { color: 'violet', size: 'medium', x: 8, y: 4 },
+    ]);
+  });
+
+  it('reads crystals, which glow crystal cyan from their middle unless told otherwise', () => {
+    const crystal = (id: number, properties: TiledProperty[] = []): TiledObject => ({
+      id,
+      name: '',
+      type: 'crystal',
+      x: 40,
+      y: 44,
+      point: true,
+      properties,
+    });
+    const objects = parseRoomObjects(
+      makeMap([crystal(1), crystal(2, [str('glow', 'violet')])]),
+      'm',
+    );
+    expect(objects.crystals).toEqual([
+      { x: 40, y: 44 },
+      { x: 40, y: 44 },
+    ]);
+    expect(objects.glows).toEqual([
+      { color: 'crystal', size: 'small', x: 40, y: 32 },
+      { color: 'violet', size: 'small', x: 40, y: 32 },
+    ]);
+  });
+
+  it('rejects an unknown glow colour or size, and a glow object without a glow', () => {
+    const glowObj = (properties: TiledProperty[]): TiledMap =>
+      makeMap([{ id: 9, name: 'g', type: 'glow', x: 0, y: 0, point: true, properties }]);
+    expect(() => parseRoomObjects(glowObj([str('glow', 'neon')]), 'm')).toThrow(
+      'unknown glow "neon"',
+    );
+    expect(() =>
+      parseRoomObjects(glowObj([str('glow', 'gold'), str('glow_size', 'huge')]), 'm'),
+    ).toThrow('unknown glow_size "huge"');
+    expect(() => parseRoomObjects(glowObj([]), 'm')).toThrow('needs a glow property');
   });
 });

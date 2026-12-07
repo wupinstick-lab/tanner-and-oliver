@@ -47,7 +47,21 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 - **Glow:** light sources (lantern, torches, crystals, Glow Stones, fireflies) use
   additive-blend glow sprites; soft and subtle, never neon.
 - **Lantern light:** in dark areas, a darkness overlay with a soft circle of light
-  around the active boy; torches add their own light circles.
+  around the active boy; torches add their own light circles. Settings (numbers live in
+  `src/data/lighting.ts`):
+  - Darkness: `#1e1a36` (between the dialogue navy and gloom purple) at 90% opacity,
+    never pure black, so the room's shapes stay faintly visible.
+  - Light falloff: 8 brightness steps blended with a 4x4 ordered (Bayer) dither. It fades
+    smoothly but every pixel stays crisp. Never use a blur or a scaled-up soft sprite.
+  - Light sizes (radius): leading boy 44 px, follower 24 px at 70% strength, torch 36 px,
+    small glow 10 px, medium glow 18 px.
+  - Flicker: each light's radius changes by at most 1 px, picked every ~140 ms (standing
+    still is the most likely pick). Lights flicker out of step with each other.
+  - Colour: lights cut holes in the darkness; colour comes from a soft additive glow on
+    top: torches `#e06a3a`, crystals `#5ce0e8` (or violet `#a070e0`), fireflies `#f8f08a`,
+    gold `#f0c850`, at 35% opacity. The lantern adds a faint `#f8f08a` tint (12%).
+- **Crystals:** Water ramp (`#1f3f7a` `#2f64b0` `#4a90d9`), crystal cyan `#5ce0e8`,
+  highlight `#c8ecff`, rock in the Stone ramp, cool outline `#1c2a3e`.
 - **Hit feedback:** white flash on hit (2 frames), small knockback, tiny screen shake
   for heavy hits (Tanner) and bosses only.
 - **Defeat:** enemies pop into sparkles/puffs, never anything gory.

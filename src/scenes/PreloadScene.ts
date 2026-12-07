@@ -7,6 +7,9 @@ import { PICKUPS } from '../data/pickups';
 import { CHEST_SIZES } from '../data/chests';
 import { DIALOGUE_FONT_FAMILY } from '../data/dialogueBox';
 import { registerPortraits } from '../ui/portraits';
+import { registerLightTextures } from '../entities/Darkness';
+import { TORCH_UNLIT } from '../data/torches';
+import { CRYSTAL_TEXTURE } from '../data/crystals';
 
 /** Loads all game assets, then builds animations and the remaining placeholder textures. */
 export class PreloadScene extends Phaser.Scene {
@@ -33,6 +36,8 @@ export class PreloadScene extends Phaser.Scene {
     for (const look of Object.values(CHEST_SIZES)) {
       for (const key of [look.closed, look.open]) this.load.image(key, `assets/sprites/${key}.png`);
     }
+    for (const key of [TORCH_UNLIT, CRYSTAL_TEXTURE])
+      this.load.image(key, `assets/sprites/${key}.png`);
     this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');
   }
 
@@ -40,6 +45,7 @@ export class PreloadScene extends Phaser.Scene {
     this.createAnimations();
     this.createPlaceholderTextures();
     registerPortraits(this.textures);
+    registerLightTextures(this.textures);
     this.scene.start('Title');
   }
 

@@ -19,8 +19,13 @@ export const FLAGS = [
   'chest_test_room_coins',
   'chest_test_puzzle_coins',
   'chest_test_push_coins',
+  'chest_test_dark_coins',
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
+  // Torches stay lit: one flag per torch, named torch_<map>_<torch name in Tiled>.
+  'torch_test_dark_a',
+  'torch_test_dark_b',
+  'torch_test_dark_c',
 ] as const;
 
 export type FlagName = (typeof FLAGS)[number];

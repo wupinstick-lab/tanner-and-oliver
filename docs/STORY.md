@@ -169,7 +169,7 @@ with it, a circle of light surrounds the active boy.
 | Sword | Hero's Shrine | Attack, cut vines | `has_sword` |
 | Shield | Hero's Shrine | Block, reflect magic | `has_shield` |
 | Boomerang | Dungeon 1 | Far switches, stun, fetch | `has_boomerang` |
-| Lantern | Pip, after fireflies | Enter dark areas, light torches | `has_lantern` |
+| Lantern | Pip, after fireflies | Enter dark areas, light torches (works from the inventory; never held or equipped) | `has_lantern` |
 | Bombs | Dungeon 2 | Cracked walls, boulders | `has_bombs` |
 | Glow Stones (3) | Dungeon bosses | Story progress | `glowstone_1..3` |
 

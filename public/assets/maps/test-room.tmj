@@ -320,6 +320,67 @@
        "value": "small"
       }
      ]
+    },
+    {
+     "id": 12,
+     "name": "west-edge",
+     "type": "spawn",
+     "x": 24,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "right"
+      }
+     ]
+    },
+    {
+     "id": 13,
+     "name": "west-edge",
+     "type": "door",
+     "x": 0,
+     "y": 80,
+     "width": 8,
+     "height": 48,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "test-dark"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "east-edge"
+      }
+     ]
+    },
+    {
+     "id": 14,
+     "name": "lantern",
+     "type": "pickup",
+     "x": 176,
+     "y": 72,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "pickup_id",
+       "type": "string",
+       "value": "lantern"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -352,7 +413,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 12,
+ "nextobjectid": 15,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

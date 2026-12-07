@@ -39,6 +39,11 @@ export const PICKUPS = {
     groundY: 8,
     shine: { sheet: 'item-sword-and-shield-shine', everyMs: 2500 },
   },
+  /**
+   * The Lantern. Pip gives it in Quest 2 (docs/STORY.md); until then it lies in the test
+   * room so dark rooms and torches can be tried. Owning it is enough: nobody holds it.
+   */
+  lantern: { items: ['lantern'], icon: 'item-lantern', size: 16, groundY: 7 },
 } as const satisfies Record<string, PickupDef>;
 
 export type PickupId = keyof typeof PICKUPS;

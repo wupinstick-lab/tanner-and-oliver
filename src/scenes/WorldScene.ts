@@ -75,6 +75,23 @@ import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
 import { Slime } from '../entities/Slime';
 import { PushPuzzle } from '../entities/PushPuzzle';
+import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
+import { Darkness, type LightSource } from '../entities/Darkness';
+import { GLOW_ALPHA, GLOW_COLORS, LANTERN_GLOW_ALPHA, LANTERN_HEIGHT } from '../data/lighting';
+import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
+import {
+  CRYSTAL_BODY_HEIGHT,
+  CRYSTAL_BODY_WIDTH,
+  CRYSTAL_GROUND_Y,
+  CRYSTAL_TEXTURE,
+} from '../data/crystals';
+import {
+  ENTRY_BLOCKED_DIALOGUE,
+  boysGiveLight,
+  entryBlock,
+  type EntryBlock,
+} from '../systems/darkness';
+import { allTorchesLit } from '../systems/torches';
 import { PUSH_BOY } from '../data/blocks';
 import { pushDirection } from '../systems/blocks';
 import {
@@ -90,7 +107,14 @@ import type { SpeakerId } from '../data/speakers';
 import { frontTarget, oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
 import { CHEST_SIZES, ITEM_GET_ICON_OFFSET_Y, ITEM_GET_MS, type ChestLook } from '../data/chests';
 import { isChestOpen, openChest, treasureIcon } from '../systems/chests';
-import { MAPS, ROOM_FADE_MS, START_MAP, type MapKey } from '../data/maps';
+import {
+  DOOR_BACK_OFF_MS,
+  DOOR_BACK_OFF_PX,
+  MAPS,
+  ROOM_FADE_MS,
+  START_MAP,
+  type MapKey,
+} from '../data/maps';
 import {
   doorAt,
   parseRoom,
@@ -118,6 +142,9 @@ const TALK: TalkShape = {
 const GROUND_DEPTH = -2;
 const DECOR_DEPTH = -1;
 const ABOVE_DEPTH = 10_000;
+/** A dark room's overlay covers everything, roofs and treetops too; glows shine over it. */
+const DARK_DEPTH = ABOVE_DEPTH + 0.5;
+const GLOW_DEPTH = ABOVE_DEPTH + 0.6;
 /** Space between the top of a chest and the "!" bubble over it (px). */
 const CHEST_BUBBLE_GAP = 2;
 /** Tiled leaves empty cells as index -1 in Phaser's layer data. */
@@ -170,6 +197,10 @@ interface Chest {
   spot: ChestSpot;
   look: ChestLook;
   image: Phaser.GameObjects.Image;
+  shadow: Phaser.GameObjects.Image;
+  blocker: Phaser.GameObjects.Zone;
+  /** Waiting for its torches to be lit: not shown, not solid, can't be opened. */
+  hidden: boolean;
 }
 
 /** Something the "!" bubble can float over: a point and how tall the thing is. */
@@ -201,6 +232,9 @@ export class WorldScene extends Phaser.Scene {
   private hitThisSwing = new Set<Slime>();
   private room!: Room;
   private puzzle!: PushPuzzle;
+  private torches!: TorchPuzzle;
+  /** Only in dark rooms. */
+  private darkness?: Darkness;
   /** Set while Tanner is leaning on a block, for his push animation. */
   private pushing = false;
   /**
@@ -242,9 +276,12 @@ export class WorldScene extends Phaser.Scene {
     const blockers = [
       ...objects.npcs.map((npc) => this.createNpc(npc)),
       ...objects.chests.map((chest) => this.createChest(chest)),
+      ...objects.crystals.map((crystal) => this.createCrystal(crystal)),
     ];
     this.puzzle = new PushPuzzle(this, this.room, state);
     blockers.push(...this.puzzle.solids);
+    this.torches = new TorchPuzzle(this, this.room, state);
+    blockers.push(...this.torches.solids);
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -258,21 +295,28 @@ export class WorldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
     // Blocks reset when a room loads, so one may now be where the game was saved.
-    const body = (bx: number, by: number) =>
-      boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
-    const buried = this.puzzle.covers(body(start.x, start.y));
+    const body = (bx: number, by: number) => boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    const covered = (bx: number, by: number) =>
+      this.puzzle.covers(body(bx, by)) || this.torches.covers(body(bx, by));
+    const buried = covered(start.x, start.y);
     const { x, y } = buried ? this.room.defaultSpawn : start;
     const facing = (buried ? this.room.defaultSpawn.facing : start.facing) ?? 'down';
-    const behind = spotBehind(this.room, x, y, facing, FOLLOW_DISTANCE, (bx, by) =>
-      this.puzzle.covers(body(bx, by)) ||
-      this.chests.some(({ spot, look }) =>
-        rectsOverlap(boxAtFeet(spot.x, spot.y, look.bodyWidth, look.bodyHeight), {
-          x: bx,
-          y: by,
-          width: 1,
-          height: 1,
-        }),
-      ),
+    const behind = spotBehind(
+      this.room,
+      x,
+      y,
+      facing,
+      FOLLOW_DISTANCE,
+      (bx, by) =>
+        covered(bx, by) ||
+        this.chests.some(({ spot, look }) =>
+          rectsOverlap(boxAtFeet(spot.x, spot.y, look.bodyWidth, look.bodyHeight), {
+            x: bx,
+            y: by,
+            width: 1,
+            height: 1,
+          }),
+        ),
     );
     const tannerLeads = state.activeBoy === 'tanner';
     const [tannerAt, oliverAt] = tannerLeads ? [{ x, y }, behind] : [behind, { x, y }];
@@ -303,6 +347,9 @@ export class WorldScene extends Phaser.Scene {
       if (missingItems(state, items).length > 0) this.createPickup(spot.pickupId, spot.x, spot.y);
     }
 
+    this.darkness = this.room.dark ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH) : undefined;
+    this.updateDarkness(0);
+
     const { widthPx, heightPx } = this.room;
     this.physics.world.setBounds(0, 0, widthPx, heightPx);
     this.cameras.main.setBounds(0, 0, widthPx, heightPx);
@@ -317,6 +364,8 @@ export class WorldScene extends Phaser.Scene {
   }
 
   override update(_time: number, delta: number): void {
+    // Lights keep flickering and following the boys while they talk or change rooms.
+    this.updateDarkness(delta);
     if (!modes.acceptsGameplayInput) {
       this.controls.clearPresses();
       return;
@@ -337,6 +386,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.controls.justPressed('attack') && !occupied && this.hasSword) this.startSwing();
     const talkTo = occupied ? undefined : this.talkableNpc();
     const chest = occupied || talkTo ? undefined : this.openableChest();
+    const torch = occupied || talkTo || chest ? undefined : this.lightableTorch();
     if (this.controls.justPressed('interact')) {
       if (talkTo) {
         this.startTalk(talkTo);
@@ -346,6 +396,7 @@ export class WorldScene extends Phaser.Scene {
         this.openChestInFront(chest);
         return;
       }
+      if (torch) this.lightTorchInFront(torch);
     }
 
     this.tickTimers(delta);
@@ -361,7 +412,9 @@ export class WorldScene extends Phaser.Scene {
       this.syncDepthAndShadow(boy);
     }
     this.leader.sprite.setVisible(flickerVisible(this.teamInvulnerability, FLICKER_INTERVAL_MS));
-    this.updateTalkBubble(talkTo ?? (chest && this.chestBubbleSpot(chest)));
+    this.updateTalkBubble(
+      talkTo ?? (chest && this.chestBubbleSpot(chest)) ?? (torch && this.torchBubbleSpot(torch)),
+    );
     if (this.checkDoors()) return;
 
     // Mid-dash he may be over a gap, which is no place to load a save into.
@@ -513,7 +566,7 @@ export class WorldScene extends Phaser.Scene {
   private createChest(spot: ChestSpot): Phaser.GameObjects.Zone {
     const look: ChestLook = CHEST_SIZES[spot.size];
     const { x, y } = spot;
-    this.add
+    const shadow = this.add
       .image(x, y - 1, 'shadow')
       .setScale(look.shadowScale)
       .setAlpha(SHADOW_ALPHA)
@@ -522,11 +575,43 @@ export class WorldScene extends Phaser.Scene {
     const image = this.add.image(x, y, texture).setDepth(y);
     // The ground row sits on the map point; pictures differ in height, so use this one's.
     image.setOrigin(0.5, look.groundY / image.height);
-    this.chests.push({ spot, look, image });
-
     const blocker = this.add.zone(x, y - look.bodyHeight / 2, look.bodyWidth, look.bodyHeight);
     this.physics.add.existing(blocker, true);
+    const chest: Chest = { spot, look, image, shadow, blocker, hidden: false };
+    this.chests.push(chest);
+    if (!allTorchesLit(getState(), spot.needsTorches)) this.setChestHidden(chest, true);
     return blocker;
+  }
+
+  /** A crystal cluster standing on its ground point; solid, and lit by its glow. */
+  private createCrystal({ x, y }: Point): Phaser.GameObjects.Zone {
+    const image = this.add.image(x, y, CRYSTAL_TEXTURE).setDepth(y);
+    image.setOrigin(0.5, CRYSTAL_GROUND_Y / image.height);
+    const blocker = this.add.zone(
+      x,
+      y - CRYSTAL_BODY_HEIGHT / 2,
+      CRYSTAL_BODY_WIDTH,
+      CRYSTAL_BODY_HEIGHT,
+    );
+    this.physics.add.existing(blocker, true);
+    return blocker;
+  }
+
+  private setChestHidden(chest: Chest, hidden: boolean): void {
+    chest.hidden = hidden;
+    chest.image.setVisible(!hidden);
+    chest.shadow.setVisible(!hidden);
+    (chest.blocker.body as Phaser.Physics.Arcade.StaticBody).enable = !hidden;
+  }
+
+  /** Chests waiting for torches appear with a sparkle once all their torches are lit. */
+  private revealChests(): void {
+    const state = getState();
+    for (const chest of this.chests) {
+      if (!chest.hidden || !allTorchesLit(state, chest.spot.needsTorches)) continue;
+      this.setChestHidden(chest, false);
+      this.poof(chest.spot.x, chest.spot.y - chest.look.height / 2);
+    }
   }
 
   private moveLeader(): void {
@@ -783,8 +868,38 @@ export class WorldScene extends Phaser.Scene {
       return false;
     }
     if (!door) return false;
-    this.goThroughDoor(door);
+    const block = entryBlock(this.loadRoom(door.targetMap), getState());
+    if (block) this.refuseDoor(block);
+    else this.goThroughDoor(door);
     return true;
+  }
+
+  /**
+   * The boys won't go in (docs/STORY.md dark-area rule): the leader backs out of the
+   * doorway, still facing it, and says why.
+   */
+  private refuseDoor(block: EntryBlock): void {
+    if (!modes.transition('Dialogue')) return;
+    this.doorsArmed = false;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    const boy = this.leader;
+    const { x, y } = boy.sprite;
+    const to = spotBehind(this.room, x, y, boy.facing, DOOR_BACK_OFF_PX);
+    const walk = (this.hasSword ? boy.art.armed?.walk : undefined) ?? boy.art.walk;
+    if (walk) boy.sprite.play(animationKey(walk, boy.facing));
+    this.tweens.add({
+      targets: boy.sprite,
+      x: to.x,
+      y: to.y,
+      duration: DOOR_BACK_OFF_MS,
+      onUpdate: () => this.syncDepthAndShadow(boy),
+      onComplete: () => {
+        this.rememberPosition();
+        this.animateBoy(boy);
+      },
+    });
+    events.emit('dialogue_started', { dialogueId: ENTRY_BLOCKED_DIALOGUE[block] });
   }
 
   /**
@@ -919,6 +1034,53 @@ export class WorldScene extends Phaser.Scene {
     for (const slime of this.slimes) slime.stop();
   }
 
+  /** The unlit torch the leader is facing up close, if the team has the lantern. */
+  private lightableTorch(): Torch | undefined {
+    const { sprite, facing } = this.leader;
+    return this.torches.lightableInFront(sprite, facing, TALK.front, getState());
+  }
+
+  private torchBubbleSpot(torch: Torch): BubbleSpot {
+    return { x: torch.spot.x, y: torch.spot.y, height: TORCH_BUBBLE_HEIGHT };
+  }
+
+  /** The lantern lights the torch for good, which may open gates and reveal chests. */
+  private lightTorchInFront(torch: Torch): void {
+    const state = getState();
+    const opened = this.torches.light(torch, state);
+    if (!opened) return;
+    const flame = this.torches.flameOf(torch);
+    this.poof(flame.x, flame.y);
+    for (const { x, y } of opened) this.poof(x, y);
+    this.revealChests();
+    events.emit('torch_lit', { flag: torch.spot.flag });
+    saves.save(state);
+  }
+
+  /** Every light in a dark room: the lantern around the boys, lit torches and glows. */
+  private updateDarkness(delta: number): void {
+    if (!this.darkness) return;
+    const state = getState();
+    const lights: LightSource[] = [];
+    if (boysGiveLight(state)) {
+      const lantern = { color: GLOW_COLORS.firefly, alpha: LANTERN_GLOW_ALPHA };
+      const at = (boy: Boy) => ({ x: boy.sprite.x, y: boy.sprite.y - LANTERN_HEIGHT });
+      lights.push({ id: 'leader', kind: 'leader', ...at(this.leader), glow: lantern });
+      lights.push({ id: 'follower', kind: 'follower', ...at(this.follower) });
+    }
+    lights.push(...this.torches.lights(state));
+    this.room.objects.glows.forEach((glow, i) =>
+      lights.push({
+        id: `glow-${i}`,
+        kind: glow.size === 'medium' ? 'glow-medium' : 'glow-small',
+        x: glow.x,
+        y: glow.y,
+        glow: { color: GLOW_COLORS[glow.color], alpha: GLOW_ALPHA },
+      }),
+    );
+    this.darkness.update(delta, lights);
+  }
+
   /** The NPC with something to say that the leader is facing up close, if any. */
   private talkableNpc(): Npc | undefined {
     const { sprite, facing } = this.leader;
@@ -939,7 +1101,7 @@ export class WorldScene extends Phaser.Scene {
   private openableChest(): Chest | undefined {
     const { sprite, facing } = this.leader;
     const state = getState();
-    const closed = this.chests.filter((c) => !isChestOpen(state, c.spot));
+    const closed = this.chests.filter((c) => !c.hidden && !isChestOpen(state, c.spot));
     const atFeet = closed.map((chest) => ({ x: chest.spot.x, y: chest.spot.y, chest }));
     const found = frontTarget(sprite.x, sprite.y, facing, atFeet, TALK.front, ({ chest }) => ({
       width: chest.look.openWidth,
