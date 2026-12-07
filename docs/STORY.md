@@ -5,6 +5,18 @@ nobody really gets hurt, and enemies "poof" into sparkles when defeated.
 
 ---
 
+## Game title ideas
+The name isn't final yet; it gets picked in ROADMAP step 21.
+
+- **Tanner & Oliver and the Glow Stones** (top pick)
+- Tanner & Oliver: Into the Gloom
+- The Pinebrook Heroes
+- Glow Quest
+- Two Brave Buddies
+- The Lighthouse Legend
+
+---
+
 ## Premise
 Best friends **Tanner** and **Oliver** live in **Pinebrook Village**, a cozy town in
 a green valley. On a hill above the village, the **Old Lighthouse** holds three

@@ -157,7 +157,8 @@ first, then build it in small steps."
 ---
 
 ## Phase 6 — Polish
-- [ ] 21. Title screen, pause menu and game name
+- [ ] 21. Title screen, pause menu and game name (ideas in docs/STORY.md; top pick:
+  "Tanner & Oliver and the Glow Stones")
 - [ ] 22. Music and sound effects
 - [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md)
 - [ ] 24. Playtest with the kids; write down everything that's confusing or too hard
