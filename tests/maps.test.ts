@@ -50,13 +50,25 @@ describe('map files', () => {
     }
   });
 
-  it.each(keys)('%s places spawns, NPCs, enemies, pickups and chests on open ground', (key) => {
-    const room = rooms[key];
-    const { spawns, npcs, enemies, pickups, chests } = room.objects;
-    for (const thing of [...spawns, ...npcs, ...enemies, ...pickups, ...chests]) {
-      expect(isWalkable(room, thing.x, thing.y), `${key} ${JSON.stringify(thing)}`).toBe(true);
-    }
-  });
+  it.each(keys)(
+    '%s places spawns, NPCs, enemies, pickups, chests and torches on open ground',
+    (key) => {
+      const room = rooms[key];
+      const { spawns, npcs, enemies, pickups, chests, torches, crystals } = room.objects;
+      const things = [
+        ...spawns,
+        ...npcs,
+        ...enemies,
+        ...pickups,
+        ...chests,
+        ...torches,
+        ...crystals,
+      ];
+      for (const thing of things) {
+        expect(isWalkable(room, thing.x, thing.y), `${key} ${JSON.stringify(thing)}`).toBe(true);
+      }
+    },
+  );
 
   it.each(keys)('%s puts nothing in a gap', (key) => {
     const { spawns, npcs, enemies, pickups, chests, gaps } = rooms[key].objects;
@@ -73,6 +85,11 @@ describe('map files', () => {
     for (const { x, y } of [...blocks, ...switches]) {
       expect([x % TILE_SIZE, y % TILE_SIZE]).toEqual([0, 0]);
     }
+  });
+
+  it('gives every torch in the game its own flag', () => {
+    const flags = keys.flatMap((key) => rooms[key].objects.torches.map((t) => t.flag));
+    expect(new Set(flags).size).toBe(flags.length);
   });
 
   it('gives every chest in the game its own flag', () => {
@@ -120,7 +137,7 @@ describe('test-room', () => {
   it('keeps Grandpa, the 2 slimes and the sword-and-shield', () => {
     expect(room.objects.npcs.map((n) => n.character)).toEqual(['grandpa-bramble']);
     expect(room.objects.enemies.map((e) => e.enemyId)).toEqual(['slime', 'slime']);
-    expect(room.objects.pickups.map((p) => p.pickupId)).toEqual(['sword-and-shield']);
+    expect(room.objects.pickups.map((p) => p.pickupId)).toEqual(['sword-and-shield', 'lantern']);
   });
 
   it('has a big chest with the Shrine Key and a small chest with coins', () => {
@@ -130,8 +147,45 @@ describe('test-room', () => {
     ]);
   });
 
+  it('has a doorway into the dark test room', () => {
+    const door = room.objects.doors.find((d) => d.targetMap === 'test-dark')!;
+    expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
+  });
+
   it("lets the boys walk into the house's doorway", () => {
     const door = room.objects.doors.find((d) => d.targetMap === 'grandpa-house')!;
     expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
+  });
+});
+
+describe('test-dark', () => {
+  const room = rooms['test-dark'];
+
+  it('is the only dark room, and the boys can walk to its doorway', () => {
+    expect(keys.filter((k) => rooms[k].dark)).toEqual(['test-dark']);
+    const door = room.objects.doors[0]!;
+    expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
+  });
+
+  it('has 3 torches, a gate that needs all of them, a chest behind it and a glowing crystal', () => {
+    const flags = room.objects.torches.map((t) => t.flag);
+    expect(flags).toEqual(['torch_test_dark_a', 'torch_test_dark_b', 'torch_test_dark_c']);
+    expect(room.objects.torchGates.map((g) => g.torches)).toEqual([flags]);
+    const gate = room.objects.torchGates[0]!;
+    const chest = room.objects.chests[0]!;
+    expect(chest.flag).toBe('chest_test_dark_coins');
+    expect(chest.x).toBeLessThan(gate.x);
+    expect(room.objects.torches.every((t) => t.x > gate.x + gate.width)).toBe(true);
+    expect(room.objects.crystals).toEqual([{ x: 280, y: 140 }]);
+    expect(room.objects.glows).toEqual([{ color: 'crystal', size: 'small', x: 280, y: 128 }]);
+  });
+
+  it('can only reach the chest through the gate', () => {
+    const gate = room.objects.torchGates[0]!;
+    const column = gate.x / TILE_SIZE;
+    for (let row = 0; row < room.collision.length; row++) {
+      const inGate = row * TILE_SIZE >= gate.y && row * TILE_SIZE < gate.y + gate.height;
+      expect(room.collision[row]![column] !== 0 || inGate, `row ${row}`).toBe(true);
+    }
   });
 });

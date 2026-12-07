@@ -134,7 +134,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
   an item and stays opened after reloading."
 - [x] 11. **Character abilities:** "Add Tanner pushing heavy blocks and Oliver's dash,
   each with a small test puzzle."
-- [ ] 12. **Darkness and lantern:** "Add dark rooms: blocked without the lantern, and a
+- [x] 12. **Darkness and lantern:** "Add dark rooms: blocked without the lantern, and a
   light circle around the active boy with it. Torches add light."
 
 ---

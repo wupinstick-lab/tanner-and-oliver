@@ -13,6 +13,9 @@ import {
 import { isFlagName, type FlagName } from '../data/flags';
 import { isItemId } from '../data/items';
 import { MAPS, isMapKey, type MapKey } from '../data/maps';
+import { GLOW_COLORS, GLOW_SIZES, type GlowColor, type GlowSize } from '../data/lighting';
+import { CRYSTAL_GLOW_HEIGHT } from '../data/crystals';
+import { parseTorchList, torchFlagName } from './torches';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
 export interface TiledProperty {
@@ -46,6 +49,8 @@ export interface TiledLayer {
 }
 
 export interface TiledMap {
+  /** Map properties (Map > Map Properties in Tiled), e.g. `dark`. */
+  properties?: TiledProperty[];
   width: number;
   height: number;
   tilewidth: number;
@@ -100,9 +105,13 @@ export interface PickupSpot {
   y: number;
 }
 
-/** A chest. Its flag is set once it's opened, so it stays open (and empty) for good. */
+/**
+ * A chest. Its flag is set once it's opened, so it stays open (and empty) for good. With
+ * torches listed it stays hidden until all of them are lit.
+ */
 export interface ChestSpot {
   flag: FlagName;
+  needsTorches: FlagName[];
   size: ChestSize;
   contents: ChestContents;
   x: number;
@@ -128,6 +137,28 @@ export interface GateSpot extends Rect {
   flag: FlagName;
 }
 
+/** A barrier that is gone once every torch it lists is lit. */
+export interface TorchGateSpot extends Rect {
+  torches: FlagName[];
+}
+
+/** A torch, placed by the middle of its base. Its name in Tiled is its id within the room. */
+export interface TorchSpot {
+  name: string;
+  /** Set once it's lit: torch_<map>_<name>. */
+  flag: FlagName;
+  x: number;
+  y: number;
+}
+
+/** A small coloured light on any object with a `glow` property (a point, or a shape's middle). */
+export interface GlowSpot {
+  color: GlowColor;
+  size: GlowSize;
+  x: number;
+  y: number;
+}
+
 export interface RoomObjects {
   spawns: Spawn[];
   doors: Door[];
@@ -140,6 +171,11 @@ export interface RoomObjects {
   blocks: BlockSpot[];
   switches: SwitchSpot[];
   gates: GateSpot[];
+  torches: TorchSpot[];
+  torchGates: TorchGateSpot[];
+  glows: GlowSpot[];
+  /** Crystal clusters, placed by the middle of their base. Their glows are in `glows`. */
+  crystals: { x: number; y: number }[];
 }
 
 /** A map read and checked, ready for the World scene. */
@@ -150,6 +186,8 @@ export interface Room {
   heightPx: number;
   /** Collision layer by [row][column]; 0 = walkable. */
   collision: number[][];
+  /** docs/STORY.md: dark rooms need the Lantern to enter, and are lit only by it and torches. */
+  dark: boolean;
   objects: RoomObjects;
   defaultSpawn: Spawn;
 }
@@ -200,6 +238,21 @@ const isCharacter = (v: string): v is CharacterId => Object.hasOwn(CHARACTER_SPR
 const isDialogue = (v: string): v is DialogueId => Object.hasOwn(DIALOGUES, v);
 const isEnemy = (v: string): v is EnemyId => Object.hasOwn(ENEMIES, v);
 const isPickup = (v: string): v is PickupId => Object.hasOwn(PICKUPS, v);
+const isGlowColor = (v: string): v is GlowColor => Object.hasOwn(GLOW_COLORS, v);
+const isGlowSize = (v: string): v is GlowSize => (GLOW_SIZES as readonly string[]).includes(v);
+
+/** A shape's middle, or the point itself. */
+function middleOf(obj: TiledObject): { x: number; y: number } {
+  return { x: obj.x + (obj.width ?? 0) / 2, y: obj.y + (obj.height ?? 0) / 2 };
+}
+
+/** An object's `glow`, if it has one. */
+function glowOf(obj: TiledObject, where: string): GlowSpot | undefined {
+  const color = stringProp(obj, 'glow', where, isGlowColor);
+  if (!color) return undefined;
+  const size = stringProp(obj, 'glow_size', where, isGlowSize) ?? 'small';
+  return { color, size, ...middleOf(obj) };
+}
 
 /** A chest holds an `item_id` or some `coins`, never both. */
 function chestContents(obj: TiledObject, where: string): ChestContents {
@@ -212,8 +265,8 @@ function chestContents(obj: TiledObject, where: string): ChestContents {
 }
 
 /**
- * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups, chests and
- * gaps, blocks, switches and gates. Throws
+ * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups, chests,
+ * gaps, blocks, switches, gates, torches and glows. Throws
  * with the map and object named if a value is missing or unknown, so a typo in Tiled
  * shows up straight away instead of as an empty room.
  */
@@ -230,11 +283,30 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     blocks: [],
     switches: [],
     gates: [],
+    torches: [],
+    torchGates: [],
+    glows: [],
+    crystals: [],
+  };
+  // `needs_torches` may name a torch placed later in the layer, so they're checked at the end.
+  const torchNeeds: { names: string[]; where: string; flags: FlagName[] }[] = [];
+  /** The flags of the torches an object lists, filled in once every torch is read. */
+  const needsTorches = (obj: TiledObject, where: string): FlagName[] | undefined => {
+    const list = stringProp(obj, 'needs_torches', where);
+    if (list === undefined) return undefined;
+    const names = parseTorchList(list);
+    if (names.length === 0) fail(where, 'needs_torches lists no torches');
+    const flags: FlagName[] = [];
+    torchNeeds.push({ names, where, flags });
+    return flags;
   };
   for (const obj of layer.objects ?? []) {
     const kind = obj.type || obj.class || '';
     const where = `${mapName} object ${obj.id} "${obj.name}"`;
     const { x, y } = obj;
+    // Torches and crystals place their own light.
+    const glow = kind === 'torch' || kind === 'crystal' ? undefined : glowOf(obj, where);
+    if (glow) out.glows.push(glow);
     switch (kind) {
       case 'spawn':
         if (!obj.name) fail(where, 'a spawn needs a name');
@@ -270,10 +342,33 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       case 'gate': {
         const { width = 0, height = 0 } = obj;
         if (obj.point || width <= 0 || height <= 0) fail(where, 'a gate must be a rectangle');
-        const flag = requiredProp(obj, 'flag', where, isFlagName);
-        out.gates.push({ flag, x, y, width, height });
+        const flag = stringProp(obj, 'flag', where, isFlagName);
+        const torches = needsTorches(obj, where);
+        if (flag && torches) fail(where, 'a gate opens by a flag or by needs_torches, not both');
+        if (flag) out.gates.push({ flag, x, y, width, height });
+        else if (torches) out.torchGates.push({ torches, x, y, width, height });
+        else fail(where, 'a gate needs a flag or a needs_torches property');
         break;
       }
+      case 'torch': {
+        if (!obj.name) fail(where, 'a torch needs a name (its id in the room)');
+        const flag = torchFlagName(mapName, obj.name);
+        if (!isFlagName(flag)) fail(where, `add the flag "${flag}" to FLAGS`);
+        out.torches.push({ name: obj.name, flag, x, y });
+        break;
+      }
+      case 'crystal': {
+        // Glows crystal cyan unless told otherwise, from the middle of the crystals.
+        const color = stringProp(obj, 'glow', where, isGlowColor) ?? 'crystal';
+        const size = stringProp(obj, 'glow_size', where, isGlowSize) ?? 'small';
+        out.crystals.push({ x, y });
+        out.glows.push({ color, size, x, y: y - CRYSTAL_GLOW_HEIGHT });
+        break;
+      }
+      case 'glow':
+        // A light with nothing else to it, e.g. something glowing drawn on the tiles.
+        if (!glow) fail(where, 'a glow object needs a glow property');
+        break;
       case 'npc':
         out.npcs.push({
           character: requiredProp(obj, 'character', where, isCharacter),
@@ -292,6 +387,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       case 'chest':
         out.chests.push({
           flag: requiredProp(obj, 'flag', where, isFlagName),
+          needsTorches: needsTorches(obj, where) ?? [],
           size: stringProp(obj, 'size', where, isChestSize) ?? DEFAULT_CHEST_SIZE,
           contents: chestContents(obj, where),
           x,
@@ -302,6 +398,16 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         fail(where, `unknown object type "${kind}"`);
     }
   }
+  for (const need of torchNeeds) {
+    for (const name of need.names) {
+      const torch = out.torches.find((t) => t.name === name);
+      if (!torch) fail(need.where, `needs_torches names a torch "${name}" that isn't in the room`);
+      need.flags.push(torch.flag);
+    }
+  }
+  const torchNames = out.torches.map((t) => t.name);
+  const twin = torchNames.find((n, i) => torchNames.indexOf(n) !== i);
+  if (twin) fail(mapName, `two torches are called "${twin}"`);
   const unopenable = out.gates.find((g) => !out.switches.some((s) => s.flag === g.flag));
   if (unopenable) fail(mapName, `no switch opens the gate with flag "${unopenable.flag}"`);
   const names = out.spawns.map((s) => s.name);
@@ -326,6 +432,14 @@ export function collisionGrid(map: TiledMap, mapName: string): number[][] {
   );
 }
 
+/** The map's `dark` property (a bool in Tiled); maps without it are lit. */
+export function isDarkMap(map: TiledMap, mapName: string): boolean {
+  const value = map.properties?.find((p) => p.name === 'dark')?.value;
+  if (value === undefined) return false;
+  if (typeof value !== 'boolean') fail(mapName, 'the dark property must be a bool');
+  return value;
+}
+
 /** Reads and checks a whole map. */
 export function parseRoom(key: MapKey, map: TiledMap): Room {
   if (map.tilewidth !== map.tileheight) fail(key, 'tiles must be square');
@@ -340,6 +454,7 @@ export function parseRoom(key: MapKey, map: TiledMap): Room {
     widthPx: map.width * map.tilewidth,
     heightPx: map.height * map.tileheight,
     collision: collisionGrid(map, key),
+    dark: isDarkMap(map, key),
     objects,
     defaultSpawn,
   };

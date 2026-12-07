@@ -308,7 +308,34 @@ they're done, and keep this section in sync with it.
   gates for good (flags named `puzzle_<map>_<what>`). Unsolved blocks reset on re-entry.
   `systems/blocks.ts`, `entities/PushPuzzle.ts`, numbers in `src/data/blocks.ts`, art is a
   code placeholder. Test puzzle: `test-push.tmj`, through the left edge of `test-puzzle`.
-- Next: darkness and lantern (step 12). Pulling, lifting rocks/pots and timed switches are
+- Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
+  `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
+  line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room
+  `dark` read by `parseRoom`). The lantern is never held or equipped: owning it is enough.
+  In a dark room `entities/Darkness.ts` fills a screen-sized DynamicTexture with navy-purple
+  each frame and erases lights out of it: a big circle on the leader (warm firefly tint), a
+  smaller dimmer one on the follower, lit torches and `glow` objects. Light pictures are made
+  once at load (`registerLightTextures`): 8 brightness steps blended by an ordered dither
+  (a smooth fade with crisp pixels, no blur), one per flicker size (radius ±1 px, picked every ~140 ms); numbers and glow colours in
+  `src/data/lighting.ts`, pure logic in `systems/lighting.ts`. Tiled `torch` points (the
+  middle of the base; the Name is the torch's id) are solid stone braziers; with the lantern
+  the "!" shows and Interact lights one for good (flag `torch_<map>_<name>`, must be in FLAGS;
+  `torch_lit` event; saves). A `gate` with `needs_torches` ("a,b,c") instead of `flag` opens
+  once they're all lit; a `chest` with `needs_torches` stays hidden until then. Any object
+  with `glow` (`firefly`, `crystal`, `violet`, `gold`, `torch`; optional `glow_size`
+  `small`/`medium`) gives a small coloured light; a bare `glow` object is just a light. A
+  `crystal` point (middle of the base) is a solid 24x24 crystal cluster that glows crystal
+  cyan unless its `glow` says otherwise (`src/data/crystals.ts`; art is a PixelLab Pixen
+  draft snapped to the Water ramp + `#5ce0e8`, Stone ramp and cool outline by
+  `assets-source/objects/crystal/clean.py`; drafts and the hand-painted 16x16 alternative
+  are in `assets-source/objects/crystal/`).
+  `systems/torches.ts`, `entities/TorchPuzzle.ts`, `src/data/torches.ts`. Torch art
+  (`torch-unlit.png`, 4-frame `torch-lit` sheet) and the lantern icon `item-lantern` are
+  hand-painted in ART.md colours (`assets-source/objects/torch/paint.py`; lantern from a
+  PixelLab Pixen draft, drafts in `assets-source/items/lantern/`). Test: a `lantern` pickup
+  in `test-room` (moves to Pip in Quest 2) and `test-dark.tmj` (cave tiles) through the
+  test room's west edge: 3 torches, a torch gate and a coin chest behind it, a crystal.
+- Next: Phase 5 story parts (step 13 on). Pulling, lifting rocks/pots and timed switches are
   needed before Dungeon 1. Later: a Zelda-style scroll at path edges instead
   of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk

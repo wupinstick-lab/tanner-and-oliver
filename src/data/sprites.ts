@@ -3,6 +3,7 @@ import { BOY_HURT_FPS, SWING_FPS } from './combat';
 import { PICKUP_SHINE_FPS } from './pickups';
 import { DASH_FPS } from './dash';
 import { PUSH_FPS } from './blocks';
+import { TORCH_FPS, TORCH_LIT } from './torches';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
 export const SHEET_DIRECTIONS: readonly Facing[] = ['down', 'left', 'right', 'up'];
@@ -104,6 +105,7 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     directions: FACES_VIEWER,
     once: true,
   },
+  { key: TORCH_LIT, animation: 'lit', frames: 4, fps: TORCH_FPS, directions: FACES_VIEWER },
 ];
 
 /** Sheets a boy switches to once he has the sword (`has_sword`). */
