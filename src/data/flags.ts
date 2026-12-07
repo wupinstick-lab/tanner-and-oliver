@@ -17,6 +17,7 @@ export const FLAGS = [
   // Chests stay open once opened: one flag per chest, named chest_<map>_<what>.
   'chest_test_room_key',
   'chest_test_room_coins',
+  'chest_test_puzzle_coins',
 ] as const;
 
 export type FlagName = (typeof FLAGS)[number];

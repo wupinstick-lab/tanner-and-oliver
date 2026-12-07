@@ -1,4 +1,5 @@
 import type { Facing } from '../components/movement';
+import type { Rect } from './combat';
 import { CHARACTER_SPRITES, type CharacterId } from '../data/sprites';
 import { DIALOGUES, type DialogueId } from '../data/dialogue';
 import { ENEMIES, type EnemyId } from '../data/enemies';
@@ -115,6 +116,8 @@ export interface RoomObjects {
   enemies: EnemySpot[];
   pickups: PickupSpot[];
   chests: ChestSpot[];
+  /** Pits that stop walking but can be dashed over. */
+  gaps: Rect[];
 }
 
 /** A map read and checked, ready for the World scene. */
@@ -187,7 +190,8 @@ function chestContents(obj: TiledObject, where: string): ChestContents {
 }
 
 /**
- * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups and chests. Throws
+ * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups, chests and
+ * gaps. Throws
  * with the map and object named if a value is missing or unknown, so a typo in Tiled
  * shows up straight away instead of as an empty room.
  */
@@ -200,6 +204,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     enemies: [],
     pickups: [],
     chests: [],
+    gaps: [],
   };
   for (const obj of layer.objects ?? []) {
     const kind = obj.type || obj.class || '';
@@ -223,6 +228,12 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           targetMap: requiredProp(obj, 'target_map', where, isMapKey),
           targetSpawn: requiredProp(obj, 'target_spawn', where),
         });
+        break;
+      }
+      case 'gap': {
+        const { width = 0, height = 0 } = obj;
+        if (obj.point || width <= 0 || height <= 0) fail(where, 'a gap must be a rectangle');
+        out.gaps.push({ x, y, width, height });
         break;
       }
       case 'npc':

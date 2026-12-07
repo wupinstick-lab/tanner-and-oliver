@@ -28,6 +28,17 @@ import {
   SWORD_REACH,
   SWORD_WIDTH,
 } from '../data/combat';
+import {
+  DASH_BOY,
+  DASH_COOLDOWN_MS,
+  DASH_DUST,
+  DASH_DUST_EVERY_MS,
+  DASH_MS,
+  DASH_SPEED,
+  GAP_COLORS,
+  GAP_WALL_HEIGHT,
+} from '../data/dash';
+import { crossesGap, dashVelocity, landingSpot, type Point } from '../systems/dash';
 import { Controls } from '../core/Controls';
 import { events, getState, modes, saves } from '../core/GameContext';
 import { addItem, hasFlag, missingItems, swapBoy, type BoyId } from '../core/GameState';
@@ -125,6 +136,11 @@ interface Boy {
   swingMs: number;
   /** Time left being pushed back after getting hurt; input is ignored meanwhile. */
   knockbackMs: number;
+  /** Time left in the current dash; 0 when not dashing. */
+  dashMs: number;
+  dashCooldownMs: number;
+  /** Where the dash began: back here after coming down in a gap. */
+  dashFrom: Point;
 }
 
 /** A character standing in the room. Feet at (x, y), like the boys. */
@@ -250,15 +266,22 @@ export class WorldScene extends Phaser.Scene {
       tanner: this.createBoy('tanner', tannerAt.x, tannerAt.y, facing),
       oliver: this.createBoy('oliver', oliverAt.x, oliverAt.y, facing),
     };
+    const gaps = objects.gaps.map((gap) => this.createGap(gap));
     for (const boy of Object.values(this.boys)) {
       this.physics.add.collider(boy.sprite, solid);
       for (const blocker of blockers) this.physics.add.collider(boy.sprite, blocker);
+      // A dashing boy sails over gaps.
+      for (const gap of gaps) {
+        this.physics.add.collider(boy.sprite, gap, undefined, () => boy.dashMs <= 0);
+      }
     }
 
     for (const spot of objects.enemies) {
       const slime = new Slime(this, ENEMIES[spot.enemyId], spot.x, spot.y);
       this.physics.add.collider(slime.sprite, solid);
-      for (const blocker of blockers) this.physics.add.collider(slime.sprite, blocker);
+      for (const blocker of [...blockers, ...gaps]) {
+        this.physics.add.collider(slime.sprite, blocker);
+      }
       this.slimes.push(slime);
     }
     for (const spot of objects.pickups) {
@@ -293,11 +316,13 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     const leader = this.leader;
-    const busy = leader.swingMs > 0 || leader.knockbackMs > 0;
-    if (this.controls.justPressed('swap') && !busy) this.swap();
-    if (this.controls.justPressed('attack') && !busy && this.hasSword) this.startSwing();
-    const talkTo = busy ? undefined : this.talkableNpc();
-    const chest = busy || talkTo ? undefined : this.openableChest();
+    const busy = leader.swingMs > 0 || leader.knockbackMs > 0 || leader.dashMs > 0;
+    if (this.controls.justPressed('dash') && !busy) this.startDash();
+    const occupied = busy || leader.dashMs > 0;
+    if (this.controls.justPressed('swap') && !occupied) this.swap();
+    if (this.controls.justPressed('attack') && !occupied && this.hasSword) this.startSwing();
+    const talkTo = occupied ? undefined : this.talkableNpc();
+    const chest = occupied || talkTo ? undefined : this.openableChest();
     if (this.controls.justPressed('interact')) {
       if (talkTo) {
         this.startTalk(talkTo);
@@ -324,6 +349,11 @@ export class WorldScene extends Phaser.Scene {
     this.updateTalkBubble(talkTo ?? (chest && this.chestBubbleSpot(chest)));
     if (this.checkDoors()) return;
 
+    // Mid-dash he may be over a gap, which is no place to load a save into.
+    if (this.leader.dashMs <= 0) this.rememberPosition();
+  }
+
+  private rememberPosition(): void {
     const state = getState();
     state.position.x = Math.round(this.leader.sprite.x);
     state.position.y = Math.round(this.leader.sprite.y);
@@ -391,7 +421,18 @@ export class WorldScene extends Phaser.Scene {
     body.setSize(BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
     body.setOffset((CHARACTER_FRAME_SIZE - BOY_BODY_WIDTH) / 2, art.feetY - BOY_BODY_HEIGHT);
     body.setCollideWorldBounds(true);
-    const boy: Boy = { id, art, sprite, shadow, facing, swingMs: 0, knockbackMs: 0 };
+    const boy: Boy = {
+      id,
+      art,
+      sprite,
+      shadow,
+      facing,
+      swingMs: 0,
+      knockbackMs: 0,
+      dashMs: 0,
+      dashCooldownMs: 0,
+      dashFrom: { x, y },
+    };
     this.animateBoy(boy);
     this.syncDepthAndShadow(boy);
     return boy;
@@ -475,7 +516,8 @@ export class WorldScene extends Phaser.Scene {
 
   private moveLeader(): void {
     const boy = this.leader;
-    if (boy.knockbackMs > 0) return; // keeps the knockback velocity set when hurt
+    // Keeps the velocity set when the knockback or dash started.
+    if (boy.knockbackMs > 0 || boy.dashMs > 0) return;
     if (boy.swingMs > 0) {
       boy.sprite.setVelocity(0, 0);
       return;
@@ -506,7 +548,81 @@ export class WorldScene extends Phaser.Scene {
     for (const boy of Object.values(this.boys)) {
       boy.swingMs = Math.max(0, boy.swingMs - delta);
       boy.knockbackMs = Math.max(0, boy.knockbackMs - delta);
+      boy.dashCooldownMs = Math.max(0, boy.dashCooldownMs - delta);
+      if (boy.dashMs > 0) this.tickDash(boy, delta);
     }
+  }
+
+  private startDash(): void {
+    const boy = this.leader;
+    if (boy.id !== DASH_BOY || boy.dashCooldownMs > 0) return;
+    const input = this.controls.direction();
+    boy.facing = facingFromInput(input, boy.facing);
+    const v = dashVelocity(input, boy.facing, DASH_SPEED);
+    boy.sprite.setVelocity(v.x, v.y);
+    boy.dashFrom = { x: boy.sprite.x, y: boy.sprite.y };
+    boy.dashMs = DASH_MS;
+    boy.dashCooldownMs = DASH_MS + DASH_COOLDOWN_MS;
+    const sheet = (this.hasSword ? boy.art.armed?.dash : undefined) ?? boy.art.dash;
+    if (sheet) boy.sprite.play(animationKey(sheet, boy.facing));
+    this.dust(boy.sprite.x, boy.sprite.y);
+  }
+
+  private tickDash(boy: Boy, delta: number): void {
+    const before = Math.ceil(boy.dashMs / DASH_DUST_EVERY_MS);
+    boy.dashMs = Math.max(0, boy.dashMs - delta);
+    if (boy.dashMs <= 0) this.endDash(boy);
+    else if (Math.ceil(boy.dashMs / DASH_DUST_EVERY_MS) < before) {
+      this.dust(boy.sprite.x, boy.sprite.y);
+    }
+  }
+
+  /** Lands the dash. Coming down in a gap puts the boy back where he took off, unhurt. */
+  private endDash(boy: Boy): void {
+    boy.dashMs = 0;
+    boy.sprite.setVelocity(0, 0);
+    const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
+    const landed = landingSpot(boy.sprite, body, this.room.objects.gaps);
+    if (!landed) {
+      this.dust(boy.sprite.x, boy.sprite.y);
+      boy.sprite.setPosition(boy.dashFrom.x, boy.dashFrom.y);
+      this.dust(boy.dashFrom.x, boy.dashFrom.y);
+      return;
+    }
+    boy.sprite.setPosition(landed.x, landed.y);
+    this.bringFollowerOver();
+  }
+
+  /** The other boy can't dash, so he reappears beside the leader instead of being stranded. */
+  private bringFollowerOver(): void {
+    const { gaps } = this.room.objects;
+    const leader = this.leader;
+    const follower = this.follower;
+    if (!crossesGap(follower.sprite, leader.sprite, gaps)) return;
+    const { x, y } = leader.sprite;
+    const spot = spotBehind(this.room, x, y, leader.facing, FOLLOW_DISTANCE, (bx, by) =>
+      gaps.some((gap) => rectsOverlap(boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), gap)),
+    );
+    this.poof(follower.sprite.x, follower.sprite.y - BOY_BODY_CENTER_Y);
+    follower.sprite.setPosition(spot.x, spot.y);
+    follower.facing = leader.facing;
+    this.poof(spot.x, spot.y - BOY_BODY_CENTER_Y);
+  }
+
+  /** A pit drawn on the ground (placeholder art) with an invisible blocker over it. */
+  private createGap({ x, y, width, height }: Rect): Phaser.GameObjects.Zone {
+    this.add
+      .graphics()
+      .setDepth(DECOR_DEPTH + 0.5)
+      .fillStyle(GAP_COLORS.lip)
+      .fillRect(x - 1, y, width + 2, height)
+      .fillStyle(GAP_COLORS.pit)
+      .fillRect(x, y, width, height)
+      .fillStyle(GAP_COLORS.wall)
+      .fillRect(x, y, width, Math.min(GAP_WALL_HEIGHT, height));
+    const blocker = this.add.zone(x + width / 2, y + height / 2, width, height);
+    this.physics.add.existing(blocker, true);
+    return blocker;
   }
 
   private startSwing(): void {
@@ -546,7 +662,8 @@ export class WorldScene extends Phaser.Scene {
 
   /** Only the leader can be hurt; the follower walks through slimes like a Zelda companion. */
   private checkSlimeTouch(): void {
-    if (isInvulnerable(this.teamInvulnerability)) return;
+    // A dash dodges attacks (docs/STORY.md).
+    if (isInvulnerable(this.teamInvulnerability) || this.leader.dashMs > 0) return;
     const boy = this.leader;
     const body = this.hurtboxOf(boy);
     const slime = this.slimes.find((s) => s.canHurt && rectsOverlap(body, s.hurtbox));
@@ -678,12 +795,26 @@ export class WorldScene extends Phaser.Scene {
     this.time.delayedCall(POOF.lifespanMs, () => emitter.destroy());
   }
 
+  /** A little cloud of dust at a dashing boy's feet. */
+  private dust(x: number, y: number): void {
+    const emitter = this.add.particles(x, y - 1, 'sparkle', {
+      speed: { min: DASH_DUST.speedMin, max: DASH_DUST.speedMax },
+      lifespan: DASH_DUST.lifespanMs,
+      alpha: { start: 0.8, end: 0 },
+      tint: [...DASH_DUST.tints],
+      emitting: false,
+    });
+    emitter.setDepth(y - 0.5);
+    emitter.explode(DASH_DUST.count);
+    this.time.delayedCall(DASH_DUST.lifespanMs, () => emitter.destroy());
+  }
+
   /**
    * Walk while moving, idle (breathing) while standing, facing the right way. With the
    * sword the boys use their armed sheets. A swing or a hurt reaction plays to its end.
    */
   private animateBoy(boy: Boy): void {
-    if (boy.swingMs > 0 || boy.knockbackMs > 0) return;
+    if (boy.swingMs > 0 || boy.knockbackMs > 0 || boy.dashMs > 0) return;
     const armed = this.hasSword ? boy.art.armed : undefined;
     const idle = armed?.idle ?? boy.art.idle;
     const walk = armed?.walk ?? boy.art.walk;
@@ -716,6 +847,11 @@ export class WorldScene extends Phaser.Scene {
 
   /** Stops the boys and slimes where they are (for pausing, talking and room changes). */
   private freezeAction(): void {
+    // Finish a dash first, so nobody is left hanging over a gap.
+    if (this.leader.dashMs > 0) {
+      this.endDash(this.leader);
+      this.rememberPosition();
+    }
     for (const boy of Object.values(this.boys)) {
       boy.sprite.setVelocity(0, 0);
       boy.swingMs = 0;

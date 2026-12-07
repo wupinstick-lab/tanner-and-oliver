@@ -1,6 +1,6 @@
 import * as Phaser from 'phaser';
 import { directionFromStick } from '../components/movement';
-import { events, modes, touch } from '../core/GameContext';
+import { events, getState, modes, touch } from '../core/GameContext';
 import {
   STICK_BASE_RADIUS,
   STICK_DEAD_ZONE,
@@ -82,8 +82,10 @@ export class TouchControls {
     });
 
     const offMode = events.on('mode_changed', () => this.refreshVisibility());
+    const offSwap = events.on('boy_swapped', () => this.showButtons());
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       offMode();
+      offSwap();
       touch.releaseAll();
     });
 
@@ -105,16 +107,22 @@ export class TouchControls {
     this.talking = talking;
     this.stickBase.setVisible(visible && !talking);
     this.stickKnob.setVisible(visible && !talking);
+    this.showButtons();
+    if (visibilityChanged) this.onVisibilityChange(visible);
+  }
+
+  private showButtons(): void {
     for (const b of this.buttons) {
       const shown = this.isButtonShown(b);
       b.graphics.setVisible(shown);
       b.icon.setVisible(shown);
     }
-    if (visibilityChanged) this.onVisibilityChange(visible);
   }
 
   private isButtonShown(b: ButtonView): boolean {
-    return this.visible && (!this.talking || TOUCH_DIALOGUE_ACTIONS.includes(b.def.action));
+    const { onlyBoy, action } = b.def;
+    if (onlyBoy && onlyBoy !== getState().activeBoy) return false;
+    return this.visible && (!this.talking || TOUCH_DIALOGUE_ACTIONS.includes(action));
   }
 
   private handleDown(pointer: Phaser.Input.Pointer): void {

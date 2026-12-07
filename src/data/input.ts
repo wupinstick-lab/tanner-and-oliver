@@ -11,6 +11,7 @@ export const INPUT_MAP = {
   interact: ['K', 'E'],
   item: ['L'],
   swap: ['Q', 'TAB'],
+  dash: ['SHIFT'],
   pause: ['ESC', 'ENTER'],
 } as const;
 

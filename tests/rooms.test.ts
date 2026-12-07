@@ -120,6 +120,7 @@ describe('parseRoomObjects', () => {
       enemies: [{ enemyId: 'slime', x: 1, y: 2 }],
       pickups: [{ pickupId: 'sword-and-shield', x: 3, y: 4 }],
       chests: [],
+      gaps: [],
     });
   });
 
@@ -167,6 +168,14 @@ describe('parseRoomObjects', () => {
     expect(() =>
       parseRoomObjects(door([str('target_map', 'test-room'), str('target_spawn', 'a')], true), 'm'),
     ).toThrow(/rectangle/);
+  });
+
+  it('reads gaps as rectangles and rejects one drawn as a point', () => {
+    const gap: TiledObject = { id: 1, name: 'pit', type: 'gap', x: 16, y: 16, width: 32, height: 8 };
+    expect(parseRoomObjects(makeMap([gap]), 'm').gaps).toEqual([
+      { x: 16, y: 16, width: 32, height: 8 },
+    ]);
+    expect(() => parseRoomObjects(makeMap([{ ...gap, point: true }]), 'm')).toThrow(/rectangle/);
   });
 
   it('reads chests with an item or coins, small unless told otherwise', () => {

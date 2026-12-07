@@ -6,6 +6,7 @@
 export const MAPS = {
   'test-room': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   'test-room-east': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'west-edge' },
+  'test-puzzle': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'south-edge' },
   'grandpa-house': { tilesets: ['tiles-interior'], defaultSpawn: 'entrance' },
 } as const satisfies Record<string, { tilesets: readonly string[]; defaultSpawn: string }>;
 
