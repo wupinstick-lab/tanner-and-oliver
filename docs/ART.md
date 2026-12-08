@@ -179,3 +179,19 @@ how the slime and the Puffshroom were made.
   `assets-source/puffshroom/idle/make_idle.py`).
 - Effects that leave the body (spore clouds, splashes) are their own sprites, painted by
   hand, not part of the creature's animation.
+
+### Equipment (wearable, swappable items)
+
+PixelLab characters made in the character creator (Tanner, Oliver and the villagers
+included) have an **Equipment** panel (Experimental): items such as hats, clothes, a
+backpack, a sword or a shield are made once on the character's turned views, then worn or
+taken off and put onto its animations. Each item is its own transparent layer per
+direction and frame, so the game can swap it at run time. MCP tool: `character_equipment`
+(`make_item` with a slot such as head, top, back or hands, then `wear` and
+`dress_animation`; `show`, `wear`, `take_off` and `recolour` are free).
+
+Good uses here: the shopkeeper's silly hats (STORY.md) worn by the boys, festival outfits
+for the ending, and possibly the sword and shield as items instead of separate armed sheets.
+The game draws whole sheets today, so worn items would need either baking into the
+sheets (export the character with the outfit on) or a small layer system in the game.
+Check each item against this palette before using it.
