@@ -77,6 +77,9 @@ import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
 import type { Enemy } from '../entities/Enemy';
 import { createEnemy } from '../entities/enemyFactory';
+import { Drop } from '../entities/Drop';
+import { DROPS, LOOT_TABLES } from '../data/loot';
+import { collectDrop, rollLoot } from '../systems/loot';
 import { Chicken } from '../entities/Chicken';
 import { LockedDoor } from '../entities/LockedDoor';
 import { Pedestal } from '../entities/Pedestal';
@@ -125,6 +128,7 @@ import {
   type MapKey,
 } from '../data/maps';
 import {
+  clearSpotAhead,
   doorAt,
   parseRoom,
   resolveStart,
@@ -236,6 +240,8 @@ export class WorldScene extends Phaser.Scene {
   private boys!: Record<BoyId, Boy>;
   private enemies: Enemy[] = [];
   private pickups: Pickup[] = [];
+  /** Hearts and coins left by beaten enemies. */
+  private drops: Drop[] = [];
   private npcs: Npc[] = [];
   private chests: Chest[] = [];
   private chickens: Chicken[] = [];
@@ -273,6 +279,7 @@ export class WorldScene extends Phaser.Scene {
     this.controls = new Controls(this);
     this.enemies = [];
     this.pickups = [];
+    this.drops = [];
     this.npcs = [];
     this.chests = [];
     this.chickens = [];
@@ -334,14 +341,11 @@ export class WorldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
     // Blocks reset when a room loads, so one may now be where the game was saved.
-    const body = (bx: number, by: number) => boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
-    const covered = (bx: number, by: number) =>
-      this.puzzle.covers(body(bx, by)) ||
-      this.torches.covers(body(bx, by)) ||
-      this.clearGates.covers(body(bx, by));
+    const covered = (bx: number, by: number) => this.spotCovered(bx, by);
     const buried = covered(start.x, start.y);
-    const { x, y } = buried ? this.room.defaultSpawn : start;
+    const spawn = buried ? this.room.defaultSpawn : start;
     const facing = (buried ? this.room.defaultSpawn.facing : start.facing) ?? 'down';
+    const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, facing, covered);
     const behind = spotBehind(
       this.room,
       x,
@@ -473,6 +477,7 @@ export class WorldScene extends Phaser.Scene {
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
     if (this.checkChickenCatch()) return;
     this.checkPickups();
+    this.updateDrops(delta);
     for (const boy of Object.values(this.boys)) {
       this.animateBoy(boy);
       this.syncDepthAndShadow(boy);
@@ -876,9 +881,35 @@ export class WorldScene extends Phaser.Scene {
     if (!defeated) return;
     this.poof(enemy.feet.x, enemy.feet.y - enemy.def.hurtbox.height / 2);
     enemy.destroy();
+    this.dropLoot(enemy);
     this.enemies = this.enemies.filter((e) => e !== enemy);
     events.emit('enemy_died', { enemyId: enemy.def.id });
     if (this.enemies.length === 0) this.openClearGates();
+  }
+
+  /** A beaten enemy may leave a heart or a coin where it stood. */
+  private dropLoot(enemy: Enemy): void {
+    const kind = rollLoot(LOOT_TABLES[enemy.def.loot], Math.random);
+    if (kind === null) return;
+    const { x, y } = enemy.feet;
+    this.drops.push(new Drop(this, kind, x, y - DROPS[kind].groundY));
+  }
+
+  /** Drops age (and vanish in the end); the leader picks one up by walking over it. */
+  private updateDrops(delta: number): void {
+    const body = this.hurtboxOf(this.leader);
+    for (const drop of [...this.drops]) {
+      drop.update(delta);
+      const taken = rectsOverlap(body, drop.area);
+      if (!taken && !drop.expired) continue;
+      if (taken) {
+        collectDrop(getState(), drop.kind);
+        events.emit('stats_changed', undefined);
+        this.poof(drop.x, drop.y);
+      }
+      drop.destroy();
+      this.drops = this.drops.filter((d) => d !== drop);
+    }
   }
 
   /** The last enemy is beaten: the room's clear gates open for good. */
@@ -926,10 +957,14 @@ export class WorldScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       const state = getState();
-      const { x, y } = this.room.defaultSpawn;
+      const spawn = this.room.defaultSpawn;
+      const covered = (bx: number, by: number) => this.spotCovered(bx, by);
+      const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, spawn.facing ?? 'down', covered);
       reviveTeam(state, { x, y });
-      this.leader.sprite.setPosition(state.position.x, state.position.y);
-      this.follower.sprite.setPosition(state.position.x - FOLLOW_DISTANCE, state.position.y);
+      this.leader.sprite.setPosition(x, y);
+      // Beside the leader (to his left), unless that's under a shut gate or a block.
+      const beside = spotBehind(this.room, x, y, 'right', FOLLOW_DISTANCE, covered);
+      this.follower.sprite.setPosition(beside.x, beside.y);
       for (const boy of Object.values(this.boys)) {
         boy.swingMs = 0;
         boy.knockbackMs = 0;
@@ -1034,6 +1069,15 @@ export class WorldScene extends Phaser.Scene {
       pickup.shadow.destroy();
       this.pickups = this.pickups.filter((p) => p !== pickup);
     }
+  }
+
+  /**
+   * True if a boy standing here would be inside a block, a torch or a shut clear gate, so
+   * nobody gets placed there (e.g. a spawn in a doorway the clear gate has shut).
+   */
+  private spotCovered(x: number, y: number): boolean {
+    const body = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    return this.puzzle.covers(body) || this.torches.covers(body) || this.clearGates.covers(body);
   }
 
   private hurtboxOf(boy: Boy): Rect {

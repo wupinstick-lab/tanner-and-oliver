@@ -1,0 +1,35 @@
+/** Things a beaten enemy (or, later, a smashed pot) can leave behind. */
+export type DropKind = 'heart' | 'coin';
+
+/** Chance (0..1) of each drop; whatever is left over is the chance of nothing. */
+export type LootTable = Readonly<Record<DropKind, number>>;
+
+/** Loot tables by id; enemies name theirs in src/data/enemies.ts (`loot`). */
+export const LOOT_TABLES = {
+  slime: { heart: 0.2, coin: 0.3 },
+} as const satisfies Record<string, LootTable>;
+
+export type LootId = keyof typeof LOOT_TABLES;
+
+export interface DropDef {
+  /** Texture key, drawn centred on the drop's point. */
+  icon: string;
+  /** Square area around the centre that the leader walks into to pick it up (px). */
+  size: number;
+  /** Distance from the centre down to where it touches the ground, for its shadow (px). */
+  groundY: number;
+  /** Half-hearts given back (heart) or coins added (coin). */
+  amount: number;
+}
+
+export const DROPS = {
+  heart: { icon: 'drop-heart', size: 12, groundY: 4, amount: 2 },
+  coin: { icon: 'coin', size: 12, groundY: 4, amount: 1 },
+} as const satisfies Record<DropKind, DropDef>;
+
+/** How long a drop lies on the ground before it vanishes. */
+export const DROP_LIFETIME_MS = 10000;
+/** It blinks for this long at the end, as a warning. */
+export const DROP_BLINK_MS = 3000;
+/** Time the drop spends shown, then hidden, while blinking. */
+export const DROP_BLINK_INTERVAL_MS = 120;

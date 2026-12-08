@@ -1,3 +1,5 @@
+import type { LootId } from './loot';
+
 /**
  * How an enemy behaves; each brain has its own entity class (src/entities/enemyFactory.ts)
  * and its own extra numbers in its def.
@@ -9,6 +11,8 @@ export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 export interface EnemyBaseDef {
   id: string;
   brain: EnemyBrain;
+  /** What it may leave behind when beaten (src/data/loot.ts). */
+  loot: LootId;
   /** Sprite sheet keys (see src/data/sprites.ts). */
   sheets: { idle: string; move: string; hurt: string };
   /** Pixel row inside the 32x32 frame where the enemy touches the ground (used as the origin). */
@@ -43,6 +47,7 @@ export const ENEMIES = {
   slime: {
     id: 'slime',
     brain: 'hopper',
+    loot: 'slime',
     sheets: { idle: 'slime-idle', move: 'slime-move', hurt: 'slime-hurt' },
     feetY: 25,
     maxHp: 2,
