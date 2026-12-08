@@ -1,0 +1,154 @@
+# Asset needs vs the Super Retro World packs
+
+Every art need from `docs/STORY.md`, `docs/ROADMAP.md` and `docs/plans/assets-todo.md`, with what the
+game uses today and the best candidates from the new packs. Candidates are written
+**pack / sheet / number** as on the contact sheets (see [asset-catalog.md](asset-catalog.md) and
+`docs/catalog/<pack>.md`). Nothing has been imported. Every candidate still has to be checked
+against `docs/ART.md` (ramps, outline `#2a1e2e`, light from the top-left) when it is imported.
+
+Legend: **made** = our own art exists (PixelLab or hand-painted; keep it). **placeholder** = drawn in
+code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets now in `public/assets/tilesets/`.
+**No match - make with PixelLab** = nothing usable in the new packs.
+
+## Tile themes (areas)
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Pinebrook Village: grass, paths, flowers | old pack `tiles-overworld` | exterior / godot_autotiles 29 (grass), 16 (dirt path), 52 (grass on dirt), 56 (sand path); exterior / tileset_0 cells 24-31 etc. (grass tufts), 69-70 and tileset_1 83-85, 90-93 (flowers, flower beds); nature-dungeon / tileset_E (dirt, cobble and paving paths with grass edges) |
+| Pinebrook: red-roof houses | `tiles-house-red` (old pack house recoloured) | exterior / tileset_3 red-roof houses (cells 60-63..., 107-111..., 155-159..., 219-223...); roof and wall 9-slices in exterior / tileset_5 (red tile roof 19-21...) and godot_autotiles 69-90 |
+| Pinebrook: doors | old pack | exterior / mz-characters 1-7 (house doors opening, 4 frames); ranch / sprites-extra 2-10 |
+| Pinebrook: windows, planters, signs, fences, benches | old pack | exterior / tileset_1 128-243 (windows, shutters, boxes), 13-15 (planters), 31,47,63 (signposts); exterior / tileset_0 101-103, 118-151 (log fence); ranch / fence_01, godot_autotiles 13-17 (fence terrain sets); market / tileset_B 128-180 (benches, notice board) |
+| Pinebrook: farm (farmer, hens, crops) | old pack | ranch / ground_03 and godot_autotiles 21-24 (field soil), sprites-extra 31-74 (crops), 116-117 (farm objects: troughs, sacks, crates); ranch / mvmz-animals 7, 14-20 (cows, pigs, sheep) for extra life |
+| Pinebrook: well, market stalls, shop | old pack | market / tileset_B and tileset_C (stalls, shop fronts, hanging signs, potion shelf, flower cart); exterior / tileset_1 99-101 (stall counter) |
+| Water (pond, creek) with shore, shimmer | `tiles-water-ripple-anim` (Ninja Adventure) + old pack shores | exterior / godot_autotiles 1 (water with grass shore, 4 frames), 12 (deep water), 13 (waterfall), 49-50 (lily pads); water-animation / root 2 (5-frame shimmer); nature-dungeon / autotile_A1 4, 5, 6 |
+| Cliffs and raised ground | `tiles-cliff` (hand-painted) | exterior / tileset_0 64-66.../96-98 (dark stone cliff), 168-170.../200-202 (earth), 216-218.../248-250 (grey stone), stairs 100; ranch / cliff_01 (stairs cell 192); odyssey-exterior / C 112-165 (orange rock) and 120-173 (slate); nature-dungeon / tileset_B boulder walls (16-86, 96-162) |
+| Treehouse and treehouse yard | `tiles-treehouse` (made, PixelLab) | gigantic-tree / tileset_1 89-155 (tree house with door, 4x5) and 25-75 (log cabin on stilts); keep ours unless the new one fits better |
+| Grandpa's house and other interiors | old pack `tiles-interior` | interior / tileset_B (walls, floors, windows), tileset_C (furniture, doors, potted plants, clocks), animation 1-4 (chests); exterior / tileset_4 indoor floors, stairs; market (shop interiors) |
+| Whispering Woods: dense trees, hedges, shade | old pack + `tiles-trees` | exterior / tileset_1 72-153 (tall pine), 106-140 (round tree), 200-234 (dark round tree), tileset_0 20-55; nature-dungeon / tileset_C 8-47 (green trees), 176-199 (bushes); exterior / godot_autotiles 19, 21, 27 (hedge ground, wall top, wall face) |
+| Hero's Shrine (outside and trial room) | `shrine-closed/open` (made) + stand-in overworld tiles | nature-dungeon / tileset_D 8-138 (mossy pillars), 13-47 (carved stone seal floor), 12,28,44 (sword in stone pedestal), 232,248 (orb switch); dungeon / tileset_0 121-141 (rune floor plates), 165-199 (stone-block wall) |
+| Thornroot Hollow (D1): root walls, dirt floors, moss, pits, root doorways | none (new) | nature-dungeon / tileset_C 16-87 (giant hollow tree archway entrance), tileset_B boulder walls, autotile_A2 0, 6, 7, 9 (dirt and grass grounds), A2 1 (pit); gigantic-tree / tileset_0 64-143 (bark walls, hollows), 112-133, 173-250 (roots, vines), tileset_1 16-87 (bark floor, holes), tileset_2 16-36 (hanging vines and roots). Gigantic Tree is dark: lighten for D1's bright mood |
+| Lighthouse Hill and Firefly Meadow (dusk teal grass) | `tiles-lighthouse`, `tiles-rowboat` (made) | grass: exterior / godot_autotiles 29, 52 then a dusk recolour (no teal grass in any pack); flowers: exterior / tileset_1 90-93; light rays: ranch / sprites-extra 163-170. Lighthouse interior: no match - make with PixelLab (interior pack walls could frame it) |
+| Glimmer Lake | old pack water | exterior / godot_autotiles 1, 12; nature-dungeon / tileset_B 177-243 (round pond); dungeon / tileset_3 83-166 (wooden and plank bridges); ranch / cliff_03 (cliffs over water) |
+| Gloomstone Mines (D2): mine walls, rails, crumbling floor, crystals | old pack `tiles-cave` (test-dark) | dungeon / godot_autotiles (shared with exterior 57-62, 91-97: dungeon floors with wall tops, wall faces, 63 rubble floor); dungeon / tileset_1 216-254 (boulders), 18 (hole), 16-20 (ladders), tileset_0 30 (pit); ranch / sprites-extra 132 (rails); crystal props see below. Crumbling floor: no match - make with PixelLab |
+| Foggy Peak trail | none (new) | odyssey-exterior / C (slate cliffs, style 2); exterior / tileset_0 216-250 (grey stone cliff); nature-dungeon / tileset_B 96-183 (lilac rock walls and ledges); overworld / tileset_3 clouds and shadows for drifting fog. Fog itself: `gloom-fog.png` (made) |
+| Morty's Cloud Tower (D3) | none (plan: Buch's tileset recoloured) | dungeon / godot_autotiles 57-68, 91-103 (floors with borders, wall faces in lilac and pale stone, purple trim 64) recoloured to Gloom purple; overworld / tileset_3 16-70 (clouds). Cloud floor and wobbly tower outside: no match - make with PixelLab |
+| Prologue storm (night village, lighthouse, sea) | made maps + old pack | same as Pinebrook; rain overlay: ranch / sprites-extra 162 (rain), 172 (wind) |
+| Festival (ending): lanterns, banners, stalls | none (new) | market / tileset_B and C (stalls, awnings, hanging lanterns 198-199, signs); fireworks: no match - make with PixelLab or code |
+
+## Doors, gates, locks
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| House doors (village) | old pack tiles | exterior / mz-characters 1-7 (4-frame opening, awning colours) |
+| Shrine lock (Shrine Key) | `shrine-closed/open` (made) | keep ours |
+| Gates and barred doors in dungeons | `gate.png`, `gate-barred-door.png` (made) | nature-dungeon / mz-characters 23 (barred gates opening), 24 (portcullis); exterior / tileset_1 9 (barred iron gate) |
+| Small-key doors (N/S/E/W) | none (new) | dungeon / mz-characters 2-5 (locked stone doors: keyhole, emblem; 4-frame opening); nature-dungeon / mz-characters 25 |
+| Big boss door (Croak Key) | none (new) | dungeon / mz-characters 2-3 (emblem locks) as a base; 48x32 boss door: no match - make with PixelLab |
+| Dungeon doorways and stairs | old pack | exterior / tileset_1 8, 10, 12; dungeon / tileset_3 192, 196; nature-dungeon / tileset_D 206, 222, 238 |
+| Vine wall (cut with the sword) + leaf particles | none (new) | no match - make with PixelLab (gigantic-tree / tileset_2 16-20 hanging vines can be the base) |
+| Cracked wall and bomb-able boulder | `block-boulder.png` (made) for the boulder | cracked wall: no match - make with PixelLab; boulders: nature-dungeon / tileset_D 134-183 |
+
+## Chests, switches, puzzle objects
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Small and big chests | `chest-small/big-*` (made, PixelLab) | exterior / mz-characters 12-19 (8 chests, 4-frame opening); interior / animation 1-4 (6 frames). Ours already match ART.md: keep |
+| Floor switch | `switch-up/down` (made) | dungeon / mz-characters 40 (push buttons), 41 (pressure plates); nature-dungeon / mz-characters 31-32 |
+| Lever | none | dungeon / mz-characters 39; nature-dungeon / mz-characters 30 |
+| Glow-bulb orb switch (boomerang target) | none (new) | nature-dungeon / tileset_D 232,248 (red orb on pedestal); crystals below as glowing variants |
+| Push block | `block.png` (made, hand-painted) | dungeon / tileset_1 167,183 (stone blocks): keep ours |
+| Stump block (D1) | none (new) | nature-dungeon / tileset_C 144, 240-241 (stumps); gigantic-tree / tileset_2 53 |
+| Huge shrine stone | `shrine-stone.png` (made) | keep ours |
+| Liftable rock, pot, pot shards | none (new) | dungeon / tileset_1 64-69, 83-85 (pots and broken pots), tileset_0 35; market / tileset_B 24-31; rocks: nature-dungeon / tileset_D 134-183 |
+| Rolling log (32x16, 16x32, 4-frame roll) | none (new) | nature-dungeon / tileset_C 251-255 (fallen hollow log) as a base; roll frames: no match - make with PixelLab |
+| Mine cart and track switch | none (new) | dungeon / mz-characters 47-51 (mine carts, 4 directions); nature-dungeon / mz-characters 40; ranch / sprites-extra 132-146 (kart and rails) |
+| Gap / pit | drawn in code | nature-dungeon / autotile_A2 1 (black pit with rim); dungeon / tileset_0 30, tileset_1 18; gigantic-tree / tileset_1 102 |
+| Pedestal | `pedestal-*` (made) | keep ours (nature-dungeon / tileset_D 12,28,44 is a sword-in-stone alternative) |
+
+## Torches, fire, crystals, light
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Torches (unlit/lit, 4 frames) | `torch-unlit`, `torch-lit` (made) | dungeon / mz-characters 42-46 and nature-dungeon / mz-characters 33-37 (braziers in 4 flame colours + going out); keep ours unless the set is replaced as a whole |
+| Wall sconces and hanging lanterns (decor) | none | dungeon / tileset_0 23, 39, tileset_1 115-116; gigantic-tree / tileset_0 70,86; market / tileset_C 21-69 |
+| Campfire | none | exterior / mz-characters 9; nature-dungeon / mz-characters 38; ranch / sprites-extra 118-122 |
+| Crystals (D2) | `crystal.png` (made, PixelLab) | dungeon / mz-characters 19-26 and nature-dungeon / mz-characters 8-14 (8 colours, glow loops with sparkles): strong candidates for the cyan and violet mine crystals |
+| Glowing mushrooms (D1 decor) | none | fire-dungeon / tileset_C 219-221, 235-237, 251-253; dungeon / tileset_0 114-132; nature-dungeon / tileset_D 226-244; gigantic-tree / tileset_2 48-66 |
+| Firefly (Quest 2) | none (new) | ranch / sprites-extra 115 (firefly, 4 frames): use, recolour the glow to `#f8f08a` |
+| Glow sprites (additive, torches/crystals/fireflies) | partly made (Morty's bolt glows) | no match - make with PixelLab or code (packs bake glows into the sprites) |
+
+## Pickups and items
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Heart drop (8x8) and HUD hearts (full, half, empty) | placeholder (hard to see over red roofs) | exterior / mz-characters 10 (hearts full, half, empty, container); ranch / sprites-extra 82-87 (heart icons) |
+| Heart container | none (new) | exterior / mz-characters 10 (container) |
+| Coin (HUD, chests, drops) | placeholder | ranch / sprites-extra 126 (spinning coin, 8 frames); gigantic-tree / mz-characters 1 (spinning gold coin); exterior / mz-characters 11 |
+| Gems / rupee-style currency (if wanted) | none | exterior / mz-characters 11 (6 gems); ranch / sprites-extra 76-81 |
+| Small key, Croak Key | none (new) | no key icon in the new packs: no match - make with PixelLab (Shrine Key is made) |
+| Sword, shield, Hero's Gear | made (PixelLab) | keep ours |
+| Boomerang icon + 4-frame spin | none (new) | no match - make with PixelLab |
+| Lantern icon | made | keep ours |
+| Bomb icon, lit bomb, explosion | none (new) | no match - make with PixelLab (explosion: PVFX pack or code) |
+| Glow Stones | made | keep ours |
+| Potions (shop) | none | market / tileset_B 184-189; interior / tileset_C 52-167; exterior / mz-characters 10 |
+| Dungeon map and compass icons | none (new) | no match - make with PixelLab |
+| Arrow/bomb refill icons, shopkeeper's hats | none | no match - make with PixelLab |
+
+## Enemies and bosses
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Slime (green) | made (PixelLab) | dungeon / mz-characters 31 (green slime; 8 colours in 31-38). Ours stays |
+| Gloom slime (purple) | made (recolour) | keep ours |
+| Thorn snapper | made (PixelLab) | keep ours |
+| Puffshroom | made (`assets-source/puffshroom/`) | arpg / mz-characters 17 (mushroom creatures, front only) as an alternative |
+| Dusk bat | none (new) | no bat in the packs: no match - make with PixelLab |
+| Rock beetle | none (new) | no match - make with PixelLab |
+| Crystal bat | none (new) | no match - make with PixelLab |
+| Fog wisp | none (new) | dungeon / mz-characters 59 (orange flame ghost) recoloured to Gloom purple; mz-characters 56-58 (ghosts) |
+| Storm puff (24x24) and zap bolt | none (new) | no match - make with PixelLab (overworld / tileset_3 clouds for shape reference only) |
+| King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
+| Rocktopus | none (new) | no match - make with PixelLab |
+| Gloom Knight | none (new) | fire-dungeon / tileset_C 216-250 (horned knight statue) as a reference only; no match - make with PixelLab |
+| Morty Muks | made | keep ours |
+| Training dummy (sword tutorial, optional) | none | hero / mz-characters 4-9 |
+
+## Characters and animals
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Tanner, Oliver, Grandpa, Pip, villagers | made (PixelLab) | keep ours (pack characters are anime-chibi with black outlines) |
+| Chickens | made (PixelLab) | keep ours |
+| Village animals (cat, bunny, cows, pigs, sheep, birds) | none | ranch / mvmz-animals 4 (bunny), 5-6 (cat), 7 (cow), 14-16 (pigs), 17-20 (sheep), 2-3 (birds) |
+| Dialogue portraits (32x32 or 48x48) | 16x16 face crops at 2x | no match - make with PixelLab |
+
+## Effects
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Rain, lightning, fog (prologue) | drawn in code + `gloom-fog.png` | ranch / sprites-extra 162 (rain overlay), 172 (wind) |
+| Light rays / dappled light (woods) | none | ranch / sprites-extra 163-170 (light rays, 4 colours) |
+| Water droplet / splash | none | ranch / sprites-extra 157 (droplet, 5 frames); dungeon / mz-characters 10 (waterfall splash) |
+| Waterfall | none | exterior / godot_autotiles 13; nature-dungeon / autotile_A1 5 |
+| Hit sparkle, poof, dust, shockwave, cut leaves | drawn in code / Morty's poof | no match in these packs - PVFX pack (CC0, downloaded) or make with PixelLab |
+| Ambient flower and grass sway | none (new) | no animated flowers in the packs: no match - make with PixelLab (or tween in code) |
+| Clouds and cloud shadows (Foggy Peak, D3) | none | overworld / tileset_3 16-53 (clouds), 33-70 (shadows) |
+
+## UI
+
+| Need | Today | Best new-pack candidates |
+|------|-------|--------------------------|
+| Dialogue box frame | code-drawn navy box | ranch / sprites-extra 153-156 (9-slice UI boxes: basic, cute, default) as a base; keep ours unless restyled |
+| Pause menu, item-select frame, HUD item box | none / code | ranch / sprites-extra 153-156 |
+| Touch button icons | placeholder | exterior / mz-characters 10 (sword, shield, potion icons) for Attack/Item; the rest: make with PixelLab |
+| Title screen art and logo | none (new) | no match - make with PixelLab |
+
+## Needs with no match (make with PixelLab)
+
+Dusk bat, rock beetle, crystal bat, storm puff and its zap bolt, Rocktopus, Gloom Knight; boomerang
+(icon and spin), bomb (icon, lit, explosion), small key and Croak Key icons, map and compass icons,
+refill icons, shopkeeper hats; vine wall and cut leaves, cracked wall, rolling log frames, crumbling
+floor, big boss door; lighthouse interior, cloud tower outside and cloud floor, dusk-teal meadow grass
+(recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
+flower sway, hit and poof effects (or the PVFX pack).

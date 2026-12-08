@@ -188,8 +188,13 @@ Dungeon first). Until the new tiles are imported and Pinebrook has been rebuilt 
 - Do NOT work on roadmap steps 15 to 19, or step 23.
 - Logic and bug fixes that don't depend on tile art are fine if I ask for them.
 
-Source packs live in `assets-source/super-retro-world/` and are never committed. See
-`docs/asset-catalog.md` and `docs/asset-needs.md` once they exist.
+Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
+are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
+skip list, book-two list, licence flags), one page per pack in `docs/catalog/`, contact sheets
+in `assets-source/catalog/<pack>/`, and `docs/asset-needs.md` (each need: what we use today vs
+the best pack match). Licence flags to clear before importing: Nature Dungeon, Market, Fire and
+Water Dungeon ship only a licence fragment; Interior, Winter and Desert have no licence file;
+most packs require crediting the authors.
 
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
