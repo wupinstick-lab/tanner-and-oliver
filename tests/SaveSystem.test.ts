@@ -106,8 +106,10 @@ describe('parseSave', () => {
       },
     });
     const state = parseSave(raw);
-    expect(state?.inventory).toEqual(['sword']);
-    expect(state?.flags).toEqual({ has_sword: true, prologue_done: true });
+    expect(state?.inventory).toEqual(['sword', 'shrine_key']);
+    expect(state?.flags).toMatchObject({ has_sword: true, prologue_done: true });
+    expect(state?.flags).not.toHaveProperty('old_flag');
+    expect(state?.flags).not.toHaveProperty('has_shield');
   });
 
   it('starts empty when inventory or flags are the wrong shape', () => {
@@ -122,13 +124,13 @@ describe('parseSave', () => {
       state: { inventory: ['sword'], flags: { has_sword: true } },
     });
     const state = parseSave(raw);
-    expect(state?.inventory).toEqual(['sword', 'shield']);
-    expect(state?.flags).toEqual({ has_sword: true, has_shield: true, prologue_done: true });
+    expect(state?.inventory).toEqual(['sword', 'shield', 'shrine_key']);
+    expect(state?.flags).toMatchObject({ has_sword: true, has_shield: true, prologue_done: true });
   });
 
   it('marks the Prologue done for saves made before it existed', () => {
-    const raw = JSON.stringify({ version: 2, state: { flags: { has_sword: true } } });
-    expect(parseSave(raw)?.flags).toEqual({ has_sword: true, prologue_done: true });
+    const raw = JSON.stringify({ version: 2, state: { flags: { has_lantern: true } } });
+    expect(parseSave(raw)?.flags).toEqual({ has_lantern: true, prologue_done: true });
     expect(parseSave(JSON.stringify({ version: 2, state: {} }))?.flags).toEqual({
       prologue_done: true,
     });
@@ -146,7 +148,37 @@ describe('parseSave', () => {
     expect(parseSave(JSON.stringify({ version: 1, state: both }))?.inventory).toEqual([
       'sword',
       'shield',
+      'shrine_key',
     ]);
+  });
+
+  it('moves version 3 saves out of the test rooms into the village', () => {
+    const raw = JSON.stringify({
+      version: 3,
+      state: { room: 'test-room-east', position: { x: 40, y: 50 } },
+    });
+    const state = parseSave(raw);
+    expect(state?.room).toBe('pinebrook-village');
+    expect(state?.position).toEqual({ x: -1, y: -1 });
+    const yard = parseSave(JSON.stringify({ version: 3, state: { room: 'treehouse-yard' } }));
+    expect(yard?.room).toBe('treehouse-yard');
+  });
+
+  it('marks Quest 1 done for version 3 saves that have the sword', () => {
+    const raw = JSON.stringify({
+      version: 3,
+      state: { inventory: ['sword', 'shield'], flags: { has_sword: true, has_shield: true } },
+    });
+    const state = parseSave(raw);
+    expect(state?.inventory).toEqual(['sword', 'shield', 'shrine_key']);
+    expect(state?.flags).toMatchObject({
+      has_shrine_key: true,
+      quest1_started: true,
+      shrine_unlocked: true,
+      puzzle_heros_shrine_trial: true,
+    });
+    const without = parseSave(JSON.stringify({ version: 3, state: { inventory: [], flags: {} } }));
+    expect(without?.flags).toEqual({});
   });
 
   it('fills missing fields from a fresh state', () => {

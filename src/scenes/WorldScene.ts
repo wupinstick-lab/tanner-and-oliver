@@ -58,7 +58,9 @@ import {
   tickInvulnerability,
 } from '../components/health';
 import {
+  bladeTargets,
   boxAtFeet,
+  harmfulTouch,
   knockbackVelocity,
   rectsOverlap,
   reviveTeam,
@@ -73,7 +75,17 @@ import {
 } from '../data/sprites';
 import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
-import { Slime } from '../entities/Slime';
+import type { Enemy } from '../entities/Enemy';
+import { createEnemy } from '../entities/enemyFactory';
+import { Drop } from '../entities/Drop';
+import { DROPS, LOOT_TABLES } from '../data/loot';
+import { collectDrop, rollLoot } from '../systems/loot';
+import { Chicken } from '../entities/Chicken';
+import { LockedDoor } from '../entities/LockedDoor';
+import { Pedestal } from '../entities/Pedestal';
+import { ClearGates } from '../entities/ClearGates';
+import { CHICKEN_CAUGHT_DIALOGUE, CHICKEN_SWALLOWED } from '../data/chicken';
+import { ITEMS, type ItemDef } from '../data/items';
 import { PushPuzzle } from '../entities/PushPuzzle';
 import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
 import { Darkness, type LightSource } from '../entities/Darkness';
@@ -106,7 +118,7 @@ import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 import { frontTarget, oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
 import { CHEST_SIZES, ITEM_GET_ICON_OFFSET_Y, ITEM_GET_MS, type ChestLook } from '../data/chests';
-import { isChestOpen, openChest, treasureIcon } from '../systems/chests';
+import { gotMessage, isChestOpen, openChest, treasureIcon } from '../systems/chests';
 import {
   DOOR_BACK_OFF_MS,
   DOOR_BACK_OFF_PX,
@@ -116,6 +128,7 @@ import {
   type MapKey,
 } from '../data/maps';
 import {
+  clearSpotAhead,
   doorAt,
   parseRoom,
   resolveStart,
@@ -219,24 +232,30 @@ interface BubbleSpot {
 
 /**
  * The world: one room at a time, loaded from its Tiled map (state.room), with both boys,
- * the room's NPCs, slimes and pickups, swapping, pausing, and doors to other rooms. Going
+ * the room's NPCs, enemies and pickups, swapping, pausing, and doors to other rooms. Going
  * through a door fades out and restarts this scene in the new room.
  */
 export class WorldScene extends Phaser.Scene {
   private controls!: Controls;
   private boys!: Record<BoyId, Boy>;
-  private slimes: Slime[] = [];
+  private enemies: Enemy[] = [];
   private pickups: Pickup[] = [];
+  /** Hearts and coins left by beaten enemies. */
+  private drops: Drop[] = [];
   private npcs: Npc[] = [];
   private chests: Chest[] = [];
+  private chickens: Chicken[] = [];
+  private locks: LockedDoor[] = [];
+  private pedestals: Pedestal[] = [];
+  private clearGates!: ClearGates;
   /** The "!" shown over an NPC the leader can talk to. */
   private talkBubble!: Phaser.GameObjects.Image;
   /** Game frame in which the last conversation closed. */
   private talkEndedFrame = -1;
   /** Hearts are shared, so the short invulnerability after a hit is shared too. */
   private teamInvulnerability = createInvulnerability();
-  /** Slimes already hit by the current swing; one swing hits each slime once. */
-  private hitThisSwing = new Set<Slime>();
+  /** Enemies already hit by the current swing; one swing hits each enemy once. */
+  private hitThisSwing = new Set<Enemy>();
   private room!: Room;
   private puzzle!: PushPuzzle;
   private torches!: TorchPuzzle;
@@ -258,10 +277,14 @@ export class WorldScene extends Phaser.Scene {
 
   create(data: WorldSceneData = {}): void {
     this.controls = new Controls(this);
-    this.slimes = [];
+    this.enemies = [];
     this.pickups = [];
+    this.drops = [];
     this.npcs = [];
     this.chests = [];
+    this.chickens = [];
+    this.locks = [];
+    this.pedestals = [];
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
     this.doorsArmed = false;
@@ -282,7 +305,7 @@ export class WorldScene extends Phaser.Scene {
 
     const solid = this.buildRoom();
     const objects = this.room.objects;
-    // Boys and slimes walk around NPCs and chests.
+    // Boys and enemies walk around NPCs and chests.
     const blockers = [
       ...objects.npcs.map((npc) => this.createNpc(npc)),
       ...objects.chests.map((chest) => this.createChest(chest)),
@@ -292,6 +315,16 @@ export class WorldScene extends Phaser.Scene {
     blockers.push(...this.puzzle.solids);
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
+    this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
+    blockers.push(...this.locks.flatMap((lock) => lock.solids));
+    this.pedestals = objects.pedestals.map((spot) => new Pedestal(this, spot, state));
+    blockers.push(...this.pedestals.map((pedestal) => pedestal.blocker));
+    // Some enemies only turn up later in the story (e.g. once the boys have a sword).
+    const enemySpots = objects.enemies.filter(
+      (spot) => spot.needsFlag === undefined || hasFlag(state, spot.needsFlag),
+    );
+    this.clearGates = new ClearGates(this, objects.clearGates, enemySpots.length > 0, state);
+    blockers.push(...this.clearGates.solids);
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -308,12 +341,11 @@ export class WorldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
     // Blocks reset when a room loads, so one may now be where the game was saved.
-    const body = (bx: number, by: number) => boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
-    const covered = (bx: number, by: number) =>
-      this.puzzle.covers(body(bx, by)) || this.torches.covers(body(bx, by));
+    const covered = (bx: number, by: number) => this.spotCovered(bx, by);
     const buried = covered(start.x, start.y);
-    const { x, y } = buried ? this.room.defaultSpawn : start;
+    const spawn = buried ? this.room.defaultSpawn : start;
     const facing = (buried ? this.room.defaultSpawn.facing : start.facing) ?? 'down';
+    const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, facing, covered);
     const behind = spotBehind(
       this.room,
       x,
@@ -347,13 +379,20 @@ export class WorldScene extends Phaser.Scene {
       }
     }
 
-    for (const spot of objects.enemies) {
-      const slime = new Slime(this, ENEMIES[spot.enemyId], spot.x, spot.y);
-      this.physics.add.collider(slime.sprite, solid);
+    for (const spot of enemySpots) {
+      const enemy = createEnemy(this, ENEMIES[spot.enemyId], spot.x, spot.y);
+      this.physics.add.collider(enemy.sprite, solid);
       for (const blocker of [...blockers, ...gaps]) {
-        this.physics.add.collider(slime.sprite, blocker);
+        this.physics.add.collider(enemy.sprite, blocker);
       }
-      this.slimes.push(slime);
+      this.enemies.push(enemy);
+    }
+    const calm = missingItems(state, [CHICKEN_SWALLOWED]).length === 0;
+    for (const area of objects.chickens) {
+      const chicken = new Chicken(this, area, calm);
+      this.physics.add.collider(chicken.sprite, solid);
+      for (const blocker of blockers) this.physics.add.collider(chicken.sprite, blocker);
+      this.chickens.push(chicken);
     }
     for (const spot of objects.pickups) {
       const { items } = PICKUPS[spot.pickupId];
@@ -401,6 +440,9 @@ export class WorldScene extends Phaser.Scene {
     const look = occupied || talkTo ? undefined : this.inspectable();
     const chest = occupied || talkTo || look ? undefined : this.openableChest();
     const torch = occupied || talkTo || look || chest ? undefined : this.lightableTorch();
+    const lock = occupied || talkTo || look || chest || torch ? undefined : this.facedLock();
+    const pedestal =
+      occupied || talkTo || look || chest || torch || lock ? undefined : this.facedPedestal();
     if (this.controls.justPressed('interact')) {
       if (talkTo) {
         this.startTalk(talkTo);
@@ -415,6 +457,14 @@ export class WorldScene extends Phaser.Scene {
         return;
       }
       if (torch) this.lightTorchInFront(torch);
+      if (lock) {
+        this.tryLock(lock);
+        return;
+      }
+      if (pedestal) {
+        this.takeFromPedestal(pedestal);
+        return;
+      }
     }
 
     this.tickTimers(delta);
@@ -422,9 +472,12 @@ export class WorldScene extends Phaser.Scene {
     this.moveFollower();
     this.updatePuzzle(delta, occupied);
     this.checkSwordHits();
-    for (const slime of this.slimes) slime.update(delta, this.leader.sprite);
-    this.checkSlimeTouch();
+    for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
+    this.checkEnemyTouch();
+    for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
+    if (this.checkChickenCatch()) return;
     this.checkPickups();
+    this.updateDrops(delta);
     for (const boy of Object.values(this.boys)) {
       this.animateBoy(boy);
       this.syncDepthAndShadow(boy);
@@ -434,7 +487,9 @@ export class WorldScene extends Phaser.Scene {
       talkTo ??
         (look && this.inspectBubbleSpot(look)) ??
         (chest && this.chestBubbleSpot(chest)) ??
-        (torch && this.torchBubbleSpot(torch)),
+        (torch && this.torchBubbleSpot(torch)) ??
+        lock?.bubbleSpot ??
+        pedestal?.bubbleSpot,
     );
     if (this.checkDoors() || this.checkTriggers()) return;
 
@@ -686,7 +741,7 @@ export class WorldScene extends Phaser.Scene {
     saves.save(state);
   }
 
-  /** Where a block mustn't slide: people, slimes, chests, pickups, gaps and doorways. */
+  /** Where a block mustn't slide: people, enemies, chests, pickups, gaps and doorways. */
   private takenSpots(): Rect[] {
     const { gaps, doors, npcs, chests } = this.room.objects;
     return [
@@ -695,7 +750,7 @@ export class WorldScene extends Phaser.Scene {
       ...Object.values(this.boys).map((boy) =>
         boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT),
       ),
-      ...this.slimes.map((slime) => slime.hurtbox),
+      ...this.enemies.map((enemy) => enemy.hurtbox),
       ...npcs.map((npc) => boxAtFeet(npc.x, npc.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT)),
       ...chests.map((chest) => {
         const look = CHEST_SIZES[chest.size];
@@ -803,41 +858,77 @@ export class WorldScene extends Phaser.Scene {
     this.hitThisSwing.clear();
     boy.sprite.setVelocity(0, 0);
     boy.sprite.play(animationKey(armed.swing, boy.facing));
+    events.emit('ability_used', { ability: 'attack' });
   }
 
-  /** The blade only hurts in the middle of the swing; each slime is hit once per swing. */
+  /** The blade only hurts in the middle of the swing; each enemy is hit once per swing. */
   private checkSwordHits(): void {
     const boy = this.leader;
     const elapsed = SWING_MS - boy.swingMs;
     if (boy.swingMs <= 0 || elapsed < SWORD_ACTIVE_FROM_MS || elapsed > SWORD_ACTIVE_TO_MS) return;
     const blade = swordHitbox(boy.sprite.x, boy.sprite.y, boy.facing, SWORD);
-    for (const slime of [...this.slimes]) {
-      if (this.hitThisSwing.has(slime) || !rectsOverlap(blade, slime.hurtbox)) continue;
-      this.hitThisSwing.add(slime);
-      this.hitSlime(boy, slime);
+    for (const enemy of bladeTargets(this.enemies, blade, this.hitThisSwing)) {
+      this.hitThisSwing.add(enemy);
+      this.hitEnemy(boy, enemy);
     }
   }
 
-  private hitSlime(boy: Boy, slime: Slime): void {
+  private hitEnemy(boy: Boy, enemy: Enemy): void {
     const combat = BOY_COMBAT[boy.id];
-    const push = knockbackVelocity(boy.sprite, slime.feet, combat.knockbackSpeed);
-    const defeated = slime.hit(combat.damage, push);
+    const knockback = knockbackVelocity(boy.sprite, enemy.feet, combat.knockbackSpeed);
+    const defeated = enemy.takeHit({ damage: combat.damage, knockback });
     if (combat.shakesScreen) this.cameras.main.shake(SCREEN_SHAKE_MS, SCREEN_SHAKE_INTENSITY);
     if (!defeated) return;
-    this.poof(slime.feet.x, slime.feet.y - slime.def.hurtbox.height / 2);
-    slime.destroy();
-    this.slimes = this.slimes.filter((s) => s !== slime);
-    events.emit('enemy_died', { enemyId: slime.def.id });
+    this.poof(enemy.feet.x, enemy.feet.y - enemy.def.hurtbox.height / 2);
+    enemy.destroy();
+    this.dropLoot(enemy);
+    this.enemies = this.enemies.filter((e) => e !== enemy);
+    events.emit('enemy_died', { enemyId: enemy.def.id });
+    if (this.enemies.length === 0) this.openClearGates();
   }
 
-  /** Only the leader can be hurt; the follower walks through slimes like a Zelda companion. */
-  private checkSlimeTouch(): void {
+  /** A beaten enemy may leave a heart or a coin where it stood. */
+  private dropLoot(enemy: Enemy): void {
+    const kind = rollLoot(LOOT_TABLES[enemy.def.loot], Math.random);
+    if (kind === null) return;
+    const { x, y } = enemy.feet;
+    this.drops.push(new Drop(this, kind, x, y - DROPS[kind].groundY));
+  }
+
+  /** Drops age (and vanish in the end); the leader picks one up by walking over it. */
+  private updateDrops(delta: number): void {
+    const body = this.hurtboxOf(this.leader);
+    for (const drop of [...this.drops]) {
+      drop.update(delta);
+      const taken = rectsOverlap(body, drop.area);
+      if (!taken && !drop.expired) continue;
+      if (taken) {
+        collectDrop(getState(), drop.kind);
+        events.emit('stats_changed', undefined);
+        this.poof(drop.x, drop.y);
+      }
+      drop.destroy();
+      this.drops = this.drops.filter((d) => d !== drop);
+    }
+  }
+
+  /** The last enemy is beaten: the room's clear gates open for good. */
+  private openClearGates(): void {
+    const state = getState();
+    const opened = this.clearGates.openAll(state, this.room.tileSize);
+    if (opened.length === 0) return;
+    for (const { x, y } of opened) this.poof(x, y);
+    saves.save(state);
+  }
+
+  /** Only the leader can be hurt; the follower walks through enemies like a Zelda companion. */
+  private checkEnemyTouch(): void {
     // A dash dodges attacks (docs/STORY.md).
     if (isInvulnerable(this.teamInvulnerability) || this.leader.dashMs > 0) return;
     const boy = this.leader;
     const body = this.hurtboxOf(boy);
-    const slime = this.slimes.find((s) => s.canHurt && rectsOverlap(body, s.hurtbox));
-    if (slime) this.hurtLeader(slime.def.contactDamage, slime.feet);
+    const enemy = harmfulTouch(this.enemies, body);
+    if (enemy) this.hurtLeader(enemy.def.contactDamage, enemy.feet);
   }
 
   private hurtLeader(damage: number, from: { x: number; y: number }): void {
@@ -862,14 +953,18 @@ export class WorldScene extends Phaser.Scene {
   private startDefeat(): void {
     if (!modes.transition('Transition')) return;
     for (const boy of Object.values(this.boys)) boy.sprite.setVelocity(0, 0);
-    for (const slime of this.slimes) slime.stop();
+    for (const enemy of this.enemies) enemy.stop();
     const camera = this.cameras.main;
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       const state = getState();
-      const { x, y } = this.room.defaultSpawn;
+      const spawn = this.room.defaultSpawn;
+      const covered = (bx: number, by: number) => this.spotCovered(bx, by);
+      const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, spawn.facing ?? 'down', covered);
       reviveTeam(state, { x, y });
-      this.leader.sprite.setPosition(state.position.x, state.position.y);
-      this.follower.sprite.setPosition(state.position.x - FOLLOW_DISTANCE, state.position.y);
+      this.leader.sprite.setPosition(x, y);
+      // Beside the leader (to his left), unless that's under a shut gate or a block.
+      const beside = spotBehind(this.room, x, y, 'right', FOLLOW_DISTANCE, covered);
+      this.follower.sprite.setPosition(beside.x, beside.y);
       for (const boy of Object.values(this.boys)) {
         boy.swingMs = 0;
         boy.knockbackMs = 0;
@@ -976,6 +1071,15 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
+  /**
+   * True if a boy standing here would be inside a block, a torch or a shut clear gate, so
+   * nobody gets placed there (e.g. a spawn in a doorway the clear gate has shut).
+   */
+  private spotCovered(x: number, y: number): boolean {
+    const body = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    return this.puzzle.covers(body) || this.torches.covers(body) || this.clearGates.covers(body);
+  }
+
   private hurtboxOf(boy: Boy): Rect {
     return boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_HURTBOX.width, BOY_HURTBOX.height);
   }
@@ -1047,7 +1151,7 @@ export class WorldScene extends Phaser.Scene {
     this.scene.pause();
   }
 
-  /** Stops the boys and slimes where they are (for pausing, talking and room changes). */
+  /** Stops the boys and enemies where they are (for pausing, talking and room changes). */
   private freezeAction(): void {
     this.pushing = false;
     // Finish a dash first, so nobody is left hanging over a gap.
@@ -1062,7 +1166,8 @@ export class WorldScene extends Phaser.Scene {
       boy.sprite.setVisible(true);
       this.animateBoy(boy);
     }
-    for (const slime of this.slimes) slime.stop();
+    for (const enemy of this.enemies) enemy.stop();
+    for (const chicken of this.chickens) chicken.stop();
   }
 
   /** The unlit torch the leader is facing up close, if the team has the lantern. */
@@ -1171,7 +1276,8 @@ export class WorldScene extends Phaser.Scene {
     this.holdUpTreasure(treasureIcon(contents));
   }
 
-  private holdUpTreasure(icon: string | undefined): void {
+  /** Then says `thenDialogue`, if given, before play goes on. */
+  private holdUpTreasure(icon: string | undefined, thenDialogue?: DialogueId): void {
     const boy = this.leader;
     boy.facing = 'down';
     if (boy.art.itemHold) boy.sprite.play(animationKey(boy.art.itemHold, 'down'));
@@ -1184,9 +1290,99 @@ export class WorldScene extends Phaser.Scene {
       : undefined;
     this.time.delayedCall(ITEM_GET_MS, () => {
       held?.destroy();
-      modes.transition('Playing');
       this.animateBoy(boy);
+      if (thenDialogue && modes.transition('Dialogue')) {
+        events.emit('dialogue_started', { dialogueId: thenDialogue });
+        return;
+      }
+      modes.transition('Playing');
     });
+  }
+
+  /** A dashing Oliver who runs into the runaway chicken catches it. Returns true if he did. */
+  private checkChickenCatch(): boolean {
+    const boy = this.leader;
+    if (boy.id !== DASH_BOY || boy.dashMs <= 0) return false;
+    const body = this.hurtboxOf(boy);
+    const chicken = this.chickens.find((c) => c.catchable && rectsOverlap(body, c.catchBox));
+    if (!chicken) return false;
+    this.catchChicken(chicken);
+    return true;
+  }
+
+  /**
+   * Cutscene: the chicken flaps, coughs up what it swallowed (into the inventory, saved),
+   * and the leader holds it up before the boys say their bit.
+   */
+  private catchChicken(chicken: Chicken): void {
+    if (!modes.transition('Cutscene')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    chicken.catchBy(() => {
+      const state = getState();
+      const item: ItemDef = ITEMS[CHICKEN_SWALLOWED];
+      addItem(state, CHICKEN_SWALLOWED);
+      events.emit('item_collected', { id: CHICKEN_SWALLOWED });
+      events.emit('stats_changed', undefined);
+      events.emit('treasure_got', { message: gotMessage(item.name) });
+      saves.save(state);
+      this.poof(chicken.feet.x, chicken.feet.y - CHARACTER_FRAME_SIZE / 4);
+      this.holdUpTreasure(item.icon, CHICKEN_CAUGHT_DIALOGUE);
+    });
+  }
+
+  /** The locked door the leader is facing up close, if any. */
+  private facedLock(): LockedDoor | undefined {
+    const { sprite, facing } = this.leader;
+    const state = getState();
+    return this.locks.find((lock) => lock.facedBy(sprite, facing, TALK.front, state));
+  }
+
+  /** Without its item the boys say why it won't open; with it, it swings open for good. */
+  private tryLock(lock: LockedDoor): void {
+    const state = getState();
+    const { item, dialogueId, openedDialogueId } = lock.spot;
+    if (!modes.transition('Dialogue')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    events.emit('ability_used', { ability: 'interact' });
+    if (missingItems(state, [item]).length > 0) {
+      events.emit('dialogue_started', { dialogueId });
+      return;
+    }
+    lock.unlock(state);
+    const { x, y, height } = lock.bubbleSpot;
+    this.poof(x, y - height / 2);
+    saves.save(state);
+    if (openedDialogueId) events.emit('dialogue_started', { dialogueId: openedDialogueId });
+    else modes.transition('Playing');
+  }
+
+  /** The pedestal the leader is facing up close while it still holds something, if any. */
+  private facedPedestal(): Pedestal | undefined {
+    const { sprite, facing } = this.leader;
+    const state = getState();
+    return this.pedestals.find((pedestal) => pedestal.facedBy(sprite, facing, TALK.front, state));
+  }
+
+  /** Cutscene: the leader takes what's on the pedestal and holds it up, like a chest's treasure. */
+  private takeFromPedestal(pedestal: Pedestal): void {
+    if (!modes.transition('Cutscene')) return;
+    events.emit('ability_used', { ability: 'interact' });
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    const state = getState();
+    const def = PICKUPS[pedestal.spot.pickupId];
+    for (const item of missingItems(state, def.items)) {
+      addItem(state, item);
+      events.emit('item_collected', { id: item });
+    }
+    events.emit('stats_changed', undefined);
+    events.emit('treasure_got', { message: gotMessage(def.name) });
+    pedestal.empty();
+    this.poof(pedestal.spot.x, pedestal.spot.y - pedestal.bubbleSpot.height / 2);
+    saves.save(state);
+    this.holdUpTreasure(def.icon, pedestal.spot.dialogueId);
   }
 
   /** Grandpa turns to face the boy, and the dialogue box takes over (Dialogue state). */

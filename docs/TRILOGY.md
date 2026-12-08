@@ -13,7 +13,7 @@ Only Game 1 is being built now. Its full story is in `docs/STORY.md`.
 
 ---
 
-## Game 1: Tanner & Oliver and the Glow Stones (this game)
+## Game 1: Tanner & Oliver: Into the Gloom (this game)
 The boys recover the Glow Stones from Morty Muks, who turns out to be lonely, not evil.
 
 ### Seeds to plant (small details, no gameplay)
@@ -32,7 +32,7 @@ The boys recover the Glow Stones from Morty Muks, who turns out to be lonely, no
 
 ---
 
-## Game 2: Tanner & Oliver and the Sunken Compass
+## Game 2: Tanner & Oliver: Into the Deep
 Sea adventure. The pieces of the magic Sunken Compass are scattered across a chain of
 islands. The boys sail between them in Grandpa Bramble's old boat.
 
@@ -63,7 +63,7 @@ under Pinebrook.
 
 ---
 
-## Game 3: Tanner & Oliver and the Heart of the Gloom
+## Game 3: Tanner & Oliver: Into the Light
 The finale. The Gloom is a lonely creature that has hidden under the valley for ages. It
 grows whenever people feel left out, which is why it drew in Morty and Squall.
 

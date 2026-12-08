@@ -1,7 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { SCREEN_HEIGHT_TILES, SCREEN_WIDTH_TILES, TILE_SIZE } from '../src/data/constants';
+import {
+  BOY_BODY_HEIGHT,
+  BOY_BODY_WIDTH,
+  SCREEN_HEIGHT_TILES,
+  SCREEN_WIDTH_TILES,
+  TILE_SIZE,
+} from '../src/data/constants';
 import { MAPS, MAP_TILESETS, START_MAP, type MapKey } from '../src/data/maps';
-import { MAP_LAYERS, isWalkable, parseRoom, type TiledMap } from '../src/systems/rooms';
+import {
+  MAP_LAYERS,
+  clearSpotAhead,
+  isWalkable,
+  parseRoom,
+  type TiledMap,
+} from '../src/systems/rooms';
+import { boxAtFeet, rectsOverlap } from '../src/systems/combat';
+import { canSlideTo } from '../src/systems/blocks';
+import { BLOCK_LOOKS } from '../src/data/blocks';
 
 /** The real map files, exactly as the game loads them. */
 const files = import.meta.glob<string>('../public/assets/maps/*.tmj', {
@@ -136,15 +151,15 @@ describe('map files', () => {
 describe('test-room', () => {
   const room = rooms['test-room'];
 
-  it('keeps Grandpa, the 2 slimes and the sword-and-shield', () => {
+  it("keeps Grandpa, the 2 slimes and the lantern; the Hero's Gear is in the shrine now", () => {
     expect(room.objects.npcs.map((n) => n.character)).toEqual(['grandpa-bramble']);
     expect(room.objects.enemies.map((e) => e.enemyId)).toEqual(['slime', 'slime']);
-    expect(room.objects.pickups.map((p) => p.pickupId)).toEqual(['sword-and-shield', 'lantern']);
+    expect(room.objects.pickups.map((p) => p.pickupId)).toEqual(['lantern']);
   });
 
-  it('has a big chest with the Shrine Key and a small chest with coins', () => {
+  it('has only coins in its chests; the Shrine Key comes from the chicken', () => {
     expect(room.objects.chests.map((c) => [c.size, c.contents])).toEqual([
-      ['big', { kind: 'item', item: 'shrine_key' }],
+      ['big', { kind: 'coins', amount: 20 }],
       ['small', { kind: 'coins', amount: 10 }],
     ]);
   });
@@ -154,9 +169,91 @@ describe('test-room', () => {
     expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
   });
 
-  it("lets the boys walk into the house's doorway", () => {
-    const door = room.objects.doors.find((d) => d.targetMap === 'grandpa-house')!;
-    expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
+  it('can no longer be reached from the real game', () => {
+    const real = keys.filter((k) => !k.startsWith('test-'));
+    for (const key of real) {
+      const doors = rooms[key].objects.doors.map((d) => d.targetMap);
+      expect(
+        doors.some((target) => target.startsWith('test-')),
+        key,
+      ).toBe(false);
+    }
+  });
+});
+
+describe('Quest 1 maps', () => {
+  const village = rooms['pinebrook-village'];
+  const woods = rooms['whispering-woods'];
+  const trial = rooms['heros-shrine'];
+  const altar = rooms['heros-shrine-altar'];
+
+  it('leads from the treehouse yard to the village, its houses, the woods and the shrine', () => {
+    const targets = (key: MapKey) => rooms[key].objects.doors.map((d) => d.targetMap).sort();
+    expect(targets('treehouse-yard')).toContain('pinebrook-village');
+    expect(targets('pinebrook-village')).toEqual([
+      'grandpa-house',
+      'treehouse-yard',
+      'whispering-woods',
+    ]);
+    expect(targets('whispering-woods')).toEqual(['heros-shrine', 'pinebrook-village']);
+    expect(targets('heros-shrine')).toEqual(['heros-shrine-altar', 'whispering-woods']);
+  });
+
+  it('keeps the runaway chicken in an open field', () => {
+    const [pen] = village.objects.chickens;
+    expect(village.objects.chickens).toHaveLength(1);
+    const inset = 2;
+    for (const x of [pen!.x + inset, pen!.x + pen!.width - inset]) {
+      for (const y of [pen!.y + inset, pen!.y + pen!.height - inset]) {
+        expect(isWalkable(village, x, y), `${x},${y}`).toBe(true);
+      }
+    }
+  });
+
+  it('locks the shrine with the Shrine Key, and the doorway behind the lock is open ground', () => {
+    const [lock] = woods.objects.locks;
+    expect(lock).toMatchObject({ item: 'shrine_key', flag: 'shrine_unlocked' });
+    const door = woods.objects.doors.find((d) => d.targetMap === 'heros-shrine')!;
+    expect(isWalkable(woods, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
+    expect(isWalkable(woods, lock!.x, lock!.y)).toBe(true);
+  });
+
+  it('lets Tanner slide the huge stone two tiles left onto its hidden switch', () => {
+    const [stone] = woods.objects.blocks;
+    const [spot] = woods.objects.switches;
+    expect(stone?.look).toBe('shrine_stone');
+    const size = BLOCK_LOOKS.shrine_stone.tiles * TILE_SIZE;
+    expect(spot).toMatchObject({ x: stone!.x - 2 * TILE_SIZE, y: stone!.y, hidden: true });
+    const at = (dx: number) => ({ x: stone!.x - dx, y: stone!.y, width: size, height: size });
+    expect(canSlideTo(at(TILE_SIZE), woods, [])).toBe(true);
+    expect(canSlideTo(at(2 * TILE_SIZE), woods, [])).toBe(true);
+  });
+
+  it('only sends slimes into the woods and the shrine once the boys have the sword', () => {
+    for (const room of [woods, trial]) {
+      expect(room.objects.enemies.length).toBeGreaterThan(0);
+      expect(room.objects.enemies.every((e) => e.needsFlag === 'has_sword')).toBe(true);
+    }
+  });
+
+  it('shuts the trial room behind the slimes, and keeps the gear on the altar', () => {
+    expect(trial.objects.clearGates.map((g) => g.flag)).toEqual(['gate_heros_shrine_slimes']);
+    expect(altar.objects.pedestals).toEqual([
+      expect.objectContaining({ pickupId: 'sword-and-shield', dialogueId: 'shrine_gear' }),
+    ]);
+  });
+
+  it('revives the boys inside the trial room, not under or behind its shut clear gate', () => {
+    const gate = trial.objects.clearGates[0]!;
+    const covered = (x: number, y: number) =>
+      rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), gate);
+    const spawn = trial.defaultSpawn;
+    // The entrance spawn lies in the doorway the gate shuts during the ambush.
+    expect(covered(spawn.x, spawn.y)).toBe(true);
+    const spot = clearSpotAhead(trial, spawn.x, spawn.y, spawn.facing ?? 'down', covered);
+    expect(covered(spot.x, spot.y)).toBe(false);
+    expect(spot.y).toBeLessThan(gate.y);
+    expect(isWalkable(trial, spot.x, spot.y)).toBe(true);
   });
 });
 

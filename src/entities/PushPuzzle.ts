@@ -2,6 +2,9 @@ import * as Phaser from 'phaser';
 import type { Facing } from '../components/movement';
 import {
   BLOCK_LOOKS,
+  GATE_LOOKS,
+  SWITCH_DOWN,
+  SWITCH_UP,
   PUSH_DELAY_MS,
   PUSH_REACH,
   PUSH_SLIDE_MS,
@@ -13,7 +16,7 @@ import { hasFlag, setFlag, type GameState } from '../core/GameState';
 import { allPressed, canSlideTo, isAgainst, pushedTo } from '../systems/blocks';
 import { rectsOverlap, type Rect } from '../systems/combat';
 import type { BodySize, Point } from '../systems/dash';
-import type { Room } from '../systems/rooms';
+import type { GateSpot, Room } from '../systems/rooms';
 
 /** Switches lie flat on the ground, under everyone's feet. */
 const SWITCH_DEPTH = -0.5;
@@ -64,7 +67,7 @@ export class PushPuzzle {
       // A hidden switch only marks where a boulder stays; there's nothing to see.
       if (hidden) continue;
       const image = scene.add
-        .image(x, y, hasFlag(state, flag) ? 'switch-down' : 'switch-up')
+        .image(x, y, hasFlag(state, flag) ? SWITCH_DOWN : SWITCH_UP)
         .setOrigin(0)
         .setDepth(SWITCH_DEPTH);
       this.switchImages.push({ flag, image });
@@ -80,7 +83,7 @@ export class PushPuzzle {
       this.addBlock(home ?? spot, spot.look, home !== undefined);
     }
     for (const gate of gates) {
-      if (!hasFlag(state, gate.flag)) this.addGate(gate.flag, gate);
+      if (!hasFlag(state, gate.flag)) this.addGate(gate);
     }
   }
 
@@ -127,7 +130,7 @@ export class PushPuzzle {
       if (hasFlag(state, flag) || !allPressed(mine, still)) continue;
       setFlag(state, flag);
       solved = true;
-      for (const s of this.switchImages) if (s.flag === flag) s.image.setTexture('switch-down');
+      for (const s of this.switchImages) if (s.flag === flag) s.image.setTexture(SWITCH_DOWN);
       for (const block of this.blocks) {
         if (mine.some((s) => s.x === block.rect.x && s.y === block.rect.y)) block.locked = true;
       }
@@ -150,20 +153,21 @@ export class PushPuzzle {
   }
 
   private addBlock({ x, y }: Point, look: BlockLook, locked: boolean): void {
-    const size = this.room.tileSize;
+    const { texture, tiles } = BLOCK_LOOKS[look];
+    const size = this.room.tileSize * tiles;
     const rect = { x, y, width: size, height: size };
     const image = this.scene.add
-      .image(x, y, BLOCK_LOOKS[look])
+      .image(x, y, texture)
       .setOrigin(0)
       .setDepth(y + size);
     const blocker = this.addBlocker(rect);
     this.blocks.push({ rect, image, blocker, sliding: false, locked });
   }
 
-  private addGate(flag: FlagName, { x, y, width, height }: Rect): void {
+  private addGate({ flag, look, x, y, width, height }: GateSpot): void {
     const rect = { x, y, width, height };
     const image = this.scene.add
-      .tileSprite(x, y, width, height, 'gate')
+      .tileSprite(x, y, width, height, GATE_LOOKS[look])
       .setOrigin(0)
       .setDepth(y + height);
     this.gates.push({ flag, rect, image, blocker: this.addBlocker(rect) });

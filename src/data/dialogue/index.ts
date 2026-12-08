@@ -11,7 +11,38 @@ import {
   TREEHOUSE_SNACKS,
   TREEHOUSE_WINDOW,
 } from './prologue';
+import {
+  BAKER,
+  BAKERY_DOOR,
+  CHICKEN_CAUGHT,
+  FARMER,
+  FARMER_THANKS,
+  FOUNTAIN,
+  GRANDPA_AFTER_GEAR,
+  GRANDPA_GOT_KEY,
+  GRANDPA_QUEST,
+  GRANDPA_WAITING,
+  HEN,
+  PINEBROOK_ARRIVE,
+  PINEBROOK_FARM_GATE,
+  SHOPKEEPER,
+  SHOP_HOUSE_DOOR,
+  SHRINE_ALTAR,
+  SHRINE_GEAR,
+  SHRINE_LOCKED,
+  SHRINE_OPENED,
+  SHRINE_SLIMES,
+  SHRINE_TRIAL,
+  SIGN_HOLLOW,
+  SIGN_LIGHTHOUSE_HILL,
+  SIGN_SHRINE,
+  SIGN_VILLAGE,
+  SIGN_WOODS,
+  SIGN_WOODS_INSIDE,
+  WOODS_HUGE_STONE,
+} from './quest1';
 import type { Conversation } from './types';
+import type { FlagName } from '../flags';
 
 /** Every conversation, keyed by the `dialogue_id` that NPCs and triggers refer to. */
 export const DIALOGUES = {
@@ -26,9 +57,57 @@ export const DIALOGUES = {
   treehouse_snacks: TREEHOUSE_SNACKS,
   treehouse_boulder: TREEHOUSE_BOULDER,
   treehouse_creek: TREEHOUSE_CREEK,
+  pinebrook_arrive: PINEBROOK_ARRIVE,
+  pinebrook_farm_gate: PINEBROOK_FARM_GATE,
+  grandpa: GRANDPA_QUEST,
+  grandpa_waiting: GRANDPA_WAITING,
+  grandpa_got_key: GRANDPA_GOT_KEY,
+  grandpa_after_gear: GRANDPA_AFTER_GEAR,
+  farmer: FARMER,
+  farmer_thanks: FARMER_THANKS,
+  chicken_caught: CHICKEN_CAUGHT,
+  baker: BAKER,
+  shopkeeper: SHOPKEEPER,
+  hen: HEN,
+  sign_village: SIGN_VILLAGE,
+  sign_woods: SIGN_WOODS,
+  sign_lighthouse_hill: SIGN_LIGHTHOUSE_HILL,
+  fountain: FOUNTAIN,
+  bakery_door: BAKERY_DOOR,
+  shop_house_door: SHOP_HOUSE_DOOR,
+  sign_shrine: SIGN_SHRINE,
+  sign_hollow: SIGN_HOLLOW,
+  sign_woods_inside: SIGN_WOODS_INSIDE,
+  woods_huge_stone: WOODS_HUGE_STONE,
+  shrine_locked: SHRINE_LOCKED,
+  shrine_opened: SHRINE_OPENED,
+  shrine_trial: SHRINE_TRIAL,
+  shrine_altar: SHRINE_ALTAR,
+  shrine_gear: SHRINE_GEAR,
+  shrine_slimes: SHRINE_SLIMES,
 } as const satisfies Record<string, Conversation>;
 
 export type DialogueId = keyof typeof DIALOGUES;
+
+/** Says something else once a flag is set. */
+export interface DialogueVariant {
+  when: FlagName;
+  use: DialogueId;
+}
+
+/**
+ * What NPCs say as the story moves on: for a `dialogue_id`, the first variant whose flag is
+ * set is said instead (so list the latest part of the story first). Maps keep one id per
+ * NPC; this is where what they say changes.
+ */
+export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVariant[]>> = {
+  grandpa: [
+    { when: 'has_sword', use: 'grandpa_after_gear' },
+    { when: 'has_shrine_key', use: 'grandpa_got_key' },
+    { when: 'quest1_started', use: 'grandpa_waiting' },
+  ],
+  farmer: [{ when: 'has_shrine_key', use: 'farmer_thanks' }],
+};
 
 export function isDialogueId(value: string): value is DialogueId {
   return value in DIALOGUES;

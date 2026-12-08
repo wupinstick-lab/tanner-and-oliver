@@ -44,6 +44,26 @@ export function rectsOverlap(a: Rect, b: Rect): boolean {
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 }
 
+/** The part of an enemy that combat checks look at. */
+export interface Hittable {
+  hurtbox: Rect;
+  canHurt: boolean;
+}
+
+/** The first enemy touching the leader's hurtbox that is able to hurt him, if any. */
+export function harmfulTouch<T extends Hittable>(enemies: readonly T[], body: Rect): T | undefined {
+  return enemies.find((enemy) => enemy.canHurt && rectsOverlap(body, enemy.hurtbox));
+}
+
+/** Enemies under the blade that this swing hasn't hit yet; one swing hits each enemy once. */
+export function bladeTargets<T extends Hittable>(
+  enemies: readonly T[],
+  blade: Rect,
+  alreadyHit: ReadonlySet<T>,
+): T[] {
+  return enemies.filter((enemy) => !alreadyHit.has(enemy) && rectsOverlap(blade, enemy.hurtbox));
+}
+
 /**
  * Velocity that pushes something at `to` straight away from `from`. If they're on the
  * same spot there's no direction to push in, so push down (towards the player's view).

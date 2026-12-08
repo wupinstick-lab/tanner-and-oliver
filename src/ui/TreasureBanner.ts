@@ -29,8 +29,11 @@ export class TreasureBanner {
       })
       .setOrigin(0.5)
       .setVisible(false);
-    const off = events.on('chest_opened', ({ contents }) => this.show(treasureMessage(contents)));
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
+    const offs = [
+      events.on('chest_opened', ({ contents }) => this.show(treasureMessage(contents))),
+      events.on('treasure_got', ({ message }) => this.show(message)),
+    ];
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
   }
 
   private show(message: string): void {

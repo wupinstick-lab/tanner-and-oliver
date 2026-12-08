@@ -4,6 +4,7 @@ import { PICKUP_SHINE_FPS } from './pickups';
 import { DASH_FPS } from './dash';
 import { PUSH_FPS } from './blocks';
 import { TORCH_FPS, TORCH_LIT } from './torches';
+import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
 export const SHEET_DIRECTIONS: readonly Facing[] = ['down', 'left', 'right', 'up'];
@@ -48,6 +49,14 @@ function armedSheets(boy: string): SpriteSheetDef[] {
   ];
 }
 
+/** A villager's standing and talking sheets. */
+function villagerSheets(who: string): SpriteSheetDef[] {
+  return [
+    { key: `${who}-idle`, animation: 'idle', frames: 4, fps: IDLE_FPS },
+    { key: `${who}-talk`, animation: 'talk', frames: 4, fps: TALK_FPS },
+  ];
+}
+
 /** One still frame, facing the viewer: the boy holds a treasure up over his head. */
 function itemHoldSheet(boy: string): SpriteSheetDef {
   return {
@@ -75,6 +84,29 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   itemHoldSheet('oliver'),
   { key: 'grandpa-bramble-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'grandpa-bramble-talk', animation: 'talk', frames: 4, fps: TALK_FPS },
+  ...villagerSheets('farmer'),
+  ...villagerSheets('baker'),
+  ...villagerSheets('shopkeeper'),
+  // The farmer's runaway chicken (Quest 1) and the calm brown hens in the coop.
+  { key: CHICKEN_SHEETS.idle, animation: 'idle', frames: 4, fps: CHICKEN_FPS.idle },
+  { key: CHICKEN_SHEETS.walk, animation: 'walk', frames: 4, fps: CHICKEN_FPS.walk },
+  { key: CHICKEN_SHEETS.run, animation: 'run', frames: 4, fps: CHICKEN_FPS.run },
+  {
+    key: CHICKEN_SHEETS.caught,
+    animation: 'caught',
+    frames: 2,
+    fps: CHICKEN_FPS.caught,
+    directions: FACES_VIEWER,
+  },
+  {
+    key: CHICKEN_SHEETS.coughKey,
+    animation: 'cough-key',
+    frames: 4,
+    fps: CHICKEN_FPS.coughKey,
+    directions: FACES_VIEWER,
+    once: true,
+  },
+  { key: 'chicken-brown-idle', animation: 'idle', frames: 4, fps: CHICKEN_FPS.idle },
   {
     key: 'slime-idle',
     animation: 'idle',
@@ -168,6 +200,11 @@ export const CHARACTER_SPRITES = {
   },
   // Grandpa is taller than the boys (hat and walking stick), so his feet sit lower.
   'grandpa-bramble': { idle: 'grandpa-bramble-idle', talk: 'grandpa-bramble-talk', feetY: 30 },
+  farmer: { idle: 'farmer-idle', talk: 'farmer-talk', feetY: 31 },
+  baker: { idle: 'baker-idle', talk: 'baker-talk', feetY: 31 },
+  shopkeeper: { idle: 'shopkeeper-idle', talk: 'shopkeeper-talk', feetY: 30 },
+  // A calm hen pecking in the coop; she only stands about.
+  'chicken-brown': { idle: 'chicken-brown-idle', feetY: CHICKEN_FEET_Y },
   // Morty's huge hat fills the frame; he floats, so his "feet" are the bottom of his cape.
   morty: { idle: 'morty-float-idle', walk: 'morty-float', feetY: 31 },
 } as const satisfies Record<string, CharacterSprite>;

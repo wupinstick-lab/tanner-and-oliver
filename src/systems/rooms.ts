@@ -11,13 +11,21 @@ import {
   type ChestSize,
 } from '../data/chests';
 import { isFlagName, type FlagName } from '../data/flags';
-import { isItemId } from '../data/items';
+import { isItemId, type ItemId } from '../data/items';
 import { MAPS, isMapKey, type MapKey } from '../data/maps';
 import { GLOW_COLORS, GLOW_SIZES, type GlowColor, type GlowSize } from '../data/lighting';
 import { CRYSTAL_GLOW_HEIGHT } from '../data/crystals';
 import { parseTorchList, torchFlagName } from './torches';
-import { BLOCK_LOOKS, DEFAULT_BLOCK_LOOK, type BlockLook } from '../data/blocks';
+import {
+  BLOCK_LOOKS,
+  DEFAULT_BLOCK_LOOK,
+  DEFAULT_GATE_LOOK,
+  GATE_LOOKS,
+  type BlockLook,
+  type GateLook,
+} from '../data/blocks';
 import { isHintId, type HintId } from '../data/hints';
+import { LOCK_LOOKS, type LockLook } from '../data/locks';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
 export interface TiledProperty {
@@ -97,6 +105,8 @@ export interface NpcSpot {
 
 export interface EnemySpot {
   enemyId: EnemyId;
+  /** Only there once this flag is set (e.g. slimes come out once the boys have a sword). */
+  needsFlag?: FlagName;
   x: number;
   y: number;
 }
@@ -131,7 +141,7 @@ export interface SwitchSpot {
   y: number;
 }
 
-/** A heavy block (one tile). With a `flag`, it starts on that switch once solved. */
+/** A heavy block (its look says how many tiles across). With a `flag`, it starts on that switch once solved. */
 export interface BlockSpot {
   flag?: FlagName;
   look: BlockLook;
@@ -154,6 +164,8 @@ export interface TriggerSpot extends Rect {
   flag: FlagName;
   dialogueId?: DialogueId;
   hints: HintId[];
+  /** Waits until this flag is set before it can happen. */
+  needsFlag?: FlagName;
 }
 
 /** Something drawn on the tiles that the boys can look at with Interact (a sign, a telescope). */
@@ -164,6 +176,38 @@ export interface InspectSpot extends Rect {
 /** A barrier that is gone once its flag is set. */
 export interface GateSpot extends Rect {
   flag: FlagName;
+  look: GateLook;
+}
+
+/**
+ * A barrier that shuts while the room's enemies are about and opens for good (its flag)
+ * once they are all beaten. With no enemies in the room it isn't there at all.
+ */
+export interface ClearGateSpot extends Rect {
+  flag: FlagName;
+}
+
+/** A locked door, opened for good (its flag) by Interact once the team owns its item. */
+export interface LockSpot {
+  look: LockLook;
+  flag: FlagName;
+  item: ItemId;
+  /** Said when the boys try it without the item. */
+  dialogueId: DialogueId;
+  /** Said once it swings open. */
+  openedDialogueId?: DialogueId;
+  /** The middle of the picture's bottom edge, where it stands on the ground. */
+  x: number;
+  y: number;
+}
+
+/** A pedestal holding a pickup's items until the boys take them with Interact. */
+export interface PedestalSpot {
+  pickupId: PickupId;
+  /** Said after the boys hold up what they took. */
+  dialogueId?: DialogueId;
+  x: number;
+  y: number;
 }
 
 /** A barrier that is gone once every torch it lists is lit. */
@@ -200,6 +244,7 @@ export interface RoomObjects {
   blocks: BlockSpot[];
   switches: SwitchSpot[];
   gates: GateSpot[];
+  clearGates: ClearGateSpot[];
   torches: TorchSpot[];
   torchGates: TorchGateSpot[];
   glows: GlowSpot[];
@@ -207,6 +252,10 @@ export interface RoomObjects {
   crystals: { x: number; y: number }[];
   triggers: TriggerSpot[];
   inspects: InspectSpot[];
+  /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
+  chickens: Rect[];
+  locks: LockSpot[];
+  pedestals: PedestalSpot[];
 }
 
 /** A map read and checked, ready for the World scene. */
@@ -280,6 +329,8 @@ const isPickup = (v: string): v is PickupId => Object.hasOwn(PICKUPS, v);
 const isGlowColor = (v: string): v is GlowColor => Object.hasOwn(GLOW_COLORS, v);
 const isGlowSize = (v: string): v is GlowSize => (GLOW_SIZES as readonly string[]).includes(v);
 const isBlockLook = (v: string): v is BlockLook => Object.hasOwn(BLOCK_LOOKS, v);
+const isGateLook = (v: string): v is GateLook => Object.hasOwn(GATE_LOOKS, v);
+const isLockLook = (v: string): v is LockLook => Object.hasOwn(LOCK_LOOKS, v);
 
 /** A rectangle object's area; points and zero-sized shapes are a mistake in the map. */
 function rectOf(obj: TiledObject, where: string): Rect {
@@ -342,12 +393,16 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     blocks: [],
     switches: [],
     gates: [],
+    clearGates: [],
     torches: [],
     torchGates: [],
     glows: [],
     crystals: [],
     triggers: [],
     inspects: [],
+    chickens: [],
+    locks: [],
+    pedestals: [],
   };
   // `needs_torches` may name a torch placed later in the layer, so they're checked at the end.
   const torchNeeds: { names: string[]; where: string; flags: FlagName[] }[] = [];
@@ -419,6 +474,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           flag: requiredProp(obj, 'flag', where, isFlagName),
           dialogueId,
           hints,
+          needsFlag: stringProp(obj, 'needs_flag', where, isFlagName),
         });
         break;
       }
@@ -434,8 +490,13 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         const flag = stringProp(obj, 'flag', where, isFlagName);
         const torches = needsTorches(obj, where);
         if (flag && torches) fail(where, 'a gate opens by a flag or by needs_torches, not both');
-        if (flag) out.gates.push({ flag, x, y, width, height });
-        else if (torches) out.torchGates.push({ torches, x, y, width, height });
+        if (boolProp(obj, 'clear', where)) {
+          if (!flag) fail(where, 'a clear gate needs a flag (set once its room is cleared)');
+          out.clearGates.push({ flag, x, y, width, height });
+        } else if (flag) {
+          const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
+          out.gates.push({ flag, look, x, y, width, height });
+        } else if (torches) out.torchGates.push({ torches, x, y, width, height });
         else fail(where, 'a gate needs a flag or a needs_torches property');
         break;
       }
@@ -468,7 +529,34 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         });
         break;
       case 'enemy':
-        out.enemies.push({ enemyId: requiredProp(obj, 'enemy_id', where, isEnemy), x, y });
+        out.enemies.push({
+          enemyId: requiredProp(obj, 'enemy_id', where, isEnemy),
+          needsFlag: stringProp(obj, 'needs_flag', where, isFlagName),
+          x,
+          y,
+        });
+        break;
+      case 'chicken':
+        out.chickens.push(rectOf(obj, where));
+        break;
+      case 'lock':
+        out.locks.push({
+          look: requiredProp(obj, 'look', where, isLockLook),
+          flag: requiredProp(obj, 'flag', where, isFlagName),
+          item: requiredProp(obj, 'item_id', where, isItemId),
+          dialogueId: requiredProp(obj, 'dialogue_id', where, isDialogue),
+          openedDialogueId: stringProp(obj, 'opened_dialogue_id', where, isDialogue),
+          x,
+          y,
+        });
+        break;
+      case 'pedestal':
+        out.pedestals.push({
+          pickupId: requiredProp(obj, 'pickup_id', where, isPickup),
+          dialogueId: stringProp(obj, 'dialogue_id', where, isDialogue),
+          x,
+          y,
+        });
         break;
       case 'pickup':
         out.pickups.push({ pickupId: requiredProp(obj, 'pickup_id', where, isPickup), x, y });
@@ -567,15 +655,24 @@ export function doorAt(doors: readonly Door[], x: number, y: number): Door | und
   return doors.find((d) => x >= d.x && x < d.x + d.width && y >= d.y && y < d.y + d.height);
 }
 
-/** The first trigger the leader's feet are in that hasn't happened yet, if any. */
+/**
+ * The first trigger the leader's feet are in that hasn't happened yet (and whose
+ * `needs_flag`, if any, is set), if any.
+ */
 export function triggerAt(
   triggers: readonly TriggerSpot[],
   x: number,
   y: number,
-  done: (flag: FlagName) => boolean,
+  has: (flag: FlagName) => boolean,
 ): TriggerSpot | undefined {
   return triggers.find(
-    (t) => !done(t.flag) && x >= t.x && x < t.x + t.width && y >= t.y && y < t.y + t.height,
+    (t) =>
+      !has(t.flag) &&
+      (t.needsFlag === undefined || has(t.needsFlag)) &&
+      x >= t.x &&
+      x < t.x + t.width &&
+      y >= t.y &&
+      y < t.y + t.height,
   );
 }
 
@@ -631,6 +728,28 @@ const FACING_STEP: Record<Facing, { x: number; y: number }> = {
  * if that would be inside a wall, outside the room, or somewhere `isBlocked` says no
  * (e.g. inside a chest).
  */
+/**
+ * The spot itself if it's free, else the first free spot a whole tile at a time ahead of it
+ * (in `facing`), so a spawn under a shut gate puts the boys inside the room, not outside.
+ * Gives up after `maxTiles` and returns the spot unchanged.
+ */
+export function clearSpotAhead(
+  room: Pick<Room, 'collision' | 'tileSize'>,
+  x: number,
+  y: number,
+  facing: Facing,
+  isBlocked: (x: number, y: number) => boolean,
+  maxTiles = 3,
+): { x: number; y: number } {
+  const step = FACING_STEP[facing];
+  for (let i = 0; i <= maxTiles; i++) {
+    const spot = { x: x + step.x * room.tileSize * i, y: y + step.y * room.tileSize * i };
+    if (i > 0 && !isWalkable(room, spot.x, spot.y)) break;
+    if (!isBlocked(spot.x, spot.y)) return spot;
+  }
+  return { x, y };
+}
+
 export function spotBehind(
   room: Pick<Room, 'collision' | 'tileSize'>,
   x: number,

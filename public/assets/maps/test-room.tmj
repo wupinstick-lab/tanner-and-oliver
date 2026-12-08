@@ -94,25 +94,6 @@
      ]
     },
     {
-     "id": 2,
-     "name": "house-door",
-     "type": "spawn",
-     "x": 56,
-     "y": 100,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "facing",
-       "type": "string",
-       "value": "down"
-      }
-     ]
-    },
-    {
      "id": 3,
      "name": "east-edge",
      "type": "spawn",
@@ -128,29 +109,6 @@
        "name": "facing",
        "type": "string",
        "value": "left"
-      }
-     ]
-    },
-    {
-     "id": 4,
-     "name": "house-door",
-     "type": "door",
-     "x": 48,
-     "y": 64,
-     "width": 16,
-     "height": 12,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "target_map",
-       "type": "string",
-       "value": "grandpa-house"
-      },
-      {
-       "name": "target_spawn",
-       "type": "string",
-       "value": "entrance"
       }
      ]
     },
@@ -245,25 +203,6 @@
      ]
     },
     {
-     "id": 9,
-     "name": "sword-and-shield",
-     "type": "pickup",
-     "x": 208,
-     "y": 96,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "pickup_id",
-       "type": "string",
-       "value": "sword-and-shield"
-      }
-     ]
-    },
-    {
      "id": 10,
      "name": "big-chest",
      "type": "chest",
@@ -276,14 +215,14 @@
      "visible": true,
      "properties": [
       {
+       "name": "coins",
+       "type": "int",
+       "value": 20
+      },
+      {
        "name": "flag",
        "type": "string",
        "value": "chest_test_room_key"
-      },
-      {
-       "name": "item_id",
-       "type": "string",
-       "value": "shrine_key"
       },
       {
        "name": "size",
@@ -355,48 +294,6 @@
        "name": "target_map",
        "type": "string",
        "value": "test-dark"
-      },
-      {
-       "name": "target_spawn",
-       "type": "string",
-       "value": "east-edge"
-      }
-     ]
-    },
-    {
-     "id": 15,
-     "name": "south-edge",
-     "type": "spawn",
-     "x": 88,
-     "y": 152,
-     "width": 0,
-     "height": 0,
-     "point": true,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "facing",
-       "type": "string",
-       "value": "up"
-      }
-     ]
-    },
-    {
-     "id": 16,
-     "name": "south-edge",
-     "type": "door",
-     "x": 64,
-     "y": 168,
-     "width": 48,
-     "height": 8,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "target_map",
-       "type": "string",
-       "value": "treehouse-yard"
       },
       {
        "name": "target_spawn",

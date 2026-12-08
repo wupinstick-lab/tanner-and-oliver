@@ -38,6 +38,13 @@ describe('pushing blocks', () => {
     expect(canSlideTo(block, room, [{ x: 40, y: 40, width: 4, height: 4 }])).toBe(false);
   });
 
+  it('needs every tile under a big block open', () => {
+    const big = { x: 32, y: 16, width: 32, height: 32 };
+    expect(canSlideTo(big, room, [])).toBe(true);
+    expect(canSlideTo({ ...big, y: 0 }, room, [])).toBe(false);
+    expect(canSlideTo({ ...big, x: 80 }, room, [])).toBe(false);
+  });
+
   it('presses switches only when each has a block squarely on it', () => {
     const other = { ...block, x: 64 };
     expect(allPressed([block], [block])).toBe(true);

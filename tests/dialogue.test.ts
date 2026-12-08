@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { DialogueRunner, finishConversation, resolveLine, wrapText } from '../src/systems/dialogue';
+import {
+  DialogueRunner,
+  finishConversation,
+  resolveDialogue,
+  resolveLine,
+  wrapText,
+} from '../src/systems/dialogue';
 import { createNewGameState, hasFlag } from '../src/core/GameState';
 import type { Conversation } from '../src/data/dialogue';
 
@@ -98,5 +104,30 @@ describe('finishConversation', () => {
     const state = createNewGameState();
     finishConversation(state, { lines: convo.lines });
     expect(state.flags).toEqual({});
+  });
+});
+
+describe('resolveDialogue', () => {
+  const variants = {
+    grandpa: [
+      { when: 'has_sword' as const, use: 'grandpa_after_gear' as const },
+      { when: 'quest1_started' as const, use: 'grandpa_waiting' as const },
+    ],
+  };
+
+  it('uses the first variant whose flag is set', () => {
+    const has =
+      (...flags: string[]) =>
+      (flag: string) =>
+        flags.includes(flag);
+    expect(resolveDialogue('grandpa', variants, has())).toBe('grandpa');
+    expect(resolveDialogue('grandpa', variants, has('quest1_started'))).toBe('grandpa_waiting');
+    expect(resolveDialogue('grandpa', variants, has('quest1_started', 'has_sword'))).toBe(
+      'grandpa_after_gear',
+    );
+  });
+
+  it('leaves conversations without variants alone', () => {
+    expect(resolveDialogue('farmer', variants, () => true)).toBe('farmer');
   });
 });

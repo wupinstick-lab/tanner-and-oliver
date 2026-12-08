@@ -5,15 +5,13 @@ nobody really gets hurt, and enemies "poof" into sparkles when defeated.
 
 ---
 
-## Game title ideas
-The name isn't final yet; it gets picked in ROADMAP step 21.
+## Game title
+This game is **Tanner & Oliver: Into the Gloom**. It is the first of a trilogy
+(details in `docs/TRILOGY.md`):
 
-- **Tanner & Oliver and the Glow Stones** (top pick)
-- Tanner & Oliver: Into the Gloom
-- The Pinebrook Heroes
-- Glow Quest
-- Two Brave Buddies
-- The Lighthouse Legend
+1. **Tanner & Oliver: Into the Gloom** (this game)
+2. **Tanner & Oliver: Into the Deep** (sea adventure, diving for compass pieces)
+3. **Tanner & Oliver: Into the Light** (finale: the boys befriend the Gloom and bring light back for good)
 
 ---
 

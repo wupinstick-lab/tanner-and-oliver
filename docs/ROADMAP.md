@@ -1,4 +1,4 @@
-# ROADMAP.md — Tanner & Oliver Build Plan
+# ROADMAP.md — Tanner & Oliver: Into the Gloom Build Plan
 
 Work top to bottom. Each numbered step is **one Code tab session**. Tick the box when
 it's done. Prompts in quotes are ready to paste into the Code tab.
@@ -153,7 +153,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 Make maps in Tiled (or ask Claude Code to draft them), then ask Claude Code to build
 each part. Check the gating rules in STORY.md every time.
 - [x] 13. Prologue: storm cutscene, treehouse, tutorial
-- [ ] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
+- [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
 - [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (on hold until the asset switch is done)
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus (on hold until the asset switch is done)
@@ -167,8 +167,8 @@ first, then build it in small steps."
 ---
 
 ## Phase 6 — Polish
-- [ ] 21. Title screen, pause menu and game name (ideas in docs/STORY.md; top pick:
-  "Tanner & Oliver and the Glow Stones")
+- [ ] 21. Title screen and pause menu. Game name is decided: "Tanner & Oliver: Into the Gloom"
+  (trilogy titles in docs/STORY.md and docs/TRILOGY.md)
 - [ ] 22. Music and sound effects
 - [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md) (on hold until the asset switch is done)
 - [ ] 24. Playtest with the kids; write down everything that's confusing or too hard

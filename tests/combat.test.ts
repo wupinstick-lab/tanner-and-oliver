@@ -10,7 +10,9 @@ import {
   tickInvulnerability,
 } from '../src/components/health';
 import {
+  bladeTargets,
   boxAtFeet,
+  harmfulTouch,
   knockbackVelocity,
   rectsOverlap,
   reviveTeam,
@@ -19,7 +21,7 @@ import {
 import { hopVelocity, nextSlimeMode } from '../src/systems/slimeBrain';
 import { createNewGameState } from '../src/core/GameState';
 import { BOY_COMBAT } from '../src/data/combat';
-import { ENEMIES } from '../src/data/enemies';
+import { ENEMIES, ENEMY_BRAINS } from '../src/data/enemies';
 
 const sword = { reach: 14, width: 16, bodyCenterY: 8 };
 
@@ -99,6 +101,23 @@ describe('rectsOverlap', () => {
   });
 });
 
+describe('enemy touch and blade checks', () => {
+  const box = { x: 0, y: 0, width: 10, height: 10 };
+  const near = { hurtbox: { x: 5, y: 5, width: 10, height: 10 }, canHurt: true };
+  const stunned = { hurtbox: { x: 5, y: 5, width: 10, height: 10 }, canHurt: false };
+  const far = { hurtbox: { x: 50, y: 50, width: 10, height: 10 }, canHurt: true };
+
+  it('finds an enemy touching the leader, skipping stunned and faraway ones', () => {
+    expect(harmfulTouch([stunned, far, near], box)).toBe(near);
+    expect(harmfulTouch([stunned, far], box)).toBeUndefined();
+  });
+
+  it('hits every enemy under the blade, even stunned ones, but each only once per swing', () => {
+    expect(bladeTargets([near, stunned, far], box, new Set())).toEqual([near, stunned]);
+    expect(bladeTargets([near, stunned, far], box, new Set([near]))).toEqual([stunned]);
+  });
+});
+
 describe('knockbackVelocity', () => {
   it('pushes straight away from the attacker at the given speed', () => {
     const v = knockbackVelocity({ x: 0, y: 0 }, { x: 3, y: 4 }, 100);
@@ -159,5 +178,15 @@ describe('slime brain', () => {
     expect(Math.hypot(v.x, v.y)).toBeCloseTo(45);
     expect(v.x).toBeCloseTo(0);
     expect(v.y).toBeCloseTo(45);
+  });
+});
+
+describe('enemy data', () => {
+  it('gives every enemy a known brain', () => {
+    for (const def of Object.values(ENEMIES)) expect(ENEMY_BRAINS).toContain(def.brain);
+  });
+
+  it('keeps the slime a hopper', () => {
+    expect(ENEMIES.slime.brain).toBe('hopper');
   });
 });

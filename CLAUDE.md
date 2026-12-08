@@ -1,4 +1,4 @@
-# CLAUDE.md — Tanner & Oliver (working title)
+# CLAUDE.md — Tanner & Oliver: Into the Gloom
 
 A 2D top-down adventure game in the style of classic Zelda / Stardew Valley:
 tile-based overworld, rooms/areas connected by transitions, real-time
@@ -215,7 +215,18 @@ they're done, and keep this section in sync with it.
   brain in `systems/slimeBrain.ts`): hops, chases the leader, white hit flash, knockback,
   sparkle poof on defeat (`enemy_died`). Touching a slime costs half a heart, knocks the
   leader back and gives `INVULNERABLE_MS` of flicker (only the leader can be hurt;
-  `boy_hurt` event). At 0 hearts the team fades out and is revived at the spawn (placeholder
+  `boy_hurt` event). Enemies share one shape (Dungeon 1 step 1): `src/entities/Enemy.ts`
+  (`feet`, `hurtbox`, `canHurt`, `defeated`, `update`, `takeHit({ damage, knockback })`,
+  `stop`, `destroy`); each `EnemyDef` has a `brain` (`ENEMY_BRAINS`; only `hopper` = `Slime`
+  so far) and `entities/enemyFactory.ts` (`createEnemy`) picks the class, so WorldScene only
+  knows `Enemy`. Touch and blade checks are pure (`harmfulTouch`, `bladeTargets` in
+  `systems/combat.ts`). Drops (Dungeon 1 step 2): each `EnemyDef` names a `loot` table
+  (`src/data/loot.ts`: chance of a heart or a coin, the rest is nothing; slime 20% / 30%).
+  A beaten enemy may leave one where it stood (`entities/Drop.ts`); the leader walks over it
+  to take it (heart = 1 heart, never past the maximum; coin = 1). Drops last
+  `DROP_LIFETIME_MS`, blink for the last `DROP_BLINK_MS` and go with the room; not saved
+  on pickup. Pure logic in `systems/loot.ts` (`rollLoot`, `collectDrop`, blink timing).
+  The heart is an outlined 8x8 placeholder (`drop-heart` in `placeholderArt.ts`). At 0 hearts the team fades out and is revived at the spawn (placeholder
   until a Game Over screen). The test room has 2 slimes and the sword-and-shield pickup.
 - Dialogue (ROADMAP step 8, merged in PR #13): conversations in `src/data/dialogue/` keyed by `dialogue_id`
   (lines have a `speaker` + `text`, or `byBoy` for the leading boy's own reply; optional
@@ -269,7 +280,7 @@ they're done, and keep this section in sync with it.
   chicken (16x16 white hen, PixelLab Custom character, feet at row 25, feathers use the new
   "White feathers" ramp in ART.md) in `assets-source/chicken/`: S/E/N/W idle 4 / walk 4 /
   run 4, south only caught 2 / cough-key 4; brown hen recolour (Wood ramp) in
-  `assets-source/chicken-brown/` (neither in the game yet).
+  `assets-source/chicken-brown/` (both in the game since Quest 1; the brown hens only idle).
 - Art import done (ROADMAP step 2): 55 character sprite sheets in `public/assets/sprites/`
   (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
@@ -281,7 +292,7 @@ they're done, and keep this section in sync with it.
   items; it shows while any of them is missing and gives only the missing ones. The Hero's
   Gear `sword-and-shield` (PixelLab Pixen, 24x24, colour-matched to Tanner's armed sprite)
   gives `sword` + `shield` and plays a 4-frame shine (`item-sword-and-shield-shine`) every
-  2.5 s. It lies in the test room until the Hero's Shrine exists. Source art, the 32x32
+  2.5 s. It lies on the Hero's Shrine pedestal (Quest 1). Source art, the 32x32
   shrine pedestal (with and without the item) and all drafts are in
   `assets-source/items/sword-and-shield/`.
 - Items, flags, save (ROADMAP step 10): chests are Tiled `chest` objects (point at the middle
@@ -297,9 +308,8 @@ they're done, and keep this section in sync with it.
   a chest (as well as on pause). Loading drops item ids and flag names the build doesn't
   know. Save version 2: the 1 → 2 migration gives the shield to old saves that have the
   sword without it (from before the Hero's Gear pickup). The Pause screen lists the team's items
-  (picture + name). Test room: a big chest with the Shrine Key (icon `item-shrine-key`,
-  PixelLab) bottom-left and a small chest with 10 coins on the path; the Shrine Key really
-  comes from the chicken (STORY.md), so move it when Quest 1 is built. Chest and key art
+  (picture + name). Test room: a big chest with 20 coins bottom-left and a small chest with
+  10 coins on the path (the Shrine Key, icon `item-shrine-key`, comes from the chicken). Chest and key art
   (PixelLab Pixen, snapped to ART.md ramps incl. the new Gold ramp) and drafts are in
   `assets-source/items/chests/` and `assets-source/items/shrine-key/`. The coin is a code
   placeholder in `placeholderArt.ts`. Sword and shield icons (`item-hero-sword`,
@@ -318,8 +328,9 @@ they're done, and keep this section in sync with it.
   block and it slides a tile. Tiled `block` (optional `flag`), `switch` (`flag`) and `gate`
   (`flag`) objects, tile-aligned; covering every switch of a flag sets it and opens its
   gates for good (flags named `puzzle_<map>_<what>`). Unsolved blocks reset on re-entry.
-  `systems/blocks.ts`, `entities/PushPuzzle.ts`, numbers in `src/data/blocks.ts`, art is a
-  code placeholder. Test puzzle: `test-push.tmj`, through the left edge of `test-puzzle`.
+  `systems/blocks.ts`, `entities/PushPuzzle.ts`, numbers in `src/data/blocks.ts`. The stone
+  block (`block.png`) is hand-painted in the Stone ramp by `assets-source/objects/block/paint.py`
+  (bevelled top, tall front face); two sets of PixelLab pro candidates are kept there too. Test puzzle: `test-push.tmj`, through the left edge of `test-puzzle`.
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room
@@ -366,7 +377,7 @@ they're done, and keep this section in sync with it.
   touch icon; cleared by the `ability_used` event). Maps: `treehouse` (morning talk,
   window/rules/snacks), `treehouse-yard` (2x1: boulder in a hedge gap for Tanner, broken
   bridge `gap` over the creek for Oliver, `prologue_done` trigger, east edge to
-  `test-room`'s new south edge until the village exists). The treehouse (4x5 tiles),
+  Pinebrook Village). The treehouse (4x5 tiles),
   the lighthouse (3x8) and the rowboat (3x3) are their own tilesets, `tiles-treehouse`,
   `tiles-lighthouse` and `tiles-rowboat` (PixelLab Pixen, snapped to ART.md ramps by
   `assets-source/objects/<name>/clean.py`). Raised ground uses `tiles-cliff` (rocky
@@ -378,10 +389,47 @@ they're done, and keep this section in sync with it.
   are three copies of one PixelLab stone snapped to the Gold ramp
   (`assets-source/objects/glow-stones/clean.py`, which also writes a single-stone icon);
   Morty's cloud, gloom fog and the boulder are hand-painted (`assets-source/objects/`).
-- Next: Phase 5 story parts (step 14 on). Pulling, lifting rocks/pots and timed switches are
-  needed before Dungeon 1. Later: a Zelda-style scroll at path edges instead
-  of the fade. Tiles still
+- Quest 1 (ROADMAP step 14): the treehouse yard's east edge leads to `pinebrook-village`
+  (60x22, red-roof houses from `tiles-house-red`, made by
+  `assets-source/objects/house-red/recolour.py` from the pack house with the ART.md Roof red
+  ramp), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
+  `heros-shrine-altar`). The test rooms can no longer be reached (no doors lead to them;
+  test-room keeps the lantern until Quest 2). Story: arrival trigger, Grandpa starts the quest
+  (`quest1_started`); conversations can have flag variants (`DIALOGUE_VARIANTS`,
+  `resolveDialogue`: Grandpa and the farmer change their lines as the quest moves on). Farm
+  gate trigger + hints; the runaway chicken (Tiled `chicken` rect = the area it roams,
+  `entities/Chicken.ts`, brain in `systems/chickenBrain.ts`, numbers in `src/data/chicken.ts`)
+  flees the leader, is faster than walking and only a dashing Oliver catches it: cutscene,
+  it coughs up the Shrine Key (`treasure_got` banner, held up, then `chicken_caught`). Woods:
+  Tanner pushes the 2x2 huge stone (`block` look `shrine_stone`; `BLOCK_LOOKS` now has
+  `tiles`) two tiles left onto a hidden switch; the shrine is a Tiled `lock` point
+  (`look` shrine in `src/data/locks.ts`, `flag`, `item_id`, `dialogue_id`, optional
+  `opened_dialogue_id`; `entities/LockedDoor.ts`): solid, its doorway too until Interact with
+  the item opens it for good. Trial room: Oliver dashes the pit, Tanner pushes a block onto
+  the switch to open the gate to the altar. That gate is the pack's barred arch door (gate
+  `look` `barred_door`, `GATE_LOOKS` in `src/data/blocks.ts`; `bars` is the default) drawn
+  over the open arch tiles, which sit in Decor over the wall. A Tiled `pedestal` point (`pickup_id`, optional
+  `dialogue_id`; `entities/Pedestal.ts`, `src/data/pedestal.ts`) holds the Sword and Shield:
+  Interact takes it like a chest's treasure. On the way back 3 slimes appear (`enemy` with
+  `needs_flag` has_sword; triggers take `needs_flag` too) and a `gate` with bool `clear`
+  (`entities/ClearGates.ts`) shuts the way out until the room's enemies are beaten (its flag
+  keeps it open). The woods get slimes once the boys have the sword. `attack` hint after the
+  ambush. Villagers: farmer, baker, shopkeeper (names are job titles until STORY.md names
+  them), two brown hens. Art: shrine closed/open, huge stone, switch (PixelLab, snapped by
+  `assets-source/objects/shrine/clean.py`), hand-painted gate; chicken sheets packed by
+  `assets-source/sheets.py`. Map drafts in `assets-source/maps/*.py`. Save version 4: the
+  3 → 4 migration moves saves in a test room to the village and marks Quest 1 done (Shrine
+  Key and the shrine flags) for teams that already have the sword.
+- Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
+  features, build order); the asset to-do list is `docs/plans/assets-todo.md`. ART.md now
+  has a Mushroom ramp and King Croakwart's colours. King Croakwart art is drafted (not in
+  the game yet): `assets-source/king-croakwart/` (base pose `base-south.png`, 64x64 frames,
+  feet at row 62; idle 4, crouch 4, throat-puff 8, tongue 6, dizzy 4, hurt 4, defeated 8,
+  each in `<animation>/drafts/snapped_N.png`, frame 0 = the base pose; hand-painted tongue
+  segment and tip in `tongue/`). Landing reuses crouch backwards; the hop is done in code.
+  Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
-  bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
-- Known bugs: none. Touch controls are tested and working on a real phone. Art note:
+  bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), Rocktopus and
+  the Gloom Knight.
+- Known bugs: none. Art note: the placeholder HUD hearts are hard to see over the red roofs. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.

@@ -1,6 +1,10 @@
 /** Every persistent world flag from docs/STORY.md. Add new flags here, never ad hoc. */
 export const FLAGS = [
   'prologue_done',
+  // Quest 1: Grandpa has asked the boys to find the Shrine Key.
+  'quest1_started',
+  // The Hero's Shrine door, unlocked with the Shrine Key.
+  'shrine_unlocked',
   'has_shrine_key',
   'has_sword',
   'has_shield',
@@ -23,10 +27,20 @@ export const FLAGS = [
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
   'puzzle_treehouse_yard_boulder',
+  'puzzle_whispering_woods_shrine_stone',
+  'puzzle_heros_shrine_trial',
+  // Room-clear gates stay open: one flag per gate, named gate_<map>_<what>.
+  'gate_heros_shrine_slimes',
   // Triggers happen once: one flag per trigger, named trigger_<map>_<what>.
   'trigger_treehouse_morning',
   'trigger_treehouse_yard_boulder',
   'trigger_treehouse_yard_creek',
+  'trigger_pinebrook_arrive',
+  'trigger_pinebrook_farm',
+  'trigger_whispering_woods_stone',
+  'trigger_heros_shrine_trial',
+  'trigger_heros_shrine_slimes',
+  'trigger_heros_shrine_altar',
   // Torches stay lit: one flag per torch, named torch_<map>_<torch name in Tiled>.
   'torch_test_dark_a',
   'torch_test_dark_b',
