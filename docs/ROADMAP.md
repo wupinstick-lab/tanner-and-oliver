@@ -1,4 +1,4 @@
-# ROADMAP.md — Tanner & Oliver Build Plan
+# ROADMAP.md — Tanner & Oliver: Into the Gloom Build Plan
 
 Work top to bottom. Each numbered step is **one Code tab session**. Tick the box when
 it's done. Prompts in quotes are ready to paste into the Code tab.
@@ -157,8 +157,8 @@ first, then build it in small steps."
 ---
 
 ## Phase 6 — Polish
-- [ ] 21. Title screen, pause menu and game name (ideas in docs/STORY.md; top pick:
-  "Tanner & Oliver and the Glow Stones")
+- [ ] 21. Title screen and pause menu. Game name is decided: "Tanner & Oliver: Into the Gloom"
+  (trilogy titles in docs/STORY.md and docs/TRILOGY.md)
 - [ ] 22. Music and sound effects
 - [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md)
 - [ ] 24. Playtest with the kids; write down everything that's confusing or too hard
