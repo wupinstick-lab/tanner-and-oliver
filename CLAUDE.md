@@ -198,7 +198,12 @@ redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the ga
 
 New tilesets (ROADMAP Phase 4.5 step 3, Exterior part): `tiles-exterior`, `tiles-market` and
 `tiles-ranch` in `public/assets/tilesets/`, each a PNG plus a Tiled tileset (`.tsj`) next to it.
-Not used by any map yet (Pinebrook is step 4). Made by `assets-source/tilesets/srw/build.py`
+Used by Pinebrook Village (step 4, waiting for approval and a phone test): its tile layers
+were drafted by `assets-source/maps/pinebrook-village-srw.py`, which kept the Objects layer
+exactly as it was, put the houses on the same door tiles and filled Collision and Above from
+the tiles' marks. The fountain and hen coop are still the old `tiles-overworld` tiles (no
+match in the new packs), so the village still loads that sheet. Edit the village in Tiled
+now; its embedded tilesets carry the terrains and marks. Made by `assets-source/tilesets/srw/build.py`
 (local, like the other art scripts): it takes only the picked pieces (the licence forbids
 shipping whole packs), snaps every colour to the ART.md ramps (a piece can be limited to some
 ramps: ground terrains, houses and the Ranch fence are), packs them into 16-column sheets and
@@ -208,8 +213,9 @@ from the packs' 16-tile Godot autotiles, read via `free_template_ground.png`) fo
 terrain brush; and tile properties `solid` (belongs in the Collision layer: walls, cliff faces,
 trunks, fences, houses except the door tile) and `above` (belongs in the Above layer: tree
 crowns, the stall roof, lamp tops). The game itself still only reads the map layers.
-`tests/tilesets.test.ts` checks each `.tsj` against its PNG and its terrain sets. Nature
-Dungeon tiles are not imported yet.
+`tests/tilesets.test.ts` checks each `.tsj` against its PNG and its terrain sets. From the
+Nature Dungeon pack only the log cabin (Grandpa's house, at the end of `tiles-exterior`) is in;
+the rest comes in with the first map that uses it.
 
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
@@ -410,9 +416,8 @@ they're done, and keep this section in sync with it.
   (`assets-source/objects/glow-stones/clean.py`, which also writes a single-stone icon);
   Morty's cloud, gloom fog and the boulder are hand-painted (`assets-source/objects/`).
 - Quest 1 (ROADMAP step 14): the treehouse yard's east edge leads to `pinebrook-village`
-  (60x22, red-roof houses from `tiles-house-red`, made by
-  `assets-source/objects/house-red/recolour.py` from the pack house with the ART.md Roof red
-  ramp), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
+  (60x22; rebuilt with the Super Retro World tiles in Phase 4.5 step 4, see the asset switch
+  section; `tiles-house-red` is no longer used by any map), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
   `heros-shrine-altar`). The test rooms can no longer be reached (no doors lead to them;
   test-room keeps the lantern until Quest 2). Story: arrival trigger, Grandpa starts the quest
   (`quest1_started`); conversations can have flag variants (`DIALOGUE_VARIANTS`,

@@ -12,7 +12,8 @@ export const MAPS = {
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-interior'], defaultSpawn: 'entrance' },
   'pinebrook-village': {
-    tilesets: ['tiles-overworld', 'tiles-trees', 'tiles-house-red'],
+    // tiles-overworld only for the old fountain and hen coop (no match in the new packs).
+    tilesets: ['tiles-exterior', 'tiles-market', 'tiles-ranch', 'tiles-overworld'],
     defaultSpawn: 'west-edge',
   },
   'whispering-woods': {

@@ -5,10 +5,10 @@
  "name": "tiles-exterior",
  "image": "tiles-exterior.png",
  "imagewidth": 256,
- "imageheight": 608,
+ "imageheight": 624,
  "tilewidth": 16,
  "tileheight": 16,
- "tilecount": 608,
+ "tilecount": 624,
  "columns": 16,
  "margin": 0,
  "spacing": 0,
@@ -2214,6 +2214,46 @@
    ]
   },
   {
+   "id": 565,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 566,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 567,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 568,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
    "id": 576,
    "properties": [
     {
@@ -2264,6 +2304,46 @@
    ]
   },
   {
+   "id": 581,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 582,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 583,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 584,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
    "id": 592,
    "properties": [
     {
@@ -2295,6 +2375,76 @@
   },
   {
    "id": 596,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 597,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 598,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 599,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 600,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 613,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 615,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 616,
    "properties": [
     {
      "name": "solid",

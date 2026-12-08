@@ -144,9 +144,10 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - [x] Catalog the new packs (docs/asset-catalog.md, docs/asset-needs.md)
 - [ ] Import the Exterior and Nature Dungeon tiles (convert autotiles, set cliff collision,
   update LICENSES.md). Exterior done, with the Market and Ranch pieces Pinebrook needs
-  (`tiles-exterior`, `tiles-market`, `tiles-ranch`). Nature Dungeon still to do: its tiles
+  (`tiles-exterior`, `tiles-market`, `tiles-ranch`). Nature Dungeon still to do (only Grandpa's log cabin is in): its tiles
   come in with the first map that uses them, since only tiles we use may ship
-- [ ] Rebuild Pinebrook with the new tiles and test it on my phone
+- [ ] Rebuild Pinebrook with the new tiles and test it on my phone. Drafted with the new
+  tiles (same objects, doors and layout); waiting for polish in Tiled, approval and a phone test
 - [ ] Convert the other maps, then retire the old tilesets and clean up LICENSES.md
 
 ---
