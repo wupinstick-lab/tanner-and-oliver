@@ -1,6 +1,14 @@
-/** Everything that makes one kind of enemy; adding an enemy should only need a new entry. */
-export interface EnemyDef {
+/**
+ * How an enemy behaves; each brain has its own entity class (src/entities/enemyFactory.ts)
+ * and its own extra numbers in its def.
+ */
+export const ENEMY_BRAINS = ['hopper'] as const;
+export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
+
+/** What every kind of enemy has, whatever its brain. */
+export interface EnemyBaseDef {
   id: string;
+  brain: EnemyBrain;
   /** Sprite sheet keys (see src/data/sprites.ts). */
   sheets: { idle: string; move: string; hurt: string };
   /** Pixel row inside the 32x32 frame where the enemy touches the ground (used as the origin). */
@@ -12,6 +20,13 @@ export interface EnemyDef {
   body: { width: number; height: number };
   /** Area that can be hit by the sword and that hurts the boys on touch, above the feet (px). */
   hurtbox: { width: number; height: number };
+  /** How long it is stunned (no moving, no hurting) after being hit. */
+  hurtMs: number;
+}
+
+/** A hopping enemy (the slime): rests, hops, and chases the leader when he comes close. */
+export interface HopperDef extends EnemyBaseDef {
+  brain: 'hopper';
   /** Hop movement: move for hopMs at hopSpeed, then rest for restMs. */
   hopSpeed: number;
   hopMs: number;
@@ -19,13 +34,15 @@ export interface EnemyDef {
   /** Starts chasing the leader inside chaseRadius; gives up beyond giveUpRadius (px). */
   chaseRadius: number;
   giveUpRadius: number;
-  /** How long it is stunned (no moving, no hurting) after being hit. */
-  hurtMs: number;
 }
+
+/** Everything that makes one kind of enemy; adding an enemy should only need a new entry. */
+export type EnemyDef = HopperDef;
 
 export const ENEMIES = {
   slime: {
     id: 'slime',
+    brain: 'hopper',
     sheets: { idle: 'slime-idle', move: 'slime-move', hurt: 'slime-hurt' },
     feetY: 25,
     maxHp: 2,

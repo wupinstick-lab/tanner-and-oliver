@@ -58,7 +58,9 @@ import {
   tickInvulnerability,
 } from '../components/health';
 import {
+  bladeTargets,
   boxAtFeet,
+  harmfulTouch,
   knockbackVelocity,
   rectsOverlap,
   reviveTeam,
@@ -73,7 +75,8 @@ import {
 } from '../data/sprites';
 import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
-import { Slime } from '../entities/Slime';
+import type { Enemy } from '../entities/Enemy';
+import { createEnemy } from '../entities/enemyFactory';
 import { Chicken } from '../entities/Chicken';
 import { LockedDoor } from '../entities/LockedDoor';
 import { Pedestal } from '../entities/Pedestal';
@@ -225,13 +228,13 @@ interface BubbleSpot {
 
 /**
  * The world: one room at a time, loaded from its Tiled map (state.room), with both boys,
- * the room's NPCs, slimes and pickups, swapping, pausing, and doors to other rooms. Going
+ * the room's NPCs, enemies and pickups, swapping, pausing, and doors to other rooms. Going
  * through a door fades out and restarts this scene in the new room.
  */
 export class WorldScene extends Phaser.Scene {
   private controls!: Controls;
   private boys!: Record<BoyId, Boy>;
-  private slimes: Slime[] = [];
+  private enemies: Enemy[] = [];
   private pickups: Pickup[] = [];
   private npcs: Npc[] = [];
   private chests: Chest[] = [];
@@ -245,8 +248,8 @@ export class WorldScene extends Phaser.Scene {
   private talkEndedFrame = -1;
   /** Hearts are shared, so the short invulnerability after a hit is shared too. */
   private teamInvulnerability = createInvulnerability();
-  /** Slimes already hit by the current swing; one swing hits each slime once. */
-  private hitThisSwing = new Set<Slime>();
+  /** Enemies already hit by the current swing; one swing hits each enemy once. */
+  private hitThisSwing = new Set<Enemy>();
   private room!: Room;
   private puzzle!: PushPuzzle;
   private torches!: TorchPuzzle;
@@ -268,7 +271,7 @@ export class WorldScene extends Phaser.Scene {
 
   create(data: WorldSceneData = {}): void {
     this.controls = new Controls(this);
-    this.slimes = [];
+    this.enemies = [];
     this.pickups = [];
     this.npcs = [];
     this.chests = [];
@@ -295,7 +298,7 @@ export class WorldScene extends Phaser.Scene {
 
     const solid = this.buildRoom();
     const objects = this.room.objects;
-    // Boys and slimes walk around NPCs and chests.
+    // Boys and enemies walk around NPCs and chests.
     const blockers = [
       ...objects.npcs.map((npc) => this.createNpc(npc)),
       ...objects.chests.map((chest) => this.createChest(chest)),
@@ -373,12 +376,12 @@ export class WorldScene extends Phaser.Scene {
     }
 
     for (const spot of enemySpots) {
-      const slime = new Slime(this, ENEMIES[spot.enemyId], spot.x, spot.y);
-      this.physics.add.collider(slime.sprite, solid);
+      const enemy = createEnemy(this, ENEMIES[spot.enemyId], spot.x, spot.y);
+      this.physics.add.collider(enemy.sprite, solid);
       for (const blocker of [...blockers, ...gaps]) {
-        this.physics.add.collider(slime.sprite, blocker);
+        this.physics.add.collider(enemy.sprite, blocker);
       }
-      this.slimes.push(slime);
+      this.enemies.push(enemy);
     }
     const calm = missingItems(state, [CHICKEN_SWALLOWED]).length === 0;
     for (const area of objects.chickens) {
@@ -465,8 +468,8 @@ export class WorldScene extends Phaser.Scene {
     this.moveFollower();
     this.updatePuzzle(delta, occupied);
     this.checkSwordHits();
-    for (const slime of this.slimes) slime.update(delta, this.leader.sprite);
-    this.checkSlimeTouch();
+    for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
+    this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
     if (this.checkChickenCatch()) return;
     this.checkPickups();
@@ -733,7 +736,7 @@ export class WorldScene extends Phaser.Scene {
     saves.save(state);
   }
 
-  /** Where a block mustn't slide: people, slimes, chests, pickups, gaps and doorways. */
+  /** Where a block mustn't slide: people, enemies, chests, pickups, gaps and doorways. */
   private takenSpots(): Rect[] {
     const { gaps, doors, npcs, chests } = this.room.objects;
     return [
@@ -742,7 +745,7 @@ export class WorldScene extends Phaser.Scene {
       ...Object.values(this.boys).map((boy) =>
         boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT),
       ),
-      ...this.slimes.map((slime) => slime.hurtbox),
+      ...this.enemies.map((enemy) => enemy.hurtbox),
       ...npcs.map((npc) => boxAtFeet(npc.x, npc.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT)),
       ...chests.map((chest) => {
         const look = CHEST_SIZES[chest.size];
@@ -853,30 +856,29 @@ export class WorldScene extends Phaser.Scene {
     events.emit('ability_used', { ability: 'attack' });
   }
 
-  /** The blade only hurts in the middle of the swing; each slime is hit once per swing. */
+  /** The blade only hurts in the middle of the swing; each enemy is hit once per swing. */
   private checkSwordHits(): void {
     const boy = this.leader;
     const elapsed = SWING_MS - boy.swingMs;
     if (boy.swingMs <= 0 || elapsed < SWORD_ACTIVE_FROM_MS || elapsed > SWORD_ACTIVE_TO_MS) return;
     const blade = swordHitbox(boy.sprite.x, boy.sprite.y, boy.facing, SWORD);
-    for (const slime of [...this.slimes]) {
-      if (this.hitThisSwing.has(slime) || !rectsOverlap(blade, slime.hurtbox)) continue;
-      this.hitThisSwing.add(slime);
-      this.hitSlime(boy, slime);
+    for (const enemy of bladeTargets(this.enemies, blade, this.hitThisSwing)) {
+      this.hitThisSwing.add(enemy);
+      this.hitEnemy(boy, enemy);
     }
   }
 
-  private hitSlime(boy: Boy, slime: Slime): void {
+  private hitEnemy(boy: Boy, enemy: Enemy): void {
     const combat = BOY_COMBAT[boy.id];
-    const push = knockbackVelocity(boy.sprite, slime.feet, combat.knockbackSpeed);
-    const defeated = slime.hit(combat.damage, push);
+    const knockback = knockbackVelocity(boy.sprite, enemy.feet, combat.knockbackSpeed);
+    const defeated = enemy.takeHit({ damage: combat.damage, knockback });
     if (combat.shakesScreen) this.cameras.main.shake(SCREEN_SHAKE_MS, SCREEN_SHAKE_INTENSITY);
     if (!defeated) return;
-    this.poof(slime.feet.x, slime.feet.y - slime.def.hurtbox.height / 2);
-    slime.destroy();
-    this.slimes = this.slimes.filter((s) => s !== slime);
-    events.emit('enemy_died', { enemyId: slime.def.id });
-    if (this.slimes.length === 0) this.openClearGates();
+    this.poof(enemy.feet.x, enemy.feet.y - enemy.def.hurtbox.height / 2);
+    enemy.destroy();
+    this.enemies = this.enemies.filter((e) => e !== enemy);
+    events.emit('enemy_died', { enemyId: enemy.def.id });
+    if (this.enemies.length === 0) this.openClearGates();
   }
 
   /** The last enemy is beaten: the room's clear gates open for good. */
@@ -888,14 +890,14 @@ export class WorldScene extends Phaser.Scene {
     saves.save(state);
   }
 
-  /** Only the leader can be hurt; the follower walks through slimes like a Zelda companion. */
-  private checkSlimeTouch(): void {
+  /** Only the leader can be hurt; the follower walks through enemies like a Zelda companion. */
+  private checkEnemyTouch(): void {
     // A dash dodges attacks (docs/STORY.md).
     if (isInvulnerable(this.teamInvulnerability) || this.leader.dashMs > 0) return;
     const boy = this.leader;
     const body = this.hurtboxOf(boy);
-    const slime = this.slimes.find((s) => s.canHurt && rectsOverlap(body, s.hurtbox));
-    if (slime) this.hurtLeader(slime.def.contactDamage, slime.feet);
+    const enemy = harmfulTouch(this.enemies, body);
+    if (enemy) this.hurtLeader(enemy.def.contactDamage, enemy.feet);
   }
 
   private hurtLeader(damage: number, from: { x: number; y: number }): void {
@@ -920,7 +922,7 @@ export class WorldScene extends Phaser.Scene {
   private startDefeat(): void {
     if (!modes.transition('Transition')) return;
     for (const boy of Object.values(this.boys)) boy.sprite.setVelocity(0, 0);
-    for (const slime of this.slimes) slime.stop();
+    for (const enemy of this.enemies) enemy.stop();
     const camera = this.cameras.main;
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       const state = getState();
@@ -1105,7 +1107,7 @@ export class WorldScene extends Phaser.Scene {
     this.scene.pause();
   }
 
-  /** Stops the boys and slimes where they are (for pausing, talking and room changes). */
+  /** Stops the boys and enemies where they are (for pausing, talking and room changes). */
   private freezeAction(): void {
     this.pushing = false;
     // Finish a dash first, so nobody is left hanging over a gap.
@@ -1120,7 +1122,7 @@ export class WorldScene extends Phaser.Scene {
       boy.sprite.setVisible(true);
       this.animateBoy(boy);
     }
-    for (const slime of this.slimes) slime.stop();
+    for (const enemy of this.enemies) enemy.stop();
     for (const chicken of this.chickens) chicken.stop();
   }
 

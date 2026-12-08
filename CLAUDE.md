@@ -203,7 +203,12 @@ they're done, and keep this section in sync with it.
   brain in `systems/slimeBrain.ts`): hops, chases the leader, white hit flash, knockback,
   sparkle poof on defeat (`enemy_died`). Touching a slime costs half a heart, knocks the
   leader back and gives `INVULNERABLE_MS` of flicker (only the leader can be hurt;
-  `boy_hurt` event). At 0 hearts the team fades out and is revived at the spawn (placeholder
+  `boy_hurt` event). Enemies share one shape (Dungeon 1 step 1): `src/entities/Enemy.ts`
+  (`feet`, `hurtbox`, `canHurt`, `defeated`, `update`, `takeHit({ damage, knockback })`,
+  `stop`, `destroy`); each `EnemyDef` has a `brain` (`ENEMY_BRAINS`; only `hopper` = `Slime`
+  so far) and `entities/enemyFactory.ts` (`createEnemy`) picks the class, so WorldScene only
+  knows `Enemy`. Touch and blade checks are pure (`harmfulTouch`, `bladeTargets` in
+  `systems/combat.ts`). At 0 hearts the team fades out and is revived at the spawn (placeholder
   until a Game Over screen). The test room has 2 slimes and the sword-and-shield pickup.
 - Dialogue (ROADMAP step 8, merged in PR #13): conversations in `src/data/dialogue/` keyed by `dialogue_id`
   (lines have a `speaker` + `text`, or `byBoy` for the leading boy's own reply; optional
