@@ -1,11 +1,12 @@
 import * as Phaser from 'phaser';
 import { CHARACTER_FRAME_SIZE, SHADOW_ALPHA } from '../data/constants';
 import { HIT_FLASH_MS, KNOCKBACK_MS } from '../data/combat';
-import type { EnemyDef } from '../data/enemies';
+import type { HopperDef } from '../data/enemies';
 import { animationKey } from '../data/sprites';
 import { applyDamage, createHealth, isDefeated, type Health } from '../components/health';
 import { boxAtFeet, type Rect } from '../systems/combat';
 import { hopVelocity, nextSlimeMode, type SlimeMode } from '../systems/slimeBrain';
+import type { Enemy, HitSource } from './Enemy';
 
 /** Slimes only face the viewer, so every animation uses the 'down' row. */
 const FACING = 'down';
@@ -14,7 +15,7 @@ const FACING = 'down';
  * A slime: rests, then hops (towards the leader once it has noticed him), and gets
  * knocked back and stunned when hit. All the deciding is in src/systems/slimeBrain.ts.
  */
-export class Slime {
+export class Slime implements Enemy {
   readonly sprite: Phaser.Physics.Arcade.Sprite;
   readonly health: Health;
   private readonly shadow: Phaser.GameObjects.Image;
@@ -28,7 +29,7 @@ export class Slime {
 
   constructor(
     scene: Phaser.Scene,
-    readonly def: EnemyDef,
+    readonly def: HopperDef,
     x: number,
     y: number,
   ) {
@@ -59,6 +60,10 @@ export class Slime {
     return this.hurtMs <= 0;
   }
 
+  get defeated(): boolean {
+    return isDefeated(this.health);
+  }
+
   update(deltaMs: number, target: { x: number; y: number }): void {
     this.tickFlash(deltaMs);
     if (this.hurtMs > 0) this.tickHurt(deltaMs);
@@ -66,8 +71,8 @@ export class Slime {
     this.syncDepthAndShadow();
   }
 
-  /** Takes a sword hit. Returns true if this defeated the slime. */
-  hit(damage: number, knockback: { x: number; y: number }): boolean {
+  /** Takes a hit. Returns true if this defeated the slime. */
+  takeHit({ damage, knockback }: HitSource): boolean {
     applyDamage(this.health, damage);
     this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     this.flashMs = HIT_FLASH_MS;
@@ -76,7 +81,7 @@ export class Slime {
     this.hopping = false;
     this.sprite.setVelocity(knockback.x, knockback.y);
     this.sprite.play(animationKey(this.def.sheets.hurt, FACING));
-    return isDefeated(this.health);
+    return this.defeated;
   }
 
   stop(): void {
