@@ -196,6 +196,23 @@ the best pack match). Licence: the author confirmed the collection terms cover e
 those with a fragment or no licence file): use and modify in the game, never resell or
 redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the game credits.
 
+The Exterior and Nature Dungeon tiles are imported (ROADMAP Phase 4.5, step 3) as-is (pack
+colours, no remap) into `public/assets/tilesets/`, each `.png` with a Tiled tileset `.tsj`
+(in Tiled: add the `.tsj` to a map, then Embed it, since the game reads embedded tilesets
+only; list it in `src/data/maps.ts`). No map uses them yet. `tiles-exterior-0..5` and
+`tiles-nature-b..e` are the MZ sheets at 16 px, tile id = catalog cell number (cells not tagged
+use/maybe are blank). `tiles-exterior-terrain` (4x4 Godot sets) and `tiles-exterior-water`
+have Tiled corner terrain brushes (Wang sets); `tiles-nature-autotiles` (A2) and
+`tiles-nature-water` (A1) are RPG Maker autotiles converted to 47-tile blob brushes (8x6 cells
+per set). `tiles-exterior-walls` holds the 3x3 house and dungeon wall faces. Tile properties:
+`collides` (cliff faces and rocky sides, walls, wall tops, hedges, stakes, water) shows what
+to paint on the Collision layer (the game still only reads that layer); `stairs` marks
+walkable stairs and ladders. Water and waterfalls carry Tiled tile animations, but the game
+doesn't play tile animations yet (needs a small tile animator when a map uses them). Made by
+`assets-source/import/srw_import.py` (reuses the catalog tools; previews with test patches
+of every brush in `assets-source/import/previews/`); `tests/tilesets.test.ts` checks the
+`.tsj` files.
+
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
 

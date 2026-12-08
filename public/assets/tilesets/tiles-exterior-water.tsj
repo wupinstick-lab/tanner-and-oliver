@@ -1,0 +1,4081 @@
+{
+ "type": "tileset",
+ "version": "1.10",
+ "tiledversion": "1.11.2",
+ "name": "tiles-exterior-water",
+ "image": "tiles-exterior-water.png",
+ "imagewidth": 256,
+ "imageheight": 432,
+ "tilewidth": 16,
+ "tileheight": 16,
+ "margin": 0,
+ "spacing": 0,
+ "columns": 16,
+ "tilecount": 432,
+ "tiles": [
+  {
+   "id": 0,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 0,
+     "duration": 250
+    },
+    {
+     "tileid": 4,
+     "duration": 250
+    },
+    {
+     "tileid": 8,
+     "duration": 250
+    },
+    {
+     "tileid": 12,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 1,
+     "duration": 250
+    },
+    {
+     "tileid": 5,
+     "duration": 250
+    },
+    {
+     "tileid": 9,
+     "duration": 250
+    },
+    {
+     "tileid": 13,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "animation": [
+    {
+     "tileid": 2,
+     "duration": 250
+    },
+    {
+     "tileid": 6,
+     "duration": 250
+    },
+    {
+     "tileid": 10,
+     "duration": 250
+    },
+    {
+     "tileid": 14,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 3,
+     "duration": 250
+    },
+    {
+     "tileid": 7,
+     "duration": 250
+    },
+    {
+     "tileid": 11,
+     "duration": 250
+    },
+    {
+     "tileid": 15,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 16,
+     "duration": 250
+    },
+    {
+     "tileid": 20,
+     "duration": 250
+    },
+    {
+     "tileid": 24,
+     "duration": 250
+    },
+    {
+     "tileid": 28,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "animation": [
+    {
+     "tileid": 17,
+     "duration": 250
+    },
+    {
+     "tileid": 21,
+     "duration": 250
+    },
+    {
+     "tileid": 25,
+     "duration": 250
+    },
+    {
+     "tileid": 29,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "animation": [
+    {
+     "tileid": 18,
+     "duration": 250
+    },
+    {
+     "tileid": 22,
+     "duration": 250
+    },
+    {
+     "tileid": 26,
+     "duration": 250
+    },
+    {
+     "tileid": 30,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "animation": [
+    {
+     "tileid": 19,
+     "duration": 250
+    },
+    {
+     "tileid": 23,
+     "duration": 250
+    },
+    {
+     "tileid": 27,
+     "duration": 250
+    },
+    {
+     "tileid": 31,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 32,
+     "duration": 250
+    },
+    {
+     "tileid": 36,
+     "duration": 250
+    },
+    {
+     "tileid": 40,
+     "duration": 250
+    },
+    {
+     "tileid": 44,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 33,
+     "duration": 250
+    },
+    {
+     "tileid": 37,
+     "duration": 250
+    },
+    {
+     "tileid": 41,
+     "duration": 250
+    },
+    {
+     "tileid": 45,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "animation": [
+    {
+     "tileid": 34,
+     "duration": 250
+    },
+    {
+     "tileid": 38,
+     "duration": 250
+    },
+    {
+     "tileid": 42,
+     "duration": 250
+    },
+    {
+     "tileid": 46,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 35,
+     "duration": 250
+    },
+    {
+     "tileid": 39,
+     "duration": 250
+    },
+    {
+     "tileid": 43,
+     "duration": 250
+    },
+    {
+     "tileid": 47,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 48,
+     "duration": 250
+    },
+    {
+     "tileid": 52,
+     "duration": 250
+    },
+    {
+     "tileid": 56,
+     "duration": 250
+    },
+    {
+     "tileid": 60,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 49,
+     "duration": 250
+    },
+    {
+     "tileid": 53,
+     "duration": 250
+    },
+    {
+     "tileid": 57,
+     "duration": 250
+    },
+    {
+     "tileid": 61,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 50,
+     "duration": 250
+    },
+    {
+     "tileid": 54,
+     "duration": 250
+    },
+    {
+     "tileid": 58,
+     "duration": 250
+    },
+    {
+     "tileid": 62,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 51,
+     "duration": 250
+    },
+    {
+     "tileid": 55,
+     "duration": 250
+    },
+    {
+     "tileid": 59,
+     "duration": 250
+    },
+    {
+     "tileid": 63,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 64,
+     "duration": 250
+    },
+    {
+     "tileid": 68,
+     "duration": 250
+    },
+    {
+     "tileid": 72,
+     "duration": 250
+    },
+    {
+     "tileid": 76,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 65,
+     "duration": 250
+    },
+    {
+     "tileid": 69,
+     "duration": 250
+    },
+    {
+     "tileid": 73,
+     "duration": 250
+    },
+    {
+     "tileid": 77,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "animation": [
+    {
+     "tileid": 66,
+     "duration": 250
+    },
+    {
+     "tileid": 70,
+     "duration": 250
+    },
+    {
+     "tileid": 74,
+     "duration": 250
+    },
+    {
+     "tileid": 78,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 67,
+     "duration": 250
+    },
+    {
+     "tileid": 71,
+     "duration": 250
+    },
+    {
+     "tileid": 75,
+     "duration": 250
+    },
+    {
+     "tileid": 79,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 80,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 80,
+     "duration": 250
+    },
+    {
+     "tileid": 84,
+     "duration": 250
+    },
+    {
+     "tileid": 88,
+     "duration": 250
+    },
+    {
+     "tileid": 92,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 81,
+   "animation": [
+    {
+     "tileid": 81,
+     "duration": 250
+    },
+    {
+     "tileid": 85,
+     "duration": 250
+    },
+    {
+     "tileid": 89,
+     "duration": 250
+    },
+    {
+     "tileid": 93,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 82,
+   "animation": [
+    {
+     "tileid": 82,
+     "duration": 250
+    },
+    {
+     "tileid": 86,
+     "duration": 250
+    },
+    {
+     "tileid": 90,
+     "duration": 250
+    },
+    {
+     "tileid": 94,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 83,
+   "animation": [
+    {
+     "tileid": 83,
+     "duration": 250
+    },
+    {
+     "tileid": 87,
+     "duration": 250
+    },
+    {
+     "tileid": 91,
+     "duration": 250
+    },
+    {
+     "tileid": 95,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 96,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 96,
+     "duration": 250
+    },
+    {
+     "tileid": 100,
+     "duration": 250
+    },
+    {
+     "tileid": 104,
+     "duration": 250
+    },
+    {
+     "tileid": 108,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 97,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 97,
+     "duration": 250
+    },
+    {
+     "tileid": 101,
+     "duration": 250
+    },
+    {
+     "tileid": 105,
+     "duration": 250
+    },
+    {
+     "tileid": 109,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 98,
+   "animation": [
+    {
+     "tileid": 98,
+     "duration": 250
+    },
+    {
+     "tileid": 102,
+     "duration": 250
+    },
+    {
+     "tileid": 106,
+     "duration": 250
+    },
+    {
+     "tileid": 110,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 99,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 99,
+     "duration": 250
+    },
+    {
+     "tileid": 103,
+     "duration": 250
+    },
+    {
+     "tileid": 107,
+     "duration": 250
+    },
+    {
+     "tileid": 111,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 112,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 112,
+     "duration": 250
+    },
+    {
+     "tileid": 116,
+     "duration": 250
+    },
+    {
+     "tileid": 120,
+     "duration": 250
+    },
+    {
+     "tileid": 124,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 113,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 113,
+     "duration": 250
+    },
+    {
+     "tileid": 117,
+     "duration": 250
+    },
+    {
+     "tileid": 121,
+     "duration": 250
+    },
+    {
+     "tileid": 125,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 114,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 114,
+     "duration": 250
+    },
+    {
+     "tileid": 118,
+     "duration": 250
+    },
+    {
+     "tileid": 122,
+     "duration": 250
+    },
+    {
+     "tileid": 126,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 115,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 115,
+     "duration": 250
+    },
+    {
+     "tileid": 119,
+     "duration": 250
+    },
+    {
+     "tileid": 123,
+     "duration": 250
+    },
+    {
+     "tileid": 127,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 128,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 128,
+     "duration": 250
+    },
+    {
+     "tileid": 132,
+     "duration": 250
+    },
+    {
+     "tileid": 136,
+     "duration": 250
+    },
+    {
+     "tileid": 140,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 129,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 129,
+     "duration": 250
+    },
+    {
+     "tileid": 133,
+     "duration": 250
+    },
+    {
+     "tileid": 137,
+     "duration": 250
+    },
+    {
+     "tileid": 141,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 130,
+   "animation": [
+    {
+     "tileid": 130,
+     "duration": 250
+    },
+    {
+     "tileid": 134,
+     "duration": 250
+    },
+    {
+     "tileid": 138,
+     "duration": 250
+    },
+    {
+     "tileid": 142,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 131,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 131,
+     "duration": 250
+    },
+    {
+     "tileid": 135,
+     "duration": 250
+    },
+    {
+     "tileid": 139,
+     "duration": 250
+    },
+    {
+     "tileid": 143,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 144,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 144,
+     "duration": 250
+    },
+    {
+     "tileid": 148,
+     "duration": 250
+    },
+    {
+     "tileid": 152,
+     "duration": 250
+    },
+    {
+     "tileid": 156,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 145,
+   "animation": [
+    {
+     "tileid": 145,
+     "duration": 250
+    },
+    {
+     "tileid": 149,
+     "duration": 250
+    },
+    {
+     "tileid": 153,
+     "duration": 250
+    },
+    {
+     "tileid": 157,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 146,
+   "animation": [
+    {
+     "tileid": 146,
+     "duration": 250
+    },
+    {
+     "tileid": 150,
+     "duration": 250
+    },
+    {
+     "tileid": 154,
+     "duration": 250
+    },
+    {
+     "tileid": 158,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 147,
+   "animation": [
+    {
+     "tileid": 147,
+     "duration": 250
+    },
+    {
+     "tileid": 151,
+     "duration": 250
+    },
+    {
+     "tileid": 155,
+     "duration": 250
+    },
+    {
+     "tileid": 159,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 160,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 160,
+     "duration": 250
+    },
+    {
+     "tileid": 164,
+     "duration": 250
+    },
+    {
+     "tileid": 168,
+     "duration": 250
+    },
+    {
+     "tileid": 172,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 161,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 161,
+     "duration": 250
+    },
+    {
+     "tileid": 165,
+     "duration": 250
+    },
+    {
+     "tileid": 169,
+     "duration": 250
+    },
+    {
+     "tileid": 173,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 162,
+   "animation": [
+    {
+     "tileid": 162,
+     "duration": 250
+    },
+    {
+     "tileid": 166,
+     "duration": 250
+    },
+    {
+     "tileid": 170,
+     "duration": 250
+    },
+    {
+     "tileid": 174,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 163,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 163,
+     "duration": 250
+    },
+    {
+     "tileid": 167,
+     "duration": 250
+    },
+    {
+     "tileid": 171,
+     "duration": 250
+    },
+    {
+     "tileid": 175,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 176,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 176,
+     "duration": 250
+    },
+    {
+     "tileid": 180,
+     "duration": 250
+    },
+    {
+     "tileid": 184,
+     "duration": 250
+    },
+    {
+     "tileid": 188,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 177,
+     "duration": 250
+    },
+    {
+     "tileid": 181,
+     "duration": 250
+    },
+    {
+     "tileid": 185,
+     "duration": 250
+    },
+    {
+     "tileid": 189,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 178,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 178,
+     "duration": 250
+    },
+    {
+     "tileid": 182,
+     "duration": 250
+    },
+    {
+     "tileid": 186,
+     "duration": 250
+    },
+    {
+     "tileid": 190,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 179,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 179,
+     "duration": 250
+    },
+    {
+     "tileid": 183,
+     "duration": 250
+    },
+    {
+     "tileid": 187,
+     "duration": 250
+    },
+    {
+     "tileid": 191,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 192,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 192,
+     "duration": 250
+    },
+    {
+     "tileid": 196,
+     "duration": 250
+    },
+    {
+     "tileid": 200,
+     "duration": 250
+    },
+    {
+     "tileid": 204,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 193,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 193,
+     "duration": 250
+    },
+    {
+     "tileid": 197,
+     "duration": 250
+    },
+    {
+     "tileid": 201,
+     "duration": 250
+    },
+    {
+     "tileid": 205,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 194,
+   "animation": [
+    {
+     "tileid": 194,
+     "duration": 250
+    },
+    {
+     "tileid": 198,
+     "duration": 250
+    },
+    {
+     "tileid": 202,
+     "duration": 250
+    },
+    {
+     "tileid": 206,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 195,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 195,
+     "duration": 250
+    },
+    {
+     "tileid": 199,
+     "duration": 250
+    },
+    {
+     "tileid": 203,
+     "duration": 250
+    },
+    {
+     "tileid": 207,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 208,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 208,
+     "duration": 250
+    },
+    {
+     "tileid": 212,
+     "duration": 250
+    },
+    {
+     "tileid": 216,
+     "duration": 250
+    },
+    {
+     "tileid": 220,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 209,
+   "animation": [
+    {
+     "tileid": 209,
+     "duration": 250
+    },
+    {
+     "tileid": 213,
+     "duration": 250
+    },
+    {
+     "tileid": 217,
+     "duration": 250
+    },
+    {
+     "tileid": 221,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 210,
+   "animation": [
+    {
+     "tileid": 210,
+     "duration": 250
+    },
+    {
+     "tileid": 214,
+     "duration": 250
+    },
+    {
+     "tileid": 218,
+     "duration": 250
+    },
+    {
+     "tileid": 222,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 211,
+   "animation": [
+    {
+     "tileid": 211,
+     "duration": 250
+    },
+    {
+     "tileid": 215,
+     "duration": 250
+    },
+    {
+     "tileid": 219,
+     "duration": 250
+    },
+    {
+     "tileid": 223,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 224,
+     "duration": 250
+    },
+    {
+     "tileid": 228,
+     "duration": 250
+    },
+    {
+     "tileid": 232,
+     "duration": 250
+    },
+    {
+     "tileid": 236,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 225,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 225,
+     "duration": 250
+    },
+    {
+     "tileid": 229,
+     "duration": 250
+    },
+    {
+     "tileid": 233,
+     "duration": 250
+    },
+    {
+     "tileid": 237,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 226,
+   "animation": [
+    {
+     "tileid": 226,
+     "duration": 250
+    },
+    {
+     "tileid": 230,
+     "duration": 250
+    },
+    {
+     "tileid": 234,
+     "duration": 250
+    },
+    {
+     "tileid": 238,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 227,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 227,
+     "duration": 250
+    },
+    {
+     "tileid": 231,
+     "duration": 250
+    },
+    {
+     "tileid": 235,
+     "duration": 250
+    },
+    {
+     "tileid": 239,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 240,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 240,
+     "duration": 250
+    },
+    {
+     "tileid": 244,
+     "duration": 250
+    },
+    {
+     "tileid": 248,
+     "duration": 250
+    },
+    {
+     "tileid": 252,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 241,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 241,
+     "duration": 250
+    },
+    {
+     "tileid": 245,
+     "duration": 250
+    },
+    {
+     "tileid": 249,
+     "duration": 250
+    },
+    {
+     "tileid": 253,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 242,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 242,
+     "duration": 250
+    },
+    {
+     "tileid": 246,
+     "duration": 250
+    },
+    {
+     "tileid": 250,
+     "duration": 250
+    },
+    {
+     "tileid": 254,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 243,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 243,
+     "duration": 250
+    },
+    {
+     "tileid": 247,
+     "duration": 250
+    },
+    {
+     "tileid": 251,
+     "duration": 250
+    },
+    {
+     "tileid": 255,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 256,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 256,
+     "duration": 250
+    },
+    {
+     "tileid": 260,
+     "duration": 250
+    },
+    {
+     "tileid": 264,
+     "duration": 250
+    },
+    {
+     "tileid": 268,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 257,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 257,
+     "duration": 250
+    },
+    {
+     "tileid": 261,
+     "duration": 250
+    },
+    {
+     "tileid": 265,
+     "duration": 250
+    },
+    {
+     "tileid": 269,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 258,
+   "animation": [
+    {
+     "tileid": 258,
+     "duration": 250
+    },
+    {
+     "tileid": 262,
+     "duration": 250
+    },
+    {
+     "tileid": 266,
+     "duration": 250
+    },
+    {
+     "tileid": 270,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 259,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 259,
+     "duration": 250
+    },
+    {
+     "tileid": 263,
+     "duration": 250
+    },
+    {
+     "tileid": 267,
+     "duration": 250
+    },
+    {
+     "tileid": 271,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 272,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 272,
+     "duration": 250
+    },
+    {
+     "tileid": 276,
+     "duration": 250
+    },
+    {
+     "tileid": 280,
+     "duration": 250
+    },
+    {
+     "tileid": 284,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 273,
+   "animation": [
+    {
+     "tileid": 273,
+     "duration": 250
+    },
+    {
+     "tileid": 277,
+     "duration": 250
+    },
+    {
+     "tileid": 281,
+     "duration": 250
+    },
+    {
+     "tileid": 285,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 274,
+   "animation": [
+    {
+     "tileid": 274,
+     "duration": 250
+    },
+    {
+     "tileid": 278,
+     "duration": 250
+    },
+    {
+     "tileid": 282,
+     "duration": 250
+    },
+    {
+     "tileid": 286,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 275,
+   "animation": [
+    {
+     "tileid": 275,
+     "duration": 250
+    },
+    {
+     "tileid": 279,
+     "duration": 250
+    },
+    {
+     "tileid": 283,
+     "duration": 250
+    },
+    {
+     "tileid": 287,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 288,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 288,
+     "duration": 250
+    },
+    {
+     "tileid": 292,
+     "duration": 250
+    },
+    {
+     "tileid": 296,
+     "duration": 250
+    },
+    {
+     "tileid": 300,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 289,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 289,
+     "duration": 250
+    },
+    {
+     "tileid": 293,
+     "duration": 250
+    },
+    {
+     "tileid": 297,
+     "duration": 250
+    },
+    {
+     "tileid": 301,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 290,
+   "animation": [
+    {
+     "tileid": 290,
+     "duration": 250
+    },
+    {
+     "tileid": 294,
+     "duration": 250
+    },
+    {
+     "tileid": 298,
+     "duration": 250
+    },
+    {
+     "tileid": 302,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 291,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 291,
+     "duration": 250
+    },
+    {
+     "tileid": 295,
+     "duration": 250
+    },
+    {
+     "tileid": 299,
+     "duration": 250
+    },
+    {
+     "tileid": 303,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 304,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 304,
+     "duration": 250
+    },
+    {
+     "tileid": 308,
+     "duration": 250
+    },
+    {
+     "tileid": 312,
+     "duration": 250
+    },
+    {
+     "tileid": 316,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 305,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 305,
+     "duration": 250
+    },
+    {
+     "tileid": 309,
+     "duration": 250
+    },
+    {
+     "tileid": 313,
+     "duration": 250
+    },
+    {
+     "tileid": 317,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 306,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 306,
+     "duration": 250
+    },
+    {
+     "tileid": 310,
+     "duration": 250
+    },
+    {
+     "tileid": 314,
+     "duration": 250
+    },
+    {
+     "tileid": 318,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 307,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 307,
+     "duration": 250
+    },
+    {
+     "tileid": 311,
+     "duration": 250
+    },
+    {
+     "tileid": 315,
+     "duration": 250
+    },
+    {
+     "tileid": 319,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 320,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 320,
+     "duration": 250
+    },
+    {
+     "tileid": 324,
+     "duration": 250
+    },
+    {
+     "tileid": 328,
+     "duration": 250
+    },
+    {
+     "tileid": 332,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 321,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 321,
+     "duration": 250
+    },
+    {
+     "tileid": 325,
+     "duration": 250
+    },
+    {
+     "tileid": 329,
+     "duration": 250
+    },
+    {
+     "tileid": 333,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 322,
+   "animation": [
+    {
+     "tileid": 322,
+     "duration": 250
+    },
+    {
+     "tileid": 326,
+     "duration": 250
+    },
+    {
+     "tileid": 330,
+     "duration": 250
+    },
+    {
+     "tileid": 334,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 323,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 323,
+     "duration": 250
+    },
+    {
+     "tileid": 327,
+     "duration": 250
+    },
+    {
+     "tileid": 331,
+     "duration": 250
+    },
+    {
+     "tileid": 335,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 336,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 336,
+     "duration": 250
+    },
+    {
+     "tileid": 340,
+     "duration": 250
+    },
+    {
+     "tileid": 344,
+     "duration": 250
+    },
+    {
+     "tileid": 348,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 337,
+   "animation": [
+    {
+     "tileid": 337,
+     "duration": 250
+    },
+    {
+     "tileid": 341,
+     "duration": 250
+    },
+    {
+     "tileid": 345,
+     "duration": 250
+    },
+    {
+     "tileid": 349,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 338,
+   "animation": [
+    {
+     "tileid": 338,
+     "duration": 250
+    },
+    {
+     "tileid": 342,
+     "duration": 250
+    },
+    {
+     "tileid": 346,
+     "duration": 250
+    },
+    {
+     "tileid": 350,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 339,
+   "animation": [
+    {
+     "tileid": 339,
+     "duration": 250
+    },
+    {
+     "tileid": 343,
+     "duration": 250
+    },
+    {
+     "tileid": 347,
+     "duration": 250
+    },
+    {
+     "tileid": 351,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 352,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 352,
+     "duration": 250
+    },
+    {
+     "tileid": 356,
+     "duration": 250
+    },
+    {
+     "tileid": 360,
+     "duration": 250
+    },
+    {
+     "tileid": 364,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 353,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 353,
+     "duration": 250
+    },
+    {
+     "tileid": 357,
+     "duration": 250
+    },
+    {
+     "tileid": 361,
+     "duration": 250
+    },
+    {
+     "tileid": 365,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 354,
+   "animation": [
+    {
+     "tileid": 354,
+     "duration": 250
+    },
+    {
+     "tileid": 358,
+     "duration": 250
+    },
+    {
+     "tileid": 362,
+     "duration": 250
+    },
+    {
+     "tileid": 366,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 355,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 355,
+     "duration": 250
+    },
+    {
+     "tileid": 359,
+     "duration": 250
+    },
+    {
+     "tileid": 363,
+     "duration": 250
+    },
+    {
+     "tileid": 367,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 368,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 368,
+     "duration": 250
+    },
+    {
+     "tileid": 372,
+     "duration": 250
+    },
+    {
+     "tileid": 376,
+     "duration": 250
+    },
+    {
+     "tileid": 380,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 369,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 369,
+     "duration": 250
+    },
+    {
+     "tileid": 373,
+     "duration": 250
+    },
+    {
+     "tileid": 377,
+     "duration": 250
+    },
+    {
+     "tileid": 381,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 370,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 370,
+     "duration": 250
+    },
+    {
+     "tileid": 374,
+     "duration": 250
+    },
+    {
+     "tileid": 378,
+     "duration": 250
+    },
+    {
+     "tileid": 382,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 371,
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ],
+   "animation": [
+    {
+     "tileid": 371,
+     "duration": 250
+    },
+    {
+     "tileid": 375,
+     "duration": 250
+    },
+    {
+     "tileid": 379,
+     "duration": 250
+    },
+    {
+     "tileid": 383,
+     "duration": 250
+    }
+   ]
+  },
+  {
+   "id": 384,
+   "animation": [
+    {
+     "tileid": 384,
+     "duration": 120
+    },
+    {
+     "tileid": 387,
+     "duration": 120
+    },
+    {
+     "tileid": 390,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 385,
+   "animation": [
+    {
+     "tileid": 385,
+     "duration": 120
+    },
+    {
+     "tileid": 388,
+     "duration": 120
+    },
+    {
+     "tileid": 391,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 386,
+   "animation": [
+    {
+     "tileid": 386,
+     "duration": 120
+    },
+    {
+     "tileid": 389,
+     "duration": 120
+    },
+    {
+     "tileid": 392,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 400,
+   "animation": [
+    {
+     "tileid": 400,
+     "duration": 120
+    },
+    {
+     "tileid": 403,
+     "duration": 120
+    },
+    {
+     "tileid": 406,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 401,
+   "animation": [
+    {
+     "tileid": 401,
+     "duration": 120
+    },
+    {
+     "tileid": 404,
+     "duration": 120
+    },
+    {
+     "tileid": 407,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 402,
+   "animation": [
+    {
+     "tileid": 402,
+     "duration": 120
+    },
+    {
+     "tileid": 405,
+     "duration": 120
+    },
+    {
+     "tileid": 408,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 416,
+   "animation": [
+    {
+     "tileid": 416,
+     "duration": 120
+    },
+    {
+     "tileid": 419,
+     "duration": 120
+    },
+    {
+     "tileid": 422,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 417,
+   "animation": [
+    {
+     "tileid": 417,
+     "duration": 120
+    },
+    {
+     "tileid": 420,
+     "duration": 120
+    },
+    {
+     "tileid": 423,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 418,
+   "animation": [
+    {
+     "tileid": 418,
+     "duration": 120
+    },
+    {
+     "tileid": 421,
+     "duration": 120
+    },
+    {
+     "tileid": 424,
+     "duration": 120
+    }
+   ],
+   "properties": [
+    {
+     "name": "collides",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  }
+ ],
+ "wangsets": [
+  {
+   "name": "1 water, grass shore",
+   "type": "corner",
+   "tile": 18,
+   "colors": [
+    {
+     "name": "grass",
+     "color": "#e06a3a",
+     "probability": 1,
+     "tile": -1
+    },
+    {
+     "name": "water",
+     "color": "#4a90d9",
+     "probability": 1,
+     "tile": -1
+    }
+   ],
+   "wangtiles": [
+    {
+     "tileid": 0,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 1,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 2,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 3,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 16,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 17,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 18,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 19,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 32,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 33,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 34,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 35,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 48,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 49,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 50,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 51,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "12 deep water, grass shore",
+   "type": "corner",
+   "tile": 82,
+   "colors": [
+    {
+     "name": "grass",
+     "color": "#e06a3a",
+     "probability": 1,
+     "tile": -1
+    },
+    {
+     "name": "deep water",
+     "color": "#4a90d9",
+     "probability": 1,
+     "tile": -1
+    }
+   ],
+   "wangtiles": [
+    {
+     "tileid": 64,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 65,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 66,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 67,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 80,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 81,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 82,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 83,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 96,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 97,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 98,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 99,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 112,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 113,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 114,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 115,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "9 swamp water, dirt shore",
+   "type": "corner",
+   "tile": 146,
+   "colors": [
+    {
+     "name": "dirt",
+     "color": "#e06a3a",
+     "probability": 1,
+     "tile": -1
+    },
+    {
+     "name": "swamp water",
+     "color": "#4a90d9",
+     "probability": 1,
+     "tile": -1
+    }
+   ],
+   "wangtiles": [
+    {
+     "tileid": 128,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 129,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 130,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 131,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 144,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 145,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 146,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 147,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 160,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 161,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 162,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 163,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 176,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 177,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 178,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 179,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "10 water, sand beach",
+   "type": "corner",
+   "tile": 210,
+   "colors": [
+    {
+     "name": "sand",
+     "color": "#e06a3a",
+     "probability": 1,
+     "tile": -1
+    },
+    {
+     "name": "water",
+     "color": "#4a90d9",
+     "probability": 1,
+     "tile": -1
+    }
+   ],
+   "wangtiles": [
+    {
+     "tileid": 192,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 193,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 194,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 195,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 208,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 209,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 210,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 211,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 224,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 225,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 226,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 227,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 240,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 241,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 242,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 243,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "11 poison water, dirt shore",
+   "type": "corner",
+   "tile": 274,
+   "colors": [
+    {
+     "name": "dirt",
+     "color": "#e06a3a",
+     "probability": 1,
+     "tile": -1
+    },
+    {
+     "name": "poison water",
+     "color": "#4a90d9",
+     "probability": 1,
+     "tile": -1
+    }
+   ],
+   "wangtiles": [
+    {
+     "tileid": 256,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 257,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 258,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 259,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 272,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 273,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 274,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 275,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 288,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 289,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 290,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 291,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 304,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 305,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 306,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 307,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "14 indoor water channel",
+   "type": "corner",
+   "tile": 338,
+   "colors": [
+    {
+     "name": "indoor water",
+     "color": "#e06a3a",
+     "probability": 1,
+     "tile": -1
+    }
+   ],
+   "wangtiles": [
+    {
+     "tileid": 320,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 321,
+     "wangid": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 322,
+     "wangid": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "tileid": 323,
+     "wangid": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 336,
+     "wangid": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "tileid": 337,
+     "wangid": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 338,
+     "wangid": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "tileid": 339,
+     "wangid": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "tileid": 352,
+     "wangid": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 353,
+     "wangid": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "tileid": 354,
+     "wangid": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "tileid": 355,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "tileid": 368,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 369,
+     "wangid": [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 370,
+     "wangid": [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 371,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}
