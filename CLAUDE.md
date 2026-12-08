@@ -192,9 +192,9 @@ Source packs live in `assets-source/super-retro-world/` and are never committed.
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
 skip list, book-two list, licence flags), one page per pack in `docs/catalog/`, contact sheets
 in `assets-source/catalog/<pack>/`, and `docs/asset-needs.md` (each need: what we use today vs
-the best pack match). Licence flags to clear before importing: Nature Dungeon, Market, Fire and
-Water Dungeon ship only a licence fragment; Interior, Winter and Desert have no licence file;
-most packs require crediting the authors.
+the best pack match). Licence: the author confirmed the collection terms cover every pack (even
+those with a fragment or no licence file): use and modify in the game, never resell or
+redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the game credits.
 
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.

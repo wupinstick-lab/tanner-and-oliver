@@ -2,7 +2,7 @@
 
 Folder: `assets-source/super-retro-world/SuperRetroWorld_InteriorPack_Full/` (git-ignored). Contact sheets: `assets-source/catalog/interior/`. Back to the [index](../asset-catalog.md).
 
-**Licence:** **no licence file: flag** (the other packs say the licence is the same for the whole collection)
+**Licence:** no licence file; collection terms confirmed by the author (credit required)
 
 ## Style vs ART.md
 

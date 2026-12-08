@@ -2,7 +2,7 @@
 
 Folder: `assets-source/super-retro-world/Package_Nature_Dungeon_week33/` (git-ignored). Contact sheets: `assets-source/catalog/nature-dungeon/`. Back to the [index](../asset-catalog.md).
 
-**Licence:** LICENCE.txt is only a fragment (two CC-BY-SA style lines, no licence named): **flag, ask the author**
+**Licence:** LICENCE.txt is only a fragment; collection terms confirmed by the author (credit required)
 
 ## Style vs ART.md
 

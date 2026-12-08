@@ -20,21 +20,21 @@ Name the pack, the sheet and the number on its contact sheet, e.g. **exterior / 
 | Pack | Page | PNGs looked at | Duplicates | Licence |
 |------|------|----------------|------------|---------|
 | Super Retro World: Exterior | [exterior](catalog/exterior.md) | 121 | 3 | LICENCE.txt (Super Retro World terms, credit required) |
-| Super Retro World: Nature Dungeon | [nature-dungeon](catalog/nature-dungeon.md) | 19 | 0 | LICENCE.txt is only a fragment (two CC-BY-SA style lines, no licence named): **flag, ask the author** |
+| Super Retro World: Nature Dungeon | [nature-dungeon](catalog/nature-dungeon.md) | 19 | 0 | LICENCE.txt is only a fragment; collection terms confirmed by the author (credit required) |
 | Super Retro World: Overworld | [overworld](catalog/overworld.md) | 58 | 4 | LICENCE.txt (Super Retro World terms, credit required) |
 | Super Retro World: Gigantic Tree | [gigantic-tree](catalog/gigantic-tree.md) | 9 | 5 | LICENCE.txt (Super Retro World terms, credit required) |
 | Super Retro World: Dungeon | [dungeon](catalog/dungeon.md) | 135 | 111 | LICENCE.txt (Super Retro World terms, credit required) |
 | Super Retro Odyssey: Exterior | [odyssey-exterior](catalog/odyssey-exterior.md) | 6 | 0 | LICENCE.txt (Super Retro Odyssey terms: credit Gif & Noiracide, no NFT) |
-| Super Retro World: Interior | [interior](catalog/interior.md) | 9 | 0 | **no licence file: flag** (the other packs say the licence is the same for the whole collection) |
-| Super Retro World: Market | [market](catalog/market.md) | 9 | 6 | LICENCE.txt is only a fragment (same as Nature Dungeon): **flag, ask the author** |
+| Super Retro World: Interior | [interior](catalog/interior.md) | 9 | 0 | no licence file; collection terms confirmed by the author (credit required) |
+| Super Retro World: Market | [market](catalog/market.md) | 9 | 6 | LICENCE.txt is only a fragment; collection terms confirmed by the author (credit required) |
 | Super Retro World: Character | [character](catalog/character.md) | 10 | 4 | LICENCE.txt (Super Retro World terms, credit required) |
 | Super Retro World: Hero | [hero](catalog/hero.md) | 89 | 0 | COMMERCIAL_LICENCE.txt (Super Retro World terms, credit Gif) |
 | Super Retro World: ARPG | [arpg](catalog/arpg.md) | 326 | 3 | LICENCE.txt (older wording: credit Gif; no NFT/AI line) |
 | Super Retro Ranch (Premium tier) | [ranch](catalog/ranch.md) | 240 | 10 | info/License_SuperRetroRanch_PremiumTier.txt (credit appreciated, not required) |
-| Super Retro World: Winter | [winter](catalog/winter.md) | 6 | 0 | **no licence file: flag** (README only) |
-| Super Retro World: Desert | [desert](catalog/desert.md) | 3 | 0 | **no licence file: flag** (README only) |
-| Super Retro World: Fire Dungeon | [fire-dungeon](catalog/fire-dungeon.md) | 17 | 15 | LICENCE.txt is only a fragment (same as Nature Dungeon): **flag, ask the author** |
-| Super Retro World: Water Dungeon | [water-dungeon](catalog/water-dungeon.md) | 17 | 15 | LICENCE.txt is only a fragment (same as Nature Dungeon): **flag, ask the author** |
+| Super Retro World: Winter | [winter](catalog/winter.md) | 6 | 0 | no licence file; collection terms confirmed by the author (credit required) |
+| Super Retro World: Desert | [desert](catalog/desert.md) | 3 | 0 | no licence file; collection terms confirmed by the author (credit required) |
+| Super Retro World: Fire Dungeon | [fire-dungeon](catalog/fire-dungeon.md) | 17 | 15 | LICENCE.txt is only a fragment; collection terms confirmed by the author (credit required) |
+| Super Retro World: Water Dungeon | [water-dungeon](catalog/water-dungeon.md) | 17 | 15 | LICENCE.txt is only a fragment; collection terms confirmed by the author (credit required) |
 | Super Retro World: Water animation | [water-animation](catalog/water-animation.md) | 2 | 0 | LICENCE.txt (Super Retro World terms, credit required) |
 
 Also in the folder: `Package_Water_Dungeon_week35 (1)`, a byte-for-byte copy of the Water Dungeon pack (not catalogued again).
@@ -134,10 +134,9 @@ The Water Dungeon pack (all of it) and water-themed pieces elsewhere. Not for bo
 
 Known terms for the collection: free and commercial use, modification allowed; no reselling or redistributing the pack (even modified), no claiming it as yours, no NFT/metaverse/AI-training use (an AI-assisted game is fine, confirmed with the author).
 
-What the files themselves say, and what to check:
+What the licence files say, and what the author confirmed:
 
 - **Credit is required** by most licence files ("credit the authors": Gif, Noiracide, Romi, with their Twitter/itch.io). Add them to the game credits and `public/assets/LICENSES.md` when importing.
-- **No licence file:** Interior, Winter, Desert. Their READMEs do not state terms; the other packs say the licence is the same for the whole collection. Flag: keep the purchase receipts.
-- **Fragment only:** Nature Dungeon, Market, Fire Dungeon and Water Dungeon ship a LICENCE.txt with two CC-BY-SA style lines ("Share", "Adapt") and no licence name. It conflicts with the collection terms (no redistribution). Flag: ask the author which terms apply before importing Nature Dungeon.
+- **Confirmed with the author (December 2026):** the collection terms cover every pack, including the ones with no licence file (Interior, Winter, Desert) and the ones whose LICENCE.txt is only a two-line fragment (Nature Dungeon, Market, Fire Dungeon, Water Dungeon). The packs may be used and modified in the game; they may not be resold or redistributed as assets; the authors must be credited.
 - **ARPG:** older wording (credit Gif; no NFT/AI line). **Odyssey:** credit Gif & Noiracide, no NFT. **Ranch:** credit appreciated, not required.
 - The game repo must never contain the packs themselves (only the tiles we use, inside our tilesets).
