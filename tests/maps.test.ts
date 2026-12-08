@@ -1,7 +1,20 @@
 import { describe, expect, it } from 'vitest';
-import { SCREEN_HEIGHT_TILES, SCREEN_WIDTH_TILES, TILE_SIZE } from '../src/data/constants';
+import {
+  BOY_BODY_HEIGHT,
+  BOY_BODY_WIDTH,
+  SCREEN_HEIGHT_TILES,
+  SCREEN_WIDTH_TILES,
+  TILE_SIZE,
+} from '../src/data/constants';
 import { MAPS, MAP_TILESETS, START_MAP, type MapKey } from '../src/data/maps';
-import { MAP_LAYERS, isWalkable, parseRoom, type TiledMap } from '../src/systems/rooms';
+import {
+  MAP_LAYERS,
+  clearSpotAhead,
+  isWalkable,
+  parseRoom,
+  type TiledMap,
+} from '../src/systems/rooms';
+import { boxAtFeet, rectsOverlap } from '../src/systems/combat';
 import { canSlideTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS } from '../src/data/blocks';
 
@@ -228,6 +241,19 @@ describe('Quest 1 maps', () => {
     expect(altar.objects.pedestals).toEqual([
       expect.objectContaining({ pickupId: 'sword-and-shield', dialogueId: 'shrine_gear' }),
     ]);
+  });
+
+  it('revives the boys inside the trial room, not under or behind its shut clear gate', () => {
+    const gate = trial.objects.clearGates[0]!;
+    const covered = (x: number, y: number) =>
+      rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), gate);
+    const spawn = trial.defaultSpawn;
+    // The entrance spawn lies in the doorway the gate shuts during the ambush.
+    expect(covered(spawn.x, spawn.y)).toBe(true);
+    const spot = clearSpotAhead(trial, spawn.x, spawn.y, spawn.facing ?? 'down', covered);
+    expect(covered(spot.x, spot.y)).toBe(false);
+    expect(spot.y).toBeLessThan(gate.y);
+    expect(isWalkable(trial, spot.x, spot.y)).toBe(true);
   });
 });
 

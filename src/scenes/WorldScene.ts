@@ -128,6 +128,7 @@ import {
   type MapKey,
 } from '../data/maps';
 import {
+  clearSpotAhead,
   doorAt,
   parseRoom,
   resolveStart,
@@ -340,14 +341,11 @@ export class WorldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
     // Blocks reset when a room loads, so one may now be where the game was saved.
-    const body = (bx: number, by: number) => boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
-    const covered = (bx: number, by: number) =>
-      this.puzzle.covers(body(bx, by)) ||
-      this.torches.covers(body(bx, by)) ||
-      this.clearGates.covers(body(bx, by));
+    const covered = (bx: number, by: number) => this.spotCovered(bx, by);
     const buried = covered(start.x, start.y);
-    const { x, y } = buried ? this.room.defaultSpawn : start;
+    const spawn = buried ? this.room.defaultSpawn : start;
     const facing = (buried ? this.room.defaultSpawn.facing : start.facing) ?? 'down';
+    const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, facing, covered);
     const behind = spotBehind(
       this.room,
       x,
@@ -959,10 +957,14 @@ export class WorldScene extends Phaser.Scene {
     const camera = this.cameras.main;
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       const state = getState();
-      const { x, y } = this.room.defaultSpawn;
+      const spawn = this.room.defaultSpawn;
+      const covered = (bx: number, by: number) => this.spotCovered(bx, by);
+      const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, spawn.facing ?? 'down', covered);
       reviveTeam(state, { x, y });
-      this.leader.sprite.setPosition(state.position.x, state.position.y);
-      this.follower.sprite.setPosition(state.position.x - FOLLOW_DISTANCE, state.position.y);
+      this.leader.sprite.setPosition(x, y);
+      // Beside the leader (to his left), unless that's under a shut gate or a block.
+      const beside = spotBehind(this.room, x, y, 'right', FOLLOW_DISTANCE, covered);
+      this.follower.sprite.setPosition(beside.x, beside.y);
       for (const boy of Object.values(this.boys)) {
         boy.swingMs = 0;
         boy.knockbackMs = 0;
@@ -1067,6 +1069,15 @@ export class WorldScene extends Phaser.Scene {
       pickup.shadow.destroy();
       this.pickups = this.pickups.filter((p) => p !== pickup);
     }
+  }
+
+  /**
+   * True if a boy standing here would be inside a block, a torch or a shut clear gate, so
+   * nobody gets placed there (e.g. a spawn in a doorway the clear gate has shut).
+   */
+  private spotCovered(x: number, y: number): boolean {
+    const body = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    return this.puzzle.covers(body) || this.torches.covers(body) || this.clearGates.covers(body);
   }
 
   private hurtboxOf(boy: Boy): Rect {

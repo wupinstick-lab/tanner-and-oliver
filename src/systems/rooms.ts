@@ -496,8 +496,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         } else if (flag) {
           const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
           out.gates.push({ flag, look, x, y, width, height });
-        }
-        else if (torches) out.torchGates.push({ torches, x, y, width, height });
+        } else if (torches) out.torchGates.push({ torches, x, y, width, height });
         else fail(where, 'a gate needs a flag or a needs_torches property');
         break;
       }
@@ -729,6 +728,28 @@ const FACING_STEP: Record<Facing, { x: number; y: number }> = {
  * if that would be inside a wall, outside the room, or somewhere `isBlocked` says no
  * (e.g. inside a chest).
  */
+/**
+ * The spot itself if it's free, else the first free spot a whole tile at a time ahead of it
+ * (in `facing`), so a spawn under a shut gate puts the boys inside the room, not outside.
+ * Gives up after `maxTiles` and returns the spot unchanged.
+ */
+export function clearSpotAhead(
+  room: Pick<Room, 'collision' | 'tileSize'>,
+  x: number,
+  y: number,
+  facing: Facing,
+  isBlocked: (x: number, y: number) => boolean,
+  maxTiles = 3,
+): { x: number; y: number } {
+  const step = FACING_STEP[facing];
+  for (let i = 0; i <= maxTiles; i++) {
+    const spot = { x: x + step.x * room.tileSize * i, y: y + step.y * room.tileSize * i };
+    if (i > 0 && !isWalkable(room, spot.x, spot.y)) break;
+    if (!isBlocked(spot.x, spot.y)) return spot;
+  }
+  return { x, y };
+}
+
 export function spotBehind(
   room: Pick<Room, 'collision' | 'tileSize'>,
   x: number,

@@ -6,6 +6,7 @@ import {
   parseRoomObjects,
   resolveStart,
   spotBehind,
+  clearSpotAhead,
   type Room,
   type TiledMap,
   type TiledObject,
@@ -534,6 +535,32 @@ describe('spotBehind', () => {
     const chestAt = (x: number, y: number) => x === 24 && y === 22;
     expect(spotBehind(room, 24, 40, 'down', 18, chestAt)).toEqual({ x: 24, y: 40 });
     expect(spotBehind(room, 24, 40, 'left', 18, chestAt)).toEqual({ x: 42, y: 40 });
+  });
+});
+
+describe('clearSpotAhead', () => {
+  const room = {
+    collision: [
+      [5, 5, 5],
+      [0, 0, 0],
+      [0, 0, 0],
+      [0, 0, 0],
+    ],
+    tileSize: 16,
+  };
+  const gateRow = (_x: number, y: number) => y >= 48;
+
+  it('keeps a spot that is free', () => {
+    expect(clearSpotAhead(room, 24, 40, 'up', gateRow)).toEqual({ x: 24, y: 40 });
+  });
+
+  it('steps a whole tile at a time ahead until the spot is free', () => {
+    expect(clearSpotAhead(room, 24, 56, 'up', gateRow)).toEqual({ x: 24, y: 40 });
+  });
+
+  it('stops at walls and gives the spot back unchanged', () => {
+    const everywhere = () => true;
+    expect(clearSpotAhead(room, 24, 56, 'up', everywhere)).toEqual({ x: 24, y: 56 });
   });
 });
 
