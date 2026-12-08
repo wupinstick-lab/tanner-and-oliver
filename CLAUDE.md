@@ -179,6 +179,18 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 
 ## Current status
 
+### Asset switch in progress (do not build new maps)
+
+We are switching from the old tilesets to the Super Retro World packs (Exterior and Nature
+Dungeon first). Until the new tiles are imported and Pinebrook has been rebuilt and approved:
+
+- Do NOT create new maps or rooms, or new tilesets or art for areas, dungeons or quests.
+- Do NOT work on roadmap steps 15 to 19, or step 23.
+- Logic and bug fixes that don't depend on tile art are fine if I ask for them.
+
+Source packs live in `assets-source/super-retro-world/` and are never committed. See
+`docs/asset-catalog.md` and `docs/asset-needs.md` once they exist.
+
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
 

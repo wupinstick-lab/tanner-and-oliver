@@ -139,16 +139,26 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 
 ---
 
+## Phase 4.5 — Asset switch
+- [ ] Download the Super Retro World packs and unzip each into assets-source/super-retro-world/
+- [ ] Catalog the new packs (docs/asset-catalog.md, docs/asset-needs.md)
+- [ ] Import the Exterior and Nature Dungeon tiles (convert autotiles, set cliff collision,
+  update LICENSES.md)
+- [ ] Rebuild Pinebrook with the new tiles and test it on my phone
+- [ ] Convert the other maps, then retire the old tilesets and clean up LICENSES.md
+
+---
+
 ## Phase 5 — The story (follow docs/STORY.md)
 Make maps in Tiled (or ask Claude Code to draft them), then ask Claude Code to build
 each part. Check the gating rules in STORY.md every time.
 - [x] 13. Prologue: storm cutscene, treehouse, tutorial
 - [ ] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
-- [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart
-- [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern
-- [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus
-- [ ] 18. Foggy Peak trail
-- [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
+- [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (on hold until the asset switch is done)
+- [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
+- [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus (on hold until the asset switch is done)
+- [ ] 18. Foggy Peak trail (on hold until the asset switch is done)
+- [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases) (on hold until the asset switch is done)
 - [ ] 20. Ending: festival cutscene and credits
 
 Prompt pattern: "Build [part] following docs/STORY.md and docs/ART.md. Show me the plan
@@ -160,7 +170,7 @@ first, then build it in small steps."
 - [ ] 21. Title screen, pause menu and game name (ideas in docs/STORY.md; top pick:
   "Tanner & Oliver and the Glow Stones")
 - [ ] 22. Music and sound effects
-- [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md)
+- [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md) (on hold until the asset switch is done)
 - [ ] 24. Playtest with the kids; write down everything that's confusing or too hard
 - [ ] 25. Fix the playtest list, one item per session
 - [ ] 26. Final deploy and share the link
