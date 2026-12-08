@@ -397,10 +397,16 @@ they're done, and keep this section in sync with it.
   `assets-source/sheets.py`. Map drafts in `assets-source/maps/*.py`. Save version 4: the
   3 → 4 migration moves saves in a test room to the village and marks Quest 1 done (Shrine
   Key and the shrine flags) for teams that already have the sword.
-- Next: Phase 5 story parts (step 15 on). Pulling, lifting rocks/pots and timed switches are
-  needed before Dungeon 1. Later: a Zelda-style scroll at path edges instead
-  of the fade. Tiles still
+- Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
+  features, build order); the asset to-do list is `docs/plans/assets-todo.md`. ART.md now
+  has a Mushroom ramp and King Croakwart's colours. King Croakwart art is drafted (not in
+  the game yet): `assets-source/king-croakwart/` (base pose `base-south.png`, 64x64 frames,
+  feet at row 62; idle 4, crouch 4, throat-puff 8, tongue 6, dizzy 4, hurt 4, defeated 8,
+  each in `<animation>/drafts/snapped_N.png`, frame 0 = the base pose; hand-painted tongue
+  segment and tip in `tongue/`). Landing reuses crouch backwards; the hop is done in code.
+  Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
-  bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), bosses.
+  bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), Rocktopus and
+  the Gloom Knight.
 - Known bugs: none. Art note: the placeholder HUD hearts are hard to see over the red roofs. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.

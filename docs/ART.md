@@ -87,6 +87,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 | Skin            | `#7a4a32` `#b8764e` `#e8a878` `#f8d0a8`           |
 | White feathers  | `#8282a0` `#b0b0c8` `#dcdcec` `#f8f2e4`           |
 | Gold (trim)     | `#6a3c2a` `#a8642a` `#d89a32` `#f0c850` `#fff0a0` |
+| Mushroom        | `#5c1f24` `#a83a2a` `#e06a3a` `#f0a070` `#f8d8b0` |
 | Outline         | `#2a1e2e` (general), `#1c2a3e` (cool areas)       |
 
 ### Area moods
@@ -113,6 +114,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 | **Grandpa Bramble** | Long white beard, walking stick, old adventurer's hat                    | Green and brown                                                                          |
 | **Pip**             | Tall, thin, round glasses, rain hat                                      | Yellow raincoat                                                                          |
 | **Morty Muks**      | Short, round, huge hat and cape, grumpy eyebrows                         | Gloom purple, silver trim                                                                |
+| **King Croakwart**  | Giant grumpy toad (Dungeon 1 boss), warty back, tiny crown, throat sac   | Grass ramp body, cream belly and throat sac (Path `#e0c08a` `#f2dcae`), Gold crown       |
 
 ### Animations (per playable character)
 
@@ -155,3 +157,41 @@ Enemies: at least idle/move (2–4 frames) and hurt (1–2 frames). Bosses get f
   `slime-hurt.png`, `tiles-village.png`.
 - Every new asset must match this palette and the techniques above. If something
   doesn't fit the style, flag it instead of adding it.
+
+## PixelLab: creatures use the Custom character type
+
+Any creature that isn't a person (Humanoid) or a bear/cat/dog/horse/lion (Quadruped) is
+made as a **Custom** character: slimes, mushrooms, turtles, toads, bats, clouds. This is
+how the slime and the Puffshroom were made.
+
+- Draw a first image (e.g. a Pixen draft), pick it and snap it to this palette, then turn
+  it into a Custom character from that image. On the website: Character Type → Custom. In
+  the MCP tools: `create_character_pro_flash` with `template_id: "custom"` and the image as
+  `first_frame_url`. Starting from your own image only charges for the turn (about 1
+  generation at 32x32).
+- Custom characters have no skeleton, so animate them from a written motion
+  (`animate_character`, mode `v3`). Pass this palette's colours as `palette`, so every
+  frame comes back in ART.md colours and needs no snapping.
+- Keep enemies in 32x32 frames like the slime (feet at row 25), facing south unless they
+  need more.
+- Small idle loops (breathing, bobbing) often come out stretched or with stray bits. A
+  1-pixel squash made by hand from the base pose is cheaper and cleaner (see
+  `assets-source/puffshroom/idle/make_idle.py`).
+- Effects that leave the body (spore clouds, splashes) are their own sprites, painted by
+  hand, not part of the creature's animation.
+
+### Equipment (wearable, swappable items)
+
+PixelLab characters made in the character creator (Tanner, Oliver and the villagers
+included) have an **Equipment** panel (Experimental): items such as hats, clothes, a
+backpack, a sword or a shield are made once on the character's turned views, then worn or
+taken off and put onto its animations. Each item is its own transparent layer per
+direction and frame, so the game can swap it at run time. MCP tool: `character_equipment`
+(`make_item` with a slot such as head, top, back or hands, then `wear` and
+`dress_animation`; `show`, `wear`, `take_off` and `recolour` are free).
+
+Good uses here: the shopkeeper's silly hats (STORY.md) worn by the boys, festival outfits
+for the ending, and possibly the sword and shield as items instead of separate armed sheets.
+The game draws whole sheets today, so worn items would need either baking into the
+sheets (export the character with the outfit on) or a small layer system in the game.
+Check each item against this palette before using it.
