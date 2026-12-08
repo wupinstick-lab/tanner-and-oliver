@@ -140,7 +140,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 ---
 
 ## Phase 4.5 — Asset switch
-- [ ] Download the Super Retro World packs and unzip each into assets-source/super-retro-world/
+- [x] Download the Super Retro World packs and unzip each into assets-source/super-retro-world/
 - [x] Catalog the new packs (docs/asset-catalog.md, docs/asset-needs.md)
 - [x] Import the Exterior and Nature Dungeon tiles (convert autotiles, set cliff collision,
   update LICENSES.md)
