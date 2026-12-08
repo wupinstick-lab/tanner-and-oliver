@@ -1,7 +1,8 @@
 import * as Phaser from 'phaser';
 import type { Controls } from '../core/Controls';
-import { events, getState, modes } from '../core/GameContext';
-import { DIALOGUES, type DialogueId } from '../data/dialogue';
+import { events, getState, modes, saves } from '../core/GameContext';
+import { hasFlag } from '../core/GameState';
+import { DIALOGUES, DIALOGUE_VARIANTS, type DialogueId } from '../data/dialogue';
 import {
   DIALOGUE_ARROW,
   DIALOGUE_BORDER,
@@ -19,7 +20,7 @@ import {
   TYPE_CHARS_PER_SECOND,
 } from '../data/dialogueBox';
 import { PORTRAIT_SIZE, SPEAKERS, type SpeakerId } from '../data/speakers';
-import { DialogueRunner, finishConversation } from '../systems/dialogue';
+import { DialogueRunner, finishConversation, resolveDialogue } from '../systems/dialogue';
 import { portraitImage } from './portraits';
 import { UI_CREAM, UI_CREAM_CSS, UI_NAVY } from './textStyles';
 
@@ -122,7 +123,9 @@ export class DialogueBox {
   private open(dialogueId: DialogueId, returnTo: 'Playing' | 'Cutscene'): void {
     this.dialogueId = dialogueId;
     this.returnTo = returnTo;
-    this.runner = new DialogueRunner(DIALOGUES[dialogueId], getState().activeBoy, {
+    const state = getState();
+    const said = resolveDialogue(dialogueId, DIALOGUE_VARIANTS, (flag) => hasFlag(state, flag));
+    this.runner = new DialogueRunner(DIALOGUES[said], state.activeBoy, {
       charsPerSecond: TYPE_CHARS_PER_SECOND,
       maxChars: DIALOGUE_MAX_CHARS,
     });
@@ -139,7 +142,10 @@ export class DialogueBox {
     this.dialogueId = null;
     this.root.setVisible(false);
     this.setSpeaking(null);
-    finishConversation(getState(), runner.conversation);
+    const state = getState();
+    finishConversation(state, runner.conversation);
+    // A conversation that moves the story on (e.g. Grandpa starting a quest) is kept.
+    if (runner.conversation.setsFlag) saves.save(state);
     modes.transition(this.returnTo);
     if (dialogueId) events.emit('dialogue_finished', { dialogueId });
   }

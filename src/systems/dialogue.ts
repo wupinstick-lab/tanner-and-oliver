@@ -1,5 +1,5 @@
 import { setFlag, type BoyId, type GameState } from '../core/GameState';
-import type { Conversation, DialogueLine } from '../data/dialogue';
+import type { Conversation, DialogueId, DialogueLine, DialogueVariant } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 
 /** A line ready to show: who says it, already wrapped into rows for the box. */
@@ -50,6 +50,18 @@ export function resolveLine(
 ): { speaker: SpeakerId; text: string } {
   if ('byBoy' in line) return { speaker: activeBoy, text: line.byBoy[activeBoy] };
   return line;
+}
+
+/**
+ * The conversation actually said for a `dialogue_id`: the first of its variants whose flag
+ * is set, or the id itself (see DIALOGUE_VARIANTS).
+ */
+export function resolveDialogue(
+  id: DialogueId,
+  variants: Partial<Record<DialogueId, readonly DialogueVariant[]>>,
+  hasFlag: (flag: DialogueVariant['when']) => boolean,
+): DialogueId {
+  return variants[id]?.find((v) => hasFlag(v.when))?.use ?? id;
 }
 
 /** Sets the conversation's world flag (if any) once it has been read to the end. */

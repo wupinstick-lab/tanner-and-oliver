@@ -35,15 +35,22 @@ export function pushedTo(block: Rect, direction: Facing, tileSize: number): Rect
   return { ...block, x: block.x + step.x * tileSize, y: block.y + step.y * tileSize };
 }
 
-/** A block may slide onto open floor inside the room that nothing else is using. */
+/**
+ * A block may slide onto open floor inside the room that nothing else is using. A big
+ * block needs every tile under it open.
+ */
 export function canSlideTo(
   target: Rect,
   room: Pick<Room, 'collision' | 'tileSize'>,
   taken: readonly Rect[],
 ): boolean {
-  const middleX = target.x + target.width / 2;
-  const middleY = target.y + target.height / 2;
-  return isWalkable(room, middleX, middleY) && !taken.some((r) => rectsOverlap(r, target));
+  const size = room.tileSize;
+  for (let y = target.y; y < target.y + target.height; y += size) {
+    for (let x = target.x; x < target.x + target.width; x += size) {
+      if (!isWalkable(room, x + size / 2, y + size / 2)) return false;
+    }
+  }
+  return !taken.some((r) => rectsOverlap(r, target));
 }
 
 /** True when every one of the switches has a block sitting squarely on it. */

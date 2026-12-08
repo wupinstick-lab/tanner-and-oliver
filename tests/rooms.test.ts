@@ -131,7 +131,82 @@ describe('parseRoomObjects', () => {
       crystals: [],
       triggers: [],
       inspects: [],
+      clearGates: [],
+      chickens: [],
+      locks: [],
+      pedestals: [],
     });
+  });
+
+  it('reads Quest 1 objects: chicken pens, locks, pedestals, clear gates and needs_flag', () => {
+    const bool = (name: string, value: boolean) => ({ name, type: 'bool', value });
+    const rect = { width: 32, height: 16 };
+    const objects = parseRoomObjects(
+      makeMap([
+        { id: 1, name: 'pen', type: 'chicken', x: 0, y: 16, ...rect },
+        {
+          id: 2,
+          name: 'door',
+          type: 'lock',
+          x: 24,
+          y: 40,
+          point: true,
+          properties: [
+            str('look', 'shrine'),
+            str('flag', 'shrine_unlocked'),
+            str('item_id', 'shrine_key'),
+            str('dialogue_id', 'shrine_locked'),
+            str('opened_dialogue_id', 'shrine_opened'),
+          ],
+        },
+        {
+          id: 3,
+          name: 'gear',
+          type: 'pedestal',
+          x: 8,
+          y: 40,
+          point: true,
+          properties: [str('pickup_id', 'sword-and-shield')],
+        },
+        {
+          id: 4,
+          name: 'out',
+          type: 'gate',
+          x: 16,
+          y: 32,
+          ...rect,
+          properties: [str('flag', 'gate_heros_shrine_slimes'), bool('clear', true)],
+        },
+        {
+          id: 5,
+          name: '',
+          type: 'enemy',
+          x: 40,
+          y: 40,
+          point: true,
+          properties: [str('enemy_id', 'slime'), str('needs_flag', 'has_sword')],
+        },
+      ]),
+      'm',
+    );
+    expect(objects.chickens).toEqual([{ x: 0, y: 16, ...rect }]);
+    expect(objects.locks).toEqual([
+      {
+        look: 'shrine',
+        flag: 'shrine_unlocked',
+        item: 'shrine_key',
+        dialogueId: 'shrine_locked',
+        openedDialogueId: 'shrine_opened',
+        x: 24,
+        y: 40,
+      },
+    ]);
+    expect(objects.pedestals).toEqual([{ pickupId: 'sword-and-shield', x: 8, y: 40 }]);
+    expect(objects.clearGates).toEqual([
+      { x: 16, y: 32, ...rect, flag: 'gate_heros_shrine_slimes' },
+    ]);
+    expect(objects.gates).toEqual([]);
+    expect(objects.enemies[0]?.needsFlag).toBe('has_sword');
   });
 
   it('faces down when a spawn has no facing', () => {
@@ -616,5 +691,13 @@ describe('triggerAt', () => {
     expect(triggerAt(triggers, 20, 8, () => false)?.flag).toBe('prologue_done');
     expect(triggerAt(triggers, 20, 8, (flag) => flag === 'prologue_done')).toBeUndefined();
     expect(triggerAt(triggers, 40, 8, () => false)).toBeUndefined();
+  });
+
+  it("waits for a trigger's needs_flag", () => {
+    const later = [{ ...triggers[0]!, needsFlag: 'has_sword' as const }];
+    expect(triggerAt(later, 8, 8, () => false)).toBeUndefined();
+    expect(triggerAt(later, 8, 8, (flag) => flag === 'has_sword')?.flag).toBe(
+      'trigger_treehouse_morning',
+    );
   });
 });

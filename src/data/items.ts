@@ -15,7 +15,7 @@ export const ITEMS = {
   shrine_key: {
     id: 'shrine_key',
     name: 'Shrine Key',
-    description: 'Opens the Hero’s Shrine. Slightly chicken-flavoured.',
+    description: 'Opens the Hero’s Shrine. Slightly chicken-flavored.',
     flag: 'has_shrine_key',
     icon: 'item-shrine-key',
   },

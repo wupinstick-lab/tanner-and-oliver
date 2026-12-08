@@ -13,6 +13,8 @@ export interface PickupShine {
  * `pickup` object with a `pickup_id`. One pickup can give several items.
  */
 export interface PickupDef {
+  /** What it's called in the "You got ...!" banner when taken from a pedestal. */
+  name: string;
   /** Items it gives. It stays in the room until the team owns all of them. */
   items: readonly ItemId[];
   /** Its picture, `public/assets/sprites/<icon>.png`, centred on the map point. */
@@ -28,11 +30,9 @@ export interface PickupDef {
 export const PICKUP_SHINE_FPS = 12;
 
 export const PICKUPS = {
-  /**
-   * The Hero's Gear (docs/STORY.md Quest 1). It belongs on the pedestal in the Hero's
-   * Shrine; until that exists it lies in the test room so combat can be tried.
-   */
+  /** The Hero's Gear (docs/STORY.md Quest 1), on the pedestal in the Hero's Shrine. */
   'sword-and-shield': {
+    name: 'Sword and Shield',
     items: ['sword', 'shield'],
     icon: 'item-sword-and-shield',
     size: 16,
@@ -43,7 +43,7 @@ export const PICKUPS = {
    * The Lantern. Pip gives it in Quest 2 (docs/STORY.md); until then it lies in the test
    * room so dark rooms and torches can be tried. Owning it is enough: nobody holds it.
    */
-  lantern: { items: ['lantern'], icon: 'item-lantern', size: 16, groundY: 7 },
+  lantern: { name: 'Lantern', items: ['lantern'], icon: 'item-lantern', size: 16, groundY: 7 },
 } as const satisfies Record<string, PickupDef>;
 
 export type PickupId = keyof typeof PICKUPS;

@@ -10,7 +10,9 @@ import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURE } from '../data/crystals';
-import { BLOCK_LOOKS } from '../data/blocks';
+import { BLOCK_LOOKS, GATE_LOOKS, SWITCH_DOWN, SWITCH_UP } from '../data/blocks';
+import { LOCK_LOOKS } from '../data/locks';
+import { PEDESTAL } from '../data/pedestal';
 import { CUTSCENE_TEXTURES } from '../data/cutscenes/effects';
 
 /** Loads all game assets, then builds animations and the remaining placeholder textures. */
@@ -38,9 +40,21 @@ export class PreloadScene extends Phaser.Scene {
     for (const look of Object.values(CHEST_SIZES)) {
       for (const key of [look.closed, look.open]) this.load.image(key, `assets/sprites/${key}.png`);
     }
-    // The stone block is still a code placeholder; the boulder is a painted PNG.
-    for (const key of [TORCH_UNLIT, CRYSTAL_TEXTURE, BLOCK_LOOKS.boulder, ...CUTSCENE_TEXTURES])
-      this.load.image(key, `assets/sprites/${key}.png`);
+    const blocks = Object.values(BLOCK_LOOKS).map((look) => look.texture);
+    const locks = Object.values(LOCK_LOOKS).flatMap((look) => [look.closed, look.open]);
+    const stills = [
+      TORCH_UNLIT,
+      CRYSTAL_TEXTURE,
+      SWITCH_UP,
+      SWITCH_DOWN,
+      ...Object.values(GATE_LOOKS),
+      PEDESTAL.full,
+      PEDESTAL.empty,
+      ...blocks,
+      ...locks,
+      ...CUTSCENE_TEXTURES,
+    ];
+    for (const key of stills) this.load.image(key, `assets/sprites/${key}.png`);
     this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');
   }
 

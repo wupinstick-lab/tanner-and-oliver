@@ -143,7 +143,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 Make maps in Tiled (or ask Claude Code to draft them), then ask Claude Code to build
 each part. Check the gating rules in STORY.md every time.
 - [x] 13. Prologue: storm cutscene, treehouse, tutorial
-- [ ] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
+- [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
 - [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus

@@ -1442,12 +1442,12 @@
       {
        "name": "target_map",
        "type": "string",
-       "value": "test-room"
+       "value": "pinebrook-village"
       },
       {
        "name": "target_spawn",
        "type": "string",
-       "value": "south-edge"
+       "value": "west-edge"
       }
      ]
     },

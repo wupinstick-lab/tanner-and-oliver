@@ -20,6 +20,7 @@ type Migration = (state: Record<string, unknown>) => Record<string, unknown>;
 const MIGRATIONS: Record<number, Migration> = {
   1: giveShieldWithSword,
   2: skipPrologue,
+  3: moveIntoPinebrook,
 };
 
 /**
@@ -50,6 +51,42 @@ export function skipPrologue(state: Record<string, unknown>): Record<string, unk
   const oldFlags = typeof flags === 'object' && flags !== null ? flags : {};
   return { ...state, flags: { ...oldFlags, prologue_done: true } };
 }
+
+/**
+ * Version 3 → 4. Quest 1 brought Pinebrook Village, the Whispering Woods and the Hero's
+ * Shrine, and the test rooms can no longer be reached. Saves left in a test room wake up in
+ * the village (at its default spawn). Teams that already found the sword and shield in the
+ * test room are past Quest 1: they get the Shrine Key and its flags, so the shrine stands
+ * open and empty and nobody asks them to chase the chicken.
+ */
+export function moveIntoPinebrook(state: Record<string, unknown>): Record<string, unknown> {
+  const { room, inventory, flags } = state;
+  const out = { ...state };
+  if (typeof room === 'string' && room.startsWith('test-')) {
+    out.room = 'pinebrook-village';
+    // Not a walkable spot, so the game uses the village's default spawn.
+    out.position = { x: -1, y: -1 };
+  }
+  if (!Array.isArray(inventory) || !inventory.includes('sword')) return out;
+  const oldFlags = typeof flags === 'object' && flags !== null ? flags : {};
+  out.inventory = inventory.includes('shrine_key') ? inventory : [...inventory, 'shrine_key'];
+  out.flags = { ...oldFlags, ...QUEST_1_DONE_FLAGS };
+  return out;
+}
+
+const QUEST_1_DONE_FLAGS = {
+  has_shrine_key: true,
+  quest1_started: true,
+  shrine_unlocked: true,
+  puzzle_whispering_woods_shrine_stone: true,
+  puzzle_heros_shrine_trial: true,
+  gate_heros_shrine_slimes: true,
+  trigger_pinebrook_farm: true,
+  trigger_whispering_woods_stone: true,
+  trigger_heros_shrine_trial: true,
+  trigger_heros_shrine_slimes: true,
+  trigger_heros_shrine_altar: true,
+};
 
 export class SaveSystem {
   constructor(
