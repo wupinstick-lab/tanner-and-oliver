@@ -55,6 +55,8 @@ describe('map files', () => {
     (key) => {
       const room = rooms[key];
       const { spawns, npcs, enemies, pickups, chests, torches, crystals } = room.objects;
+      // Cutscene stages have nobody walking, and actors fly in from off-screen spawns.
+      if ('cutscene' in MAPS[key]) return;
       const things = [
         ...spawns,
         ...npcs,

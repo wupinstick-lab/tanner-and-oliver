@@ -7,6 +7,7 @@ import { TOUCH_PAUSE_RESERVED_WIDTH } from '../data/touch';
 import { Controls } from '../core/Controls';
 import { DialogueBox } from '../ui/DialogueBox';
 import { TreasureBanner } from '../ui/TreasureBanner';
+import { HintBanner } from '../ui/HintBanner';
 
 const HEART_SPACING = 9;
 const MARGIN = 4;
@@ -14,13 +15,14 @@ const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
 
 /**
  * HUD drawn over the World scene: hearts, coins, the active boy's name, the dialogue box,
- * the "You got ...!" banner and touch controls.
+ * the "You got ...!" banner, control hints and touch controls.
  */
 export class UIScene extends Phaser.Scene {
   private hearts: Phaser.GameObjects.Image[] = [];
   private coinText!: Phaser.GameObjects.Text;
   private nameText!: Phaser.GameObjects.Text;
   private dialogueBox!: DialogueBox;
+  private hintBanner!: HintBanner;
 
   constructor() {
     super('UI');
@@ -41,11 +43,22 @@ export class UIScene extends Phaser.Scene {
     this.refresh();
     this.dialogueBox = new DialogueBox(this, new Controls(this));
     new TreasureBanner(this);
+    this.hintBanner = new HintBanner(this);
     new TouchControls(this, (visible) => this.placeName(visible));
   }
 
   override update(_time: number, delta: number): void {
+    // Hearts, coins and the leader's name belong to the world, not to cutscenes.
+    this.showHud(this.scene.isActive('World'));
     this.dialogueBox.update(delta);
+    this.hintBanner.update();
+  }
+
+  private showHud(visible: boolean): void {
+    if (this.coinText.visible === visible) return;
+    for (const heart of this.hearts) heart.setVisible(visible);
+    this.coinText.setVisible(visible);
+    this.nameText.setVisible(visible);
   }
 
   /** The touch pause button sits in the top-right corner, so the name moves left of it. */
@@ -68,7 +81,8 @@ export class UIScene extends Phaser.Scene {
     for (let i = 0; i < count; i++) {
       const filled = hp - i * HP_PER_HEART;
       const key = filled >= HP_PER_HEART ? 'heart-full' : filled > 0 ? 'heart-half' : 'heart-empty';
-      this.hearts.push(this.add.image(MARGIN + i * HEART_SPACING, MARGIN, key).setOrigin(0));
+      const heart = this.add.image(MARGIN + i * HEART_SPACING, MARGIN, key).setOrigin(0);
+      this.hearts.push(heart.setVisible(this.coinText.visible));
     }
   }
 }

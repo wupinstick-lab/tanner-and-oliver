@@ -10,6 +10,8 @@ import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURE } from '../data/crystals';
+import { BLOCK_LOOKS } from '../data/blocks';
+import { CUTSCENE_TEXTURES } from '../data/cutscenes/effects';
 
 /** Loads all game assets, then builds animations and the remaining placeholder textures. */
 export class PreloadScene extends Phaser.Scene {
@@ -36,7 +38,8 @@ export class PreloadScene extends Phaser.Scene {
     for (const look of Object.values(CHEST_SIZES)) {
       for (const key of [look.closed, look.open]) this.load.image(key, `assets/sprites/${key}.png`);
     }
-    for (const key of [TORCH_UNLIT, CRYSTAL_TEXTURE])
+    // The stone block is still a code placeholder; the boulder is a painted PNG.
+    for (const key of [TORCH_UNLIT, CRYSTAL_TEXTURE, BLOCK_LOOKS.boulder, ...CUTSCENE_TEXTURES])
       this.load.image(key, `assets/sprites/${key}.png`);
     this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');
   }

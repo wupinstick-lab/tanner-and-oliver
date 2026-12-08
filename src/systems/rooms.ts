@@ -16,6 +16,8 @@ import { MAPS, isMapKey, type MapKey } from '../data/maps';
 import { GLOW_COLORS, GLOW_SIZES, type GlowColor, type GlowSize } from '../data/lighting';
 import { CRYSTAL_GLOW_HEIGHT } from '../data/crystals';
 import { parseTorchList, torchFlagName } from './torches';
+import { BLOCK_LOOKS, DEFAULT_BLOCK_LOOK, type BlockLook } from '../data/blocks';
+import { isHintId, type HintId } from '../data/hints';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
 export interface TiledProperty {
@@ -118,9 +120,13 @@ export interface ChestSpot {
   y: number;
 }
 
-/** A floor switch (one tile). Blocks on every switch of a flag set that flag. */
+/**
+ * A floor switch (one tile). Blocks on every switch of a flag set that flag. A `hidden`
+ * switch isn't drawn: it just marks where a boulder stays once pushed out of the way.
+ */
 export interface SwitchSpot {
   flag: FlagName;
+  hidden: boolean;
   x: number;
   y: number;
 }
@@ -128,8 +134,31 @@ export interface SwitchSpot {
 /** A heavy block (one tile). With a `flag`, it starts on that switch once solved. */
 export interface BlockSpot {
   flag?: FlagName;
+  look: BlockLook;
   x: number;
   y: number;
+}
+
+/** A pit the boys can't walk over but Oliver can dash across. */
+export interface GapSpot extends Rect {
+  /** False when the map's own tiles show the gap (e.g. a creek), so no pit is drawn. */
+  drawn: boolean;
+}
+
+/**
+ * An area that does something once, the first time the leader steps in: says a
+ * conversation and/or shows control hints. Its flag is set straight away so it never
+ * happens again.
+ */
+export interface TriggerSpot extends Rect {
+  flag: FlagName;
+  dialogueId?: DialogueId;
+  hints: HintId[];
+}
+
+/** Something drawn on the tiles that the boys can look at with Interact (a sign, a telescope). */
+export interface InspectSpot extends Rect {
+  dialogueId: DialogueId;
 }
 
 /** A barrier that is gone once its flag is set. */
@@ -167,7 +196,7 @@ export interface RoomObjects {
   pickups: PickupSpot[];
   chests: ChestSpot[];
   /** Pits that stop walking but can be dashed over. */
-  gaps: Rect[];
+  gaps: GapSpot[];
   blocks: BlockSpot[];
   switches: SwitchSpot[];
   gates: GateSpot[];
@@ -176,6 +205,8 @@ export interface RoomObjects {
   glows: GlowSpot[];
   /** Crystal clusters, placed by the middle of their base. Their glows are in `glows`. */
   crystals: { x: number; y: number }[];
+  triggers: TriggerSpot[];
+  inspects: InspectSpot[];
 }
 
 /** A map read and checked, ready for the World scene. */
@@ -214,6 +245,14 @@ function stringProp<T extends string>(
   return value as T;
 }
 
+/** Reads one object's bool property, if it has one. */
+function boolProp(obj: TiledObject, name: string, where: string): boolean | undefined {
+  const value = obj.properties?.find((p) => p.name === name)?.value;
+  if (value === undefined) return undefined;
+  if (typeof value !== 'boolean') fail(where, `${name} must be a bool`);
+  return value;
+}
+
 /** Reads one object's whole-number property (above 0), if it has one. */
 function countProp(obj: TiledObject, name: string, where: string): number | undefined {
   const value = obj.properties?.find((p) => p.name === name)?.value;
@@ -240,6 +279,26 @@ const isEnemy = (v: string): v is EnemyId => Object.hasOwn(ENEMIES, v);
 const isPickup = (v: string): v is PickupId => Object.hasOwn(PICKUPS, v);
 const isGlowColor = (v: string): v is GlowColor => Object.hasOwn(GLOW_COLORS, v);
 const isGlowSize = (v: string): v is GlowSize => (GLOW_SIZES as readonly string[]).includes(v);
+const isBlockLook = (v: string): v is BlockLook => Object.hasOwn(BLOCK_LOOKS, v);
+
+/** A rectangle object's area; points and zero-sized shapes are a mistake in the map. */
+function rectOf(obj: TiledObject, where: string): Rect {
+  const { x, y, width = 0, height = 0 } = obj;
+  if (obj.point || width <= 0 || height <= 0)
+    fail(where, `a ${obj.type || obj.class} must be a rectangle`);
+  return { x, y, width, height };
+}
+
+/** A comma-separated list of hint ids ("swap_to_tanner, push"). */
+function hintList(obj: TiledObject, where: string): HintId[] {
+  const list = stringProp(obj, 'hints', where);
+  if (list === undefined) return [];
+  return list
+    .split(',')
+    .map((h) => h.trim())
+    .filter((h) => h !== '')
+    .map((h) => (isHintId(h) ? h : fail(where, `unknown hint "${h}"`)));
+}
 
 /** A shape's middle, or the point itself. */
 function middleOf(obj: TiledObject): { x: number; y: number } {
@@ -266,7 +325,7 @@ function chestContents(obj: TiledObject, where: string): ChestContents {
 
 /**
  * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups, chests,
- * gaps, blocks, switches, gates, torches and glows. Throws
+ * gaps, blocks, switches, gates, torches, glows, triggers and things to look at. Throws
  * with the map and object named if a value is missing or unknown, so a typo in Tiled
  * shows up straight away instead of as an empty room.
  */
@@ -287,6 +346,8 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     torchGates: [],
     glows: [],
     crystals: [],
+    triggers: [],
+    inspects: [],
   };
   // `needs_torches` may name a torch placed later in the layer, so they're checked at the end.
   const torchNeeds: { names: string[]; where: string; flags: FlagName[] }[] = [];
@@ -327,17 +388,45 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         });
         break;
       }
-      case 'gap': {
-        const { width = 0, height = 0 } = obj;
-        if (obj.point || width <= 0 || height <= 0) fail(where, 'a gap must be a rectangle');
-        out.gaps.push({ x, y, width, height });
+      case 'gap':
+        out.gaps.push({ ...rectOf(obj, where), drawn: boolProp(obj, 'drawn', where) ?? true });
         break;
-      }
       case 'block':
-        out.blocks.push({ flag: stringProp(obj, 'flag', where, isFlagName), x, y });
+        out.blocks.push({
+          flag: stringProp(obj, 'flag', where, isFlagName),
+          look: stringProp(obj, 'look', where, isBlockLook) ?? DEFAULT_BLOCK_LOOK,
+          x,
+          y,
+        });
         break;
       case 'switch':
-        out.switches.push({ flag: requiredProp(obj, 'flag', where, isFlagName), x, y });
+        out.switches.push({
+          flag: requiredProp(obj, 'flag', where, isFlagName),
+          hidden: boolProp(obj, 'hidden', where) ?? false,
+          x,
+          y,
+        });
+        break;
+      case 'trigger': {
+        const dialogueId = stringProp(obj, 'dialogue_id', where, isDialogue);
+        const hints = hintList(obj, where);
+        if (!dialogueId && hints.length === 0 && obj.name === '') {
+          // A trigger may only set its flag (e.g. prologue_done), but say so with a name.
+          fail(where, 'a trigger with no dialogue_id or hints needs a name saying what it marks');
+        }
+        out.triggers.push({
+          ...rectOf(obj, where),
+          flag: requiredProp(obj, 'flag', where, isFlagName),
+          dialogueId,
+          hints,
+        });
+        break;
+      }
+      case 'inspect':
+        out.inspects.push({
+          ...rectOf(obj, where),
+          dialogueId: requiredProp(obj, 'dialogue_id', where, isDialogue),
+        });
         break;
       case 'gate': {
         const { width = 0, height = 0 } = obj;
@@ -413,6 +502,9 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   const names = out.spawns.map((s) => s.name);
   const duplicate = names.find((n, i) => names.indexOf(n) !== i);
   if (duplicate) fail(mapName, `two spawns are called "${duplicate}"`);
+  const triggerFlags = out.triggers.map((t) => t.flag);
+  const sameTrigger = triggerFlags.find((f, i) => triggerFlags.indexOf(f) !== i);
+  if (sameTrigger) fail(mapName, `two triggers use the flag "${sameTrigger}"`);
   const flags = out.chests.map((c) => c.flag);
   const shared = flags.find((f, i) => flags.indexOf(f) !== i);
   if (shared) fail(mapName, `two chests use the flag "${shared}"`);
@@ -473,6 +565,18 @@ export function isWalkable(
 /** The door whose rectangle the leader's feet are in, if any. */
 export function doorAt(doors: readonly Door[], x: number, y: number): Door | undefined {
   return doors.find((d) => x >= d.x && x < d.x + d.width && y >= d.y && y < d.y + d.height);
+}
+
+/** The first trigger the leader's feet are in that hasn't happened yet, if any. */
+export function triggerAt(
+  triggers: readonly TriggerSpot[],
+  x: number,
+  y: number,
+  done: (flag: FlagName) => boolean,
+): TriggerSpot | undefined {
+  return triggers.find(
+    (t) => !done(t.flag) && x >= t.x && x < t.x + t.width && y >= t.y && y < t.y + t.height,
+  );
 }
 
 export interface StartPosition {

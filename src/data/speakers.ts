@@ -34,7 +34,7 @@ export const PORTRAIT_SIZE = 32;
 
 const SOUTH_IDLE = 'idle-down-0';
 
-export type SpeakerId = 'tanner' | 'oliver' | 'grandpa-bramble';
+export type SpeakerId = 'tanner' | 'oliver' | 'grandpa-bramble' | 'morty';
 
 /** Typed as SpeakerDef (not narrowed) so code also handles portraits drawn as their own texture. */
 export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
@@ -69,6 +69,18 @@ export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
       frame: SOUTH_IDLE,
       x: 8,
       y: 2,
+      width: 16,
+      height: 16,
+      scale: 2,
+    },
+  },
+  morty: {
+    name: 'Morty Muks',
+    portrait: {
+      sheet: 'morty-float-idle',
+      frame: 'float-idle-down-0',
+      x: 8,
+      y: 10,
       width: 16,
       height: 16,
       scale: 2,

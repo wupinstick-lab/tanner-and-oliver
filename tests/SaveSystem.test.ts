@@ -107,11 +107,11 @@ describe('parseSave', () => {
     });
     const state = parseSave(raw);
     expect(state?.inventory).toEqual(['sword']);
-    expect(state?.flags).toEqual({ has_sword: true });
+    expect(state?.flags).toEqual({ has_sword: true, prologue_done: true });
   });
 
   it('starts empty when inventory or flags are the wrong shape', () => {
-    const raw = JSON.stringify({ version: 1, state: { inventory: 'sword', flags: [] } });
+    const raw = JSON.stringify({ version: 3, state: { inventory: 'sword', flags: [] } });
     expect(parseSave(raw)?.inventory).toEqual([]);
     expect(parseSave(raw)?.flags).toEqual({});
   });
@@ -123,7 +123,20 @@ describe('parseSave', () => {
     });
     const state = parseSave(raw);
     expect(state?.inventory).toEqual(['sword', 'shield']);
-    expect(state?.flags).toEqual({ has_sword: true, has_shield: true });
+    expect(state?.flags).toEqual({ has_sword: true, has_shield: true, prologue_done: true });
+  });
+
+  it('marks the Prologue done for saves made before it existed', () => {
+    const raw = JSON.stringify({ version: 2, state: { flags: { has_sword: true } } });
+    expect(parseSave(raw)?.flags).toEqual({ has_sword: true, prologue_done: true });
+    expect(parseSave(JSON.stringify({ version: 2, state: {} }))?.flags).toEqual({
+      prologue_done: true,
+    });
+  });
+
+  it('leaves the Prologue to version 3 saves', () => {
+    const raw = JSON.stringify({ version: 3, state: { flags: {} } });
+    expect(parseSave(raw)?.flags).toEqual({});
   });
 
   it('leaves version 1 saves without the sword, or with both, as they were', () => {

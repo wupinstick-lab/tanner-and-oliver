@@ -8,6 +8,11 @@
 export const DARKNESS_COLOR = 0x1e1a36;
 /** Below 1 so the room's shapes stay faintly visible in the dark. */
 export const DARKNESS_ALPHA = 0.9;
+/**
+ * Night outdoors (cutscenes): the same colour, lighter, so the scene reads as a dark
+ * evening, not a cave. docs/ART.md "Night".
+ */
+export const NIGHT_ALPHA = 0.7;
 
 /** How many brightness steps a light has, counting "no light". More steps, smoother fade. */
 export const LIGHT_LEVELS = 8;
