@@ -207,8 +207,8 @@ have Tiled corner terrain brushes (Wang sets); `tiles-nature-autotiles` (A2) and
 per set). `tiles-exterior-walls` holds the 3x3 house and dungeon wall faces. Tile properties:
 `collides` (cliff faces and rocky sides, walls, wall tops, hedges, stakes, water) shows what
 to paint on the Collision layer (the game still only reads that layer); `stairs` marks
-walkable stairs and ladders. Water and waterfalls carry Tiled tile animations, but the game
-doesn't play tile animations yet (needs a small tile animator when a map uses them). Made by
+walkable stairs and ladders. Water and waterfalls carry Tiled tile animations, which Phaser 4's
+WebGL tilemap layers play by themselves (no animator code needed; checked in the browser). Made by
 `assets-source/import/srw_import.py` (reuses the catalog tools; previews with test patches
 of every brush in `assets-source/import/previews/`); `tests/tilesets.test.ts` checks the
 `.tsj` files.
