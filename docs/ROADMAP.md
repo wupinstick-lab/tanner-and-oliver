@@ -143,7 +143,9 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - [ ] Download the Super Retro World packs and unzip each into assets-source/super-retro-world/
 - [x] Catalog the new packs (docs/asset-catalog.md, docs/asset-needs.md)
 - [ ] Import the Exterior and Nature Dungeon tiles (convert autotiles, set cliff collision,
-  update LICENSES.md)
+  update LICENSES.md). Exterior done, with the Market and Ranch pieces Pinebrook needs
+  (`tiles-exterior`, `tiles-market`, `tiles-ranch`). Nature Dungeon still to do: its tiles
+  come in with the first map that uses them, since only tiles we use may ship
 - [ ] Rebuild Pinebrook with the new tiles and test it on my phone
 - [ ] Convert the other maps, then retire the old tilesets and clean up LICENSES.md
 

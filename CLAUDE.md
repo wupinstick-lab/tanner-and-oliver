@@ -196,6 +196,21 @@ the best pack match). Licence: the author confirmed the collection terms cover e
 those with a fragment or no licence file): use and modify in the game, never resell or
 redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the game credits.
 
+New tilesets (ROADMAP Phase 4.5 step 3, Exterior part): `tiles-exterior`, `tiles-market` and
+`tiles-ranch` in `public/assets/tilesets/`, each a PNG plus a Tiled tileset (`.tsj`) next to it.
+Not used by any map yet (Pinebrook is step 4). Made by `assets-source/tilesets/srw/build.py`
+(local, like the other art scripts): it takes only the picked pieces (the licence forbids
+shipping whole packs), snaps every colour to the ART.md ramps (a piece can be limited to some
+ramps: ground terrains, houses and the Ranch fence are), packs them into 16-column sheets and
+writes preview PNGs and a colour report next to itself. Pieces are append-only, because maps
+store tile ids. The `.tsj` files carry: a `Ground` corner terrain set (Grass, Dirt road, Cobble,
+from the packs' 16-tile Godot autotiles, read via `free_template_ground.png`) for Tiled's
+terrain brush; and tile properties `solid` (belongs in the Collision layer: walls, cliff faces,
+trunks, fences, houses except the door tile) and `above` (belongs in the Above layer: tree
+crowns, the stall roof, lamp tops). The game itself still only reads the map layers.
+`tests/tilesets.test.ts` checks each `.tsj` against its PNG and its terrain sets. Nature
+Dungeon tiles are not imported yet.
+
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
 
