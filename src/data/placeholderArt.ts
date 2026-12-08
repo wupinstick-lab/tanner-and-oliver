@@ -205,6 +205,21 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
     { o: OUTLINE, c: UI_CREAM, '#': UI_NAVY },
   ),
   pattern('dialogue-arrow', ['#####', '.###.', '..#..'], UI_CREAM),
+  // A heart dropped by an enemy: outlined so it shows on grass (the HUD hearts aren't).
+  pixels(
+    'drop-heart',
+    [
+      '.oo.oo..',
+      'ohrorro.',
+      'ohrrrro.',
+      'orrrrdo.',
+      '.orrdo..',
+      '..odo...',
+      '...o....',
+      '........',
+    ],
+    { o: OUTLINE, h: 0xe0705a, r: 0xc0453f, d: 0x8a2f34 },
+  ),
   // Coins from a chest, held up over the boy's head (Gold ramp in docs/ART.md).
   pixels(
     'coin',

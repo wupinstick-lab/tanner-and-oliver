@@ -208,7 +208,13 @@ they're done, and keep this section in sync with it.
   `stop`, `destroy`); each `EnemyDef` has a `brain` (`ENEMY_BRAINS`; only `hopper` = `Slime`
   so far) and `entities/enemyFactory.ts` (`createEnemy`) picks the class, so WorldScene only
   knows `Enemy`. Touch and blade checks are pure (`harmfulTouch`, `bladeTargets` in
-  `systems/combat.ts`). At 0 hearts the team fades out and is revived at the spawn (placeholder
+  `systems/combat.ts`). Drops (Dungeon 1 step 2): each `EnemyDef` names a `loot` table
+  (`src/data/loot.ts`: chance of a heart or a coin, the rest is nothing; slime 20% / 30%).
+  A beaten enemy may leave one where it stood (`entities/Drop.ts`); the leader walks over it
+  to take it (heart = 1 heart, never past the maximum; coin = 1). Drops last
+  `DROP_LIFETIME_MS`, blink for the last `DROP_BLINK_MS` and go with the room; not saved
+  on pickup. Pure logic in `systems/loot.ts` (`rollLoot`, `collectDrop`, blink timing).
+  The heart is an outlined 8x8 placeholder (`drop-heart` in `placeholderArt.ts`). At 0 hearts the team fades out and is revived at the spawn (placeholder
   until a Game Over screen). The test room has 2 slimes and the sword-and-shield pickup.
 - Dialogue (ROADMAP step 8, merged in PR #13): conversations in `src/data/dialogue/` keyed by `dialogue_id`
   (lines have a `speaker` + `text`, or `byBoy` for the leading boy's own reply; optional

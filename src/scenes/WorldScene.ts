@@ -77,6 +77,9 @@ import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
 import type { Enemy } from '../entities/Enemy';
 import { createEnemy } from '../entities/enemyFactory';
+import { Drop } from '../entities/Drop';
+import { DROPS, LOOT_TABLES } from '../data/loot';
+import { collectDrop, rollLoot } from '../systems/loot';
 import { Chicken } from '../entities/Chicken';
 import { LockedDoor } from '../entities/LockedDoor';
 import { Pedestal } from '../entities/Pedestal';
@@ -236,6 +239,8 @@ export class WorldScene extends Phaser.Scene {
   private boys!: Record<BoyId, Boy>;
   private enemies: Enemy[] = [];
   private pickups: Pickup[] = [];
+  /** Hearts and coins left by beaten enemies. */
+  private drops: Drop[] = [];
   private npcs: Npc[] = [];
   private chests: Chest[] = [];
   private chickens: Chicken[] = [];
@@ -273,6 +278,7 @@ export class WorldScene extends Phaser.Scene {
     this.controls = new Controls(this);
     this.enemies = [];
     this.pickups = [];
+    this.drops = [];
     this.npcs = [];
     this.chests = [];
     this.chickens = [];
@@ -473,6 +479,7 @@ export class WorldScene extends Phaser.Scene {
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
     if (this.checkChickenCatch()) return;
     this.checkPickups();
+    this.updateDrops(delta);
     for (const boy of Object.values(this.boys)) {
       this.animateBoy(boy);
       this.syncDepthAndShadow(boy);
@@ -876,9 +883,35 @@ export class WorldScene extends Phaser.Scene {
     if (!defeated) return;
     this.poof(enemy.feet.x, enemy.feet.y - enemy.def.hurtbox.height / 2);
     enemy.destroy();
+    this.dropLoot(enemy);
     this.enemies = this.enemies.filter((e) => e !== enemy);
     events.emit('enemy_died', { enemyId: enemy.def.id });
     if (this.enemies.length === 0) this.openClearGates();
+  }
+
+  /** A beaten enemy may leave a heart or a coin where it stood. */
+  private dropLoot(enemy: Enemy): void {
+    const kind = rollLoot(LOOT_TABLES[enemy.def.loot], Math.random);
+    if (kind === null) return;
+    const { x, y } = enemy.feet;
+    this.drops.push(new Drop(this, kind, x, y - DROPS[kind].groundY));
+  }
+
+  /** Drops age (and vanish in the end); the leader picks one up by walking over it. */
+  private updateDrops(delta: number): void {
+    const body = this.hurtboxOf(this.leader);
+    for (const drop of [...this.drops]) {
+      drop.update(delta);
+      const taken = rectsOverlap(body, drop.area);
+      if (!taken && !drop.expired) continue;
+      if (taken) {
+        collectDrop(getState(), drop.kind);
+        events.emit('stats_changed', undefined);
+        this.poof(drop.x, drop.y);
+      }
+      drop.destroy();
+      this.drops = this.drops.filter((d) => d !== drop);
+    }
   }
 
   /** The last enemy is beaten: the room's clear gates open for good. */
