@@ -196,7 +196,7 @@ the best pack match). Licence: the author confirmed the collection terms cover e
 those with a fragment or no licence file): use and modify in the game, never resell or
 redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the game credits.
 
-New tilesets (ROADMAP Phase 4.5 step 3, Exterior part): `tiles-exterior`, `tiles-market` and
+Step 3 was done twice, by two sessions, and both imports are kept. Palette-snapped picks: `tiles-exterior`, `tiles-market` and
 `tiles-ranch` in `public/assets/tilesets/`, each a PNG plus a Tiled tileset (`.tsj`) next to it.
 Used by Pinebrook Village (step 4, waiting for approval and a phone test): its tile layers
 were drafted by `assets-source/maps/pinebrook-village-srw.py`, which kept the Objects layer
@@ -204,8 +204,7 @@ exactly as it was, put the houses on the same door tiles and filled Collision an
 the tiles' marks. The fountain and hen coop are still the old `tiles-overworld` tiles (no
 match in the new packs), so the village still loads that sheet. Edit the village in Tiled
 now; its embedded tilesets carry the terrains and marks. Made by `assets-source/tilesets/srw/build.py`
-(local, like the other art scripts): it takes only the picked pieces (the licence forbids
-shipping whole packs), snaps every colour to the ART.md ramps (a piece can be limited to some
+(local, like the other art scripts): it takes only the picked pieces, snaps every colour to the ART.md ramps (a piece can be limited to some
 ramps: ground terrains, houses and the Ranch fence are), packs them into 16-column sheets and
 writes preview PNGs and a colour report next to itself. Pieces are append-only, because maps
 store tile ids. The `.tsj` files carry: a `Ground` corner terrain set (Grass, Dirt road, Cobble,
@@ -213,9 +212,26 @@ from the packs' 16-tile Godot autotiles, read via `free_template_ground.png`) fo
 terrain brush; and tile properties `solid` (belongs in the Collision layer: walls, cliff faces,
 trunks, fences, houses except the door tile) and `above` (belongs in the Above layer: tree
 crowns, the stall roof, lamp tops). The game itself still only reads the map layers.
-`tests/tilesets.test.ts` checks each `.tsj` against its PNG and its terrain sets. From the
-Nature Dungeon pack only the log cabin (Grandpa's house, at the end of `tiles-exterior`) is in;
-the rest comes in with the first map that uses it.
+From the Nature Dungeon pack it has only the log cabin (Grandpa's house, at the end of
+`tiles-exterior`).
+
+Whole-sheet import (merged from PR #30): the Exterior and Nature Dungeon tiles as-is (pack
+colours, no remap) into `public/assets/tilesets/`, each `.png` with a Tiled tileset `.tsj`
+(in Tiled: add the `.tsj` to a map, then Embed it, since the game reads embedded tilesets
+only; list it in `src/data/maps.ts`). No map uses them yet; they are not snapped to the ART.md palette, so
+decide whether to snap or drop them before a map uses them. `tiles-exterior-0..5` and
+`tiles-nature-b..e` are the MZ sheets at 16 px, tile id = catalog cell number (cells not tagged
+use/maybe are blank). `tiles-exterior-terrain` (4x4 Godot sets) and `tiles-exterior-water`
+have Tiled corner terrain brushes (Wang sets); `tiles-nature-autotiles` (A2) and
+`tiles-nature-water` (A1) are RPG Maker autotiles converted to 47-tile blob brushes (8x6 cells
+per set). `tiles-exterior-walls` holds the 3x3 house and dungeon wall faces. Tile properties:
+`collides` (cliff faces and rocky sides, walls, wall tops, hedges, stakes, water) shows what
+to paint on the Collision layer (the game still only reads that layer); `stairs` marks
+walkable stairs and ladders. Water and waterfalls carry Tiled tile animations, which Phaser 4's
+WebGL tilemap layers play by themselves (no animator code needed; checked in the browser). Made by
+`assets-source/import/srw_import.py` (reuses the catalog tools; previews with test patches
+of every brush in `assets-source/import/previews/`); `tests/tilesets.test.ts` checks the
+`.tsj` files of both imports.
 
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
