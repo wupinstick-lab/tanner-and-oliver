@@ -27,9 +27,14 @@ export function openChest(state: GameState, chest: ChestState): boolean {
   return true;
 }
 
+/** The banner line for getting something by name ("You got the Shrine Key!"). */
+export function gotMessage(name: string): string {
+  return `You got the ${name}!`;
+}
+
 /** The line shown in the banner when the chest opens. */
 export function treasureMessage(contents: ChestContents): string {
-  if (contents.kind === 'item') return `You got the ${ITEMS[contents.item].name}!`;
+  if (contents.kind === 'item') return gotMessage(ITEMS[contents.item].name);
   const { amount } = contents;
   return `You found ${amount} ${amount === 1 ? 'coin' : 'coins'}!`;
 }

@@ -11,12 +11,40 @@ export const PUSH_FPS = 8;
 /** How close (px) his body must be to the block's side to count as touching. */
 export const PUSH_REACH = 1.5;
 
-/** What a heavy block looks like (Tiled `look`): texture key, drawn over its one tile. */
+/**
+ * What a heavy block looks like (Tiled `look`): its picture, and how many tiles wide and
+ * tall it is (a square). Tiled places it by its top-left tile.
+ */
+export interface BlockLookDef {
+  texture: string;
+  tiles: number;
+}
+
 export const BLOCK_LOOKS = {
-  stone: 'block',
+  stone: { texture: 'block', tiles: 1 },
   /** A big rock in the way outdoors (the Prologue's tutorial boulder). */
-  boulder: 'block-boulder',
+  boulder: { texture: 'block-boulder', tiles: 1 },
+  /** The huge mossy stone in front of the Hero's Shrine door (Quest 1), 2x2 tiles. */
+  shrine_stone: { texture: 'shrine-stone', tiles: 2 },
+} as const satisfies Record<string, BlockLookDef>;
+
+/** Floor switches and gates (painted in docs/ART.md colours; assets-source/objects/shrine). */
+export const SWITCH_UP = 'switch-up';
+export const SWITCH_DOWN = 'switch-down';
+export const GATE_TEXTURE = 'gate';
+
+/**
+ * What a gate looks like (Tiled `look`): its picture, repeated across the gate's rectangle.
+ * `bars` is the hand-painted iron gate; `barred_door` is the pack's barred stone arch, drawn
+ * over the matching open arch tiles (a 16x32 gate on them).
+ */
+export const GATE_LOOKS = {
+  bars: GATE_TEXTURE,
+  barred_door: 'gate-barred-door',
 } as const satisfies Record<string, string>;
+
+export type GateLook = keyof typeof GATE_LOOKS;
+export const DEFAULT_GATE_LOOK: GateLook = 'bars';
 
 export type BlockLook = keyof typeof BLOCK_LOOKS;
 export const DEFAULT_BLOCK_LOOK: BlockLook = 'stone';

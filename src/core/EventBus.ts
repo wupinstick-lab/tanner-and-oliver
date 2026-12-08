@@ -12,6 +12,8 @@ export interface GameEvents {
   item_collected: { id: ItemId };
   /** A chest was opened; the HUD shows what was inside. */
   chest_opened: { contents: ChestContents };
+  /** The boys got something not from a chest (a pedestal, a chicken); the HUD says what. */
+  treasure_got: { message: string };
   enemy_died: { enemyId: string };
   /** The lantern lit a torch (its world flag is now set). */
   torch_lit: { flag: FlagName };

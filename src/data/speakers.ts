@@ -34,7 +34,13 @@ export const PORTRAIT_SIZE = 32;
 
 const SOUTH_IDLE = 'idle-down-0';
 
-export type SpeakerId = 'tanner' | 'oliver' | 'grandpa-bramble' | 'morty';
+export type SpeakerId =
+  'tanner' | 'oliver' | 'grandpa-bramble' | 'farmer' | 'baker' | 'shopkeeper' | 'morty';
+
+/** A 16x16 face cut from a character's south idle frame, shown at 2x. */
+function faceCrop(sheet: string, x: number, y: number): PortraitCrop {
+  return { sheet, frame: SOUTH_IDLE, x, y, width: 16, height: 16, scale: 2 };
+}
 
 /** Typed as SpeakerDef (not narrowed) so code also handles portraits drawn as their own texture. */
 export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
@@ -74,6 +80,10 @@ export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
       scale: 2,
     },
   },
+  // docs/STORY.md doesn't name the villagers yet, so they go by their jobs.
+  farmer: { name: 'Farmer', portrait: faceCrop('farmer-idle', 8, 2) },
+  baker: { name: 'Baker', portrait: faceCrop('baker-idle', 8, 3) },
+  shopkeeper: { name: 'Shopkeeper', portrait: faceCrop('shopkeeper-idle', 8, 5) },
   morty: {
     name: 'Morty Muks',
     portrait: {

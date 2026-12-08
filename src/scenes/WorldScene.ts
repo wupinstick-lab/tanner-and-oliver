@@ -74,6 +74,12 @@ import {
 import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
 import { Slime } from '../entities/Slime';
+import { Chicken } from '../entities/Chicken';
+import { LockedDoor } from '../entities/LockedDoor';
+import { Pedestal } from '../entities/Pedestal';
+import { ClearGates } from '../entities/ClearGates';
+import { CHICKEN_CAUGHT_DIALOGUE, CHICKEN_SWALLOWED } from '../data/chicken';
+import { ITEMS, type ItemDef } from '../data/items';
 import { PushPuzzle } from '../entities/PushPuzzle';
 import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
 import { Darkness, type LightSource } from '../entities/Darkness';
@@ -106,7 +112,7 @@ import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 import { frontTarget, oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
 import { CHEST_SIZES, ITEM_GET_ICON_OFFSET_Y, ITEM_GET_MS, type ChestLook } from '../data/chests';
-import { isChestOpen, openChest, treasureIcon } from '../systems/chests';
+import { gotMessage, isChestOpen, openChest, treasureIcon } from '../systems/chests';
 import {
   DOOR_BACK_OFF_MS,
   DOOR_BACK_OFF_PX,
@@ -229,6 +235,10 @@ export class WorldScene extends Phaser.Scene {
   private pickups: Pickup[] = [];
   private npcs: Npc[] = [];
   private chests: Chest[] = [];
+  private chickens: Chicken[] = [];
+  private locks: LockedDoor[] = [];
+  private pedestals: Pedestal[] = [];
+  private clearGates!: ClearGates;
   /** The "!" shown over an NPC the leader can talk to. */
   private talkBubble!: Phaser.GameObjects.Image;
   /** Game frame in which the last conversation closed. */
@@ -262,6 +272,9 @@ export class WorldScene extends Phaser.Scene {
     this.pickups = [];
     this.npcs = [];
     this.chests = [];
+    this.chickens = [];
+    this.locks = [];
+    this.pedestals = [];
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
     this.doorsArmed = false;
@@ -292,6 +305,16 @@ export class WorldScene extends Phaser.Scene {
     blockers.push(...this.puzzle.solids);
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
+    this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
+    blockers.push(...this.locks.flatMap((lock) => lock.solids));
+    this.pedestals = objects.pedestals.map((spot) => new Pedestal(this, spot, state));
+    blockers.push(...this.pedestals.map((pedestal) => pedestal.blocker));
+    // Some enemies only turn up later in the story (e.g. once the boys have a sword).
+    const enemySpots = objects.enemies.filter(
+      (spot) => spot.needsFlag === undefined || hasFlag(state, spot.needsFlag),
+    );
+    this.clearGates = new ClearGates(this, objects.clearGates, enemySpots.length > 0, state);
+    blockers.push(...this.clearGates.solids);
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -310,7 +333,9 @@ export class WorldScene extends Phaser.Scene {
     // Blocks reset when a room loads, so one may now be where the game was saved.
     const body = (bx: number, by: number) => boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
     const covered = (bx: number, by: number) =>
-      this.puzzle.covers(body(bx, by)) || this.torches.covers(body(bx, by));
+      this.puzzle.covers(body(bx, by)) ||
+      this.torches.covers(body(bx, by)) ||
+      this.clearGates.covers(body(bx, by));
     const buried = covered(start.x, start.y);
     const { x, y } = buried ? this.room.defaultSpawn : start;
     const facing = (buried ? this.room.defaultSpawn.facing : start.facing) ?? 'down';
@@ -347,13 +372,20 @@ export class WorldScene extends Phaser.Scene {
       }
     }
 
-    for (const spot of objects.enemies) {
+    for (const spot of enemySpots) {
       const slime = new Slime(this, ENEMIES[spot.enemyId], spot.x, spot.y);
       this.physics.add.collider(slime.sprite, solid);
       for (const blocker of [...blockers, ...gaps]) {
         this.physics.add.collider(slime.sprite, blocker);
       }
       this.slimes.push(slime);
+    }
+    const calm = missingItems(state, [CHICKEN_SWALLOWED]).length === 0;
+    for (const area of objects.chickens) {
+      const chicken = new Chicken(this, area, calm);
+      this.physics.add.collider(chicken.sprite, solid);
+      for (const blocker of blockers) this.physics.add.collider(chicken.sprite, blocker);
+      this.chickens.push(chicken);
     }
     for (const spot of objects.pickups) {
       const { items } = PICKUPS[spot.pickupId];
@@ -401,6 +433,9 @@ export class WorldScene extends Phaser.Scene {
     const look = occupied || talkTo ? undefined : this.inspectable();
     const chest = occupied || talkTo || look ? undefined : this.openableChest();
     const torch = occupied || talkTo || look || chest ? undefined : this.lightableTorch();
+    const lock = occupied || talkTo || look || chest || torch ? undefined : this.facedLock();
+    const pedestal =
+      occupied || talkTo || look || chest || torch || lock ? undefined : this.facedPedestal();
     if (this.controls.justPressed('interact')) {
       if (talkTo) {
         this.startTalk(talkTo);
@@ -415,6 +450,14 @@ export class WorldScene extends Phaser.Scene {
         return;
       }
       if (torch) this.lightTorchInFront(torch);
+      if (lock) {
+        this.tryLock(lock);
+        return;
+      }
+      if (pedestal) {
+        this.takeFromPedestal(pedestal);
+        return;
+      }
     }
 
     this.tickTimers(delta);
@@ -424,6 +467,8 @@ export class WorldScene extends Phaser.Scene {
     this.checkSwordHits();
     for (const slime of this.slimes) slime.update(delta, this.leader.sprite);
     this.checkSlimeTouch();
+    for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
+    if (this.checkChickenCatch()) return;
     this.checkPickups();
     for (const boy of Object.values(this.boys)) {
       this.animateBoy(boy);
@@ -434,7 +479,9 @@ export class WorldScene extends Phaser.Scene {
       talkTo ??
         (look && this.inspectBubbleSpot(look)) ??
         (chest && this.chestBubbleSpot(chest)) ??
-        (torch && this.torchBubbleSpot(torch)),
+        (torch && this.torchBubbleSpot(torch)) ??
+        lock?.bubbleSpot ??
+        pedestal?.bubbleSpot,
     );
     if (this.checkDoors() || this.checkTriggers()) return;
 
@@ -803,6 +850,7 @@ export class WorldScene extends Phaser.Scene {
     this.hitThisSwing.clear();
     boy.sprite.setVelocity(0, 0);
     boy.sprite.play(animationKey(armed.swing, boy.facing));
+    events.emit('ability_used', { ability: 'attack' });
   }
 
   /** The blade only hurts in the middle of the swing; each slime is hit once per swing. */
@@ -828,6 +876,16 @@ export class WorldScene extends Phaser.Scene {
     slime.destroy();
     this.slimes = this.slimes.filter((s) => s !== slime);
     events.emit('enemy_died', { enemyId: slime.def.id });
+    if (this.slimes.length === 0) this.openClearGates();
+  }
+
+  /** The last enemy is beaten: the room's clear gates open for good. */
+  private openClearGates(): void {
+    const state = getState();
+    const opened = this.clearGates.openAll(state, this.room.tileSize);
+    if (opened.length === 0) return;
+    for (const { x, y } of opened) this.poof(x, y);
+    saves.save(state);
   }
 
   /** Only the leader can be hurt; the follower walks through slimes like a Zelda companion. */
@@ -1063,6 +1121,7 @@ export class WorldScene extends Phaser.Scene {
       this.animateBoy(boy);
     }
     for (const slime of this.slimes) slime.stop();
+    for (const chicken of this.chickens) chicken.stop();
   }
 
   /** The unlit torch the leader is facing up close, if the team has the lantern. */
@@ -1171,7 +1230,8 @@ export class WorldScene extends Phaser.Scene {
     this.holdUpTreasure(treasureIcon(contents));
   }
 
-  private holdUpTreasure(icon: string | undefined): void {
+  /** Then says `thenDialogue`, if given, before play goes on. */
+  private holdUpTreasure(icon: string | undefined, thenDialogue?: DialogueId): void {
     const boy = this.leader;
     boy.facing = 'down';
     if (boy.art.itemHold) boy.sprite.play(animationKey(boy.art.itemHold, 'down'));
@@ -1184,9 +1244,99 @@ export class WorldScene extends Phaser.Scene {
       : undefined;
     this.time.delayedCall(ITEM_GET_MS, () => {
       held?.destroy();
-      modes.transition('Playing');
       this.animateBoy(boy);
+      if (thenDialogue && modes.transition('Dialogue')) {
+        events.emit('dialogue_started', { dialogueId: thenDialogue });
+        return;
+      }
+      modes.transition('Playing');
     });
+  }
+
+  /** A dashing Oliver who runs into the runaway chicken catches it. Returns true if he did. */
+  private checkChickenCatch(): boolean {
+    const boy = this.leader;
+    if (boy.id !== DASH_BOY || boy.dashMs <= 0) return false;
+    const body = this.hurtboxOf(boy);
+    const chicken = this.chickens.find((c) => c.catchable && rectsOverlap(body, c.catchBox));
+    if (!chicken) return false;
+    this.catchChicken(chicken);
+    return true;
+  }
+
+  /**
+   * Cutscene: the chicken flaps, coughs up what it swallowed (into the inventory, saved),
+   * and the leader holds it up before the boys say their bit.
+   */
+  private catchChicken(chicken: Chicken): void {
+    if (!modes.transition('Cutscene')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    chicken.catchBy(() => {
+      const state = getState();
+      const item: ItemDef = ITEMS[CHICKEN_SWALLOWED];
+      addItem(state, CHICKEN_SWALLOWED);
+      events.emit('item_collected', { id: CHICKEN_SWALLOWED });
+      events.emit('stats_changed', undefined);
+      events.emit('treasure_got', { message: gotMessage(item.name) });
+      saves.save(state);
+      this.poof(chicken.feet.x, chicken.feet.y - CHARACTER_FRAME_SIZE / 4);
+      this.holdUpTreasure(item.icon, CHICKEN_CAUGHT_DIALOGUE);
+    });
+  }
+
+  /** The locked door the leader is facing up close, if any. */
+  private facedLock(): LockedDoor | undefined {
+    const { sprite, facing } = this.leader;
+    const state = getState();
+    return this.locks.find((lock) => lock.facedBy(sprite, facing, TALK.front, state));
+  }
+
+  /** Without its item the boys say why it won't open; with it, it swings open for good. */
+  private tryLock(lock: LockedDoor): void {
+    const state = getState();
+    const { item, dialogueId, openedDialogueId } = lock.spot;
+    if (!modes.transition('Dialogue')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    events.emit('ability_used', { ability: 'interact' });
+    if (missingItems(state, [item]).length > 0) {
+      events.emit('dialogue_started', { dialogueId });
+      return;
+    }
+    lock.unlock(state);
+    const { x, y, height } = lock.bubbleSpot;
+    this.poof(x, y - height / 2);
+    saves.save(state);
+    if (openedDialogueId) events.emit('dialogue_started', { dialogueId: openedDialogueId });
+    else modes.transition('Playing');
+  }
+
+  /** The pedestal the leader is facing up close while it still holds something, if any. */
+  private facedPedestal(): Pedestal | undefined {
+    const { sprite, facing } = this.leader;
+    const state = getState();
+    return this.pedestals.find((pedestal) => pedestal.facedBy(sprite, facing, TALK.front, state));
+  }
+
+  /** Cutscene: the leader takes what's on the pedestal and holds it up, like a chest's treasure. */
+  private takeFromPedestal(pedestal: Pedestal): void {
+    if (!modes.transition('Cutscene')) return;
+    events.emit('ability_used', { ability: 'interact' });
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    const state = getState();
+    const def = PICKUPS[pedestal.spot.pickupId];
+    for (const item of missingItems(state, def.items)) {
+      addItem(state, item);
+      events.emit('item_collected', { id: item });
+    }
+    events.emit('stats_changed', undefined);
+    events.emit('treasure_got', { message: gotMessage(def.name) });
+    pedestal.empty();
+    this.poof(pedestal.spot.x, pedestal.spot.y - pedestal.bubbleSpot.height / 2);
+    saves.save(state);
+    this.holdUpTreasure(def.icon, pedestal.spot.dialogueId);
   }
 
   /** Grandpa turns to face the boy, and the dialogue box takes over (Dialogue state). */

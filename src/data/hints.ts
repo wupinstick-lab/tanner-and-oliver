@@ -1,7 +1,7 @@
 import type { BoyId } from '../core/GameState';
 
 /** What the player does that makes a hint go away. */
-export type HintAction = 'move' | 'interact' | 'swap' | 'push' | 'dash';
+export type HintAction = 'move' | 'interact' | 'swap' | 'push' | 'dash' | 'attack';
 
 /**
  * A control hint shown in the bar at the top of the screen until the player does it.
@@ -56,6 +56,19 @@ export const HINTS = {
     touchIcon: 'touch-icon-dash',
     doneBy: 'dash',
     onlyIfLeader: 'oliver',
+  },
+  catch_chicken: {
+    text: 'dash to catch the chicken',
+    keys: 'Shift',
+    touchIcon: 'touch-icon-dash',
+    doneBy: 'dash',
+    onlyIfLeader: 'oliver',
+  },
+  attack: {
+    text: 'swing the sword',
+    keys: 'J/Space',
+    touchIcon: 'touch-icon-attack',
+    doneBy: 'attack',
   },
 } as const satisfies Record<string, HintDef>;
 

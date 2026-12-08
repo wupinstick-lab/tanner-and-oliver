@@ -11,6 +11,16 @@ export const MAPS = {
   'test-push': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'east-edge' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-interior'], defaultSpawn: 'entrance' },
+  'pinebrook-village': {
+    tilesets: ['tiles-overworld', 'tiles-trees', 'tiles-house-red'],
+    defaultSpawn: 'west-edge',
+  },
+  'whispering-woods': {
+    tilesets: ['tiles-overworld', 'tiles-trees'],
+    defaultSpawn: 'south-edge',
+  },
+  'heros-shrine': { tilesets: ['tiles-overworld'], defaultSpawn: 'entrance' },
+  'heros-shrine-altar': { tilesets: ['tiles-overworld'], defaultSpawn: 'entrance' },
   treehouse: { tilesets: ['tiles-interior'], defaultSpawn: 'start' },
   'treehouse-yard': {
     tilesets: ['tiles-overworld', 'tiles-trees', 'tiles-treehouse'],
