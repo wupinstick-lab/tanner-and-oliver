@@ -1,10 +1,8 @@
-# Tanner & Oliver
+# Tanner & Oliver: Into the Gloom
 
 A kid-friendly 2D top-down adventure game in the spirit of classic Zelda, starring two best friends who are both 9 years old.
 
 **Play it:** https://wupinstick-lab.github.io/tanner-and-oliver/
-
-_Title is a working title. The final name gets picked before release._
 
 ## The story
 
