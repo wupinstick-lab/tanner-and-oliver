@@ -1,4 +1,4 @@
-# CLAUDE.md — Tanner & Oliver (working title)
+# CLAUDE.md — Tanner & Oliver: Into the Gloom
 
 A 2D top-down adventure game in the style of classic Zelda / Stardew Valley:
 tile-based overworld, rooms/areas connected by transitions, real-time
