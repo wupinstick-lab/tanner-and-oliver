@@ -6,7 +6,8 @@ the ROADMAP step that first needs them. Everything must follow ART.md (check it 
 PixelLab use).
 
 Legend: **new** = nothing exists yet. **placeholder** = drawn in code, needs real art.
-**pack only** = made in `assets-source/`, but not yet packed into `public/assets/`.
+**made** = finished in `assets-source/` (nothing to generate); it only needs packing into
+`public/assets/` when the game uses it.
 
 ## Already in the game with placeholder art
 | Asset | Now | Note |
@@ -34,12 +35,12 @@ Legend: **new** = nothing exists yet. **placeholder** = drawn in code, needs rea
 | Small key and Croak Key icons | 16x16 | new |
 | Key doors (N/S/E/W) and big boss door | 32x32, 48x32 | new |
 | Heart container, small heart drop | 16x16, 8x8 | new |
-| Glow Stone 1 icon | 16x16 | pack only (`objects/glow-stones/glow-stone.png`) |
+| Glow Stone 1 icon | 16x16 | made (`objects/glow-stones/glow-stone.png`) |
 | Tanner pull (4 frames x 4 directions) | 32x32 | new |
-| Thorn snapper sheets | 32x32 | pack only |
-| Puffshroom (idle, walk, puff, hurt) + spore cloud | 16x16 in 32x32 | new |
-| King Croakwart (idle, hop, throat puff, tongue, dizzy, hurt, defeated) + tongue piece | ~48x40 in 64x64 | new |
-| Shockwave ring, dizzy stars | effects | new (PVFX recolour or code) |
+| King Croakwart: idle, crouch, throat puff, tongue, dizzy, hurt, defeated + tongue piece | 64x64 | made (`assets-source/king-croakwart/`) |
+| Puffshroom: idle, walk, hurt, puff squash + spore cloud | 32x32 | made (`assets-source/puffshroom/`) |
+| Thorn snapper: idle, walk, snap, hide, hurt (4 directions), flipped, flip-back (south) | 32x32 | made (PixelLab Custom character, `assets-source/thorn-snapper/`) |
+| Shockwave ring | effect | new (PVFX recolour or code); dizzy stars are in Croakwart's dizzy frames |
 
 ## Step 16: Quest 2, Firefly Meadow, Pip, the Lantern
 | Asset | Status |
@@ -57,7 +58,7 @@ Legend: **new** = nothing exists yet. **placeholder** = drawn in code, needs rea
 | Mine cart and track switch | new |
 | Cracked wall and bomb-able boulder | new |
 | Bomb icon, bomb with fuse, explosion | new |
-| Gloom slime sheets | pack only |
+| Gloom slime sheets | made (`assets-source/slime-gloom/`) |
 | Rock beetle, crystal bat (16x16) | new |
 | Rocktopus boss | new |
 | Dungeon map and compass icons (if added in D2) | new |
