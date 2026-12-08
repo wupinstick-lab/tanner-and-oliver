@@ -157,3 +157,25 @@ Enemies: at least idle/move (2–4 frames) and hurt (1–2 frames). Bosses get f
   `slime-hurt.png`, `tiles-village.png`.
 - Every new asset must match this palette and the techniques above. If something
   doesn't fit the style, flag it instead of adding it.
+
+## PixelLab: creatures use the Custom character type
+
+Any creature that isn't a person (Humanoid) or a bear/cat/dog/horse/lion (Quadruped) is
+made as a **Custom** character: slimes, mushrooms, turtles, toads, bats, clouds. This is
+how the slime and the Puffshroom were made.
+
+- Draw a first image (e.g. a Pixen draft), pick it and snap it to this palette, then turn
+  it into a Custom character from that image. On the website: Character Type → Custom. In
+  the MCP tools: `create_character_pro_flash` with `template_id: "custom"` and the image as
+  `first_frame_url`. Starting from your own image only charges for the turn (about 1
+  generation at 32x32).
+- Custom characters have no skeleton, so animate them from a written motion
+  (`animate_character`, mode `v3`). Pass this palette's colours as `palette`, so every
+  frame comes back in ART.md colours and needs no snapping.
+- Keep enemies in 32x32 frames like the slime (feet at row 25), facing south unless they
+  need more.
+- Small idle loops (breathing, bobbing) often come out stretched or with stray bits. A
+  1-pixel squash made by hand from the base pose is cheaper and cleaner (see
+  `assets-source/puffshroom/idle/make_idle.py`).
+- Effects that leave the body (spore clouds, splashes) are their own sprites, painted by
+  hand, not part of the creature's animation.
