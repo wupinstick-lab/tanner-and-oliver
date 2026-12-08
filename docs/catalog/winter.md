@@ -2,7 +2,7 @@
 
 Folder: `assets-source/super-retro-world/Super_Retro_World_Winter_pack_week33/` (git-ignored). Contact sheets: `assets-source/catalog/winter/`. Back to the [index](../asset-catalog.md).
 
-**Licence:** **no licence file: flag** (README only)
+**Licence:** no licence file; collection terms confirmed by the author (credit required)
 
 ## Style vs ART.md
 

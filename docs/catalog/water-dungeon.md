@@ -2,7 +2,7 @@
 
 Folder: `assets-source/super-retro-world/Package_Water_Dungeon_week35/` (git-ignored). Contact sheets: `assets-source/catalog/water-dungeon/`. Back to the [index](../asset-catalog.md).
 
-**Licence:** LICENCE.txt is only a fragment (same as Nature Dungeon): **flag, ask the author**
+**Licence:** LICENCE.txt is only a fragment; collection terms confirmed by the author (credit required)
 
 ## Style vs ART.md
 
