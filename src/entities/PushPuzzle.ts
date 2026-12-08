@@ -1,6 +1,13 @@
 import * as Phaser from 'phaser';
 import type { Facing } from '../components/movement';
-import { PUSH_DELAY_MS, PUSH_REACH, PUSH_SLIDE_MS } from '../data/blocks';
+import {
+  BLOCK_LOOKS,
+  PUSH_DELAY_MS,
+  PUSH_REACH,
+  PUSH_SLIDE_MS,
+  type BlockLook,
+} from '../data/blocks';
+import { events } from '../core/GameContext';
 import type { FlagName } from '../data/flags';
 import { hasFlag, setFlag, type GameState } from '../core/GameState';
 import { allPressed, canSlideTo, isAgainst, pushedTo } from '../systems/blocks';
@@ -53,7 +60,9 @@ export class PushPuzzle {
     state: GameState,
   ) {
     const { switches, blocks, gates } = room.objects;
-    for (const { flag, x, y } of switches) {
+    for (const { flag, hidden, x, y } of switches) {
+      // A hidden switch only marks where a boulder stays; there's nothing to see.
+      if (hidden) continue;
       const image = scene.add
         .image(x, y, hasFlag(state, flag) ? 'switch-down' : 'switch-up')
         .setOrigin(0)
@@ -68,7 +77,7 @@ export class PushPuzzle {
         ? switches.find((s) => s.flag === spot.flag && !filled.has(s))
         : undefined;
       if (home) filled.add(home);
-      this.addBlock(home ?? spot, home !== undefined);
+      this.addBlock(home ?? spot, spot.look, home !== undefined);
     }
     for (const gate of gates) {
       if (!hasFlag(state, gate.flag)) this.addGate(gate.flag, gate);
@@ -104,15 +113,20 @@ export class PushPuzzle {
     return true;
   }
 
-  /** Sets the flag of any puzzle that has just been solved and returns where its gates were. */
-  solve(state: GameState): Point[] {
+  /**
+   * Sets the flag of any puzzle that has just been solved. Returns whether one was, and
+   * where its gates were (a puzzle may have no gate, like a boulder pushed out of the way).
+   */
+  solve(state: GameState): { solved: boolean; opened: Point[] } {
     const opened: Point[] = [];
+    let solved = false;
     const still = this.blocks.filter((b) => !b.sliding).map((b) => b.rect);
     const { switches } = this.room.objects;
     for (const flag of new Set(switches.map((s) => s.flag))) {
       const mine = switches.filter((s) => s.flag === flag);
       if (hasFlag(state, flag) || !allPressed(mine, still)) continue;
       setFlag(state, flag);
+      solved = true;
       for (const s of this.switchImages) if (s.flag === flag) s.image.setTexture('switch-down');
       for (const block of this.blocks) {
         if (mine.some((s) => s.x === block.rect.x && s.y === block.rect.y)) block.locked = true;
@@ -127,7 +141,7 @@ export class PushPuzzle {
       }
       this.gates = this.gates.filter((g) => g.flag !== flag);
     }
-    return opened;
+    return { solved, opened };
   }
 
   /** True if a block or closed gate overlaps the area. */
@@ -135,11 +149,11 @@ export class PushPuzzle {
     return [...this.blocks, ...this.gates].some(({ rect }) => rectsOverlap(rect, area));
   }
 
-  private addBlock({ x, y }: Point, locked: boolean): void {
+  private addBlock({ x, y }: Point, look: BlockLook, locked: boolean): void {
     const size = this.room.tileSize;
     const rect = { x, y, width: size, height: size };
     const image = this.scene.add
-      .image(x, y, 'block')
+      .image(x, y, BLOCK_LOOKS[look])
       .setOrigin(0)
       .setDepth(y + size);
     const blocker = this.addBlocker(rect);
@@ -166,6 +180,7 @@ export class PushPuzzle {
     this.leanMs = 0;
     block.sliding = true;
     block.rect = target;
+    events.emit('ability_used', { ability: 'push' });
     this.scene.tweens.add({
       targets: block.image,
       x: target.x,

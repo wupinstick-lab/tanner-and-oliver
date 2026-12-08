@@ -5,6 +5,7 @@ import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 import type { ChestContents } from '../data/chests';
 import type { FlagName } from '../data/flags';
+import type { HintAction, HintId } from '../data/hints';
 
 /** Every event the game's systems use to talk to each other, with its payload. */
 export interface GameEvents {
@@ -15,12 +16,25 @@ export interface GameEvents {
   /** The lantern lit a torch (its world flag is now set). */
   torch_lit: { flag: FlagName };
   room_entered: { room: string };
-  dialogue_started: { dialogueId: DialogueId };
+  /**
+   * Opens the dialogue box. When it closes the game goes back to `returnTo` (Playing unless
+   * a cutscene is talking).
+   */
+  dialogue_started: {
+    dialogueId: DialogueId;
+    returnTo?: Extract<GameMode, 'Playing' | 'Cutscene'>;
+  };
   /** Who is talking right now (their line is typing out), or null when nobody is. */
   dialogue_speaking: { speaker: SpeakerId | null };
   dialogue_finished: { dialogueId: DialogueId };
+  /** Close the dialogue box without finishing the conversation (a skipped cutscene). */
+  dialogue_cancelled: undefined;
   boy_swapped: { active: BoyId };
   boy_hurt: { boy: BoyId; damage: number };
+  /** Show these control hints, one at a time (replacing any still waiting). */
+  hints_requested: { hints: HintId[] };
+  /** The player just did something a control hint may be waiting for. */
+  ability_used: { ability: HintAction };
   stats_changed: undefined;
   mode_changed: { from: GameMode; to: GameMode };
 }

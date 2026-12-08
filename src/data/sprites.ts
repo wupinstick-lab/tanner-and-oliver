@@ -106,6 +106,12 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     once: true,
   },
   { key: TORCH_LIT, animation: 'lit', frames: 4, fps: TORCH_FPS, directions: FACES_VIEWER },
+  // Morty Muks (the Prologue's storm cutscene for now; his boss fight later).
+  { key: 'morty-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
+  { key: 'morty-float', animation: 'float', frames: 6, fps: WALK_FPS },
+  { key: 'morty-cast-spell', animation: 'cast-spell', frames: 5, fps: TALK_FPS, once: true },
+  { key: 'morty-grumpy-stomp', animation: 'grumpy-stomp', frames: 4, fps: TALK_FPS },
+  { key: 'morty-summon-gloom', animation: 'summon-gloom', frames: 5, fps: TALK_FPS, once: true },
 ];
 
 /** Sheets a boy switches to once he has the sword (`has_sword`). */
@@ -162,6 +168,8 @@ export const CHARACTER_SPRITES = {
   },
   // Grandpa is taller than the boys (hat and walking stick), so his feet sit lower.
   'grandpa-bramble': { idle: 'grandpa-bramble-idle', talk: 'grandpa-bramble-talk', feetY: 30 },
+  // Morty's huge hat fills the frame; he floats, so his "feet" are the bottom of his cape.
+  morty: { idle: 'morty-float-idle', walk: 'morty-float', feetY: 31 },
 } as const satisfies Record<string, CharacterSprite>;
 
 export type CharacterId = keyof typeof CHARACTER_SPRITES;

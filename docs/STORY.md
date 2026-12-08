@@ -112,8 +112,10 @@ with it, a circle of light surrounds the active boy.
   in Whispering Woods. The **Shrine Key** is "somewhere in the village," because he
   hid it years ago and forgot exactly where.
 - Clues lead to the farmer's runaway chicken, which swallowed something shiny.
-  Oliver has to dash to catch it (speed tutorial). It coughs up the Shrine Key.
-- The shrine door is blocked by a huge stone. Tanner pushes it aside (strength tutorial).
+  Oliver has to dash to catch it (a speed puzzle; the Prologue taught the dash). It coughs
+  up the Shrine Key.
+- The shrine door is blocked by a huge stone. Tanner pushes it aside (a strength puzzle; the
+  Prologue taught pushing).
 - Inside: a short trial room, then the Sword and Shield on a pedestal.
 - The boys can't enter Thornroot Hollow until they have both; a thorny vine wall at
   the entrance can only be cut with the sword.

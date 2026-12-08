@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   doorAt,
+  triggerAt,
   parseRoom,
   parseRoomObjects,
   resolveStart,
@@ -128,6 +129,8 @@ describe('parseRoomObjects', () => {
       torchGates: [],
       glows: [],
       crystals: [],
+      triggers: [],
+      inspects: [],
     });
   });
 
@@ -188,9 +191,114 @@ describe('parseRoomObjects', () => {
       height: 8,
     };
     expect(parseRoomObjects(makeMap([gap]), 'm').gaps).toEqual([
-      { x: 16, y: 16, width: 32, height: 8 },
+      { x: 16, y: 16, width: 32, height: 8, drawn: true },
     ]);
+    const creek = { ...gap, properties: [{ name: 'drawn', type: 'bool', value: false }] };
+    expect(parseRoomObjects(makeMap([creek]), 'm').gaps[0]?.drawn).toBe(false);
     expect(() => parseRoomObjects(makeMap([{ ...gap, point: true }]), 'm')).toThrow(/rectangle/);
+  });
+
+  it('reads a boulder that stays on a hidden switch', () => {
+    const flag = str('flag', 'puzzle_treehouse_yard_boulder');
+    const at = { name: '', x: 16, y: 16, width: 16, height: 16 };
+    const map = makeMap([
+      { ...at, id: 1, type: 'block', properties: [flag, str('look', 'boulder')] },
+      {
+        ...at,
+        id: 2,
+        type: 'switch',
+        x: 32,
+        properties: [flag, { name: 'hidden', type: 'bool', value: true }],
+      },
+    ]);
+    const room = parseRoomObjects(map, 'm');
+    expect(room.blocks).toEqual([
+      { flag: 'puzzle_treehouse_yard_boulder', look: 'boulder', x: 16, y: 16 },
+    ]);
+    expect(room.switches).toEqual([
+      { flag: 'puzzle_treehouse_yard_boulder', hidden: true, x: 32, y: 16 },
+    ]);
+    const plain = makeMap([{ ...at, id: 1, type: 'block', properties: [] }]);
+    expect(parseRoomObjects(plain, 'm').blocks[0]?.look).toBe('stone');
+    const odd = makeMap([{ ...at, id: 1, type: 'block', properties: [str('look', 'cheese')] }]);
+    expect(() => parseRoomObjects(odd, 'm')).toThrow(/unknown look/);
+  });
+
+  it('reads triggers and things to look at', () => {
+    const area = { x: 0, y: 16, width: 32, height: 16 };
+    const map = makeMap([
+      {
+        ...area,
+        id: 1,
+        name: 'boulder',
+        type: 'trigger',
+        properties: [
+          str('flag', 'trigger_treehouse_yard_boulder'),
+          str('dialogue_id', 'grandpa_intro'),
+          str('hints', 'swap_to_tanner, push'),
+        ],
+      },
+      { ...area, id: 2, name: 'done', type: 'trigger', properties: [str('flag', 'prologue_done')] },
+      {
+        ...area,
+        id: 3,
+        name: 'sign',
+        type: 'inspect',
+        properties: [str('dialogue_id', 'grandpa_intro')],
+      },
+    ]);
+    const room = parseRoomObjects(map, 'm');
+    expect(room.triggers).toEqual([
+      {
+        ...area,
+        flag: 'trigger_treehouse_yard_boulder',
+        dialogueId: 'grandpa_intro',
+        hints: ['swap_to_tanner', 'push'],
+      },
+      { ...area, flag: 'prologue_done', dialogueId: undefined, hints: [] },
+    ]);
+    expect(room.inspects).toEqual([{ ...area, dialogueId: 'grandpa_intro' }]);
+  });
+
+  it('rejects bad triggers and things to look at', () => {
+    const one = (obj: Partial<TiledObject>) =>
+      makeMap([{ id: 4, name: 't', type: 'trigger', x: 0, y: 0, width: 16, height: 16, ...obj }]);
+    expect(() => parseRoomObjects(one({ properties: [] }), 'm')).toThrow(/needs a flag/);
+    expect(() =>
+      parseRoomObjects(
+        one({ properties: [str('flag', 'prologue_done'), str('hints', 'fly')] }),
+        'm',
+      ),
+    ).toThrow(/unknown hint "fly"/);
+    expect(() =>
+      parseRoomObjects(one({ point: true, properties: [str('flag', 'prologue_done')] }), 'm'),
+    ).toThrow(/rectangle/);
+    const twice = makeMap([
+      {
+        id: 1,
+        name: 'a',
+        type: 'trigger',
+        x: 0,
+        y: 0,
+        width: 8,
+        height: 8,
+        properties: [str('flag', 'prologue_done')],
+      },
+      {
+        id: 2,
+        name: 'b',
+        type: 'trigger',
+        x: 8,
+        y: 0,
+        width: 8,
+        height: 8,
+        properties: [str('flag', 'prologue_done')],
+      },
+    ]);
+    expect(() => parseRoomObjects(twice, 'm')).toThrow(/two triggers/);
+    expect(() => parseRoomObjects(one({ type: 'inspect', properties: [] }), 'm')).toThrow(
+      /needs a dialogue_id/,
+    );
   });
 
   it('reads blocks, switches and gates, and rejects a gate nothing opens', () => {
@@ -496,5 +604,17 @@ describe('dark rooms, torches and glows', () => {
       parseRoomObjects(glowObj([str('glow', 'gold'), str('glow_size', 'huge')]), 'm'),
     ).toThrow('unknown glow_size "huge"');
     expect(() => parseRoomObjects(glowObj([]), 'm')).toThrow('needs a glow property');
+  });
+});
+
+describe('triggerAt', () => {
+  const triggers = [
+    { x: 0, y: 0, width: 16, height: 16, flag: 'trigger_treehouse_morning' as const, hints: [] },
+    { x: 16, y: 0, width: 16, height: 16, flag: 'prologue_done' as const, hints: [] },
+  ];
+  it('finds the trigger under the feet that has not happened yet', () => {
+    expect(triggerAt(triggers, 20, 8, () => false)?.flag).toBe('prologue_done');
+    expect(triggerAt(triggers, 20, 8, (flag) => flag === 'prologue_done')).toBeUndefined();
+    expect(triggerAt(triggers, 40, 8, () => false)).toBeUndefined();
   });
 });

@@ -1,7 +1,8 @@
 /**
  * Every Tiled map in public/assets/maps/<key>.tmj, the tilesets it embeds (Tiled tileset
  * name = texture key = public/assets/tilesets/<key>.png) and the spawn used when a saved
- * position there can't be used.
+ * position there can't be used. A `cutscene` map is only a stage for a cutscene: nobody
+ * walks there, and its spawn points may be off-screen (where actors fly in from).
  */
 export const MAPS = {
   'test-room': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
@@ -10,12 +11,31 @@ export const MAPS = {
   'test-push': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'east-edge' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-interior'], defaultSpawn: 'entrance' },
-} as const satisfies Record<string, { tilesets: readonly string[]; defaultSpawn: string }>;
+  treehouse: { tilesets: ['tiles-interior'], defaultSpawn: 'start' },
+  'treehouse-yard': {
+    tilesets: ['tiles-overworld', 'tiles-trees', 'tiles-treehouse'],
+    defaultSpawn: 'treehouse-ladder',
+  },
+  'prologue-storm': {
+    tilesets: [
+      'tiles-overworld',
+      'tiles-trees',
+      'tiles-lighthouse',
+      'tiles-rowboat',
+      'tiles-cliff',
+    ],
+    defaultSpawn: 'village',
+    cutscene: true,
+  },
+} as const satisfies Record<
+  string,
+  { tilesets: readonly string[]; defaultSpawn: string; cutscene?: boolean }
+>;
 
 export type MapKey = keyof typeof MAPS;
 
-/** Where a new game starts. */
-export const START_MAP: MapKey = 'test-room';
+/** Where a new game starts, after the storm cutscene: the boys' treehouse (Prologue). */
+export const START_MAP: MapKey = 'treehouse';
 
 export function isMapKey(key: string): key is MapKey {
   return Object.hasOwn(MAPS, key);

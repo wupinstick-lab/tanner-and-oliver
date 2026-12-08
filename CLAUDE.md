@@ -335,7 +335,38 @@ they're done, and keep this section in sync with it.
   PixelLab Pixen draft, drafts in `assets-source/items/lantern/`). Test: a `lantern` pickup
   in `test-room` (moves to Pip in Quest 2) and `test-dark.tmj` (cave tiles) through the
   test room's west edge: 3 torches, a torch gate and a coin chest behind it, a crystal.
-- Next: Phase 5 story parts (step 13 on). Pulling, lifting rocks/pots and timed switches are
+- Prologue (ROADMAP step 13): a new game plays the storm cutscene, then starts in the
+  treehouse (`START_MAP`). Cutscenes are data in `src/data/cutscenes/` (actors, lights and
+  steps: move, play, say, fog, flash, caption...), run by the pure `CutsceneRunner`
+  (`systems/cutscene.ts`) in `scenes/CutsceneScene.ts` on a `cutscene: true` map
+  (spawns are actor marks; a cutscene's `camera` spawn is where the camera starts, and a
+  `pan` step glides it to another). `prologue-storm.tmj` is 1x2 screens: Lighthouse Hill
+  (cliff with a path gap, sea and the rowboat on the left) above the village (lit
+  windows); the storm opens on the village, pans up to the lighthouse and back down as
+  Morty flies off. Night is the Darkness overlay at
+  `NIGHT_ALPHA`; rain, lightning (small shake) and fog are drawn in code
+  (`src/data/cutscenes/effects.ts`). Pause or a tap skips. DialogueBox returns to the
+  mode it came from (`returnTo`). New Tiled objects: `trigger` (rect, `flag`, optional
+  `dialogue_id` and `hints`; fires once and saves) and `inspect` (rect, `dialogue_id`;
+  "!" + Interact). `block` takes `look` (`stone`/`boulder`, `BLOCK_LOOKS`) and `switch`
+  takes bool `hidden` (marks where a boulder stays; a puzzle needn't have a gate). Control
+  hints: `src/data/hints.ts`, `systems/hints.ts` (`HintQueue`), `ui/HintBanner.ts` (keys or
+  touch icon; cleared by the `ability_used` event). Maps: `treehouse` (morning talk,
+  window/rules/snacks), `treehouse-yard` (2x1: boulder in a hedge gap for Tanner, broken
+  bridge `gap` over the creek for Oliver, `prologue_done` trigger, east edge to
+  `test-room`'s new south edge until the village exists). The treehouse (4x5 tiles),
+  the lighthouse (3x8) and the rowboat (3x3) are their own tilesets, `tiles-treehouse`,
+  `tiles-lighthouse` and `tiles-rowboat` (PixelLab Pixen, snapped to ART.md ramps by
+  `assets-source/objects/<name>/clean.py`). Raised ground uses `tiles-cliff` (rocky
+  sides, a rim with a rocky lip and a 3-row rock face, hand-painted in the Stone ramp by
+  `assets-source/objects/cliff/paint.py`). Map specs that drew these maps are in
+  `assets-source/maps/` (edit the maps in Tiled now). Title: Continue / New game, and New
+  game asks before erasing the save (`systems/titleMenu.ts`, `src/data/title.ts`). Save
+  version 3: the 2 → 3 migration gives `prologue_done` to older saves. Art: the Glow Stones
+  are three copies of one PixelLab stone snapped to the Gold ramp
+  (`assets-source/objects/glow-stones/clean.py`, which also writes a single-stone icon);
+  Morty's cloud, gloom fog and the boulder are hand-painted (`assets-source/objects/`).
+- Next: Phase 5 story parts (step 14 on). Pulling, lifting rocks/pots and timed switches are
   needed before Dungeon 1. Later: a Zelda-style scroll at path edges instead
   of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk

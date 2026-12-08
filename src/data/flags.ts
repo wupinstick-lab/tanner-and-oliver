@@ -22,6 +22,11 @@ export const FLAGS = [
   'chest_test_dark_coins',
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
+  'puzzle_treehouse_yard_boulder',
+  // Triggers happen once: one flag per trigger, named trigger_<map>_<what>.
+  'trigger_treehouse_morning',
+  'trigger_treehouse_yard_boulder',
+  'trigger_treehouse_yard_creek',
   // Torches stay lit: one flag per torch, named torch_<map>_<torch name in Tiled>.
   'torch_test_dark_a',
   'torch_test_dark_b',

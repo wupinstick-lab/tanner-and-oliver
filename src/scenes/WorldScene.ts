@@ -41,7 +41,7 @@ import {
 import { crossesGap, dashVelocity, landingSpot, type Point } from '../systems/dash';
 import { Controls } from '../core/Controls';
 import { events, getState, modes, saves } from '../core/GameContext';
-import { addItem, hasFlag, missingItems, swapBoy, type BoyId } from '../core/GameState';
+import { addItem, hasFlag, missingItems, setFlag, swapBoy, type BoyId } from '../core/GameState';
 import {
   facingFromInput,
   facingFromVelocity,
@@ -120,12 +120,17 @@ import {
   parseRoom,
   resolveStart,
   spotBehind,
+  triggerAt,
   type ChestSpot,
   type Door,
+  type GapSpot,
+  type InspectSpot,
   type NpcSpot,
   type Room,
   type TiledMap,
+  type TriggerSpot,
 } from '../systems/rooms';
+import type { HintId } from '../data/hints';
 
 const SPEEDS: Record<BoyId, number> = { tanner: TANNER_SPEED, oliver: OLIVER_SPEED };
 const SWORD = { reach: SWORD_REACH, width: SWORD_WIDTH, bodyCenterY: BOY_BODY_CENTER_Y };
@@ -150,10 +155,12 @@ const CHEST_BUBBLE_GAP = 2;
 /** Tiled leaves empty cells as index -1 in Phaser's layer data. */
 const EMPTY_TILE = -1;
 
-/** Passed to scene.restart() when the boys walk through a door. */
-interface WorldSceneData {
+/** Passed to scene.restart() when the boys walk through a door, or by a cutscene. */
+export interface WorldSceneData {
   /** Spawn point in the new room (state.room) to arrive at. */
   arriveAt?: string;
+  /** Fade in from black, then play (after a cutscene, in the Transition state). */
+  fadeIn?: boolean;
 }
 
 interface Boy {
@@ -237,6 +244,8 @@ export class WorldScene extends Phaser.Scene {
   private darkness?: Darkness;
   /** Set while Tanner is leaning on a block, for his push animation. */
   private pushing = false;
+  /** Control hints a trigger shows once its conversation is over. */
+  private hintsAfterTalk: HintId[] = [];
   /**
    * Doors stay shut until the leader stands outside every door, so arriving on (or next
    * to) a doorway never bounces the boys straight back.
@@ -257,6 +266,7 @@ export class WorldScene extends Phaser.Scene {
     this.hitThisSwing.clear();
     this.doorsArmed = false;
     this.pushing = false;
+    this.hintsAfterTalk = [];
 
     const state = getState();
     const start = resolveStart(
@@ -290,7 +300,10 @@ export class WorldScene extends Phaser.Scene {
     this.talkEndedFrame = -1;
     const offs = [
       events.on('dialogue_speaking', ({ speaker }) => this.showSpeaking(speaker)),
-      events.on('dialogue_finished', () => (this.talkEndedFrame = this.game.loop.frame)),
+      events.on('dialogue_finished', () => {
+        this.talkEndedFrame = this.game.loop.frame;
+        this.showHintsAfterTalk();
+      }),
     ];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
@@ -357,7 +370,7 @@ export class WorldScene extends Phaser.Scene {
 
     // The HUD keeps running through room changes; launching it again would restart it.
     if (!this.scene.isActive('UI')) this.scene.launch('UI');
-    if (data.arriveAt !== undefined) this.fadeInArrival();
+    if (data.arriveAt !== undefined || data.fadeIn) this.fadeInArrival();
     events.emit('room_entered', { room: state.room });
     // Saving on arrival means a reload never loses more than the current room.
     saves.save(state);
@@ -385,11 +398,16 @@ export class WorldScene extends Phaser.Scene {
     if (this.controls.justPressed('swap') && !occupied) this.swap();
     if (this.controls.justPressed('attack') && !occupied && this.hasSword) this.startSwing();
     const talkTo = occupied ? undefined : this.talkableNpc();
-    const chest = occupied || talkTo ? undefined : this.openableChest();
-    const torch = occupied || talkTo || chest ? undefined : this.lightableTorch();
+    const look = occupied || talkTo ? undefined : this.inspectable();
+    const chest = occupied || talkTo || look ? undefined : this.openableChest();
+    const torch = occupied || talkTo || look || chest ? undefined : this.lightableTorch();
     if (this.controls.justPressed('interact')) {
       if (talkTo) {
         this.startTalk(talkTo);
+        return;
+      }
+      if (look) {
+        this.startInspect(look);
         return;
       }
       if (chest) {
@@ -413,9 +431,12 @@ export class WorldScene extends Phaser.Scene {
     }
     this.leader.sprite.setVisible(flickerVisible(this.teamInvulnerability, FLICKER_INTERVAL_MS));
     this.updateTalkBubble(
-      talkTo ?? (chest && this.chestBubbleSpot(chest)) ?? (torch && this.torchBubbleSpot(torch)),
+      talkTo ??
+        (look && this.inspectBubbleSpot(look)) ??
+        (chest && this.chestBubbleSpot(chest)) ??
+        (torch && this.torchBubbleSpot(torch)),
     );
-    if (this.checkDoors()) return;
+    if (this.checkDoors() || this.checkTriggers()) return;
 
     // Mid-dash he may be over a gap, which is no place to load a save into.
     if (this.leader.dashMs <= 0) this.rememberPosition();
@@ -625,6 +646,7 @@ export class WorldScene extends Phaser.Scene {
     const input = this.controls.direction();
     const v = velocityFromInput(input, SPEEDS[boy.id]);
     boy.sprite.setVelocity(v.x, v.y);
+    if (v.x !== 0 || v.y !== 0) events.emit('ability_used', { ability: 'move' });
     boy.facing = facingFromInput(input, boy.facing);
   }
 
@@ -658,8 +680,8 @@ export class WorldScene extends Phaser.Scene {
     this.pushing = this.puzzle.update(delta, pusher, () => this.takenSpots());
 
     const state = getState();
-    const opened = this.puzzle.solve(state);
-    if (opened.length === 0) return;
+    const { solved, opened } = this.puzzle.solve(state);
+    if (!solved) return;
     for (const { x, y } of opened) this.poof(x, y);
     saves.save(state);
   }
@@ -703,6 +725,7 @@ export class WorldScene extends Phaser.Scene {
     boy.dashFrom = { x: boy.sprite.x, y: boy.sprite.y };
     boy.dashMs = DASH_MS;
     boy.dashCooldownMs = DASH_MS + DASH_COOLDOWN_MS;
+    events.emit('ability_used', { ability: 'dash' });
     const sheet = (this.hasSword ? boy.art.armed?.dash : undefined) ?? boy.art.dash;
     if (sheet) boy.sprite.play(animationKey(sheet, boy.facing));
     this.dust(boy.sprite.x, boy.sprite.y);
@@ -749,8 +772,18 @@ export class WorldScene extends Phaser.Scene {
     this.poof(spot.x, spot.y - BOY_BODY_CENTER_Y);
   }
 
-  /** A pit drawn on the ground (placeholder art) with an invisible blocker over it. */
-  private createGap({ x, y, width, height }: Rect): Phaser.GameObjects.Zone {
+  /**
+   * An invisible blocker over a pit. The pit is drawn here (placeholder art) unless the
+   * map's own tiles already show it, like a creek under a broken bridge.
+   */
+  private createGap({ x, y, width, height, drawn }: GapSpot): Phaser.GameObjects.Zone {
+    if (drawn) this.drawPit({ x, y, width, height });
+    const blocker = this.add.zone(x + width / 2, y + height / 2, width, height);
+    this.physics.add.existing(blocker, true);
+    return blocker;
+  }
+
+  private drawPit({ x, y, width, height }: Rect): void {
     this.add
       .graphics()
       .setDepth(DECOR_DEPTH + 0.5)
@@ -760,9 +793,6 @@ export class WorldScene extends Phaser.Scene {
       .fillRect(x, y, width, height)
       .fillStyle(GAP_COLORS.wall)
       .fillRect(x, y, width, Math.min(GAP_WALL_HEIGHT, height));
-    const blocker = this.add.zone(x + width / 2, y + height / 2, width, height);
-    this.physics.add.existing(blocker, true);
-    return blocker;
   }
 
   private startSwing(): void {
@@ -1006,6 +1036,7 @@ export class WorldScene extends Phaser.Scene {
     const active = swapBoy(getState());
     this.cameras.main.startFollow(this.leader.sprite, true);
     events.emit('boy_swapped', { active });
+    events.emit('ability_used', { ability: 'swap' });
   }
 
   private pauseGame(): void {
@@ -1049,6 +1080,7 @@ export class WorldScene extends Phaser.Scene {
     const state = getState();
     const opened = this.torches.light(torch, state);
     if (!opened) return;
+    events.emit('ability_used', { ability: 'interact' });
     const flame = this.torches.flameOf(torch);
     this.poof(flame.x, flame.y);
     for (const { x, y } of opened) this.poof(x, y);
@@ -1121,6 +1153,7 @@ export class WorldScene extends Phaser.Scene {
    */
   private openChestInFront(chest: Chest): void {
     if (!modes.transition('Cutscene')) return;
+    events.emit('ability_used', { ability: 'interact' });
     this.freezeAction();
     this.talkBubble.setVisible(false);
     const state = getState();
@@ -1164,6 +1197,67 @@ export class WorldScene extends Phaser.Scene {
     npc.facing = oppositeFacing(this.leader.facing);
     npc.sprite.play(animationKey(npc.art.idle, npc.facing));
     events.emit('dialogue_started', { dialogueId: npc.dialogueId });
+    events.emit('ability_used', { ability: 'interact' });
+  }
+
+  /** The thing to look at (a sign, a telescope) that the leader is facing up close, if any. */
+  private inspectable(): InspectSpot | undefined {
+    const { sprite, facing } = this.leader;
+    // Placed by the middle of its bottom edge, like a chest.
+    const atFeet = this.room.objects.inspects.map((spot) => ({
+      x: spot.x + spot.width / 2,
+      y: spot.y + spot.height,
+      spot,
+    }));
+    const found = frontTarget(sprite.x, sprite.y, facing, atFeet, TALK.front, ({ spot }) => spot);
+    return found?.spot;
+  }
+
+  private inspectBubbleSpot(spot: InspectSpot): BubbleSpot {
+    return { x: spot.x + spot.width / 2, y: spot.y + spot.height, height: spot.height };
+  }
+
+  /** The leading boy looks at something and says (or reads) what it is. */
+  private startInspect(spot: InspectSpot): void {
+    if (!modes.transition('Dialogue')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    events.emit('dialogue_started', { dialogueId: spot.dialogueId });
+    events.emit('ability_used', { ability: 'interact' });
+  }
+
+  /**
+   * The first time the leader steps into a trigger, its flag is set (and saved) and it
+   * plays its conversation, then shows its control hints. Returns true if one started.
+   */
+  private checkTriggers(): boolean {
+    const state = getState();
+    const { x, y } = this.leader.sprite;
+    const trigger = triggerAt(this.room.objects.triggers, x, y, (flag) => hasFlag(state, flag));
+    if (!trigger) return false;
+    setFlag(state, trigger.flag);
+    this.rememberPosition();
+    saves.save(state);
+    return this.runTrigger(trigger);
+  }
+
+  private runTrigger({ dialogueId, hints }: TriggerSpot): boolean {
+    if (!dialogueId) {
+      if (hints.length > 0) events.emit('hints_requested', { hints });
+      return false;
+    }
+    if (!modes.transition('Dialogue')) return false;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    this.hintsAfterTalk = hints;
+    events.emit('dialogue_started', { dialogueId });
+    return true;
+  }
+
+  private showHintsAfterTalk(): void {
+    if (this.hintsAfterTalk.length === 0) return;
+    events.emit('hints_requested', { hints: this.hintsAfterTalk });
+    this.hintsAfterTalk = [];
   }
 
   /** The speaking NPC plays their talk animation while their line types out. */

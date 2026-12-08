@@ -142,7 +142,7 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 ## Phase 5 — The story (follow docs/STORY.md)
 Make maps in Tiled (or ask Claude Code to draft them), then ask Claude Code to build
 each part. Check the gating rules in STORY.md every time.
-- [ ] 13. Prologue: storm cutscene, treehouse, tutorial
+- [x] 13. Prologue: storm cutscene, treehouse, tutorial
 - [ ] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
 - [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern

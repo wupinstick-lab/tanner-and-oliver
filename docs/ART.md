@@ -63,7 +63,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 - **Crystals:** Water ramp (`#1f3f7a` `#2f64b0` `#4a90d9`), crystal cyan `#5ce0e8`,
   highlight `#c8ecff`, rock in the Stone ramp, cool outline `#1c2a3e`.
 - **Hit feedback:** white flash on hit (2 frames), small knockback, tiny screen shake
-  for heavy hits (Tanner) and bosses only.
+  for heavy hits (Tanner) and bosses only. Cutscenes may also shake a little with thunder.
 - **Defeat:** enemies pop into sparkles/puffs, never anything gory.
 - **Particles:** dust puffs on Oliver's dash, sparkles on item pickup, leaves when
   cutting bushes.
@@ -100,6 +100,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 | Gloomstone Mines (D2)            | Dark, sparkly     | Stone ramp, crystal cyan `#5ce0e8` and violet `#a070e0` glow       |
 | Foggy Peak / Cloud Tower (D3)    | Stormy, magical   | Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`  |
 | The Gloom (everywhere)           | Creeping fog      | Purple-gray overlay `#3c2a5a` at low opacity, drifting fog sprites |
+| Night (Prologue storm)           | Dark, rainy       | Darkness `#1e1a36` at 70% (lighter than caves), rain `#7cc0f0`     |
 
 ---
 

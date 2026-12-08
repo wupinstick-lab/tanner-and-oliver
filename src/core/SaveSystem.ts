@@ -19,6 +19,7 @@ type Migration = (state: Record<string, unknown>) => Record<string, unknown>;
  */
 const MIGRATIONS: Record<number, Migration> = {
   1: giveShieldWithSword,
+  2: skipPrologue,
 };
 
 /**
@@ -37,6 +38,17 @@ export function giveShieldWithSword(state: Record<string, unknown>): Record<stri
     inventory: [...(inventory as unknown[]), 'shield'],
     flags: { ...oldFlags, has_shield: true },
   };
+}
+
+/**
+ * Version 2 → 3. The Prologue (storm, treehouse, tutorial) came after these saves were
+ * made, so their players are already past it: they keep playing where they were instead
+ * of being sent back to the treehouse.
+ */
+export function skipPrologue(state: Record<string, unknown>): Record<string, unknown> {
+  const { flags } = state;
+  const oldFlags = typeof flags === 'object' && flags !== null ? flags : {};
+  return { ...state, flags: { ...oldFlags, prologue_done: true } };
 }
 
 export class SaveSystem {

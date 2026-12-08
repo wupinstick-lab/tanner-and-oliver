@@ -15,7 +15,7 @@ export const HP_PER_HEART = 2;
 export const STARTING_HEARTS = 3;
 
 export const SAVE_KEY = 'tanner-and-oliver-save';
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 /** The follower boy walks toward the leader once further away than this (px). */
 export const FOLLOW_DISTANCE = 18;

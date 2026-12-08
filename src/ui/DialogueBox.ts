@@ -48,6 +48,7 @@ export class DialogueBox {
   private readonly arrow: Phaser.GameObjects.Image;
   private runner: DialogueRunner | null = null;
   private dialogueId: DialogueId | null = null;
+  private returnTo: 'Playing' | 'Cutscene' = 'Playing';
   private shownSpeaker: SpeakerId | null = null;
   private speaking: SpeakerId | null = null;
 
@@ -98,8 +99,13 @@ export class DialogueBox {
       ])
       .setVisible(false);
 
-    const off = events.on('dialogue_started', ({ dialogueId }) => this.open(dialogueId));
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, off);
+    const offs = [
+      events.on('dialogue_started', ({ dialogueId, returnTo }) =>
+        this.open(dialogueId, returnTo ?? 'Playing'),
+      ),
+      events.on('dialogue_cancelled', () => this.cancel()),
+    ];
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
   }
 
   update(delta: number): void {
@@ -113,8 +119,9 @@ export class DialogueBox {
     this.render(runner);
   }
 
-  private open(dialogueId: DialogueId): void {
+  private open(dialogueId: DialogueId, returnTo: 'Playing' | 'Cutscene'): void {
     this.dialogueId = dialogueId;
+    this.returnTo = returnTo;
     this.runner = new DialogueRunner(DIALOGUES[dialogueId], getState().activeBoy, {
       charsPerSecond: TYPE_CHARS_PER_SECOND,
       maxChars: DIALOGUE_MAX_CHARS,
@@ -133,8 +140,18 @@ export class DialogueBox {
     this.root.setVisible(false);
     this.setSpeaking(null);
     finishConversation(getState(), runner.conversation);
-    modes.transition('Playing');
+    modes.transition(this.returnTo);
     if (dialogueId) events.emit('dialogue_finished', { dialogueId });
+  }
+
+  /** Closes the box mid-conversation: no flag is set and nobody hears it finished. */
+  private cancel(): void {
+    if (!this.runner) return;
+    this.runner = null;
+    this.dialogueId = null;
+    this.root.setVisible(false);
+    this.setSpeaking(null);
+    modes.transition(this.returnTo);
   }
 
   private render(runner: DialogueRunner): void {

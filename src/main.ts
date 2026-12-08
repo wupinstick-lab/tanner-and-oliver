@@ -6,6 +6,7 @@ import { TitleScene } from './scenes/TitleScene';
 import { WorldScene } from './scenes/WorldScene';
 import { UIScene } from './scenes/UIScene';
 import { PauseScene } from './scenes/PauseScene';
+import { CutsceneScene } from './scenes/CutsceneScene';
 import { crispZoom } from './core/screenFit';
 import { watchOrientation } from './ui/rotatePrompt';
 
@@ -33,7 +34,7 @@ const game = new Phaser.Game({
     arcade: { gravity: { x: 0, y: 0 }, debug: false },
   },
   input: { activePointers: 3 },
-  scene: [BootScene, PreloadScene, TitleScene, WorldScene, UIScene, PauseScene],
+  scene: [BootScene, PreloadScene, TitleScene, CutsceneScene, WorldScene, UIScene, PauseScene],
 });
 
 // Re-pick the biggest crisp zoom whenever the window size (or phone orientation) changes.

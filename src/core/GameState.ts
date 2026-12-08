@@ -1,6 +1,7 @@
 import { HP_PER_HEART, STARTING_HEARTS } from '../data/constants';
 import type { FlagName } from '../data/flags';
 import { ITEMS, type ItemId } from '../data/items';
+import { START_MAP } from '../data/maps';
 
 export type BoyId = 'tanner' | 'oliver';
 
@@ -29,8 +30,9 @@ export function createNewGameState(): GameState {
     flags: {},
     counters: {},
     activeBoy: 'tanner',
-    room: 'test-room',
-    position: { x: 160, y: 120 },
+    room: START_MAP,
+    // Not a real spot: the World scene puts the boys on the start map's default spawn.
+    position: { x: -1, y: -1 },
   };
 }
 

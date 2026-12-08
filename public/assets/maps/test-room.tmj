@@ -364,6 +364,48 @@
      ]
     },
     {
+     "id": 15,
+     "name": "south-edge",
+     "type": "spawn",
+     "x": 88,
+     "y": 152,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "up"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "name": "south-edge",
+     "type": "door",
+     "x": 64,
+     "y": 168,
+     "width": 48,
+     "height": 8,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "treehouse-yard"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "east-edge"
+      }
+     ]
+    },
+    {
      "id": 14,
      "name": "lantern",
      "type": "pickup",
@@ -413,7 +455,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 15,
+ "nextobjectid": 17,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

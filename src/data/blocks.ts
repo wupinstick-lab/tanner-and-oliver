@@ -10,3 +10,13 @@ export const PUSH_SLIDE_MS = 300;
 export const PUSH_FPS = 8;
 /** How close (px) his body must be to the block's side to count as touching. */
 export const PUSH_REACH = 1.5;
+
+/** What a heavy block looks like (Tiled `look`): texture key, drawn over its one tile. */
+export const BLOCK_LOOKS = {
+  stone: 'block',
+  /** A big rock in the way outdoors (the Prologue's tutorial boulder). */
+  boulder: 'block-boulder',
+} as const satisfies Record<string, string>;
+
+export type BlockLook = keyof typeof BLOCK_LOOKS;
+export const DEFAULT_BLOCK_LOOK: BlockLook = 'stone';
