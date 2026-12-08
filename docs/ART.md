@@ -87,6 +87,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 | Skin            | `#7a4a32` `#b8764e` `#e8a878` `#f8d0a8`           |
 | White feathers  | `#8282a0` `#b0b0c8` `#dcdcec` `#f8f2e4`           |
 | Gold (trim)     | `#6a3c2a` `#a8642a` `#d89a32` `#f0c850` `#fff0a0` |
+| Mushroom        | `#5c1f24` `#a83a2a` `#e06a3a` `#f0a070` `#f8d8b0` |
 | Outline         | `#2a1e2e` (general), `#1c2a3e` (cool areas)       |
 
 ### Area moods
@@ -113,6 +114,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 | **Grandpa Bramble** | Long white beard, walking stick, old adventurer's hat                    | Green and brown                                                                          |
 | **Pip**             | Tall, thin, round glasses, rain hat                                      | Yellow raincoat                                                                          |
 | **Morty Muks**      | Short, round, huge hat and cape, grumpy eyebrows                         | Gloom purple, silver trim                                                                |
+| **King Croakwart**  | Giant grumpy toad (Dungeon 1 boss), warty back, tiny crown, throat sac   | Grass ramp body, cream belly and throat sac (Path `#e0c08a` `#f2dcae`), Gold crown       |
 
 ### Animations (per playable character)
 
