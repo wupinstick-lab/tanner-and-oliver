@@ -193,6 +193,20 @@ terrain laid over grass in Decor (colour 0 = no hedge; hedge tiles `solid`), the
 plank bridge (Dungeon pack; the east end is the west end mirrored, so its shadow falls left),
 lily pads (Dungeon pack), and a stump, upright log, fallen log and bushes (Nature Dungeon pack).
 `build.py` pieces can now be `flip`ped, and terrain sets can be animated, overlays or solid.
+Whispering Woods is converted too (`assets-source/maps/whispering-woods-srw.py`, objects kept,
+including the invisible collision round the back of the shrine): a thick tree border (rows two
+tiles apart, so crowns in Above lie over the next row's trunks in Decor, never over another
+crown), trees, logs, mushrooms and ferns inside. Its south trail is now as wide as the
+village's north road and on the same world columns. The north trail stops under one border
+tree, the one to take out for the Thornroot Hollow gap (Dungeon 1). New `tiles-outdoors`
+pieces (appended, the yard's ids did not move): three green trees, a stump and log pile, a
+log stack, roots, a hollow log and mossy boulders (Nature Dungeon), and mushrooms, glowing
+mushrooms, ferns and bushes (Dungeon pack). Pack survey for the woods: the Ranch and Odyssey
+trees and rocks only repeat these in colours further from ART.md; the Gigantic Tree roots
+and vines, the Nature Dungeon hollow-tree archway and the Ranch light-ray overlays are kept
+in mind for Thornroot Hollow and the effects pass. `tests/world.test.ts` places the outdoor
+maps at their world positions from `docs/plans/overworld.md` and checks that every edge
+crossing lines up on both sides (add each new area to its table).
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
