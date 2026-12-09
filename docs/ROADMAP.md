@@ -149,8 +149,8 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - [x] Rebuild Pinebrook with the new tiles and test it on my phone (same objects, doors and
   layout; Grandpa lives in a log cabin; approved and tested on a phone, merged in PR #33)
 - [ ] Convert the other maps, then retire the old tilesets and clean up LICENSES.md
-  - Treehouse, treehouse yard, Whispering Woods and the Hero's Shrine rooms: converted.
-  - Still to do: Grandpa's house, prologue-storm.
+  - Treehouse, treehouse yard, Whispering Woods, the Hero's Shrine rooms and Grandpa's house: converted.
+  - Still to do: prologue-storm.
 
 ---
 

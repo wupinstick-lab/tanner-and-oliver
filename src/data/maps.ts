@@ -10,7 +10,7 @@ export const MAPS = {
   'test-puzzle': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'south-edge' },
   'test-push': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'east-edge' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
-  'grandpa-house': { tilesets: ['tiles-interior'], defaultSpawn: 'entrance' },
+  'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {
     // tiles-overworld only for the old fountain and hen coop (no match in the new packs).
     tilesets: ['tiles-exterior', 'tiles-market', 'tiles-ranch', 'tiles-overworld'],
