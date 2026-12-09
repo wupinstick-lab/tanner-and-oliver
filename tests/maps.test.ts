@@ -248,8 +248,7 @@ describe('Quest 1 maps', () => {
     const covered = (x: number, y: number) =>
       rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), gate);
     const spawn = trial.defaultSpawn;
-    // The entrance spawn lies in the doorway the gate shuts during the ambush.
-    expect(covered(spawn.x, spawn.y)).toBe(true);
+    // The gate shuts the bottom doorway itself; the entrance spawn is just inside it.
     const spot = clearSpotAhead(trial, spawn.x, spawn.y, spawn.facing ?? 'down', covered);
     expect(covered(spot.x, spot.y)).toBe(false);
     expect(spot.y).toBeLessThan(gate.y);

@@ -207,6 +207,16 @@ and vines, the Nature Dungeon hollow-tree archway and the Ranch light-ray overla
 in mind for Thornroot Hollow and the effects pass. `tests/world.test.ts` places the outdoor
 maps at their world positions from `docs/plans/overworld.md` and checks that every edge
 crossing lines up on both sides (add each new area to its table).
+The Hero's Shrine rooms are converted too (`assets-source/maps/heros-shrine-srw.py`; Objects
+and Collision layers kept): style B, "bright holy stone", picked from three
+mock-ups (`assets-source/maps/heros-shrine-srw-options.png`). Their own snapped sheet,
+`tiles-shrine` (`build.py`): a `Floor` corner terrain (pale tiled floor with a raised rim
+round the dark, solid wall tops; Dungeon pack), the lilac-grey brick wall face (3x3, used
+two rows tall), doorway tiles for a wall's bottom row (the lit one sits under the barred gate
+to the altar), a white pillar (Nature Dungeon) and rune floor plates (blue ones flank the
+pedestal). Brick wraps round the sides and bottom of both rooms, and the trial's way-out
+`clear` gate now sits in the bottom doorway (row 10) instead of on the floor above it. The
+pit is still drawn in code.
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
