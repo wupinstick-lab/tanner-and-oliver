@@ -225,6 +225,14 @@ made see-through), green wall panel top and bottom plus a plain fill, timber pos
 a ladder going down (Dungeon pack), red rug, window, framed notice (the club rules), apple
 crate (the snacks), red and blue cushions (walkable) and a potted tree. `build.py` pieces can
 now `clear` pack colours and repeat one `flat` pixel row down a tile.
+Grandpa's house is converted too (`assets-source/maps/grandpa-house-srw.py`; Objects kept,
+Collision drawn afresh from the tiles' marks): look A, "log walls", picked from three mock-ups
+(`assets-source/maps/grandpa-house-srw-options.png`, pieces from four packs). Its pieces were
+added to `tiles-home` (the treehouse's tile ids did not move): log walls like his cabin outside
+(Exterior pack), a green rug, the lit stone fireplace (Interior pack, cut with `shift`, since it
+sits half a tile off the pack's grid), a bed, nightstand, bookshelf, potted plant, stove and
+door mat (Exterior pack), a grandfather clock, armchair and cupboard (Interior pack). No map
+uses `tiles-interior` any more. Some furniture is to be moved about later in Tiled.
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
@@ -330,7 +338,7 @@ they're done, and keep this section in sync with it.
   rewrite a map file by hand. Three maps, 20x11 each: `test-room` (the old code-built test
   room tile for tile: grass variants, autotiled path, the pack's house (brown roof; ART.md
   wants red, flagged), 4 trees, flowers, Grandpa, 2 slimes, the sword-and-shield), `test-room-east` (the
-  path continues east; 1 slime) and `grandpa-house` (interior from `tiles-interior.png`,
+  path continues east; 1 slime) and `grandpa-house` (interior from `tiles-interior.png`, now `tiles-home`,
   entered through the house door). Objects layer types: `spawn` (name, optional `facing`),
   `door` (rectangle, `target_map` + `target_spawn`; a path edge is a thin door strip along the
   edge), `npc` (`character`, `dialogue_id`, `facing`), `enemy` (`enemy_id`), `pickup`
