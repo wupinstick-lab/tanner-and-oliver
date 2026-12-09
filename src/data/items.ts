@@ -38,6 +38,7 @@ export const ITEMS = {
     name: 'Boomerang',
     description: 'Hits far switches, stuns enemies, fetches items.',
     flag: 'has_boomerang',
+    icon: 'item-boomerang',
   },
   lantern: {
     id: 'lantern',
