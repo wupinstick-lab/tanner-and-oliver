@@ -22,7 +22,7 @@ export const MAPS = {
   },
   'heros-shrine': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   'heros-shrine-altar': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
-  treehouse: { tilesets: ['tiles-interior'], defaultSpawn: 'start' },
+  treehouse: { tilesets: ['tiles-home'], defaultSpawn: 'start' },
   'treehouse-yard': {
     tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors', 'tiles-treehouse'],
     defaultSpawn: 'treehouse-ladder',

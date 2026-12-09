@@ -217,6 +217,14 @@ to the altar), a white pillar (Nature Dungeon) and rune floor plates (blue ones 
 pedestal). Brick wraps round the sides and bottom of both rooms, and the trial's way-out
 `clear` gate now sits in the bottom doorway (row 10) instead of on the floor above it. The
 pit is still drawn in code.
+The treehouse is converted too (`assets-source/maps/treehouse-srw.py`; Objects and Collision
+layers kept, plus the potted tree made solid): look B, "green walls", picked from three
+mock-ups (`assets-source/maps/treehouse-srw-options.png`). Its own snapped sheet, `tiles-home`
+(`build.py`, Interior pack): the room frame (the pack's cross-shaped outline, its white middle
+made see-through), green wall panel top and bottom plus a plain fill, timber posts, plank floor,
+a ladder going down (Dungeon pack), red rug, window, framed notice (the club rules), apple
+crate (the snacks), red and blue cushions (walkable) and a potted tree. `build.py` pieces can
+now `clear` pack colours and repeat one `flat` pixel row down a tile.
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
