@@ -75,6 +75,7 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   ...armedSheets('tanner'),
   { key: 'tanner-push', animation: 'push', frames: 4, fps: PUSH_FPS },
   { key: 'tanner-push-armed', animation: 'push-armed', frames: 4, fps: PUSH_FPS },
+  { key: 'tanner-pull-armed', animation: 'pull-armed', frames: 4, fps: PUSH_FPS },
   itemHoldSheet('tanner'),
   { key: 'oliver-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'oliver-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
@@ -154,6 +155,8 @@ export interface ArmedSprites {
   hurt: string;
   dash?: string;
   push?: string;
+  /** Gripping and pulling a block (Dungeon 1, where the boys always have the sword). */
+  pull?: string;
 }
 
 export interface CharacterSprite {
@@ -185,7 +188,7 @@ export const CHARACTER_SPRITES = {
   tanner: {
     idle: 'tanner-idle',
     walk: 'tanner-walk',
-    armed: { ...armed('tanner'), push: 'tanner-push-armed' },
+    armed: { ...armed('tanner'), push: 'tanner-push-armed', pull: 'tanner-pull-armed' },
     push: 'tanner-push',
     itemHold: 'tanner-item-hold',
     feetY: 27,

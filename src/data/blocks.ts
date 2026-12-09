@@ -26,6 +26,8 @@ export const BLOCK_LOOKS = {
   boulder: { texture: 'block-boulder', tiles: 1 },
   /** The huge mossy stone in front of the Hero's Shrine door (Quest 1), 2x2 tiles. */
   shrine_stone: { texture: 'shrine-stone', tiles: 2 },
+  /** A heavy tree stump in Thornroot Hollow (Dungeon 1); Tanner can push or pull it. */
+  stump: { texture: 'stump', tiles: 1 },
 } as const satisfies Record<string, BlockLookDef>;
 
 /** Floor switches and gates (painted in docs/ART.md colours; assets-source/objects/shrine). */

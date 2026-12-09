@@ -10,6 +10,13 @@ const STEP: Record<Facing, Point> = {
   right: { x: 1, y: 0 },
 };
 
+const OPPOSITE: Record<Facing, Facing> = {
+  up: 'down',
+  down: 'up',
+  left: 'right',
+  right: 'left',
+};
+
 /** Blocks only move in straight lines: exactly one direction must be held. */
 export function pushDirection(input: DirectionInput): Facing | undefined {
   const held = (['up', 'down', 'left', 'right'] as const).filter((d) => input[d]);
@@ -51,6 +58,50 @@ export function canSlideTo(
     }
   }
   return !taken.some((r) => rectsOverlap(r, target));
+}
+
+/** Pulling: he faces the block and holds exactly the opposite way. */
+export function isPulling(facing: Facing, input: DirectionInput): boolean {
+  return pushDirection(input) === OPPOSITE[facing];
+}
+
+/** Where a block he faces ends up when he pulls it: one tile toward him. */
+export function pulledTo(block: Rect, facing: Facing, tileSize: number): Rect {
+  return pushedTo(block, OPPOSITE[facing], tileSize);
+}
+
+/** How far he steps back while pulling (one tile, away from the block he faces). */
+export function pullStep(facing: Facing, tileSize: number): Point {
+  const step = STEP[OPPOSITE[facing]];
+  return { x: step.x * tileSize, y: step.y * tileSize };
+}
+
+/**
+ * A pull needs free floor for the block (where he stands now) and for him one tile further
+ * back. `taken` must leave out the boys themselves: he moves out of the block's way.
+ */
+export function canPull(
+  block: Rect,
+  feet: Point,
+  body: BodySize,
+  facing: Facing,
+  room: Pick<Room, 'collision' | 'tileSize'>,
+  taken: readonly Rect[],
+): boolean {
+  if (!canSlideTo(pulledTo(block, facing, room.tileSize), room, taken)) return false;
+  const back = pullStep(facing, room.tileSize);
+  const box = boxAtFeet(feet.x + back.x, feet.y + back.y, body.width, body.height);
+  const right = box.x + box.width - 1;
+  const bottom = box.y + box.height - 1;
+  const corners: Point[] = [
+    { x: box.x, y: box.y },
+    { x: right, y: box.y },
+    { x: box.x, y: bottom },
+    { x: right, y: bottom },
+  ];
+  return (
+    corners.every(({ x, y }) => isWalkable(room, x, y)) && !taken.some((r) => rectsOverlap(r, box))
+  );
 }
 
 /** True when every one of the switches has a block sitting squarely on it. */

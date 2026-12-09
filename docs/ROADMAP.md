@@ -164,7 +164,7 @@ each part. Check the gating rules in STORY.md every time. Where each outdoor are
 the names of every door, spawn and gate between areas, are fixed in `docs/plans/overworld.md`.
 - [x] 13. Prologue: storm cutscene, treehouse, tutorial
 - [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
-- [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (on hold until the asset switch is done)
+- [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (in progress; build order in docs/plans/dungeon-1.md §8)
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus (on hold until the asset switch is done)
 - [ ] 18. Foggy Peak trail (on hold until the asset switch is done)

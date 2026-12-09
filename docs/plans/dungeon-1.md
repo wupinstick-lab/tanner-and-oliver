@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
-(enemy refactor) and 2 (drops), and step 11 (the tiles, built early). No rooms yet.
+(enemy refactor), 2 (drops) and 3 (pulling), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -411,7 +411,10 @@ step is made at the start of that step, after you've seen the drafts.
    change.
 2. **Drops:** loot table, heart and coin drops from slimes.
 3. **Pulling:** `stump` look and pull, in a small test map (`test-pull.tmj`, not reachable
-   from the game).
+   from the game). **Done 2026-12-09:** `tanner-pull-armed` (PixelLab, armed character, west
+   mirrored; `assets-source/tanner/pull-armed/clean.py`), `stump.png` cut from
+   `tiles-outdoors`. Pulling one tile at a time, and holding on keeps pulling. No unarmed
+   pull sheet (without the sword he uses his push frames); the pull hint comes with room 3.
 4. **Lifting and throwing:** rocks and pots, register the lift and carry sheets; pot loot.
 5. **Vines:** cut with the sword; regrow unless they have a flag.
 6. **Timed switches, orbs and `stays_open_flag`.**

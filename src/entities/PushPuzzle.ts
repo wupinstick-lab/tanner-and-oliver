@@ -13,7 +13,15 @@ import {
 import { events } from '../core/GameContext';
 import type { FlagName } from '../data/flags';
 import { hasFlag, setFlag, type GameState } from '../core/GameState';
-import { allPressed, canSlideTo, isAgainst, pushedTo } from '../systems/blocks';
+import {
+  allPressed,
+  canPull,
+  canSlideTo,
+  isAgainst,
+  pullStep,
+  pulledTo,
+  pushedTo,
+} from '../systems/blocks';
 import { rectsOverlap, type Rect } from '../systems/combat';
 import type { BodySize, Point } from '../systems/dash';
 import type { GateSpot, Room } from '../systems/rooms';
@@ -41,8 +49,22 @@ interface Gate {
 export interface Pusher {
   feet: Point;
   body: BodySize;
-  /** The straight direction he is pushing in. */
+  /** The straight direction he is pushing in, or the way he faces while gripping. */
   direction: Facing;
+  /**
+   * Holding Interact: he grips the block he faces instead of pushing, and pulls it while
+   * `heaving` (holding the opposite direction).
+   */
+  grip?: { heaving: boolean };
+}
+
+/** What he is doing with a block, for his animation. */
+export type Lean = 'push' | 'grip' | 'pull';
+
+export interface PuzzleStep {
+  lean?: Lean;
+  /** A pull has just started: he steps back this far along with the block. */
+  stepBack?: Point;
 }
 
 /**
@@ -56,6 +78,7 @@ export class PushPuzzle {
   private gates: Gate[] = [];
   private switchImages: { flag: FlagName; image: Phaser.GameObjects.Image }[] = [];
   private leanMs = 0;
+  private lean: Lean | undefined;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -87,33 +110,49 @@ export class PushPuzzle {
     }
   }
 
+  /** True if he is right up against a movable block on the side he faces. */
+  canGrip(pusher: Pusher): boolean {
+    return this.blockAgainst(pusher) !== undefined;
+  }
+
   /**
    * Call every frame with the boy leaning on things, if any. `occupied` is whatever a block
-   * mustn't slide into besides walls, blocks and gates. Returns true while he is pushing.
+   * (or, pulling, the boy stepping back) mustn't move into besides walls, blocks and gates.
    */
-  update(delta: number, pusher: Pusher | undefined, occupied: () => Rect[]): boolean {
-    if (this.blocks.some((b) => b.sliding)) return pusher !== undefined;
-    const block =
-      pusher &&
-      this.blocks.find(
-        (b) =>
-          !b.locked && isAgainst(pusher.feet, pusher.body, pusher.direction, b.rect, PUSH_REACH),
-      );
+  update(delta: number, pusher: Pusher | undefined, occupied: () => Rect[]): PuzzleStep {
+    if (this.blocks.some((b) => b.sliding)) return { lean: pusher ? this.lean : undefined };
+    const block = pusher && this.blockAgainst(pusher);
     if (!pusher || !block) {
       this.leanMs = 0;
-      return false;
+      this.lean = undefined;
+      return {};
     }
+    if (pusher.grip && !pusher.grip.heaving) {
+      this.leanMs = 0;
+      this.lean = 'grip';
+      return { lean: this.lean };
+    }
+    this.lean = pusher.grip ? 'pull' : 'push';
     this.leanMs += delta;
-    if (this.leanMs >= PUSH_DELAY_MS) {
-      const target = pushedTo(block.rect, pusher.direction, this.room.tileSize);
-      const taken = [
-        ...occupied(),
-        ...this.blocks.filter((b) => b !== block).map((b) => b.rect),
-        ...this.gates.map((g) => g.rect),
-      ];
-      if (canSlideTo(target, this.room, taken)) this.slide(block, target);
+    if (this.leanMs < PUSH_DELAY_MS) return { lean: this.lean };
+    const taken = [
+      ...occupied(),
+      ...this.blocks.filter((b) => b !== block).map((b) => b.rect),
+      ...this.gates.map((g) => g.rect),
+    ];
+    const { feet, body, direction } = pusher;
+    const size = this.room.tileSize;
+    if (pusher.grip) {
+      if (!canPull(block.rect, feet, body, direction, this.room, taken)) return { lean: this.lean };
+      this.slide(block, pulledTo(block.rect, direction, size));
+      return { lean: this.lean, stepBack: pullStep(direction, size) };
     }
-    return true;
+    const target = pushedTo(block.rect, direction, size);
+    if (canSlideTo(target, this.room, taken)) {
+      this.slide(block, target);
+      events.emit('ability_used', { ability: 'push' });
+    }
+    return { lean: this.lean };
   }
 
   /**
@@ -152,6 +191,12 @@ export class PushPuzzle {
     return [...this.blocks, ...this.gates].some(({ rect }) => rectsOverlap(rect, area));
   }
 
+  private blockAgainst({ feet, body, direction }: Pusher): Block | undefined {
+    return this.blocks.find(
+      (b) => !b.locked && isAgainst(feet, body, direction, b.rect, PUSH_REACH),
+    );
+  }
+
   private addBlock({ x, y }: Point, look: BlockLook, locked: boolean): void {
     const { texture, tiles } = BLOCK_LOOKS[look];
     const size = this.room.tileSize * tiles;
@@ -184,7 +229,6 @@ export class PushPuzzle {
     this.leanMs = 0;
     block.sliding = true;
     block.rect = target;
-    events.emit('ability_used', { ability: 'push' });
     this.scene.tweens.add({
       targets: block.image,
       x: target.x,
