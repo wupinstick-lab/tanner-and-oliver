@@ -196,10 +196,30 @@ the best pack match). Licence: the author confirmed the collection terms cover e
 those with a fragment or no licence file): use and modify in the game, never resell or
 redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the game credits.
 
-The Exterior and Nature Dungeon tiles are imported (ROADMAP Phase 4.5, step 3) as-is (pack
+Step 3 was done twice, by two sessions, and both imports are kept. Palette-snapped picks: `tiles-exterior`, `tiles-market` and
+`tiles-ranch` in `public/assets/tilesets/`, each a PNG plus a Tiled tileset (`.tsj`) next to it.
+Used by Pinebrook Village (step 4, waiting for approval and a phone test): its tile layers
+were drafted by `assets-source/maps/pinebrook-village-srw.py`, which kept the Objects layer
+exactly as it was, put the houses on the same door tiles and filled Collision and Above from
+the tiles' marks. The fountain and hen coop are still the old `tiles-overworld` tiles (no
+match in the new packs), so the village still loads that sheet. Edit the village in Tiled
+now; its embedded tilesets carry the terrains and marks. Made by `assets-source/tilesets/srw/build.py`
+(local, like the other art scripts): it takes only the picked pieces, snaps every colour to the ART.md ramps (a piece can be limited to some
+ramps: ground terrains, houses and the Ranch fence are), packs them into 16-column sheets and
+writes preview PNGs and a colour report next to itself. Pieces are append-only, because maps
+store tile ids. The `.tsj` files carry: a `Ground` corner terrain set (Grass, Dirt road, Cobble,
+from the packs' 16-tile Godot autotiles, read via `free_template_ground.png`) for Tiled's
+terrain brush; and tile properties `solid` (belongs in the Collision layer: walls, cliff faces,
+trunks, fences, houses except the door tile) and `above` (belongs in the Above layer: tree
+crowns, the stall roof, lamp tops). The game itself still only reads the map layers.
+From the Nature Dungeon pack it has only the log cabin (Grandpa's house, at the end of
+`tiles-exterior`).
+
+Whole-sheet import (merged from PR #30): the Exterior and Nature Dungeon tiles as-is (pack
 colours, no remap) into `public/assets/tilesets/`, each `.png` with a Tiled tileset `.tsj`
 (in Tiled: add the `.tsj` to a map, then Embed it, since the game reads embedded tilesets
-only; list it in `src/data/maps.ts`). No map uses them yet. `tiles-exterior-0..5` and
+only; list it in `src/data/maps.ts`). No map uses them yet; they are not snapped to the ART.md palette, so
+decide whether to snap or drop them before a map uses them. `tiles-exterior-0..5` and
 `tiles-nature-b..e` are the MZ sheets at 16 px, tile id = catalog cell number (cells not tagged
 use/maybe are blank). `tiles-exterior-terrain` (4x4 Godot sets) and `tiles-exterior-water`
 have Tiled corner terrain brushes (Wang sets); `tiles-nature-autotiles` (A2) and
@@ -211,7 +231,7 @@ walkable stairs and ladders. Water and waterfalls carry Tiled tile animations, w
 WebGL tilemap layers play by themselves (no animator code needed; checked in the browser). Made by
 `assets-source/import/srw_import.py` (reuses the catalog tools; previews with test patches
 of every brush in `assets-source/import/previews/`); `tests/tilesets.test.ts` checks the
-`.tsj` files.
+`.tsj` files of both imports.
 
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
@@ -412,9 +432,8 @@ they're done, and keep this section in sync with it.
   (`assets-source/objects/glow-stones/clean.py`, which also writes a single-stone icon);
   Morty's cloud, gloom fog and the boulder are hand-painted (`assets-source/objects/`).
 - Quest 1 (ROADMAP step 14): the treehouse yard's east edge leads to `pinebrook-village`
-  (60x22, red-roof houses from `tiles-house-red`, made by
-  `assets-source/objects/house-red/recolour.py` from the pack house with the ART.md Roof red
-  ramp), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
+  (60x22; rebuilt with the Super Retro World tiles in Phase 4.5 step 4, see the asset switch
+  section; `tiles-house-red` is no longer used by any map), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
   `heros-shrine-altar`). The test rooms can no longer be reached (no doors lead to them;
   test-room keeps the lantern until Quest 2). Story: arrival trigger, Grandpa starts the quest
   (`quest1_started`); conversations can have flag variants (`DIALOGUE_VARIANTS`,

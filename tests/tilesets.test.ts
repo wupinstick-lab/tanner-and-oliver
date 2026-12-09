@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { TILE_SIZE } from '../src/data/constants';
 
 /**
- * The Tiled tilesets (.tsj) made by the Super Retro World import
- * (assets-source/import/srw_import.py). Maps embed them, so a broken tileset would only
+ * The Tiled tilesets (.tsj) made by the two Super Retro World imports: the whole sheets
+ * (assets-source/import/srw_import.py) and the palette-snapped picks Pinebrook uses
+ * (assets-source/tilesets/srw/build.py). Maps embed them, so a broken tileset would only
  * show up later in Tiled; these checks catch it now.
  */
 interface TiledProperty {
@@ -66,6 +67,10 @@ function pngSize(dataUrl: string): { width: number; height: number } {
 const pngOf = (name: string): string | undefined =>
   Object.entries(pngFiles).find(([path]) => baseName(path) === name)?.[1];
 
+/** The palette-snapped picks: `solid` / `above` marks and one multi-terrain Ground set. */
+const PICKS = ['tiles-exterior', 'tiles-market', 'tiles-ranch'];
+const PICK_MARKS = ['solid', 'above'];
+
 const hasProp = (ts: TiledTileset, id: number, prop: string): boolean =>
   ts.tiles?.some(
     (t) => t.id === id && t.properties?.some((p) => p.name === prop && p.value === true),
@@ -79,6 +84,7 @@ describe('tilesets', () => {
     for (const n of ['b', 'c', 'd', 'e', 'autotiles', 'water']) {
       expect(names).toContain(`tiles-nature-${n}`);
     }
+    for (const n of PICKS) expect(names).toContain(n);
   });
 
   it.each(names)('%s matches its picture and the 16px grid', (name) => {
@@ -126,13 +132,42 @@ describe('tilesets', () => {
   });
 
   it('gives every brush shape exactly one tile', () => {
-    for (const ts of Object.values(tilesets)) {
+    // The picks join several Godot sets into one multi-terrain set, so each plain fill
+    // comes once per set it is in; their own pair check below covers them.
+    for (const ts of Object.values(tilesets).filter((t) => !PICKS.includes(t.name))) {
       for (const ws of ts.wangsets ?? []) {
         const shapes = ws.wangtiles.map((w) => w.wangid.join(','));
         expect(new Set(shapes).size, `${ts.name} / ${ws.name}`).toBe(shapes.length);
         // Corner sets come from 4x4 Godot sets (16 shapes), mixed sets are 47-tile blobs.
         expect(shapes.length).toBe(ws.type === 'corner' ? 16 : 47);
       }
+    }
+  });
+
+  it.each(PICKS)('%s marks tiles only with true solid or above', (name) => {
+    for (const tile of tilesets[name]!.tiles ?? []) {
+      for (const p of tile.properties ?? []) {
+        expect(PICK_MARKS).toContain(p.name);
+        expect(p.value).toBe(true);
+      }
+    }
+  });
+
+  it.each(PICKS)('%s has every corner tile of each terrain pair it joins', (name) => {
+    for (const ws of tilesets[name]!.wangsets ?? []) {
+      expect(ws.type).toBe('corner');
+      const pairs = new Map<string, Set<string>>();
+      for (const { wangid } of ws.wangtiles) {
+        const corners = [wangid[1], wangid[3], wangid[5], wangid[7]] as number[];
+        const kinds = [...new Set(corners)].sort();
+        if (kinds.length !== 2) continue;
+        const key = kinds.join('/');
+        if (!pairs.has(key)) pairs.set(key, new Set());
+        pairs.get(key)!.add(corners.join());
+      }
+      // Each pair has 14 mixed tiles; the 2 plain ones are shared with other pairs.
+      expect(pairs.size).toBeGreaterThan(0);
+      for (const mixes of pairs.values()) expect(mixes.size).toBe(14);
     }
   });
 

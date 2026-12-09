@@ -88,6 +88,7 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 | White feathers  | `#8282a0` `#b0b0c8` `#dcdcec` `#f8f2e4`           |
 | Gold (trim)     | `#6a3c2a` `#a8642a` `#d89a32` `#f0c850` `#fff0a0` |
 | Mushroom        | `#5c1f24` `#a83a2a` `#e06a3a` `#f0a070` `#f8d8b0` |
+| Flower pink     | `#8e3a5e` `#c85a8a` `#f090b8` `#f8c8dc`           |
 | Outline         | `#2a1e2e` (general), `#1c2a3e` (cool areas)       |
 
 ### Area moods

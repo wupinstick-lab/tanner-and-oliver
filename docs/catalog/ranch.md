@@ -301,7 +301,7 @@ Where: `sheet` + cell numbers (cell = row x 16 + column on the contact sheet gri
 |-------|------|------|--------|-----|------------|
 | `ground_01` cells all | grass, dirt paths, tilled soil, flower patches | 16x16 tiles | 1 | use | close; plum outline |
 | `ground_02` cells all | dirt and gravel ground variants | 16x16 tiles | 1 | maybe | close; plum outline |
-| `ground_03` cells all | farm field soil rows | 16x16 tiles | 1 | maybe | close; plum outline |
+| `ground_03` cells all | grass shade patches and tufts (light to dark green; not soil) | 16x16 tiles | 1 | maybe | close; plum outline |
 | `snow_01` cells all | snow ground | 16x16 tiles | 1 | skip | close; plum outline |
 | `godot_autotiles` items 7-11 | grass on dirt / rock terrain sets (3 seasonal frames) | 192x64 | 3 | use | close; plum outline |
 | `godot_autotiles` items 12 | grass on snow | 192x64 | 3 | skip | close; plum outline |
