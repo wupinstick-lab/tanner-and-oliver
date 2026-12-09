@@ -114,11 +114,19 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 - Sprite sheets: one row per direction (down, left, right, up), PNG + JSON.
 - Use only the palette and techniques in `docs/ART.md`. Read it before adding or
   changing any art, effects or UI.
+- **Before making or choosing any art** (tiles, objects, enemies, effects), search every
+  Super Retro World pack via `docs/asset-catalog.md` and its pages in `docs/catalog/`.
+  Record the best match (or "no match") in `docs/asset-needs.md`. Snap chosen pieces with
+  `assets-source/tilesets/srw/build.py`; only draw or use PixelLab when no pack fits.
 - Never scale or rotate sprites by non-integer amounts; keep `pixelArt: true` and
   `roundPixels: true`.
 
 ## Map conventions
 
+- **Before creating or resizing any map, read `docs/plans/overworld.md`.** It fixes where
+  every area sits in the world, its map key, and the names of its doors, spawns and gates.
+  Build the map to match it (edge crossings must line up with the neighbouring maps), and
+  add each new outdoor area to the table in `tests/world.test.ts`.
 - Layers (bottom → top): `Ground`, `Decor`, `Collision`, `Objects`, `Above` (drawn over player).
 - Spawn points, doors, chests, NPCs and triggers are placed as objects in the `Objects`
   layer with properties (`target_map`, `target_spawn`, `flag`, `item_id`, `dialogue_id`).
