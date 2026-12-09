@@ -467,6 +467,11 @@ they're done, and keep this section in sync with it.
   `assets-source/sheets.py`. Map drafts in `assets-source/maps/*.py`. Save version 4: the
   3 → 4 migration moves saves in a test room to the village and marks Quest 1 done (Shrine
   Key and the shrine flags) for teams that already have the sword.
+- World layout (agreed): `docs/plans/overworld.md` fixes where every outdoor area sits (separate
+  maps joined by edge doors), each area's map key, and the names of every door, spawn and gate
+  between them (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside,
+  dungeons start in `<dungeon>-gate`). Build new areas to match it. The overworld pack is kept
+  for an in-game world map screen later.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); the asset to-do list is `docs/plans/assets-todo.md`. ART.md now
   has a Mushroom ramp and King Croakwart's colours. King Croakwart art is drafted (not in
