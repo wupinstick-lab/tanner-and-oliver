@@ -233,6 +233,20 @@ added to `tiles-home` (the treehouse's tile ids did not move): log walls like hi
 sits half a tile off the pack's grid), a bed, nightstand, bookshelf, potted plant, stove and
 door mat (Exterior pack), a grandfather clock, armchair and cupboard (Interior pack). No map
 uses `tiles-interior` any more. Some furniture is to be moved about later in Tiled.
+The prologue storm is converted too, so every map is (`assets-source/maps/prologue-storm-srw.py`;
+look A, "slate headland", picked from three mock-ups, `assets-source/maps/prologue-storm-srw-options.png`).
+It was laid out afresh to agree with STORY.md, TRILOGY.md and the world plan, which moved
+`lighthouse-hill` to world x 92 so it stands over the village's north-east corner
+(`docs/plans/overworld.md`; the village side is cliff, no crossing). Top to bottom: the open
+sea (the lighthouse beam sweeps it in the post-credits scene), the lighthouse on the high
+coast with Grandpa's old rowboat tied to a jetty in a cove, the hill's dark slate rock face
+cut by the path, Firefly Meadow, and two Pinebrook red houses on the village road. New
+`tiles-outdoors` piece (appended, old ids did not move): `slate cliff` (Odyssey Exterior
+"cliff style 2", a grassy rim over two rows of boulders). The Objects layer is kept; only the
+lamp, Morty's spot beside it and the four window lights (each house's window and door glass)
+moved. The map no longer uses `tiles-overworld`, `tiles-trees` or `tiles-cliff`. Left: retire
+the old tilesets no live map uses and tidy LICENSES.md (the village still needs
+`tiles-overworld` for its fountain and hen coop).
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
