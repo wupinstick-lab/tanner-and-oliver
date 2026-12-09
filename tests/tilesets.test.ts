@@ -67,8 +67,8 @@ function pngSize(dataUrl: string): { width: number; height: number } {
 const pngOf = (name: string): string | undefined =>
   Object.entries(pngFiles).find(([path]) => baseName(path) === name)?.[1];
 
-/** The palette-snapped picks: `solid` / `above` marks and one multi-terrain Ground set. */
-const PICKS = ['tiles-exterior', 'tiles-market', 'tiles-ranch'];
+/** The palette-snapped picks: `solid` / `above` marks and corner terrain sets. */
+const PICKS = ['tiles-exterior', 'tiles-market', 'tiles-ranch', 'tiles-outdoors'];
 const PICK_MARKS = ['solid', 'above'];
 
 const hasProp = (ts: TiledTileset, id: number, prop: string): boolean =>

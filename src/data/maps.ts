@@ -24,7 +24,7 @@ export const MAPS = {
   'heros-shrine-altar': { tilesets: ['tiles-overworld'], defaultSpawn: 'entrance' },
   treehouse: { tilesets: ['tiles-interior'], defaultSpawn: 'start' },
   'treehouse-yard': {
-    tilesets: ['tiles-overworld', 'tiles-trees', 'tiles-treehouse'],
+    tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors', 'tiles-treehouse'],
     defaultSpawn: 'treehouse-ladder',
   },
   'prologue-storm': {

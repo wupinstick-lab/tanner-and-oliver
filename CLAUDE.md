@@ -184,7 +184,15 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 We are switching from the old tilesets to the Super Retro World packs (Exterior and Nature
 Dungeon first). The tiles are imported and Pinebrook is rebuilt and approved, so the freeze on
 new maps, art and roadmap steps 15 to 19 and 23 is lifted. Build new maps with the Super Retro
-World tiles; the old maps are still to be converted (ROADMAP Phase 4.5, last step).
+World tiles; the old maps are still to be converted (ROADMAP Phase 4.5, last step), one at a
+time in play order. Done: the treehouse yard (drafted by `assets-source/maps/treehouse-yard-srw.py`
+the same way as Pinebrook; objects and the `tiles-treehouse` art kept). It uses a fourth snapped
+sheet, `tiles-outdoors` (also made by `build.py`, so Pinebrook's tile ids did not move): a Grass /
+Water corner terrain (deep water, 4-frame Tiled animation, water tiles `solid`), a `Hedge` corner
+terrain laid over grass in Decor (colour 0 = no hedge; hedge tiles `solid`), the two ends of a
+plank bridge (Dungeon pack; the east end is the west end mirrored, so its shadow falls left),
+lily pads (Dungeon pack), and a stump, upright log, fallen log and bushes (Nature Dungeon pack).
+`build.py` pieces can now be `flip`ped, and terrain sets can be animated, overlays or solid.
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
