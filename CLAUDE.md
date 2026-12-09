@@ -179,14 +179,12 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 
 ## Current status
 
-### Asset switch in progress (do not build new maps)
+### Asset switch
 
 We are switching from the old tilesets to the Super Retro World packs (Exterior and Nature
-Dungeon first). Until the new tiles are imported and Pinebrook has been rebuilt and approved:
-
-- Do NOT create new maps or rooms, or new tilesets or art for areas, dungeons or quests.
-- Do NOT work on roadmap steps 15 to 19, or step 23.
-- Logic and bug fixes that don't depend on tile art are fine if I ask for them.
+Dungeon first). The tiles are imported and Pinebrook is rebuilt and approved, so the freeze on
+new maps, art and roadmap steps 15 to 19 and 23 is lifted. Build new maps with the Super Retro
+World tiles; the old maps are still to be converted (ROADMAP Phase 4.5, last step).
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
@@ -198,7 +196,7 @@ redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the ga
 
 Step 3 was done twice, by two sessions, and both imports are kept. Palette-snapped picks: `tiles-exterior`, `tiles-market` and
 `tiles-ranch` in `public/assets/tilesets/`, each a PNG plus a Tiled tileset (`.tsj`) next to it.
-Used by Pinebrook Village (step 4, waiting for approval and a phone test): its tile layers
+Used by Pinebrook Village (step 4, done: approved and tested on a phone, PR #33): its tile layers
 were drafted by `assets-source/maps/pinebrook-village-srw.py`, which kept the Objects layer
 exactly as it was, put the houses on the same door tiles and filled Collision and Above from
 the tiles' marks. The fountain and hen coop are still the old `tiles-overworld` tiles (no

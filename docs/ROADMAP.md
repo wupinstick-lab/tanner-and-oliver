@@ -146,8 +146,8 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
   update LICENSES.md). Done twice and both kept: whole sheets in pack colours (PR #30,
   `tiles-exterior-0..5`, `tiles-nature-*` and friends, no map uses them yet) and palette-snapped
   picks for Pinebrook (`tiles-exterior`, `tiles-market`, `tiles-ranch`)
-- [ ] Rebuild Pinebrook with the new tiles and test it on my phone. Drafted with the new
-  tiles (same objects, doors and layout); waiting for polish in Tiled, approval and a phone test
+- [x] Rebuild Pinebrook with the new tiles and test it on my phone (same objects, doors and
+  layout; Grandpa lives in a log cabin; approved and tested on a phone, merged in PR #33)
 - [ ] Convert the other maps, then retire the old tilesets and clean up LICENSES.md
 
 ---
