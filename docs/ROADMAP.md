@@ -156,7 +156,8 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 
 ## Phase 5 — The story (follow docs/STORY.md)
 Make maps in Tiled (or ask Claude Code to draft them), then ask Claude Code to build
-each part. Check the gating rules in STORY.md every time.
+each part. Check the gating rules in STORY.md every time. Where each outdoor area sits, and
+the names of every door, spawn and gate between areas, are fixed in `docs/plans/overworld.md`.
 - [x] 13. Prologue: storm cutscene, treehouse, tutorial
 - [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
 - [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (on hold until the asset switch is done)

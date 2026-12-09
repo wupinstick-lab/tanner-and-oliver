@@ -222,13 +222,14 @@ health bar is Q5.
 
 Whispering Woods (40x22) has a "Thornroot Hollow" sign at the top right (464, 48), but no
 door there yet. I'll make targeted edits in the map (or ask you to make them in Tiled, Q6):
-- A path gap in the north tree line by the sign, with a `door` strip to
-  `thornroot-gate` / `entrance`, and a `spawn` `hollow` facing down.
+- A path gap in the north tree line by the sign, with a `door` `hollow-door` strip to
+  `thornroot-gate` / `entrance`, and a `spawn` `hollow-door` facing down (names from
+  `docs/plans/overworld.md`).
 - A `vine` across the gap with flag `vine_whispering_woods_hollow`. Without the sword it's
   solid, and Interact says `sign_hollow`-style lines ("Thorns! We need something sharp.").
 - A `trigger` `trigger_whispering_woods_hollow` (`needs_flag` `has_sword`) with a short banter.
 
-After the boss, the exit tunnel in room 9 leads to the woods `hollow` spawn. Grandpa's lines
+After the boss, the exit tunnel in room 9 leads to the woods `hollow-door` spawn. Grandpa's lines
 get a `d1_cleared` variant in `DIALOGUE_VARIANTS` that points the boys to Pip and Lighthouse
 Hill (Quest 2).
 
