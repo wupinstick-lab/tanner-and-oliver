@@ -244,9 +244,13 @@ cut by the path, Firefly Meadow, and two Pinebrook red houses on the village roa
 `tiles-outdoors` piece (appended, old ids did not move): `slate cliff` (Odyssey Exterior
 "cliff style 2", a grassy rim over two rows of boulders). The Objects layer is kept; only the
 lamp, Morty's spot beside it and the four window lights (each house's window and door glass)
-moved. The map no longer uses `tiles-overworld`, `tiles-trees` or `tiles-cliff`. Left: retire
-the old tilesets no live map uses and tidy LICENSES.md (the village still needs
-`tiles-overworld` for its fountain and hen coop).
+moved. The map no longer uses `tiles-overworld`, `tiles-trees` or `tiles-cliff`.
+Old tilesets retired (Phase 4.5 done): `tiles-cliff`, `tiles-house-red`, `tiles-interior`,
+`tiles-objects`, `tiles-water-ripple-anim` and `sprites/item-sword.png` are deleted, as are the
+whole-sheet imports (see below). Three old sheets remain: `tiles-overworld` (Pinebrook's
+fountain and hen coop, and the test rooms), `tiles-trees` and `tiles-cave` (test rooms only;
+they can go with the test rooms once Quest 2 moves the lantern to Pip). LICENSES.md lists
+only what is shipped, with a row for the Super Retro Odyssey pack (the slate cliff).
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
 are catalogued (ROADMAP Phase 4.5, step 2): `docs/asset-catalog.md` (index, totals, duplicates,
@@ -256,7 +260,7 @@ the best pack match). Licence: the author confirmed the collection terms cover e
 those with a fragment or no licence file): use and modify in the game, never resell or
 redistribute the assets, and credit the authors (Gif, Noiracide, Romi) in the game credits.
 
-Step 3 was done twice, by two sessions, and both imports are kept. Palette-snapped picks: `tiles-exterior`, `tiles-market` and
+Step 3 was done twice, by two sessions; the palette-snapped picks are the ones kept. Palette-snapped picks: `tiles-exterior`, `tiles-market` and
 `tiles-ranch` in `public/assets/tilesets/`, each a PNG plus a Tiled tileset (`.tsj`) next to it.
 Used by Pinebrook Village (step 4, done: approved and tested on a phone, PR #33): its tile layers
 were drafted by `assets-source/maps/pinebrook-village-srw.py`, which kept the Objects layer
@@ -275,23 +279,13 @@ crowns, the stall roof, lamp tops). The game itself still only reads the map lay
 From the Nature Dungeon pack it has only the log cabin (Grandpa's house, at the end of
 `tiles-exterior`).
 
-Whole-sheet import (merged from PR #30): the Exterior and Nature Dungeon tiles as-is (pack
-colours, no remap) into `public/assets/tilesets/`, each `.png` with a Tiled tileset `.tsj`
-(in Tiled: add the `.tsj` to a map, then Embed it, since the game reads embedded tilesets
-only; list it in `src/data/maps.ts`). No map uses them yet; they are not snapped to the ART.md palette, so
-decide whether to snap or drop them before a map uses them. `tiles-exterior-0..5` and
-`tiles-nature-b..e` are the MZ sheets at 16 px, tile id = catalog cell number (cells not tagged
-use/maybe are blank). `tiles-exterior-terrain` (4x4 Godot sets) and `tiles-exterior-water`
-have Tiled corner terrain brushes (Wang sets); `tiles-nature-autotiles` (A2) and
-`tiles-nature-water` (A1) are RPG Maker autotiles converted to 47-tile blob brushes (8x6 cells
-per set). `tiles-exterior-walls` holds the 3x3 house and dungeon wall faces. Tile properties:
-`collides` (cliff faces and rocky sides, walls, wall tops, hedges, stakes, water) shows what
-to paint on the Collision layer (the game still only reads that layer); `stairs` marks
-walkable stairs and ladders. Water and waterfalls carry Tiled tile animations, which Phaser 4's
-WebGL tilemap layers play by themselves (no animator code needed; checked in the browser). Made by
-`assets-source/import/srw_import.py` (reuses the catalog tools; previews with test patches
-of every brush in `assets-source/import/previews/`); `tests/tilesets.test.ts` checks the
-`.tsj` files of both imports.
+Whole-sheet import (PR #30, dropped): the Exterior and Nature Dungeon sheets in pack colours
+(`tiles-exterior-0..5`, `-terrain`, `-walls`, `-water`, `tiles-nature-*`) were never used by
+a map and are deleted (whole unused pack sheets in the public repo come close to
+redistributing the packs, which the licence forbids). Their script,
+`assets-source/import/srw_import.py`, is still there locally; snap picks with `build.py`
+instead. Phaser 4's WebGL tilemap layers play Tiled tile animations by themselves (the water
+in `tiles-outdoors`). `tests/tilesets.test.ts` checks the picks' `.tsj` files.
 
 Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
 they're done, and keep this section in sync with it.
@@ -387,8 +381,8 @@ they're done, and keep this section in sync with it.
   (`<character>-<animation>.png` + Phaser atlas JSON, rows down/left/right/up, frames named
   `<animation>-<dir>-<n>`; `breathing-idle` became `idle`); tilesets in `public/assets/tilesets/`
   (ArMM1998 overworld/interior/cave/objects, Ninja Adventure water ripple). Since then:
-  one-row `slime-{idle,move,hurt}` sheets and `item-sword.png` (Ninja Adventure, recoloured;
-  no longer used anywhere).
+  one-row `slime-{idle,move,hurt}` sheets. The interior, objects and water ripple sheets and
+  the old `item-sword.png` were retired (deleted) with the asset switch.
 - Pickups: things lying in a room are listed in `src/data/pickups.ts` (items given, picture,
   touch size, ground point for the shadow, optional shine). One pickup can give several
   items; it shows while any of them is missing and gives only the missing ones. The Hero's
@@ -416,7 +410,7 @@ they're done, and keep this section in sync with it.
   `assets-source/items/chests/` and `assets-source/items/shrine-key/`. The coin is a code
   placeholder in `placeholderArt.ts`. Sword and shield icons (`item-hero-sword`,
   `item-hero-shield`, PixelLab edits of the Hero's Gear) replace the old Ninja Adventure
-  `item-sword.png`, which is no longer used.
+  `item-sword.png` (since deleted).
 - `assets-source/` is git-ignored (local only; packs are 166 MB). Downloaded packs are in
   `assets-source/packs/`; see `public/assets/LICENSES.md`. Six are CC0; Redshrike's RPG
   enemies and Buch's dungeon tileset are CC-BY 3.0 and must be credited in the game credits.
@@ -482,9 +476,9 @@ they're done, and keep this section in sync with it.
   Pinebrook Village). The treehouse (4x5 tiles),
   the lighthouse (3x8) and the rowboat (3x3) are their own tilesets, `tiles-treehouse`,
   `tiles-lighthouse` and `tiles-rowboat` (PixelLab Pixen, snapped to ART.md ramps by
-  `assets-source/objects/<name>/clean.py`). Raised ground uses `tiles-cliff` (rocky
-  sides, a rim with a rocky lip and a 3-row rock face, hand-painted in the Stone ramp by
-  `assets-source/objects/cliff/paint.py`). Map specs that drew these maps are in
+  `assets-source/objects/<name>/clean.py`). Raised ground used `tiles-cliff` (hand-painted
+  by `assets-source/objects/cliff/paint.py`; retired with the asset switch, the slate cliff
+  in `tiles-outdoors` replaces it). Map specs that drew these maps are in
   `assets-source/maps/` (edit the maps in Tiled now). Title: Continue / New game, and New
   game asks before erasing the save (`systems/titleMenu.ts`, `src/data/title.ts`). Save
   version 3: the 2 → 3 migration gives `prologue_done` to older saves. Art: the Glow Stones
@@ -493,7 +487,7 @@ they're done, and keep this section in sync with it.
   Morty's cloud, gloom fog and the boulder are hand-painted (`assets-source/objects/`).
 - Quest 1 (ROADMAP step 14): the treehouse yard's east edge leads to `pinebrook-village`
   (60x22; rebuilt with the Super Retro World tiles in Phase 4.5 step 4, see the asset switch
-  section; `tiles-house-red` is no longer used by any map), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
+  section; the old `tiles-house-red` is deleted), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
   `heros-shrine-altar`). The test rooms can no longer be reached (no doors lead to them;
   test-room keeps the lantern until Quest 2). Story: arrival trigger, Grandpa starts the quest
   (`quest1_started`); conversations can have flag variants (`DIALOGUE_VARIANTS`,
