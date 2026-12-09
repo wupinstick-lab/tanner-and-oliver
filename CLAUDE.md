@@ -521,7 +521,12 @@ they're done, and keep this section in sync with it.
   dungeons start in `<dungeon>-gate`). Build new areas to match it. The overworld pack is kept
   for an in-game world map screen later.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
-  features, build order); the asset to-do list is `docs/plans/assets-todo.md`. ART.md now
+  features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
+  "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
+  Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner
+  terrain made from the Nature Dungeon A2 autotile by `a2_terrain`, drawn in Decor, not solid,
+  since `gap` objects block) and two hollow-tree archways appended to `tiles-outdoors` (the
+  woods' dungeon door and the boss room's exit tunnel); the asset to-do list is `docs/plans/assets-todo.md`. ART.md now
   has a Mushroom ramp and King Croakwart's colours. King Croakwart art is drafted (not in
   the game yet): `assets-source/king-croakwart/` (base pose `base-south.png`, 64x64 frames,
   feet at row 62; idle 4, crouch 4, throat-puff 8, tongue 6, dizzy 4, hurt 4, defeated 8,
