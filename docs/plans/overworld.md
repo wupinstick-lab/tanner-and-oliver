@@ -18,7 +18,7 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 |-----|----------------|-----------------|---------|-------|
 | `foggy-pass` | 2x1 | 180, 0 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
 | `whispering-woods` | 2x2 | 52, 11 | yes | Hero's Shrine inside; Thornroot Hollow door at the top right. |
-| `lighthouse-hill` | 2x2 | 100, 11 | new | On the coast: Pip's lighthouse and the crashed boat. |
+| `lighthouse-hill` | 2x2 | 92, 11 | new | On the coast: Pip's lighthouse and the crashed boat. Right against the woods, so it stands over the village's north-east corner (STORY.md: "on a hill above the village"). |
 | `foggy-peak` | 2x2 | 180, 11 | new | Rocky trail, bomb boulders. |
 | `treehouse-yard` | 2x1 | 0, 33 | yes | Prologue tutorial; ladder up to the treehouse. |
 | `pinebrook-village` | 3x2 | 40, 33 | yes | The hub. |
@@ -28,6 +28,13 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 
 The ocean runs along the top of the world (no map: it is the coast in the top row of
 `lighthouse-hill` and the maps beside it).
+
+`lighthouse-hill` was moved from x 100 to 92 on 2026-12-08 (no map existed yet), so the
+lighthouse is right above the village. Its south edge borders both the village (x 92-99)
+and Firefly Meadow (x 100-131). The village side is the hill's cliff face, with no crossing:
+the only way up is still from the meadow, behind the `d1_cleared` fog. The prologue storm
+cutscene shows this corner of the world: the village's north-east houses, the cliff and
+the lighthouse on the coast.
 
 ## Crossings between areas
 

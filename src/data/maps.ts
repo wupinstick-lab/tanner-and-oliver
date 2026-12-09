@@ -28,13 +28,7 @@ export const MAPS = {
     defaultSpawn: 'treehouse-ladder',
   },
   'prologue-storm': {
-    tilesets: [
-      'tiles-overworld',
-      'tiles-trees',
-      'tiles-lighthouse',
-      'tiles-rowboat',
-      'tiles-cliff',
-    ],
+    tilesets: ['tiles-exterior', 'tiles-outdoors', 'tiles-lighthouse', 'tiles-rowboat'],
     defaultSpawn: 'village',
     cutscene: true,
   },
