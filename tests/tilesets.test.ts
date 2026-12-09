@@ -74,6 +74,7 @@ const PICKS = [
   'tiles-outdoors',
   'tiles-shrine',
   'tiles-home',
+  'tiles-thornroot',
 ];
 const PICK_MARKS = ['solid', 'above'];
 

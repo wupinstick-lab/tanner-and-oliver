@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
-Boomerang, King Croakwart, Glow Stone 1. **Status: draft, waiting for approval.** No code,
-maps or art have been made for it yet.
+Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
+(enemy refactor) and 2 (drops), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -288,51 +288,116 @@ No version bump is needed: new flags and items are just new names, keys use the 
 
 ## 7. Art
 
-### Tiles: no pack matches Thornroot Hollow
-Options:
-- **A. Recolour a pack (recommended for walls and floor).** Take the ArMM1998 cave tiles we
-  already use (`tiles-cave.png`, a known autotile layout that works in Tiled) and recolour
-  them into earthy root walls (Wood ramp), packed dirt floor (Path ramp) and moss (Foliage
-  ramp), with a script like `house-red/recolour.py`. Fast, consistent with the overworld, and
-  the layout is already tested.
-- **B. PixelLab** `create_topdown_tileset` (floor to pit, floor to water) and `create_tiles_pro`
-  for decor, snapped to ART.md ramps with a `clean.py`, the way the cliff and treehouse were
-  done. Good for the parts the pack doesn't have: root arches, giant mushrooms, hanging vines.
-- **C. Hand-painted** (Python, like the cliff and block). Full control, slowest.
+Checked on 2026-12-08 against every Super Retro World pack (`docs/asset-catalog.md`, the pack
+pages in `docs/catalog/` and the sheets themselves), what `tiles-outdoors` already holds, and
+the woods map. Pieces are written **pack / sheet / cell** as on the contact sheets. Every pack
+piece is snapped to the ART.md ramps by `assets-source/tilesets/srw/build.py`, the same way as
+every map since the asset switch (append-only, never whole sheets in the repo). Pure black in
+the packs becomes the outline `#2a1e2e` or the darkest ramp colour.
 
-**Recommendation:** A for walls, floor and pits, plus B for decor objects (giant roots,
-mushroom clusters, root door frames), snapped to ART.md. The pond in room 9 reuses the Water
-ramp and the existing water ripple.
+### Tiles: a new snapped sheet, `tiles-thornroot`
+Thornroot Hollow is a burrow under the roots of the woods: bark and earth walls, packed dirt
+floors, moss, roots everywhere, bright (ART.md: earthy, overgrown, not dark). No one pack is a
+whole dungeon of this kind, but three of them together cover it. As for the shrine and the
+treehouse, three mock-ups of room 2 were made (`assets-source/maps/thornroot-srw-options.png`,
+drawn by `thornroot-srw-options.py`). **Picked on 2026-12-08: A, bark hollow.** B and C are
+kept below for the record.
 
-### Sprites
-| Thing | Size | Source (proposal) |
-|-------|------|-------------------|
-| Boomerang icon + 4-frame spin | 16x16 | Hand-painted, Wood ramp + Gold trim |
-| Vine wall + cut leaves | 16x16 | PixelLab Pixen, snapped (Foliage + thorn browns) |
-| Stump block (`stump`) | 16x16 | PixelLab Pixen or hand-painted, Wood ramp, like `block.png` |
-| Rock and pot (+ shards) | 16x16 | Hand-painted (Stone ramp; pot in Path/Wood) |
-| Rolling log, 4-frame roll | 32x16 and 16x32 | Hand-painted, Wood ramp |
-| Glow-bulb orb (off/on) | 16x16 | Hand-painted, mushroom red + Gold glow |
+- **A. Bark hollow (chosen).** Walls of tree bark from the Gigantic Tree pack, lightened by
+  snapping to the Wood, Foliage, Grass and Path ramps (it's the darkest pack: 13% pure black).
+  As in the mock-up:
+  - Room rim: gigantic-tree / tileset_0 27-29, 43, 45, 59-61 (a leafy dark ring, the roof of
+    the hollow seen from inside), round the whole room.
+  - North wall face, two tiles tall: tileset_0 81 (plain bark) over 137 (bark foot in grass).
+    Other wall pieces for variety: 64-66, 80-82, 96-98 (bark face 3x3), 72-74, 88-90, 104-106,
+    120-122 (tall wall with a dark top). Not 136, 138-143: they have dark slots and lit windows.
+  - North doorway: tileset_0 84 over 100 (the middle of the dark hollow), two tiles wide.
+  - Floor: dungeon / tileset_2 233 (plain earth) as the fill, its 3x3 ring of stones
+    (184-186, 200-202, 216-218) as a room's centrepiece, pebbles from dungeon / tileset_0
+    19-22. The pack's other earth tiles (232, 234) are lighter and darker fills, not variants:
+    mixed in, they make a checkerboard.
+  - Pit: nature-dungeon / autotile_A2 1, snapped to the Wood ramp only (with Path or Stone its
+    sand rim comes out cream or white).
+  - Moss: nature-dungeon / tileset_B 24-127 (grass-edge overlays) and dungeon / tileset_0
+    168-239 (dark grass patches), still to try in the real sheet.
+- **B. Earth burrow.** nature-dungeon / tileset_B 20-86 (orange-brown boulder wall, a 9-slice
+  with corners) for walls, the same earth floor, Gigantic Tree roots over it. Warmer and
+  rockier, less "inside a tree".
+- **C. Mossy ruin.** nature-dungeon / tileset_B 16-82 (grey boulder wall) round dungeon /
+  tileset_0 72-79 and 90-91 (stone slabs and cobble with grass growing in). Closest to the
+  shrine, so the least new.
+
+Shared by all three looks:
+
+| Need | Pieces |
+|------|--------|
+| Pits (replace the code-drawn gaps) | nature-dungeon / autotile_A2 1 (black pit with a sand rim, a full autotile: becomes a `Pit` corner terrain); gigantic-tree / tileset_1 102 (round hole) for one-tile holes. The black inside snapped to the darkest Wood colour |
+| Doorways (N/S/E/W openings in the walls) | gigantic-tree / tileset_0 83-85, 99-101 (bark wall with a dark hollow) and 94-95, 110-111 (dark hollow openings); tileset_2 90, 92 (dark arch in the trunk) |
+| Raised platforms and the bridge in room 8 | gigantic-tree / tileset_1 16-21, 32-37, 48-53, 64-66, 80-82 (bark-wood floor with ragged edges) and 67-69, 83-85, 96-101, 112-117, 128-133 (plank platform with edges); dungeon / tileset_3 83-87, 99-103, 118-119 (wooden bridge, both ways) |
+| Water (rooms 6 and 9) | `tiles-outdoors` Grass / Water terrain (already animated, water `solid`) and its lily pads (already in) |
+| Roots and vines (decor) | gigantic-tree / tileset_2 16-20 (hanging green vines), 32-36 (hanging roots), 27-28, 43-44, 59-60 (a root growing from the floor, 1x3); tileset_0 112-115, 129-130 (roots and twigs) and 173-250 (big roots, fallen branches, root tangles) |
+| Mushrooms (decor) | already in `tiles-outdoors` (mushrooms and glowing mushrooms, from the Dungeon pack); add dungeon / tileset_0 114-116, 130-132 (mushroom trees incl. glowing orange, blue, pink) and tileset_1 184-188, 200-204 |
+| Other decor already in `tiles-outdoors` | stump, log pile, log stack, hollow log, fallen log, roots and twigs, mossy boulders, ferns, bushes |
+| Light (the "gentle glow" of ART.md) | ranch / sprites-extra 163-170 (light-ray overlays, gold): a few shafts of light through the roof in rooms 2, 6 and 9, drawn over everything at low alpha |
+
+The pond in room 9 is the `tiles-outdoors` water with a ring of lily pads. Its big centre pad
+(King Croakwart's seat, 3x3) has no match: hand-painted in the lily pad's own colours.
+
+### The woods entrance
+The north trail of Whispering Woods ends under the border tree `HOLLOW_GAP` (columns 30 to 32,
+by the "Thornroot Hollow" sign at tile 29, 3). That tree comes out and **nature-dungeon /
+tileset_C 20-23, 36-39, 52-55, 68-71, 84-87** (the giant hollow tree archway with moss and
+leaves, 4x5) goes in its place, its dark mouth over the trail's end: the `hollow-door` strip
+sits in the mouth and the vine wall across it. The plain archway (tileset_C 16-18 ... 80-83) is
+the exit tunnel in room 9. Both are snapped to the Wood and Foliage ramps in `tiles-outdoors`
+(append-only).
+
+### Objects and sprites
+| Thing | Size | Source |
+|-------|------|--------|
+| Stump block (`stump`, step 3) | 16x16 | **pack:** nature-dungeon / tileset_C 241 (cut stump), the same stump as in `tiles-outdoors`, exported as `stump.png` (snapped, Wood ramp). Nothing to paint |
+| Tanner pull, 4 frames x 4 directions | 32x32 | PixelLab, edit of `tanner-push-armed` (no pack has our boys) |
+| Vine wall + cut leaves | 16x16 | **pack base:** nature-dungeon / tileset_C 176-177 (green bush) with gigantic-tree / tileset_2 16-20 vines over it, recoloured with thorn browns and a few hand-painted thorns. Leaf burst in code (Foliage colours) |
+| Liftable rock | 16x16 | **pack:** dungeon / tileset_1 251-254 (small single boulders, no baked ground), Stone ramp |
+| Pot + broken pot | 16x16 | **pack:** dungeon / tileset_1 64-69 (clay and grey pots, each with a broken one); gigantic-tree / tileset_2 52 as a second clay pot. Shards in code from the broken pot's colours |
+| Rolling log, 4-frame roll | 32x16 and 16x32 | **pack base:** nature-dungeon / tileset_C 251-252 (fallen log, 2 wide). The roll frames (bark lines moving) and the end-on vertical log are hand-painted from it: the packs have no rolling log |
+| Glow-bulb orb (off/on) | 16x32 | **pack:** nature-dungeon / tileset_D 232, 248 (red orb on a stone pedestal). On: Mushroom ramp + Gold glow; off: the orb in dull Stone colours |
+| Timed switch | 16x16 | **pack:** nature-dungeon / mz-characters 32 (pressure plates, up and down), the orange triangle plate, so a timed switch looks different from our `switch-up/down` |
 | Timer pips | 3x3 | Code |
-| Small key, Croak Key icons | 16x16 | PixelLab Pixen, Gold ramp (like the Shrine Key) |
-| Key doors (N/S/E/W) and big door | 32x32 / 48x32 | PixelLab Pixen, snapped |
-| Heart container, small heart drop | 16x16 / 8x8 | Hand-painted |
-| Puffshroom: idle 4 / walk 4 / puff 4 / hurt 2, south only + spore cloud | 16x16 (32x32 frames) | PixelLab Custom character (like the slime) |
-| Tanner pull, 4 frames x 4 directions | 32x32 | PixelLab, edit of `tanner-push` |
-| King Croakwart (**drafted**, in `assets-source/king-croakwart/`): idle 4, crouch 4, throat puff 8, tongue 6, dizzy 4, hurt 4, defeated/cough 8; south facing only. The hop is done in code (raised sprite + ground shadow); landing plays crouch backwards; hurt leans on the white hit flash; the tongue is a chain of hand-painted round segments + tip (`tongue/paint.py`) | 56x62 in 64x64 frames, feet at row 62 | PixelLab Pixen draft v3 + `animate_image`, snapped to ART.md |
-| Shockwave ring, dizzy stars, spore puff | effects | PVFX Foundry pack recoloured, or code |
+| Small-key doors | 16x16 per tile | **pack:** nature-dungeon / mz-characters 25 (keyhole lock door, 4-frame opening); its stone frame recoloured to Wood so it sits in a bark wall. The pack draws them for a north wall only: the east, west and south doors are hand-made from it |
+| Big door (Croak Key) | 48x32 | **pack base:** nature-dungeon / mz-characters 25 (orange emblem lock); the emblem becomes a crowned toad. Too big for the pack piece: PixelLab Pixen edit or hand-painted |
+| Small key, Croak Key icons | 16x16 | No key in any pack: PixelLab Pixen, Gold ramp, like the Shrine Key |
+| Heart container | 16x16 | **pack:** exterior / mz-characters 10 (heart icons: full, half, empty, container); its white rim swapped for the outline |
+| Heart drop | 8x8 | Hand-painted from the same heart (no 8x8 heart in the packs, and no downscaling) |
+| Coin (drops and chests) | 16x16, 8 frames | **pack:** gigantic-tree / mz-characters 1 (spinning gold coin), Gold ramp. Replaces the placeholder coin everywhere |
+| Boomerang icon + 4-frame spin | 16x16 | No match: hand-painted, Wood ramp + Gold trim |
+| Puffshroom | 32x32 frames | **made** (`assets-source/puffshroom/`: idle, walk, hurt, puff, spore cloud) |
+| Thorn snapper | 32x32 frames | **made** (`assets-source/thorn-snapper/`) |
+| King Croakwart | 64x64 frames | **made** (`assets-source/king-croakwart/`: idle 4, crouch 4, throat puff 8, tongue 6, dizzy 4, hurt 4, defeated/cough 8; tongue pieces in `tongue/`). The hop is done in code (raised sprite + ground shadow); landing plays crouch backwards |
+| Shockwave ring | effect | No match in the packs: code (an expanding ring in the Water ramp) or the PVFX pack recoloured. Dizzy stars are in Croakwart's frames |
+| Chests | — | keep ours (made, ART.md colours) |
 
-Ninja Adventure's `GiantFrog` and `Mushroom` are in the packs, but they're a flat 16-bit style
-that doesn't match ART.md's richly shaded look. At most they'd be references.
+### Packs checked and not used for Dungeon 1
+- **Exterior:** only the heart container. Its trees, rocks and fences are already in `tiles-outdoors`.
+- **Ranch:** only the light rays. `rock_01` rocks and stumps repeat the Nature Dungeon ones in
+  colours further from ART.md; the coin (sprites-extra 126) is the second choice for the coin.
+- **Odyssey Exterior:** mushrooms, stump and pots (B 102-119, D 24-31) repeat the above in the
+  older, more saturated style.
+- **Fire Dungeon:** glowing mushrooms (tileset_C 219-253) and pots repeat the Dungeon pack's; the
+  rest is lava.
+- **Water Dungeon:** lily pads, pond edges and stone bridges would fit rooms 6 and 9, but the
+  whole pack is kept for book two (asset-catalog.md).
+- **ARPG:** mushroom creatures (mz-characters 17) only as a reference; our puffshroom is made.
+- **Interior, Market:** pots and crates only (duplicates of the above). **Hero:** the training
+  dummy, not needed. **Overworld:** world-map scale, kept for the world map screen.
+  **Character, Winter, Desert, Water animation:** nothing for this dungeon.
 
-### ART.md points to flag before making anything
-- ART.md has no mushroom ramp, only the single colour `#e06a3a`. The puffshroom, orbs and
-  mushroom decor need 4 to 5 shades. I'd add a **Mushroom** ramp (for example `#5c1f24`
-  `#a83a2a` `#e06a3a` `#f0a070` `#f8d8b0`, close to the Roof red ramp) to ART.md, with your OK.
-- King Croakwart's colours aren't in ART.md. Proposal: Grass/Foliage greens with a cream belly
-  (`#f2dcae`) and a Gold ramp crown.
+### ART.md points
+- The Mushroom ramp and King Croakwart's colours are in ART.md now.
 - `tanner-lift` and `tanner-carry` are unarmed-style sheets. Before using them, I'll check
   that they match the armed sprites (the boys have the sword in the dungeon).
+- Gigantic Tree pieces are much darker than ART.md wants for a bright dungeon: `build.py`
+  limits them to the Wood and Foliage ramps, which lifts them.
 
 ---
 
@@ -355,7 +420,11 @@ step is made at the start of that step, after you've seen the drafts.
 9. **Boomerang:** flight, stun, orbs, fetching, Item input, HUD item box, `item` hint. Art:
    icon and spin.
 10. **Thorn snapper and puffshroom** (puffshroom art first).
-11. **Dungeon tiles:** recolour plus decor drafts → your approval → `tiles-thornroot`.
+11. **Dungeon tiles:** `tiles-thornroot` by `build.py` in look A, bark hollow (picked from the
+    §7 mock-ups), plus the hollow-tree archway in `tiles-outdoors`.
+    **Done 2026-12-08** (built ahead of steps 3 to 10): `tiles-thornroot` (pit terrain, roof
+    ring, bark walls and doorways, earth, ring of stones, moss, vines, roots, bridge, platform)
+    and both hollow-tree archways appended to `tiles-outdoors`.
 12. **Rooms 1 to 4** in Tiled, plus the woods entrance (vine, door, trigger) and dialogue.
 13. **Rooms 5 to 8** and their dialogue.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9.
@@ -379,6 +448,6 @@ Steps 1 to 10 can each be their own PR; steps 11 to 15 build the dungeon itself.
 | Q5 | A health bar for King Croakwart? | **Yes, a small one** at the top while the boss is out. A 9-year-old can see the hits count. |
 | Q6 | Woods entrance and the nine new maps: should I draft them (targeted `.tmj` edits plus `assets-source/maps/*.py` drafts, as in Quest 1), or will you draw them in Tiled from this plan? | **I draft, you touch up** in Tiled, same as Quest 1. |
 | Q7 | Can Oliver lift pots, or only Tanner? STORY.md says Tanner lifts rocks and pots. | **Only Tanner lifts**; both boys can smash pots with the sword. |
-| Q8 | Tiles: recolour the cave pack plus PixelLab decor (recommended), all PixelLab, or hand-painted? | **Recolour plus PixelLab decor.** |
+| Q8 | Tiles: which of the three Super Retro World looks in §7 (bark hollow, earth burrow, mossy ruin)? | **Decided: A, bark hollow** (picked from the mock-ups on 2026-12-08). |
 | Q9 | Add a Mushroom ramp to ART.md (§7)? | **Yes.** |
 | Q10 | Timed gates: shut again after a while (Zelda), but stay open once the chest behind them is opened? | **Yes**, so nobody gets stuck behind one. |
