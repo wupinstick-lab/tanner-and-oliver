@@ -52,6 +52,7 @@ describe('treasure message and icon', () => {
   it("shows the item's picture, or a coin", () => {
     expect(treasureIcon(keyChest.contents)).toBe('item-shrine-key');
     expect(treasureIcon(coinChest.contents)).toBe('coin');
-    expect(treasureIcon({ kind: 'item', item: 'boomerang' })).toBeUndefined();
+    expect(treasureIcon({ kind: 'item', item: 'boomerang' })).toBe('item-boomerang');
+    expect(treasureIcon({ kind: 'item', item: 'bombs' })).toBeUndefined();
   });
 });
