@@ -466,8 +466,8 @@ they're done, and keep this section in sync with it.
   (`systems/cutscene.ts`) in `scenes/CutsceneScene.ts` on a `cutscene: true` map
   (spawns are actor marks; a cutscene's `camera` spawn is where the camera starts, and a
   `pan` step glides it to another). `prologue-storm.tmj` is 1x2 screens: Lighthouse Hill
-  (cliff with a path gap, sea and the rowboat on the left) above the village (lit
-  windows); the storm opens on the village, pans up to the lighthouse and back down as
+  (the sea along the top, the lighthouse on the high coast, the rowboat in a cove) above
+  Firefly Meadow and the village's north-east houses (lit windows); the storm opens on the village, pans up to the lighthouse and back down as
   Morty flies off. Night is the Darkness overlay at
   `NIGHT_ALPHA`; rain, lightning (small shake) and fog are drawn in code
   (`src/data/cutscenes/effects.ts`). Pause or a tap skips. DialogueBox returns to the
