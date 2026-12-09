@@ -9,6 +9,8 @@ export const MAPS = {
   'test-room-east': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'west-edge' },
   'test-puzzle': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'south-edge' },
   'test-push': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'east-edge' },
+  /** Pulling stumps (Dungeon 1 build step 3); no door leads here. */
+  'test-pull': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

@@ -435,6 +435,17 @@ they're done, and keep this section in sync with it.
   `systems/blocks.ts`, `entities/PushPuzzle.ts`, numbers in `src/data/blocks.ts`. The stone
   block (`block.png`) is hand-painted in the Stone ramp by `assets-source/objects/block/paint.py`
   (bevelled top, tall front face); two sets of PixelLab pro candidates are kept there too. Test puzzle: `test-push.tmj`, through the left edge of `test-puzzle`.
+- Block pulling (Dungeon 1 build step 3): only Tanner. Holding Interact right up against a
+  block he faces, he grips it (stands still, `tanner-pull-armed` frames); holding the opposite
+  direction too pulls it one tile toward him while he steps back with it, and keeps pulling
+  while held. Needs free floor for the block and for him behind (`canPull`, `pulledTo`,
+  `pullStep`, `isPulling` in `systems/blocks.ts`; `PushPuzzle.update` returns the lean and
+  the step back, WorldScene tweens him). Block look `stump` (`stump.png`, the stump tile cut
+  from `tiles-outdoors` by `assets-source/objects/stump/cut.py`). Pull frames: PixelLab v3 on
+  the armed Tanner character, east kept with its tunic fixed, south and north redone,
+  west mirrored (`assets-source/tanner/pull-armed/clean.py`, drafts there). Test map:
+  `test-pull.tmj` (no door leads there; drafted by `assets-source/maps/test-pull.py`): a free
+  stump and one stuck in a corner to pull out and push onto the switch.
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room

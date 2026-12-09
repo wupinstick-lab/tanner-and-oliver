@@ -23,9 +23,11 @@ export const FLAGS = [
   'chest_test_room_coins',
   'chest_test_puzzle_coins',
   'chest_test_push_coins',
+  'chest_test_pull_coins',
   'chest_test_dark_coins',
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
+  'puzzle_test_pull_gate',
   'puzzle_treehouse_yard_boulder',
   'puzzle_whispering_woods_shrine_stone',
   'puzzle_heros_shrine_trial',

@@ -70,6 +70,7 @@ import {
 import {
   CHARACTER_SPRITES,
   animationKey,
+  type ArmedSprites,
   type CharacterId,
   type CharacterSprite,
 } from '../data/sprites';
@@ -86,7 +87,7 @@ import { Pedestal } from '../entities/Pedestal';
 import { ClearGates } from '../entities/ClearGates';
 import { CHICKEN_CAUGHT_DIALOGUE, CHICKEN_SWALLOWED } from '../data/chicken';
 import { ITEMS, type ItemDef } from '../data/items';
-import { PushPuzzle } from '../entities/PushPuzzle';
+import { PushPuzzle, type Lean, type Pusher } from '../entities/PushPuzzle';
 import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
 import { Darkness, type LightSource } from '../entities/Darkness';
 import { GLOW_ALPHA, GLOW_COLORS, LANTERN_GLOW_ALPHA, LANTERN_HEIGHT } from '../data/lighting';
@@ -104,8 +105,8 @@ import {
   type EntryBlock,
 } from '../systems/darkness';
 import { allTorchesLit } from '../systems/torches';
-import { PUSH_BOY } from '../data/blocks';
-import { pushDirection } from '../systems/blocks';
+import { PUSH_BOY, PUSH_SLIDE_MS } from '../data/blocks';
+import { isPulling, pushDirection } from '../systems/blocks';
 import {
   NPC_TALK_HEIGHT,
   NPC_TALK_WIDTH,
@@ -261,8 +262,10 @@ export class WorldScene extends Phaser.Scene {
   private torches!: TorchPuzzle;
   /** Only in dark rooms. */
   private darkness?: Darkness;
-  /** Set while Tanner is leaning on a block, for his push animation. */
-  private pushing = false;
+  /** What Tanner is doing with a block, for his push or pull animation. */
+  private lean: Lean | undefined;
+  /** Time left stepping back with a block he is pulling; input is ignored meanwhile. */
+  private pullMs = 0;
   /** Control hints a trigger shows once its conversation is over. */
   private hintsAfterTalk: HintId[] = [];
   /**
@@ -288,7 +291,8 @@ export class WorldScene extends Phaser.Scene {
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
     this.doorsArmed = false;
-    this.pushing = false;
+    this.lean = undefined;
+    this.pullMs = 0;
     this.hintsAfterTalk = [];
 
     const state = getState();
@@ -431,7 +435,10 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     const leader = this.leader;
-    const busy = leader.swingMs > 0 || leader.knockbackMs > 0 || leader.dashMs > 0;
+    // Counted down before `busy`, so the frame a pull ends he still has hold of the block.
+    this.pullMs = Math.max(0, this.pullMs - delta);
+    const busy =
+      leader.swingMs > 0 || leader.knockbackMs > 0 || leader.dashMs > 0 || this.pullMs > 0;
     if (this.controls.justPressed('dash') && !busy) this.startDash();
     const occupied = busy || leader.dashMs > 0;
     if (this.controls.justPressed('swap') && !occupied) this.swap();
@@ -468,9 +475,12 @@ export class WorldScene extends Phaser.Scene {
     }
 
     this.tickTimers(delta);
-    this.moveLeader();
+    const gripping = this.isGripping(occupied);
+    // Gripping a block he stands still facing it; pulling moves him with the block.
+    if (gripping || this.pullMs > 0) leader.sprite.setVelocity(0, 0);
+    else this.moveLeader();
     this.moveFollower();
-    this.updatePuzzle(delta, occupied);
+    this.updatePuzzle(delta, occupied, gripping);
     this.checkSwordHits();
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
     this.checkEnemyTouch();
@@ -720,19 +730,36 @@ export class WorldScene extends Phaser.Scene {
     boy.facing = facingFromVelocity(dx, dy, boy.facing);
   }
 
-  private updatePuzzle(delta: number, occupied: boolean): void {
+  /** Tanner holds Interact right up against a block he faces: he grips it. */
+  private isGripping(occupied: boolean): boolean {
     const boy = this.leader;
-    const direction = pushDirection(this.controls.direction());
-    const canPush = boy.id === PUSH_BOY && !occupied && boy.swingMs <= 0;
-    const pusher =
-      canPush && direction
-        ? {
-            feet: boy.sprite,
-            body: { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT },
-            direction,
-          }
-        : undefined;
-    this.pushing = this.puzzle.update(delta, pusher, () => this.takenSpots());
+    if (boy.id !== PUSH_BOY || occupied || !this.controls.isDown('interact')) return false;
+    return this.puzzle.canGrip(this.pusherFrom(boy.facing));
+  }
+
+  private pusherFrom(direction: Facing): Pusher {
+    return {
+      feet: this.leader.sprite,
+      body: { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT },
+      direction,
+    };
+  }
+
+  private updatePuzzle(delta: number, occupied: boolean, gripping: boolean): void {
+    const boy = this.leader;
+    const input = this.controls.direction();
+    let pusher: Pusher | undefined;
+    if (gripping) {
+      pusher = { ...this.pusherFrom(boy.facing), grip: { heaving: isPulling(boy.facing, input) } };
+    } else {
+      const direction = pushDirection(input);
+      const canPush = boy.id === PUSH_BOY && !occupied && boy.swingMs <= 0;
+      pusher = canPush && direction ? this.pusherFrom(direction) : undefined;
+    }
+    // Pulling, he moves out of the block's way, so the boys don't count as in the way.
+    const step = this.puzzle.update(delta, pusher, () => this.takenSpots(!gripping));
+    this.lean = step.lean;
+    if (step.stepBack) this.stepBack(step.stepBack);
 
     const state = getState();
     const { solved, opened } = this.puzzle.solve(state);
@@ -741,15 +768,29 @@ export class WorldScene extends Phaser.Scene {
     saves.save(state);
   }
 
-  /** Where a block mustn't slide: people, enemies, chests, pickups, gaps and doorways. */
-  private takenSpots(): Rect[] {
+  /** Tanner steps back with the block he pulls, sliding along with it. */
+  private stepBack(offset: Point): void {
+    const sprite = this.leader.sprite;
+    this.pullMs = PUSH_SLIDE_MS;
+    this.tweens.add({
+      targets: sprite,
+      x: sprite.x + offset.x,
+      y: sprite.y + offset.y,
+      duration: PUSH_SLIDE_MS,
+    });
+  }
+
+  /**
+   * Where a block mustn't slide: people, enemies, chests, pickups, gaps and doorways.
+   * `withBoys` false leaves the boys out (a pulled block slides to where Tanner stands).
+   */
+  private takenSpots(withBoys = true): Rect[] {
     const { gaps, doors, npcs, chests } = this.room.objects;
+    const boys = withBoys ? Object.values(this.boys) : [];
     return [
       ...gaps,
       ...doors,
-      ...Object.values(this.boys).map((boy) =>
-        boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT),
-      ),
+      ...boys.map((boy) => boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT)),
       ...this.enemies.map((enemy) => enemy.hurtbox),
       ...npcs.map((npc) => boxAtFeet(npc.x, npc.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT)),
       ...chests.map((chest) => {
@@ -1124,9 +1165,21 @@ export class WorldScene extends Phaser.Scene {
     const walk = armed?.walk ?? boy.art.walk;
     const body = boy.sprite.body as Phaser.Physics.Arcade.Body;
     const moving = body.velocity.x !== 0 || body.velocity.y !== 0;
-    const push = this.pushing && boy === this.leader ? (armed?.push ?? boy.art.push) : undefined;
-    const sheet = push ?? (moving && walk ? walk : idle);
+    const sheet = this.leanSheet(armed, boy) ?? (moving && walk ? walk : idle);
     boy.sprite.play(animationKey(sheet, boy.facing), true);
+  }
+
+  /**
+   * Pushing, gripping or pulling a block (only ever the leader); gripping without the
+   * sword falls back to push. Called while the boys are still being made, so it checks the
+   * lean before asking who leads.
+   */
+  private leanSheet(armed: ArmedSprites | undefined, boy: Boy): string | undefined {
+    if (this.pullMs <= 0 && this.lean === undefined) return undefined;
+    if (boy !== this.leader) return undefined;
+    const push = armed?.push ?? boy.art.push;
+    if (this.pullMs > 0 || this.lean === 'grip' || this.lean === 'pull') return armed?.pull ?? push;
+    return this.lean === 'push' ? push : undefined;
   }
 
   private syncDepthAndShadow(boy: Boy): void {
@@ -1153,7 +1206,7 @@ export class WorldScene extends Phaser.Scene {
 
   /** Stops the boys and enemies where they are (for pausing, talking and room changes). */
   private freezeAction(): void {
-    this.pushing = false;
+    this.lean = undefined;
     // Finish a dash first, so nobody is left hanging over a gap.
     if (this.leader.dashMs > 0) {
       this.endDash(this.leader);

@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { allPressed, canSlideTo, isAgainst, pushDirection, pushedTo } from '../src/systems/blocks';
+import {
+  allPressed,
+  canPull,
+  canSlideTo,
+  isAgainst,
+  isPulling,
+  pullStep,
+  pulledTo,
+  pushDirection,
+  pushedTo,
+} from '../src/systems/blocks';
 
 const still = { up: false, down: false, left: false, right: false };
 const body = { width: 10, height: 6 };
@@ -51,5 +61,36 @@ describe('pushing blocks', () => {
     expect(allPressed([block, other], [block])).toBe(false);
     expect(allPressed([block], [{ ...block, x: 33 }])).toBe(false);
     expect(allPressed([], [block])).toBe(false);
+  });
+});
+
+describe('pulling blocks', () => {
+  it('needs the direction opposite to the way he faces, and only that one', () => {
+    expect(isPulling('up', { ...still, down: true })).toBe(true);
+    expect(isPulling('up', { ...still, up: true })).toBe(false);
+    expect(isPulling('up', { ...still, down: true, left: true })).toBe(false);
+    expect(isPulling('left', still)).toBe(false);
+  });
+
+  it('brings the block one tile toward him while he steps back one', () => {
+    expect(pulledTo(block, 'up', 16)).toEqual({ ...block, y: 48 });
+    expect(pulledTo(block, 'right', 16)).toEqual({ ...block, x: 16 });
+    expect(pullStep('up', 16)).toEqual({ x: 0, y: 16 });
+    expect(pullStep('left', 16)).toEqual({ x: 16, y: 0 });
+  });
+
+  it('needs open floor behind him', () => {
+    // Below the block facing up: open floor behind him.
+    expect(canPull(block, { x: 40, y: 54 }, body, 'up', room, [])).toBe(true);
+    // Above the block facing down: the solid top row is right behind him.
+    expect(canPull(block, { x: 40, y: 32 }, body, 'down', room, [])).toBe(false);
+    // Something standing where he would step back to.
+    const behind = { x: 36, y: 64, width: 8, height: 8 };
+    expect(canPull(block, { x: 40, y: 54 }, body, 'up', room, [behind])).toBe(false);
+  });
+
+  it('needs the tile he stands on free for the block', () => {
+    const inTheWay = { x: 40, y: 50, width: 4, height: 4 };
+    expect(canPull(block, { x: 40, y: 54 }, body, 'up', room, [inTheWay])).toBe(false);
   });
 });
