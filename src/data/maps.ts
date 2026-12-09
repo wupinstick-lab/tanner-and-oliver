@@ -17,7 +17,7 @@ export const MAPS = {
     defaultSpawn: 'west-edge',
   },
   'whispering-woods': {
-    tilesets: ['tiles-overworld', 'tiles-trees'],
+    tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors'],
     defaultSpawn: 'south-edge',
   },
   'heros-shrine': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
