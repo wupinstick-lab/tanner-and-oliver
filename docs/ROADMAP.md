@@ -143,18 +143,18 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 - [x] Download the Super Retro World packs and unzip each into assets-source/super-retro-world/
 - [x] Catalog the new packs (docs/asset-catalog.md, docs/asset-needs.md)
 - [x] Import the Exterior and Nature Dungeon tiles (convert autotiles, set cliff collision,
-  update LICENSES.md). Done twice and both kept: whole sheets in pack colours (PR #30,
-  `tiles-exterior-0..5`, `tiles-nature-*` and friends, no map uses them yet) and palette-snapped
-  picks for Pinebrook (`tiles-exterior`, `tiles-market`, `tiles-ranch`)
+  update LICENSES.md). Done twice: whole sheets in pack colours (PR #30, never used by a map,
+  dropped when the old tilesets were retired) and palette-snapped picks for Pinebrook
+  (`tiles-exterior`, `tiles-market`, `tiles-ranch`), the approach every map now uses
 - [x] Rebuild Pinebrook with the new tiles and test it on my phone (same objects, doors and
   layout; Grandpa lives in a log cabin; approved and tested on a phone, merged in PR #33)
-- [ ] Convert the other maps, then retire the old tilesets and clean up LICENSES.md
+- [x] Convert the other maps, then retire the old tilesets and clean up LICENSES.md
   - Every map is converted: treehouse, treehouse yard, Whispering Woods, the Hero's Shrine
     rooms, Grandpa's house and the prologue storm (relaid to match the world plan: sea to
     the north, Lighthouse Hill over the village's north-east corner).
-  - Still to do: retire the old tilesets no live map uses and tidy LICENSES.md (the
-    village still needs `tiles-overworld` for its fountain and hen coop; the test rooms use
-    the old sheets too).
+  - Old tilesets retired and LICENSES.md tidied. Kept: `tiles-overworld` (the village's
+    fountain and hen coop, and the test rooms), `tiles-trees` and `tiles-cave` (test rooms
+    only; they can go with the test rooms once Quest 2 moves the lantern to Pip).
 
 ---
 
