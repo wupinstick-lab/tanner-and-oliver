@@ -4,12 +4,12 @@ A catalog of `assets-source/super-retro-world/` (git-ignored, never committed). 
 
 ## How this was made
 
-- Source folders, in this order of preference: `godot_autotiles`, then `autotiles`, then `rpgmaker/MZ`, then `rpgmaker/MV`. VX, VX Ace, legacy folders, atlases and previews were skipped.
+- Source folders, in this order of preference: `godot_autotiles`, then `autotiles`, then `rpgmaker/MZ`, then `rpgmaker/MV`. VX and VX Ace were skipped. Legacy folders, atlases and screenshots were checked afterwards by `extras.py`: see [Legacy sheets, atlases and screenshots](catalog/extras.md).
 - Every RPG Maker MZ sheet is an exact 3x upscale of 16x16 art; the catalog shrinks them back to native size (checked pixel for pixel).
 - Magenta and the packs' light pink `#ff99cc` fill count as empty. Baked-in label text is tagged `L` and ignored.
 - RPG Maker A1/A2 autotile blocks are shown raw and converted to plain tiles (the standard 47-tile layout) for the contact sheets only. Before/after test: `assets-source/catalog/autotile-conversion-test.png`.
 - `!` character sheets hold 8 objects (4x2), `$` sheets one object; each object is shown with its frames side by side (3 frames x 4 directions: down, left, right, up).
-- Tools (re-runnable): `assets-source/catalog/_tools/` (`build.py` makes the inventory and contact sheets, `tags/<pack>.txt` hold the tags, `gen_docs.py` writes these pages).
+- Tools (re-runnable): `assets-source/catalog/_tools/` (`build.py` makes the inventory and contact sheets, `tags/<pack>.txt` hold the tags, `gen_docs.py` writes these pages; `extras.py` checks the legacy folders and atlases; `catalog/extras.md` is written by hand).
 
 ## How to point at an item
 

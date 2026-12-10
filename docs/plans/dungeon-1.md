@@ -504,10 +504,10 @@ step is made at the start of that step, after you've seen the drafts.
     are built the new way. Target look: the Dungeon pack's own sample screens,
     `dungeon-pack-full_version/legacy/legacy_tiles/sample/samples.png` (bottom row: a raised
     floor slab with a light cap and a dark face under its lip, over a darker ground, and a
-    tall north wall band); copy how the depth is built, not the grey stone. Also search
-    `legacy_tiles/atlas_x16.png`: the catalog skipped legacy folders and atlases, and its
-    top-right corner has raised-platform caps, lips and faces (check whether the MZ sheets
-    already have them).
+    tall north wall band); copy how the depth is built, not the grey stone. Its slab caps,
+    lips and faces are only in the legacy atlas, not the MZ sheets: see
+    [catalog/extras.md](../catalog/extras.md) (dungeon / legacy-atlas), which also lists
+    earth-cave screenshots (shots 23, 24, 26, 32) closer to Thornroot's mood.
 13. **Rooms 6 to 8** and their dialogue.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
