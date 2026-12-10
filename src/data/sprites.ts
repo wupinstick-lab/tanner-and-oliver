@@ -3,6 +3,7 @@ import { BOY_HURT_FPS, SWING_FPS } from './combat';
 import { PICKUP_SHINE_FPS } from './pickups';
 import { DASH_FPS } from './dash';
 import { PUSH_FPS } from './blocks';
+import { LIFT_FPS } from './liftables';
 import { TORCH_FPS, TORCH_LIT } from './torches';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
 
@@ -76,6 +77,9 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   { key: 'tanner-push', animation: 'push', frames: 4, fps: PUSH_FPS },
   { key: 'tanner-push-armed', animation: 'push-armed', frames: 4, fps: PUSH_FPS },
   { key: 'tanner-pull-armed', animation: 'pull-armed', frames: 4, fps: PUSH_FPS },
+  // Lifting and carrying: he puts the sword and shield away to use both hands.
+  { key: 'tanner-lift', animation: 'lift', frames: 4, fps: LIFT_FPS, once: true },
+  { key: 'tanner-carry', animation: 'carry', frames: 6, fps: WALK_FPS },
   itemHoldSheet('tanner'),
   { key: 'oliver-idle', animation: 'idle', frames: 4, fps: IDLE_FPS },
   { key: 'oliver-walk', animation: 'walk', frames: 6, fps: WALK_FPS },
@@ -168,6 +172,9 @@ export interface CharacterSprite {
   dash?: string;
   /** Only the boy who can push blocks has this. */
   push?: string;
+  /** Only the boy who lifts rocks and pots: raising it, then walking with it overhead. */
+  lift?: string;
+  carry?: string;
   armed?: ArmedSprites;
   /** Holding a treasure up (faces the viewer only). */
   itemHold?: string;
@@ -190,6 +197,8 @@ export const CHARACTER_SPRITES = {
     walk: 'tanner-walk',
     armed: { ...armed('tanner'), push: 'tanner-push-armed', pull: 'tanner-pull-armed' },
     push: 'tanner-push',
+    lift: 'tanner-lift',
+    carry: 'tanner-carry',
     itemHold: 'tanner-item-hold',
     feetY: 27,
   },

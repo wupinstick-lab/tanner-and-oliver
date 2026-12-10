@@ -25,6 +25,7 @@ import {
   type GateLook,
 } from '../data/blocks';
 import { isHintId, type HintId } from '../data/hints';
+import { LIFTABLE_LOOKS, type LiftableLook } from '../data/liftables';
 import { LOCK_LOOKS, type LockLook } from '../data/locks';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
@@ -149,6 +150,13 @@ export interface BlockSpot {
   y: number;
 }
 
+/** A rock or pot Tanner can lift and throw, placed by the middle of its base. */
+export interface LiftableSpot {
+  look: LiftableLook;
+  x: number;
+  y: number;
+}
+
 /** A pit the boys can't walk over but Oliver can dash across. */
 export interface GapSpot extends Rect {
   /** False when the map's own tiles show the gap (e.g. a creek), so no pit is drawn. */
@@ -250,6 +258,8 @@ export interface RoomObjects {
   glows: GlowSpot[];
   /** Crystal clusters, placed by the middle of their base. Their glows are in `glows`. */
   crystals: { x: number; y: number }[];
+  /** Rocks and pots Tanner lifts; they come back each time the room is loaded. */
+  liftables: LiftableSpot[];
   triggers: TriggerSpot[];
   inspects: InspectSpot[];
   /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
@@ -329,6 +339,7 @@ const isPickup = (v: string): v is PickupId => Object.hasOwn(PICKUPS, v);
 const isGlowColor = (v: string): v is GlowColor => Object.hasOwn(GLOW_COLORS, v);
 const isGlowSize = (v: string): v is GlowSize => (GLOW_SIZES as readonly string[]).includes(v);
 const isBlockLook = (v: string): v is BlockLook => Object.hasOwn(BLOCK_LOOKS, v);
+const isLiftableLook = (v: string): v is LiftableLook => Object.hasOwn(LIFTABLE_LOOKS, v);
 const isGateLook = (v: string): v is GateLook => Object.hasOwn(GATE_LOOKS, v);
 const isLockLook = (v: string): v is LockLook => Object.hasOwn(LOCK_LOOKS, v);
 
@@ -398,6 +409,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     torchGates: [],
     glows: [],
     crystals: [],
+    liftables: [],
     triggers: [],
     inspects: [],
     chickens: [],
@@ -515,6 +527,9 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.glows.push({ color, size, x, y: y - CRYSTAL_GLOW_HEIGHT });
         break;
       }
+      case 'liftable':
+        out.liftables.push({ look: requiredProp(obj, 'look', where, isLiftableLook), x, y });
+        break;
       case 'glow':
         // A light with nothing else to it, e.g. something glowing drawn on the tiles.
         if (!glow) fail(where, 'a glow object needs a glow property');

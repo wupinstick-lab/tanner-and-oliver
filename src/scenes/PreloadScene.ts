@@ -12,6 +12,7 @@ import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURE } from '../data/crystals';
 import { BLOCK_LOOKS, GATE_LOOKS, SWITCH_DOWN, SWITCH_UP } from '../data/blocks';
 import { LOCK_LOOKS } from '../data/locks';
+import { LIFTABLE_LOOKS } from '../data/liftables';
 import { PEDESTAL } from '../data/pedestal';
 import { CUTSCENE_TEXTURES } from '../data/cutscenes/effects';
 
@@ -42,6 +43,9 @@ export class PreloadScene extends Phaser.Scene {
     }
     const blocks = Object.values(BLOCK_LOOKS).map((look) => look.texture);
     const locks = Object.values(LOCK_LOOKS).flatMap((look) => [look.closed, look.open]);
+    const liftables = Object.values(LIFTABLE_LOOKS).flatMap((look) =>
+      'broken' in look ? [look.texture, look.broken] : [look.texture],
+    );
     const stills = [
       TORCH_UNLIT,
       CRYSTAL_TEXTURE,
@@ -52,6 +56,7 @@ export class PreloadScene extends Phaser.Scene {
       PEDESTAL.empty,
       ...blocks,
       ...locks,
+      ...liftables,
       ...CUTSCENE_TEXTURES,
     ];
     for (const key of stills) this.load.image(key, `assets/sprites/${key}.png`);

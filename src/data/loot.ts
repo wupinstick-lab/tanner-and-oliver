@@ -1,4 +1,4 @@
-/** Things a beaten enemy (or, later, a smashed pot) can leave behind. */
+/** Things a beaten enemy or a broken pot can leave behind. */
 export type DropKind = 'heart' | 'coin';
 
 /** Chance (0..1) of each drop; whatever is left over is the chance of nothing. */
@@ -7,6 +7,7 @@ export type LootTable = Readonly<Record<DropKind, number>>;
 /** Loot tables by id; enemies name theirs in src/data/enemies.ts (`loot`). */
 export const LOOT_TABLES = {
   slime: { heart: 0.2, coin: 0.3 },
+  pot: { heart: 0.15, coin: 0.25 },
 } as const satisfies Record<string, LootTable>;
 
 export type LootId = keyof typeof LOOT_TABLES;

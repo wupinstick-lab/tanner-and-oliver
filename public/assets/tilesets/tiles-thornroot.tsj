@@ -422,6 +422,26 @@
      "value": true
     }
    ]
+  },
+  {
+   "id": 205,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 207,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
   }
  ],
  "wangsets": [

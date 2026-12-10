@@ -446,6 +446,21 @@ they're done, and keep this section in sync with it.
   west mirrored (`assets-source/tanner/pull-armed/clean.py`, drafts there). Test map:
   `test-pull.tmj` (no door leads there; drafted by `assets-source/maps/test-pull.py`): a free
   stump and one stuck in a corner to pull out and push onto the switch.
+- Lifting and throwing (Dungeon 1 build step 4): only Tanner. Tiled `liftable` point (middle
+  of its base) with `look` `pot` or `rock` (`LIFTABLE_LOOKS` in `src/data/liftables.ts`,
+  numbers there too); solid. The "!" shows over one he faces; Interact lifts it
+  (`tanner-lift`, he stands still for `LIFT_MS` while it rises onto his head), then he walks
+  with it at `CARRY_SPEED_FACTOR` (`tanner-carry`; the unarmed sheets: he puts the sword and
+  shield away). Carrying, he can't swing, dash, swap, push or talk; Attack or Interact throws
+  it 3 tiles ahead in an arc (walls, blocks and gates stop it; it flies over pits). It breaks
+  where it lands or on the first enemy it touches (2 damage, knockback along the throw).
+  Getting hurt while lifting or carrying makes him drop it: it breaks at his feet.
+  Either boy's sword smashes pots where they lie. A broken pot may drop loot (`pot` table in
+  `src/data/loot.ts`). Not saved: they're all back when the room loads. Pure logic in
+  `systems/lifting.ts` (`landingPoint`, `flightPoint`, `thrownHit`...), drawing in
+  `entities/Liftables.ts`. Art: the Dungeon pack's clay pot (whole and broken) and small rock,
+  appended to `tiles-thornroot` and cut out by `assets-source/objects/liftables/cut.py`.
+  Test map: `test-lift.tmj` (no door; `assets-source/maps/test-lift.py`).
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room
