@@ -589,9 +589,11 @@ they're done, and keep this section in sync with it.
   takes bool `hidden` (marks where a boulder stays; a puzzle needn't have a gate). Control
   hints: `src/data/hints.ts`, `systems/hints.ts` (`HintQueue`), `ui/HintBanner.ts` (keys or
   touch icon; cleared by the `ability_used` event). Maps: `treehouse` (morning talk,
-  window/rules/snacks), `treehouse-yard` (2x1, to be rebuilt 1x2 for world plan v2: boulder in a hedge gap for Tanner, broken
-  bridge `gap` over the creek for Oliver, `prologue_done` trigger, east edge to
-  Pinebrook Village). The treehouse (4x5 tiles),
+  window/rules/snacks), `treehouse-yard` (1x2, 20x22, since world plan v2; redrafted by
+  `assets-source/maps/treehouse-yard-1x2.py` from a saved copy of the 2x1 map, every object
+  kept and moved: the treehouse bottom left, a boulder in a hedge gap for Tanner, the path
+  north to a broken bridge `gap` over the creek for Oliver, `prologue_done` trigger, east
+  edge at rows 6-8 to Pinebrook Village). The treehouse (4x5 tiles),
   the lighthouse (3x8) and the rowboat (3x3) are their own tilesets, `tiles-treehouse`,
   `tiles-lighthouse` and `tiles-rowboat` (PixelLab Pixen, snapped to ART.md ramps by
   `assets-source/objects/<name>/clean.py`). Raised ground used `tiles-cliff` (hand-painted
@@ -640,10 +642,10 @@ they're done, and keep this section in sync with it.
   start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not built):
   `farm-fields` (the chicken chase moves there from the village), `lighthouse-hill`,
   `firefly-meadow`, `glimmer-lake`, `mines-trail`, `foggy-peak`, `foggy-pass`, and the
-  optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. Still to do for v2: rebuild
-  `treehouse-yard` as 1x2, move the village's and woods' crossing doors and add
-  `north-edge-farm` and the woods' `east-edge` (ROADMAP Phase 4.6); until then
-  `tests/world.test.ts` still uses the 2026-12-08 positions. The overworld pack is kept for
+  optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2. Still to do for v2:
+  move the village's and woods' crossing doors and add `north-edge-farm` and the woods'
+  `east-edge` (ROADMAP Phase 4.6); until then `tests/world.test.ts` still uses the
+  2026-12-08 positions, with the yard at x 20 beside the village. The overworld pack is kept for
   an in-game world map screen later.
 - Thornroot Hollow rooms 1 to 5 (Dungeon 1 build step 12): `thornroot-gate` (entrance hall,
   vine wall, slimes, pots), `-hub` (crossroads; the north gate to room 7 opens from an orb on

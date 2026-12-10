@@ -7,6 +7,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 ## Open
 
+- [ ] [treehouse-yard] three lily pads (rows 1, 14 and 20) sit half on the creek's west bank. Try nudging them one tile east in Tiled.
 - [ ] [HUD] the placeholder hearts are hard to see over the red roofs, try real heart art with a dark outline or a backing plate.
 - [ ] [combat] the boys' sword-swing frames show only 5-8 px of blade so the swing looks small, try a longer blade or a swoosh arc.
 - [ ] [boomerang] when thrown it spins so fast it looks like a flat disk, not a boomerang. Try a slower spin, a clearer bent shape in each frame, or more frames.
