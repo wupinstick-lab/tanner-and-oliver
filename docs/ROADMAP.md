@@ -204,7 +204,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
   boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.
-- Step 18, Foggy Peak: trail tiles, fog wisp, drifting fog.
+- Step 18, Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
+  `tiles-outdoors`), fog wisp, drifting fog.
 - Step 19, Dungeon 3: tower tiles (Buch's tileset recoloured), storm puff, Gloom Knight.
 - Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
 - Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,

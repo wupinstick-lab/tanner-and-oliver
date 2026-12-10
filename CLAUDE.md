@@ -260,6 +260,16 @@ cut by the path, Firefly Meadow, and two Pinebrook red houses on the village roa
 "cliff style 2", a grassy rim over two rows of boulders). The Objects layer is kept; only the
 lamp, Morty's spot beside it and the four window lights (each house's window and door glass)
 moved. The map no longer uses `tiles-overworld`, `tiles-trees` or `tiles-cliff`.
+Cliffs for ART.md "Making maps look 3D" (slate and earth, both picked from
+`assets-source/maps/cliffs-srw-options.png`): two Super Retro Odyssey cliff kits appended to
+`tiles-outdoors` (edges, faced and plain sides, corners, the earth front face, stairs, a low
+bank over water, and copies of the face's bottom row and east side with the grass beside
+them in shadow), plus hand-made `grass shadows` (the flat grass one ramp step darker:
+foot, side, corner). How to paint with them: ART.md. `build.py` pieces can now be `shade`d
+and a cell can be a list of layers, each snapped to its own ramps (grey stairs in an earth
+face). Maps embed their tilesets, so `assets-source/maps/refresh-tileset.py` brings a map's
+copy up to date (renumbering the tilesets after it); done for the treehouse yard, Whispering
+Woods and the farm fields.
 Old tilesets retired (Phase 4.5 done): `tiles-cliff`, `tiles-house-red`, `tiles-interior`,
 `tiles-objects`, `tiles-water-ripple-anim` and `sprites/item-sword.png` are deleted, as are the
 whole-sheet imports (see below). Three old sheets remain: `tiles-overworld` (Pinebrook's
