@@ -89,7 +89,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets now in `public
 | Gems / rupee-style currency (if wanted) | none | exterior / mz-characters 11 (6 gems); ranch / sprites-extra 76-81 |
 | Small key, Croak Key | `item-small-key.png`, `item-croak-key.png`, hand-painted in the Gold ramp by `assets-source/objects/key-door/finish.py` | no key icon in the new packs: no match - make with PixelLab (Shrine Key is made) |
 | Sword, shield, Hero's Gear | made (PixelLab) | keep ours |
-| Boomerang icon + 4-frame spin | none (new) | no match - make with PixelLab |
+| Boomerang icon + 4-frame spin | `item-boomerang.png`, `boomerang-spin.png` (+ .json atlas), PixelLab Pixen draft snapped by `assets-source/items/boomerang/clean.py` | no match - made with PixelLab |
 | Lantern icon | made | keep ours |
 | Bomb icon, lit bomb, explosion | none (new) | no match - make with PixelLab (explosion: PVFX pack or code) |
 | Glow Stones | made | keep ours |

@@ -93,6 +93,15 @@ import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
 import { Orbs } from '../entities/Orbs';
 import { RollingLogs } from '../entities/RollingLogs';
+import { Boomerang } from '../entities/Boomerang';
+import {
+  BOOMERANG_DEPTH,
+  BOOMERANG_HEIGHT,
+  BOOMERANG_ITEM,
+  STUN_MS,
+  THROW_MS,
+} from '../data/boomerang';
+import { throwDirection } from '../systems/boomerang';
 import { LOG_DAMAGE } from '../data/logs';
 import {
   CARRY_SPEED_FACTOR,
@@ -208,6 +217,8 @@ interface Boy {
   facing: Facing;
   /** Time left in the current sword swing; 0 when not swinging. */
   swingMs: number;
+  /** Time left in the boomerang throw; he stands still meanwhile. */
+  throwMs: number;
   /** Time left being pushed back after getting hurt; input is ignored meanwhile. */
   knockbackMs: number;
   /** Time left in the current dash; 0 when not dashing. */
@@ -299,6 +310,11 @@ export class WorldScene extends Phaser.Scene {
   private vines!: Vines;
   private orbs!: Orbs;
   private logs!: RollingLogs;
+  private boomerang!: Boomerang;
+  /** What the boomerang has hit this flight (each enemy and orb only once). */
+  private struck = new Set<object>();
+  /** Drops and pickups riding back on the boomerang: left alone until it's caught. */
+  private fetching = new Set<object>();
   /** Time left raising a rock or pot over his head; input is ignored meanwhile. */
   private liftMs = 0;
   /** Control hints a trigger shows once its conversation is over. */
@@ -355,6 +371,9 @@ export class WorldScene extends Phaser.Scene {
     blockers.push(...this.puzzle.solids);
     this.orbs = new Orbs(this, objects.orbs);
     this.logs = new RollingLogs(this, objects.logs);
+    this.boomerang = new Boomerang(this);
+    this.struck = new Set();
+    this.fetching = new Set();
     blockers.push(...this.orbs.solids);
     this.liftables = new Liftables(this, objects.liftables);
     blockers.push(...this.liftables.solids);
@@ -481,8 +500,10 @@ export class WorldScene extends Phaser.Scene {
     // Counted down before `busy`, so the frame a pull ends he still has hold of the block.
     this.pullMs = Math.max(0, this.pullMs - delta);
     this.liftMs = Math.max(0, this.liftMs - delta);
+    leader.throwMs = Math.max(0, leader.throwMs - delta);
     const busy =
       leader.swingMs > 0 ||
+      leader.throwMs > 0 ||
       leader.knockbackMs > 0 ||
       leader.dashMs > 0 ||
       this.pullMs > 0 ||
@@ -498,6 +519,7 @@ export class WorldScene extends Phaser.Scene {
     const occupied = busy || carrying;
     if (this.controls.justPressed('swap') && !occupied) this.swap();
     if (this.controls.justPressed('attack') && !occupied && this.hasSword) this.startSwing();
+    if (this.controls.justPressed('item') && !occupied) this.throwBoomerang();
     const talkTo = occupied ? undefined : this.talkableNpc();
     const look = occupied || talkTo ? undefined : this.inspectable();
     const chest = occupied || talkTo || look ? undefined : this.openableChest();
@@ -538,8 +560,9 @@ export class WorldScene extends Phaser.Scene {
     const gripping = this.isGripping(occupied);
     // Gripping a block he stands still facing it; pulling moves him with the block; lifting
     // he stands still.
-    if (gripping || this.pullMs > 0 || this.liftMs > 0) leader.sprite.setVelocity(0, 0);
-    else this.moveLeader();
+    if (gripping || this.pullMs > 0 || this.liftMs > 0 || leader.throwMs > 0) {
+      leader.sprite.setVelocity(0, 0);
+    } else this.moveLeader();
     if (this.liftMs <= 0) this.liftables.carryAt(leader.sprite);
     this.moveFollower();
     this.updatePuzzle(delta, occupied, gripping);
@@ -548,6 +571,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateThrows(delta);
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
     this.logs.update(delta);
+    this.updateBoomerang(delta);
     this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
     if (this.checkChickenCatch()) return;
@@ -648,6 +672,7 @@ export class WorldScene extends Phaser.Scene {
       shadow,
       facing,
       swingMs: 0,
+      throwMs: 0,
       knockbackMs: 0,
       dashMs: 0,
       dashCooldownMs: 0,
@@ -1088,17 +1113,25 @@ export class WorldScene extends Phaser.Scene {
   private updateDrops(delta: number): void {
     const body = this.hurtboxOf(this.leader);
     for (const drop of [...this.drops]) {
+      if (this.fetching.has(drop)) continue;
       drop.update(delta);
       const taken = rectsOverlap(body, drop.area);
-      if (!taken && !drop.expired) continue;
-      if (taken) {
-        collectDrop(getState(), drop.kind);
-        events.emit('stats_changed', undefined);
-        this.poof(drop.x, drop.y);
-      }
-      drop.destroy();
-      this.drops = this.drops.filter((d) => d !== drop);
+      if (taken) this.takeDrop(drop);
+      else if (drop.expired) this.removeDrop(drop);
     }
+  }
+
+  private takeDrop(drop: Drop): void {
+    collectDrop(getState(), drop.kind);
+    events.emit('stats_changed', undefined);
+    this.poof(drop.x, drop.y);
+    this.removeDrop(drop);
+  }
+
+  private removeDrop(drop: Drop): void {
+    drop.destroy();
+    this.drops = this.drops.filter((d) => d !== drop);
+    this.fetching.delete(drop);
   }
 
   /** The last enemy is beaten: the room's clear gates open for good. */
@@ -1253,25 +1286,119 @@ export class WorldScene extends Phaser.Scene {
   private checkPickups(): void {
     const body = this.hurtboxOf(this.leader);
     for (const pickup of [...this.pickups]) {
-      const { x, y } = pickup.image;
-      const { size, items } = PICKUPS[pickup.id];
-      const area = { x: x - size / 2, y: y - size / 2, width: size, height: size };
-      if (!rectsOverlap(body, area)) continue;
-      const state = getState();
-      for (const item of missingItems(state, items)) {
-        addItem(state, item);
-        events.emit('item_collected', { id: item });
-      }
-      if (pickup.flag) setFlag(state, pickup.flag);
-      if ('smallKey' in PICKUPS[pickup.id] && this.dungeon) addSmallKey(state, this.dungeon);
-      events.emit('stats_changed', undefined);
-      saves.save(state);
-      this.poof(x, y);
-      pickup.shine?.remove();
-      pickup.image.destroy();
-      pickup.shadow.destroy();
-      this.pickups = this.pickups.filter((p) => p !== pickup);
+      if (this.fetching.has(pickup)) continue;
+      if (rectsOverlap(body, this.pickupArea(pickup))) this.takePickup(pickup);
     }
+  }
+
+  /** The square round a pickup's middle that the leader walks into to take it. */
+  private pickupArea({ id, image }: Pickup): Rect {
+    const { size } = PICKUPS[id];
+    return { x: image.x - size / 2, y: image.y - size / 2, width: size, height: size };
+  }
+
+  private takePickup(pickup: Pickup): void {
+    const { x, y } = pickup.image;
+    const { items } = PICKUPS[pickup.id];
+    const state = getState();
+    for (const item of missingItems(state, items)) {
+      addItem(state, item);
+      events.emit('item_collected', { id: item });
+    }
+    if (pickup.flag) setFlag(state, pickup.flag);
+    if ('smallKey' in PICKUPS[pickup.id] && this.dungeon) addSmallKey(state, this.dungeon);
+    events.emit('stats_changed', undefined);
+    saves.save(state);
+    this.poof(x, y);
+    pickup.shine?.remove();
+    pickup.image.destroy();
+    pickup.shadow.destroy();
+    this.pickups = this.pickups.filter((p) => p !== pickup);
+    this.fetching.delete(pickup);
+  }
+
+  /**
+   * Item button: throws the boomerang (the only usable item until bombs) the way he holds,
+   * or faces. One at a time; he stands still for the throw.
+   */
+  private throwBoomerang(): void {
+    const boy = this.leader;
+    if (!hasFlag(getState(), ITEMS[BOOMERANG_ITEM].flag) || this.boomerang.flying) return;
+    const dir = throwDirection(velocityFromInput(this.controls.direction(), 1), boy.facing);
+    boy.throwMs = THROW_MS;
+    boy.sprite.setVelocity(0, 0);
+    const armed = boy.art.armed;
+    if (armed) boy.sprite.play(animationKey(armed.throw, boy.facing));
+    const { x, y } = boy.sprite;
+    this.struck.clear();
+    this.boomerang.throw({ x, y: y - BOOMERANG_HEIGHT }, dir, boy.id);
+    events.emit('ability_used', { ability: 'item' });
+  }
+
+  /**
+   * The boomerang flies on: walls turn it back (it passes over pits and `flyover` water),
+   * enemies it touches are stunned and orbs switched on (then it turns back), and hearts,
+   * coins and keys ride back on it to whoever threw it.
+   */
+  private updateBoomerang(delta: number): void {
+    const thrower = this.boomerang.thrower;
+    if (!thrower) return;
+    const { x, y } = this.boys[thrower].sprite;
+    const caught = this.boomerang.update(delta, { x, y: y - BOOMERANG_HEIGHT });
+    if (caught) {
+      for (const thing of caught) thing.collect();
+      return;
+    }
+    const at = this.boomerang.position;
+    const hit = this.boomerang.hitbox;
+    if (!at || !hit) return;
+    if (this.boomerang.goingOut && !this.boomerangCanPass(at)) this.boomerang.turnBack();
+    for (const enemy of this.enemies) {
+      if (enemy.defeated || this.struck.has(enemy) || !rectsOverlap(enemy.hurtbox, hit)) continue;
+      this.struck.add(enemy);
+      enemy.stun(STUN_MS);
+      this.boomerang.turnBack();
+    }
+    for (const orb of this.orbs.hitBy(hit)) {
+      if (this.struck.has(orb)) continue;
+      this.struck.add(orb);
+      this.switchOrb(orb);
+      this.boomerang.turnBack();
+    }
+    this.fetchWith(hit);
+  }
+
+  /** Hearts, coins and pickups (keys) the boomerang touches ride back with it. */
+  private fetchWith(hit: Rect): void {
+    for (const drop of this.drops) {
+      if (this.fetching.has(drop) || !rectsOverlap(drop.area, hit)) continue;
+      this.fetching.add(drop);
+      this.boomerang.fetched.push({
+        follow: ({ x, y }) => drop.carryTo(x, y),
+        collect: () => this.takeDrop(drop),
+      });
+    }
+    for (const pickup of this.pickups) {
+      if (this.fetching.has(pickup) || !rectsOverlap(this.pickupArea(pickup), hit)) continue;
+      this.fetching.add(pickup);
+      pickup.shadow.setVisible(false);
+      this.boomerang.fetched.push({
+        follow: ({ x, y }) => pickup.image.setPosition(x, y).setDepth(BOOMERANG_DEPTH + 1),
+        collect: () => this.takePickup(pickup),
+      });
+    }
+  }
+
+  /** Walls, blocks, gates and vines stop the boomerang; pits and flyover water don't. */
+  private boomerangCanPass(at: Point): boolean {
+    const ground = { x: at.x, y: at.y + BOOMERANG_HEIGHT };
+    const spot = { x: ground.x - 1, y: ground.y - 1, width: 2, height: 2 };
+    const low = this.room.objects.flyovers.some((area) => rectsOverlap(area, spot));
+    return (
+      (low || isWalkable(this.room, ground.x, ground.y)) &&
+      !this.puzzle.covers(spot) &&
+      !this.vines.covers(spot)
+    );
   }
 
   /**
@@ -1321,7 +1448,7 @@ export class WorldScene extends Phaser.Scene {
    * sword the boys use their armed sheets. A swing or a hurt reaction plays to its end.
    */
   private animateBoy(boy: Boy): void {
-    if (boy.swingMs > 0 || boy.knockbackMs > 0 || boy.dashMs > 0) return;
+    if (boy.swingMs > 0 || boy.throwMs > 0 || boy.knockbackMs > 0 || boy.dashMs > 0) return;
     const armed = this.hasSword ? boy.art.armed : undefined;
     const idle = armed?.idle ?? boy.art.idle;
     const walk = armed?.walk ?? boy.art.walk;
@@ -1508,11 +1635,17 @@ export class WorldScene extends Phaser.Scene {
     events.emit('stats_changed', undefined);
     events.emit('chest_opened', { contents });
     saves.save(state);
-    this.holdUpTreasure(treasureIcon(contents));
+    const item = contents.kind === 'item' ? ITEMS[contents.item] : undefined;
+    const hints = item && 'hint' in item ? [item.hint] : [];
+    this.holdUpTreasure(treasureIcon(contents), undefined, hints);
   }
 
   /** Then says `thenDialogue`, if given, before play goes on. */
-  private holdUpTreasure(icon: string | undefined, thenDialogue?: DialogueId): void {
+  private holdUpTreasure(
+    icon: string | undefined,
+    thenDialogue?: DialogueId,
+    thenHints: HintId[] = [],
+  ): void {
     const boy = this.leader;
     boy.facing = 'down';
     if (boy.art.itemHold) boy.sprite.play(animationKey(boy.art.itemHold, 'down'));
@@ -1531,6 +1664,7 @@ export class WorldScene extends Phaser.Scene {
         return;
       }
       modes.transition('Playing');
+      if (thenHints.length > 0) events.emit('hints_requested', { hints: thenHints });
     });
   }
 

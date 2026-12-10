@@ -513,6 +513,19 @@ they're done, and keep this section in sync with it.
   `assets-source/objects/key-door/key-door-options.png`), doors and key icons hand-painted
   by `finish.py` there. Test map: `test-keys.tmj` (no door; the first map built from
   `tiles-thornroot`, `assets-source/maps/test-keys.py`).
+- Boomerang (Dungeon 1 build step 9): the Item button (L, touch Item) throws it once the team
+  has `has_boomerang`, not while busy or carrying; one flies at a time. It goes out
+  `BOOMERANG_RANGE` the way he holds (8-way) or faces, then back to whoever threw it (even
+  after a swap); he plays `<boy>-throw-armed` and stands still meanwhile. Walls, blocks,
+  gates and vines turn it back; it flies over pits and Tiled `flyover` rectangles (water).
+  It stuns enemies (`Enemy.stun`: slimes freeze, blink and can't hurt for `STUN_MS`),
+  switches orbs on (then turns back), and drops and pickups it touches ride back and are
+  collected on the catch. An item's `hint` in ITEMS shows after it's held up (`item`
+  hint). The HUD shows the boomerang in a small box under the leader's name. Pure flight in
+  `systems/boomerang.ts`, drawing in `entities/Boomerang.ts`, numbers in
+  `src/data/boomerang.ts`; the spin atlas comes from `assets-source/items/boomerang/clean.py`.
+  Test map: `test-boomerang.tmj` (no door; `assets-source/maps/test-boomerang.py`, built
+  from the same room as `test-keys.py`).
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room
@@ -619,8 +632,7 @@ they're done, and keep this section in sync with it.
   each in `<animation>/drafts/snapped_N.png`, frame 0 = the base pose; hand-painted tongue
   segment and tip in `tongue/`). Landing reuses crouch backwards; the hop is done in code.
   Boomerang art is made: `item-boomerang.png` (16x16 icon, the `boomerang` item's `icon`) and
-  `boomerang-spin.png` (64x16, 4 frames turning clockwise, not loaded until the boomerang
-  flies), from a PixelLab Pixen draft snapped to the Wood ramp with hand-placed Gold tips by
+  `boomerang-spin.png` (64x16, 4 frames turning clockwise, with an atlas JSON), from a PixelLab Pixen draft snapped to the Wood ramp with hand-placed Gold tips by
   `assets-source/items/boomerang/clean.py` (drafts kept there).
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk

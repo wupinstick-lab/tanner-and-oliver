@@ -6,6 +6,7 @@ import { PUSH_FPS } from './blocks';
 import { LIFT_FPS } from './liftables';
 import { TORCH_FPS, TORCH_LIT } from './torches';
 import { LOG_FPS, LOG_TEXTURE } from './logs';
+import { BOOMERANG_FPS, BOOMERANG_TEXTURE, THROW_FPS } from './boomerang';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
@@ -48,6 +49,13 @@ function armedSheets(boy: string): SpriteSheetDef[] {
       once: true,
     },
     { key: `${boy}-hurt-armed`, animation: 'hurt-armed', frames: 2, fps: BOY_HURT_FPS, once: true },
+    {
+      key: `${boy}-throw-armed`,
+      animation: 'throw-armed',
+      frames: 3,
+      fps: THROW_FPS,
+      once: true,
+    },
   ];
 }
 
@@ -146,6 +154,14 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   { key: TORCH_LIT, animation: 'lit', frames: 4, fps: TORCH_FPS, directions: FACES_VIEWER },
   // A rolling log, one strip per way it rolls (assets-source/objects/log/paint.py).
   { key: LOG_TEXTURE, animation: 'roll', frames: 4, fps: LOG_FPS },
+  // The boomerang spinning in flight (assets-source/items/boomerang/clean.py).
+  {
+    key: BOOMERANG_TEXTURE,
+    animation: 'spin',
+    frames: 4,
+    fps: BOOMERANG_FPS,
+    directions: FACES_VIEWER,
+  },
   // Morty Muks (the Prologue's storm cutscene for now; his boss fight later).
   { key: 'morty-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
   { key: 'morty-float', animation: 'float', frames: 6, fps: WALK_FPS },
@@ -160,6 +176,8 @@ export interface ArmedSprites {
   walk: string;
   swing: string;
   hurt: string;
+  /** Throwing the boomerang. */
+  throw: string;
   dash?: string;
   push?: string;
   /** Gripping and pulling a block (Dungeon 1, where the boys always have the sword). */
@@ -191,6 +209,7 @@ function armed(boy: string): ArmedSprites {
     walk: `${boy}-walk-armed`,
     swing: `${boy}-sword-swing-armed`,
     hurt: `${boy}-hurt-armed`,
+    throw: `${boy}-throw-armed`,
   };
 }
 
