@@ -501,7 +501,13 @@ step is made at the start of that step, after you've seen the drafts.
     rim), make three mock-ups of room 2, append the picked pieces to `tiles-thornroot`
     (ids don't move) and redraw rooms 1 to 5 with `thornroot-srw.py`, keeping Objects and
     Collision. Same wall space as now, so no puzzle moves. Before step 13, so rooms 6 to 9
-    are built the new way.
+    are built the new way. Target look: the Dungeon pack's own sample screens,
+    `dungeon-pack-full_version/legacy/legacy_tiles/sample/samples.png` (bottom row: a raised
+    floor slab with a light cap and a dark face under its lip, over a darker ground, and a
+    tall north wall band); copy how the depth is built, not the grey stone. Also search
+    `legacy_tiles/atlas_x16.png`: the catalog skipped legacy folders and atlases, and its
+    top-right corner has raised-platform caps, lips and faces (check whether the MZ sheets
+    already have them).
 13. **Rooms 6 to 8** and their dialogue.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
