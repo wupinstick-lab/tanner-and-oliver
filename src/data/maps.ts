@@ -17,6 +17,8 @@ export const MAPS = {
   'test-vine': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   /** Timed switches, orbs and a gate kept open by its chest (Dungeon 1 build step 6). */
   'test-timed': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
+  /** Rolling logs Oliver dashes through (Dungeon 1 build step 7); no door leads here. */
+  'test-logs': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

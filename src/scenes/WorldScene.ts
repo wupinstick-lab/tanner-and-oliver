@@ -92,6 +92,8 @@ import { Liftables, type Broken, type LyingLiftable } from '../entities/Liftable
 import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
 import { Orbs } from '../entities/Orbs';
+import { RollingLogs } from '../entities/RollingLogs';
+import { LOG_DAMAGE } from '../data/logs';
 import {
   CARRY_SPEED_FACTOR,
   LIFT_BOY,
@@ -285,6 +287,7 @@ export class WorldScene extends Phaser.Scene {
   private liftables!: Liftables;
   private vines!: Vines;
   private orbs!: Orbs;
+  private logs!: RollingLogs;
   /** Time left raising a rock or pot over his head; input is ignored meanwhile. */
   private liftMs = 0;
   /** Control hints a trigger shows once its conversation is over. */
@@ -340,6 +343,7 @@ export class WorldScene extends Phaser.Scene {
     this.puzzle = new PushPuzzle(this, this.room, state);
     blockers.push(...this.puzzle.solids);
     this.orbs = new Orbs(this, objects.orbs);
+    this.logs = new RollingLogs(this, objects.logs);
     blockers.push(...this.orbs.solids);
     this.liftables = new Liftables(this, objects.liftables);
     blockers.push(...this.liftables.solids);
@@ -532,6 +536,7 @@ export class WorldScene extends Phaser.Scene {
     this.checkSwordHits();
     this.updateThrows(delta);
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
+    this.logs.update(delta);
     this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
     if (this.checkChickenCatch()) return;
@@ -1101,7 +1106,15 @@ export class WorldScene extends Phaser.Scene {
     const boy = this.leader;
     const body = this.hurtboxOf(boy);
     const enemy = harmfulTouch(this.enemies, body);
-    if (enemy) this.hurtLeader(enemy.def.contactDamage, enemy.feet);
+    if (enemy) {
+      this.hurtLeader(enemy.def.contactDamage, enemy.feet);
+      return;
+    }
+    // A rolling log hurts like a slime and knocks him away from its middle.
+    const log = this.logs.touching(body);
+    if (log) {
+      this.hurtLeader(LOG_DAMAGE, { x: log.x + log.width / 2, y: log.y + log.height / 2 });
+    }
   }
 
   private hurtLeader(damage: number, from: { x: number; y: number }): void {

@@ -5,6 +5,7 @@ import { DASH_FPS } from './dash';
 import { PUSH_FPS } from './blocks';
 import { LIFT_FPS } from './liftables';
 import { TORCH_FPS, TORCH_LIT } from './torches';
+import { LOG_FPS, LOG_TEXTURE } from './logs';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
@@ -143,6 +144,8 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     once: true,
   },
   { key: TORCH_LIT, animation: 'lit', frames: 4, fps: TORCH_FPS, directions: FACES_VIEWER },
+  // A rolling log, one strip per way it rolls (assets-source/objects/log/paint.py).
+  { key: LOG_TEXTURE, animation: 'roll', frames: 4, fps: LOG_FPS },
   // Morty Muks (the Prologue's storm cutscene for now; his boss fight later).
   { key: 'morty-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
   { key: 'morty-float', animation: 'float', frames: 6, fps: WALK_FPS },

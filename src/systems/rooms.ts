@@ -27,6 +27,8 @@ import {
 import { isHintId, type HintId } from '../data/hints';
 import { LIFTABLE_LOOKS, type LiftableLook } from '../data/liftables';
 import { isTileAligned, tileAtBase } from './vines';
+import { isUpDown, type LogLane } from './logs';
+import { LOG_LENGTH } from '../data/logs';
 import { LOCK_LOOKS, type LockLook } from '../data/locks';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
@@ -289,6 +291,8 @@ export interface RoomObjects {
   /** Rocks and pots Tanner lifts; they come back each time the room is loaded. */
   liftables: LiftableSpot[];
   vines: VineSpot[];
+  /** Lanes rolling logs cross again and again. */
+  logs: LogLane[];
   triggers: TriggerSpot[];
   inspects: InspectSpot[];
   /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
@@ -441,6 +445,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     crystals: [],
     liftables: [],
     vines: [],
+    logs: [],
     triggers: [],
     inspects: [],
     chickens: [],
@@ -579,6 +584,19 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         const area = obj.point ? tileAtBase(x, y, map.tilewidth) : rectOf(obj, where);
         if (!isTileAligned(area, map.tilewidth)) fail(where, 'a vine must line up with the tiles');
         out.vines.push({ ...area, flag: stringProp(obj, 'flag', where, isFlagName) });
+        break;
+      }
+      case 'log': {
+        const lane = rectOf(obj, where);
+        const direction = requiredProp(obj, 'direction', where, isFacing);
+        const across = isUpDown(direction) ? lane.width : lane.height;
+        if (across !== LOG_LENGTH) fail(where, `a log lane must be ${LOG_LENGTH} px across`);
+        out.logs.push({
+          ...lane,
+          direction,
+          intervalMs: countProp(obj, 'interval_ms', where) ?? fail(where, 'needs interval_ms'),
+          offsetMs: countProp(obj, 'offset_ms', where) ?? 0,
+        });
         break;
       }
       case 'glow':
