@@ -125,6 +125,7 @@ describe('parseRoomObjects', () => {
       gaps: [],
       blocks: [],
       switches: [],
+      orbs: [],
       gates: [],
       torches: [],
       torchGates: [],
@@ -715,6 +716,50 @@ describe('dark rooms, torches and glows', () => {
     expect(() => parseRoomObjects(makeMap([liftable([str('look', 'anvil')])]), 'm')).toThrow(
       /anvil/,
     );
+  });
+
+  it('reads timed switches, orbs and a gate that stays open', () => {
+    const flag = str('flag', 'puzzle_test_push_gate');
+    const timer = { name: 'timer_ms', type: 'int', value: 4000 } as TiledProperty;
+    const gate: TiledObject = {
+      id: 3,
+      name: '',
+      type: 'gate',
+      x: 32,
+      y: 0,
+      width: 16,
+      height: 16,
+      properties: [flag, str('stays_open_flag', 'chest_test_push_coins')],
+    };
+    const sw = (properties: TiledProperty[]): TiledObject => ({
+      id: 1,
+      name: '',
+      type: 'switch',
+      x: 0,
+      y: 16,
+      properties,
+    });
+    const orb = (properties: TiledProperty[]): TiledObject => ({
+      id: 2,
+      name: '',
+      type: 'orb',
+      x: 24,
+      y: 40,
+      point: true,
+      properties,
+    });
+    const timed = parseRoomObjects(makeMap([sw([flag, timer]), gate]), 'm');
+    expect(timed.switches[0]?.timerMs).toBe(4000);
+    expect(timed.gates[0]?.staysOpenFlag).toBe('chest_test_push_coins');
+    const orbs = parseRoomObjects(makeMap([orb([flag]), gate]), 'm').orbs;
+    expect(orbs).toEqual([{ flag: 'puzzle_test_push_gate', timerMs: undefined, x: 24, y: 40 }]);
+    // An orb alone opens a gate; a timed switch and a lasting orb can't share a flag.
+    expect(() => parseRoomObjects(makeMap([sw([flag, timer]), orb([flag]), gate]), 'm')).toThrow(
+      /work alike/,
+    );
+    expect(() =>
+      parseRoomObjects(makeMap([sw([flag, timer, bool('hidden', true)]), gate]), 'm'),
+    ).toThrow(/hidden/);
   });
 
   it('reads vines as a tile or a tile-aligned area, with an optional flag', () => {

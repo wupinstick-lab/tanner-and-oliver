@@ -10,7 +10,16 @@ import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURE } from '../data/crystals';
-import { BLOCK_LOOKS, GATE_LOOKS, SWITCH_DOWN, SWITCH_UP } from '../data/blocks';
+import {
+  BLOCK_LOOKS,
+  GATE_LOOKS,
+  ORB_OFF,
+  ORB_ON,
+  SWITCH_DOWN,
+  SWITCH_UP,
+  TIMED_SWITCH_DOWN,
+  TIMED_SWITCH_UP,
+} from '../data/blocks';
 import { LOCK_LOOKS } from '../data/locks';
 import { LIFTABLE_LOOKS } from '../data/liftables';
 import { VINE_TEXTURE } from '../data/vines';
@@ -53,6 +62,10 @@ export class PreloadScene extends Phaser.Scene {
       VINE_TEXTURE,
       SWITCH_UP,
       SWITCH_DOWN,
+      TIMED_SWITCH_UP,
+      TIMED_SWITCH_DOWN,
+      ORB_ON,
+      ORB_OFF,
       ...Object.values(GATE_LOOKS),
       PEDESTAL.full,
       PEDESTAL.empty,

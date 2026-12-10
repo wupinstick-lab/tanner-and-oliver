@@ -139,6 +139,22 @@ export interface ChestSpot {
 export interface SwitchSpot {
   flag: FlagName;
   hidden: boolean;
+  /**
+   * A timed switch: either boy stepping on it opens its gates for this long (its flag is
+   * never set). Blocks don't press it.
+   */
+  timerMs?: number;
+  x: number;
+  y: number;
+}
+
+/**
+ * A glow-bulb orb on a pedestal (placed by the middle of its base), switched on by a hit.
+ * Without `timerMs` it sets its flag for good; with it, its gates open for that long.
+ */
+export interface OrbSpot {
+  flag: FlagName;
+  timerMs?: number;
   x: number;
   y: number;
 }
@@ -194,6 +210,8 @@ export interface InspectSpot extends Rect {
 export interface GateSpot extends Rect {
   flag: FlagName;
   look: GateLook;
+  /** Once this flag is set (e.g. the chest behind a timed gate), the gate stays open. */
+  staysOpenFlag?: FlagName;
 }
 
 /**
@@ -260,6 +278,7 @@ export interface RoomObjects {
   gaps: GapSpot[];
   blocks: BlockSpot[];
   switches: SwitchSpot[];
+  orbs: OrbSpot[];
   gates: GateSpot[];
   clearGates: ClearGateSpot[];
   torches: TorchSpot[];
@@ -413,6 +432,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     gaps: [],
     blocks: [],
     switches: [],
+    orbs: [],
     gates: [],
     clearGates: [],
     torches: [],
@@ -477,10 +497,23 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           y,
         });
         break;
-      case 'switch':
+      case 'switch': {
+        const hidden = boolProp(obj, 'hidden', where) ?? false;
+        const timerMs = countProp(obj, 'timer_ms', where);
+        if (hidden && timerMs) fail(where, 'a timed switch has to be seen, so it cannot be hidden');
         out.switches.push({
           flag: requiredProp(obj, 'flag', where, isFlagName),
-          hidden: boolProp(obj, 'hidden', where) ?? false,
+          hidden,
+          timerMs,
+          x,
+          y,
+        });
+        break;
+      }
+      case 'orb':
+        out.orbs.push({
+          flag: requiredProp(obj, 'flag', where, isFlagName),
+          timerMs: countProp(obj, 'timer_ms', where),
           x,
           y,
         });
@@ -518,7 +551,8 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           out.clearGates.push({ flag, x, y, width, height });
         } else if (flag) {
           const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
-          out.gates.push({ flag, look, x, y, width, height });
+          const staysOpenFlag = stringProp(obj, 'stays_open_flag', where, isFlagName);
+          out.gates.push({ flag, look, staysOpenFlag, x, y, width, height });
         } else if (torches) out.torchGates.push({ torches, x, y, width, height });
         else fail(where, 'a gate needs a flag or a needs_torches property');
         break;
@@ -617,8 +651,18 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   const torchNames = out.torches.map((t) => t.name);
   const twin = torchNames.find((n, i) => torchNames.indexOf(n) !== i);
   if (twin) fail(mapName, `two torches are called "${twin}"`);
-  const unopenable = out.gates.find((g) => !out.switches.some((s) => s.flag === g.flag));
-  if (unopenable) fail(mapName, `no switch opens the gate with flag "${unopenable.flag}"`);
+  const openers = [...out.switches, ...out.orbs];
+  const unopenable = out.gates.find((g) => !openers.some((s) => s.flag === g.flag));
+  if (unopenable) fail(mapName, `no switch or orb opens the gate with flag "${unopenable.flag}"`);
+  // One flag is one kind of puzzle: blocks on switches, a timed switch or an orb.
+  for (const flag of new Set(openers.map((o) => o.flag))) {
+    const kinds = new Set(
+      openers
+        .filter((o) => o.flag === flag)
+        .map((o) => `${'hidden' in o ? 'switch' : 'orb'} ${o.timerMs ?? 'for good'}`),
+    );
+    if (kinds.size > 1) fail(mapName, `the switches and orbs of "${flag}" must all work alike`);
+  }
   const names = out.spawns.map((s) => s.name);
   const duplicate = names.find((n, i) => names.indexOf(n) !== i);
   if (duplicate) fail(mapName, `two spawns are called "${duplicate}"`);

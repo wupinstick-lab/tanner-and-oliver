@@ -91,6 +91,7 @@ import { PushPuzzle, type Lean, type Pusher } from '../entities/PushPuzzle';
 import { Liftables, type Broken, type LyingLiftable } from '../entities/Liftables';
 import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
+import { Orbs } from '../entities/Orbs';
 import {
   CARRY_SPEED_FACTOR,
   LIFT_BOY,
@@ -118,7 +119,7 @@ import {
   type EntryBlock,
 } from '../systems/darkness';
 import { allTorchesLit } from '../systems/torches';
-import { PUSH_BOY, PUSH_SLIDE_MS } from '../data/blocks';
+import { ORB_GLOW_HEIGHT, PUSH_BOY, PUSH_SLIDE_MS } from '../data/blocks';
 import { isPulling, pushDirection } from '../systems/blocks';
 import {
   NPC_TALK_HEIGHT,
@@ -153,6 +154,7 @@ import {
   type Door,
   type GapSpot,
   type InspectSpot,
+  type OrbSpot,
   type NpcSpot,
   type Room,
   type TiledMap,
@@ -282,6 +284,7 @@ export class WorldScene extends Phaser.Scene {
   private pullMs = 0;
   private liftables!: Liftables;
   private vines!: Vines;
+  private orbs!: Orbs;
   /** Time left raising a rock or pot over his head; input is ignored meanwhile. */
   private liftMs = 0;
   /** Control hints a trigger shows once its conversation is over. */
@@ -336,6 +339,8 @@ export class WorldScene extends Phaser.Scene {
     ];
     this.puzzle = new PushPuzzle(this, this.room, state);
     blockers.push(...this.puzzle.solids);
+    this.orbs = new Orbs(this, objects.orbs);
+    blockers.push(...this.orbs.solids);
     this.liftables = new Liftables(this, objects.liftables);
     blockers.push(...this.liftables.solids);
     this.vines = new Vines(this, objects.vines, this.room.tileSize, state);
@@ -523,6 +528,7 @@ export class WorldScene extends Phaser.Scene {
     if (this.liftMs <= 0) this.liftables.carryAt(leader.sprite);
     this.moveFollower();
     this.updatePuzzle(delta, occupied, gripping);
+    this.updateTimers(delta);
     this.checkSwordHits();
     this.updateThrows(delta);
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
@@ -961,6 +967,29 @@ export class WorldScene extends Phaser.Scene {
     const state = getState();
     // A flagged vine (e.g. the woods entrance) is gone for good: save straight away.
     if (this.vines.cut(blade, state).flagged) saves.save(state);
+    for (const orb of this.orbs.hitBy(blade)) this.switchOrb(orb);
+  }
+
+  /** A hit orb opens its gates for a while, or for good (then it stays lit and saves). */
+  private switchOrb({ flag, timerMs, x, y }: OrbSpot): void {
+    const state = getState();
+    if (timerMs !== undefined) {
+      this.puzzle.openFor(flag, timerMs);
+      return;
+    }
+    if (hasFlag(state, flag)) return;
+    for (const spot of this.puzzle.openForGood(flag, state)) this.poof(spot.x, spot.y);
+    this.poof(x, y - ORB_GLOW_HEIGHT);
+    saves.save(state);
+  }
+
+  /** Timed switches under the boys' feet, timers counting down, timed gates shutting. */
+  private updateTimers(delta: number): void {
+    const state = getState();
+    const boys = Object.values(this.boys).map((boy) => boy.sprite);
+    const bodies = boys.map(({ x, y }) => boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT));
+    this.puzzle.tickTimers(delta, boys, bodies, state);
+    this.orbs.show((flag) => this.puzzle.isOn(flag, state));
   }
 
   private hitEnemy(boy: Boy, enemy: Enemy): void {
