@@ -233,7 +233,7 @@ export class PushPuzzle {
   /**
    * Call every frame: timed switches under the boys' feet (re)start their timers, timers
    * count down, and gates whose time is up shut once nobody stands in them. A timed gate
-   * whose `stays_open_flag` is set stays open for good.
+   * whose `stays_open_flag` is set is gone for good, even if it had shut meanwhile.
    */
   tickTimers(
     delta: number,
@@ -250,7 +250,8 @@ export class PushPuzzle {
     }
     for (const flag of tickTimers(this.timers, delta)) this.closing.add(flag);
     const has = (flag: FlagName) => hasFlag(state, flag);
-    this.removeGates((g) => g.open && isOpenForGood(g, has));
+    // Shut or open: the timer may run out while he's behind the gate with the chest.
+    this.removeGates((g) => isOpenForGood(g, has));
     for (const flag of this.closing) {
       const mine = this.gates.filter((g) => g.flag === flag);
       if (!mine.every((g) => mayShut(g.rect, bodies))) continue;
