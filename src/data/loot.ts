@@ -7,6 +7,8 @@ export type LootTable = Readonly<Record<DropKind, number>>;
 /** Loot tables by id; enemies name theirs in src/data/enemies.ts (`loot`). */
 export const LOOT_TABLES = {
   slime: { heart: 0.2, coin: 0.3 },
+  thorn_snapper: { heart: 0.3, coin: 0.4 },
+  puffshroom: { heart: 0.2, coin: 0.3 },
   pot: { heart: 0.15, coin: 0.25 },
 } as const satisfies Record<string, LootTable>;
 

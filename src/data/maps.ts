@@ -36,6 +36,8 @@ export const MAPS = {
     defaultSpawn: 'start',
     dungeon: 'thornroot',
   },
+  /** The thorn snapper and the puffshroom (Dungeon 1 build step 10); no door leads here. */
+  'test-enemies': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

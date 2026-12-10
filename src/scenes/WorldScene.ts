@@ -16,6 +16,8 @@ import {
   BOY_COMBAT,
   BOY_HURTBOX,
   BOY_KNOCKBACK_SPEED,
+  CLINK,
+  CLINK_PUSH_SPEED,
   DEFEAT_FADE_MS,
   FLICKER_INTERVAL_MS,
   KNOCKBACK_MS,
@@ -76,7 +78,7 @@ import {
 } from '../data/sprites';
 import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
-import type { Enemy, HitSource } from '../entities/Enemy';
+import type { Enemy, HitOutcome, HitSource } from '../entities/Enemy';
 import { createEnemy } from '../entities/enemyFactory';
 import { Drop } from '../entities/Drop';
 import { DROPS, LOOT_TABLES, type LootTable } from '../data/loot';
@@ -93,6 +95,8 @@ import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
 import { Orbs } from '../entities/Orbs';
 import { RollingLogs } from '../entities/RollingLogs';
+import { SporeClouds } from '../entities/SporeClouds';
+import { SPORE_SLOW } from '../data/spores';
 import { Boomerang } from '../entities/Boomerang';
 import {
   BOOMERANG_DEPTH,
@@ -310,6 +314,7 @@ export class WorldScene extends Phaser.Scene {
   private vines!: Vines;
   private orbs!: Orbs;
   private logs!: RollingLogs;
+  private spores!: SporeClouds;
   private boomerang!: Boomerang;
   /** What the boomerang has hit this flight (each enemy and orb only once). */
   private struck = new Set<object>();
@@ -371,6 +376,7 @@ export class WorldScene extends Phaser.Scene {
     blockers.push(...this.puzzle.solids);
     this.orbs = new Orbs(this, objects.orbs);
     this.logs = new RollingLogs(this, objects.logs);
+    this.spores = new SporeClouds(this);
     this.boomerang = new Boomerang(this);
     this.struck = new Set();
     this.fetching = new Set();
@@ -399,6 +405,7 @@ export class WorldScene extends Phaser.Scene {
     this.talkEndedFrame = -1;
     const offs = [
       events.on('dialogue_speaking', ({ speaker }) => this.showSpeaking(speaker)),
+      events.on('spores_released', (at) => this.spores.puff(at)),
       events.on('dialogue_finished', () => {
         this.talkEndedFrame = this.game.loop.frame;
         this.showHintsAfterTalk();
@@ -571,6 +578,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateThrows(delta);
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
     this.logs.update(delta);
+    this.spores.update(delta);
     this.updateBoomerang(delta);
     this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
@@ -801,10 +809,16 @@ export class WorldScene extends Phaser.Scene {
     }
     const input = this.controls.direction();
     const carrying = this.liftables.carrying !== undefined;
-    const v = velocityFromInput(input, SPEEDS[boy.id] * (carrying ? CARRY_SPEED_FACTOR : 1));
+    const slow = (carrying ? CARRY_SPEED_FACTOR : 1) * this.sporeSlow(boy);
+    const v = velocityFromInput(input, SPEEDS[boy.id] * slow);
     boy.sprite.setVelocity(v.x, v.y);
     if (v.x !== 0 || v.y !== 0) events.emit('ability_used', { ability: 'move' });
     boy.facing = facingFromInput(input, boy.facing);
+  }
+
+  /** Inside a puffshroom's spore cloud a boy walks slowly (a dash still gets him out). */
+  private sporeSlow(boy: Boy): number {
+    return this.spores.slows(boy.sprite) ? SPORE_SLOW : 1;
   }
 
   private moveFollower(): void {
@@ -817,7 +831,7 @@ export class WorldScene extends Phaser.Scene {
       boy.sprite.setVelocity(0, 0);
       return;
     }
-    const speed = SPEEDS[this.leader.id];
+    const speed = SPEEDS[this.leader.id] * this.sporeSlow(boy);
     boy.sprite.setVelocity((dx / dist) * speed, (dy / dist) * speed);
     boy.facing = facingFromVelocity(dx, dy, boy.facing);
   }
@@ -1037,20 +1051,33 @@ export class WorldScene extends Phaser.Scene {
     const combat = BOY_COMBAT[boy.id];
     const knockback = knockbackVelocity(boy.sprite, enemy.feet, combat.knockbackSpeed);
     if (combat.shakesScreen) this.cameras.main.shake(SCREEN_SHAKE_MS, SCREEN_SHAKE_INTENSITY);
-    this.damageEnemy(enemy, { damage: combat.damage, knockback });
+    if (this.damageEnemy(enemy, { damage: combat.damage, knockback }) === 'blocked') {
+      this.clink(boy, enemy);
+    }
+  }
+
+  /** The blow bounced off a shell: sparks fly and the boy is pushed back (no harm done). */
+  private clink(boy: Boy, enemy: Enemy): void {
+    const { x, y } = boy.sprite;
+    this.burst((x + enemy.feet.x) / 2, (y + enemy.feet.y) / 2 - BOY_BODY_CENTER_Y, CLINK);
+    boy.swingMs = 0;
+    boy.knockbackMs = KNOCKBACK_MS;
+    const push = knockbackVelocity(enemy.feet, boy.sprite, CLINK_PUSH_SPEED);
+    boy.sprite.setVelocity(push.x, push.y);
   }
 
   /** A blow lands; a beaten enemy poofs and may leave a drop. */
-  private damageEnemy(enemy: Enemy, source: HitSource): void {
-    if (!this.enemies.includes(enemy)) return;
-    const defeated = enemy.takeHit(source);
-    if (!defeated) return;
+  private damageEnemy(enemy: Enemy, source: HitSource): HitOutcome | undefined {
+    if (!this.enemies.includes(enemy)) return undefined;
+    const outcome = enemy.takeHit(source);
+    if (outcome !== 'defeated') return outcome;
     this.poof(enemy.feet.x, enemy.feet.y - enemy.def.hurtbox.height / 2);
     enemy.destroy();
     this.dropLoot(enemy);
     this.enemies = this.enemies.filter((e) => e !== enemy);
     events.emit('enemy_died', { enemyId: enemy.def.id });
     if (this.enemies.length === 0) this.openClearGates();
+    return outcome;
   }
 
   /** A beaten enemy may leave a heart or a coin where it stood. */
@@ -1416,17 +1443,22 @@ export class WorldScene extends Phaser.Scene {
 
   /** A burst of soft sparkles (ART.md: enemies pop into sparkles, never anything gory). */
   private poof(x: number, y: number): void {
+    this.burst(x, y, POOF);
+  }
+
+  /** A one-off burst of sparkles (a poof, a clink off a shell). */
+  private burst(x: number, y: number, spec: typeof POOF | typeof CLINK): void {
     const emitter = this.add.particles(x, y, 'sparkle', {
-      speed: { min: POOF.speedMin, max: POOF.speedMax },
-      lifespan: POOF.lifespanMs,
+      speed: { min: spec.speedMin, max: spec.speedMax },
+      lifespan: spec.lifespanMs,
       alpha: { start: 1, end: 0 },
-      tint: [...POOF.tints],
+      tint: [...spec.tints],
       blendMode: Phaser.BlendModes.ADD,
       emitting: false,
     });
     emitter.setDepth(ABOVE_DEPTH - 1);
-    emitter.explode(POOF.count);
-    this.time.delayedCall(POOF.lifespanMs, () => emitter.destroy());
+    emitter.explode(spec.count);
+    this.time.delayedCall(spec.lifespanMs, () => emitter.destroy());
   }
 
   /** A little cloud of dust at a dashing boy's feet. */

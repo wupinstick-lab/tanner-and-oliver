@@ -7,6 +7,7 @@ import { LIFT_FPS } from './liftables';
 import { TORCH_FPS, TORCH_LIT } from './torches';
 import { LOG_FPS, LOG_TEXTURE } from './logs';
 import { BOOMERANG_FPS, BOOMERANG_TEXTURE, THROW_FPS } from './boomerang';
+import { SPORE_FRAMES, SPORE_TEXTURE } from './spores';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
@@ -34,6 +35,8 @@ const TALK_FPS = 8;
 const SLIME_IDLE_FPS = 6;
 const SLIME_MOVE_FPS = 10;
 const SLIME_HURT_FPS = 8;
+const SNAPPER_FPS = { idle: 5, walk: 8, snap: 14, hide: 12, flipped: 6, flipBack: 8 } as const;
+const PUFFSHROOM_FPS = { idle: 5, walk: 8, hurt: 14, puff: 14 } as const;
 const FACES_VIEWER: readonly Facing[] = ['down'];
 
 /** The sword-and-shield sheets each boy uses once he has the sword. */
@@ -142,6 +145,50 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     fps: SLIME_HURT_FPS,
     directions: FACES_VIEWER,
     once: true,
+  },
+  // The thorn snapper (Dungeon 1): four ways, except lying on its back and getting up.
+  { key: 'thorn-snapper-idle', animation: 'idle', frames: 4, fps: SNAPPER_FPS.idle },
+  { key: 'thorn-snapper-walk', animation: 'walk', frames: 6, fps: SNAPPER_FPS.walk },
+  { key: 'thorn-snapper-snap', animation: 'snap', frames: 4, fps: SNAPPER_FPS.snap, once: true },
+  { key: 'thorn-snapper-hide', animation: 'hide', frames: 3, fps: SNAPPER_FPS.hide, once: true },
+  {
+    key: 'thorn-snapper-flipped',
+    animation: 'flipped',
+    frames: 4,
+    fps: SNAPPER_FPS.flipped,
+    directions: FACES_VIEWER,
+  },
+  {
+    key: 'thorn-snapper-flip-back',
+    animation: 'flip-back',
+    frames: 3,
+    fps: SNAPPER_FPS.flipBack,
+    directions: FACES_VIEWER,
+    once: true,
+  },
+  // The puffshroom (Dungeon 1) and its spore cloud (assets-source/puffshroom/pack.py); the
+  // cloud's frames are picked by its age (systems/spores.ts), not played as an animation.
+  ...(
+    [
+      ['idle', 4, PUFFSHROOM_FPS.idle, false],
+      ['walk', 7, PUFFSHROOM_FPS.walk, false],
+      ['hurt', 5, PUFFSHROOM_FPS.hurt, true],
+      ['puff', 7, PUFFSHROOM_FPS.puff, true],
+    ] as const
+  ).map(([animation, frames, fps, once]) => ({
+    key: `puffshroom-${animation}`,
+    animation,
+    frames,
+    fps,
+    directions: FACES_VIEWER,
+    once,
+  })),
+  {
+    key: SPORE_TEXTURE,
+    animation: 'cloud',
+    frames: SPORE_FRAMES,
+    fps: 1,
+    directions: FACES_VIEWER,
   },
   {
     key: 'item-sword-and-shield-shine',

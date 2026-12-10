@@ -382,7 +382,7 @@ they're done, and keep this section in sync with it.
   `assets-source/slime/`, and a Gloom slime recolour (purples) in `assets-source/slime-gloom/`
   (not in the game yet). Thorn snapper (turtle, PixelLab Custom character, feet at row 24) in
   `assets-source/thorn-snapper/`: S/E/N/W idle 4 / walk 6 / snap 4 / hide 3 / hurt 2, south
-  only flipped 4 / flip-back 3 (not in the game yet; old plant design in `old/`). Runaway
+  only flipped 4 / flip-back 3 (in the game since Dungeon 1 step 10; old plant design in `old/`). Runaway
   chicken (16x16 white hen, PixelLab Custom character, feet at row 25, feathers use the new
   "White feathers" ramp in ART.md) in `assets-source/chicken/`: S/E/N/W idle 4 / walk 4 /
   run 4, south only caught 2 / cough-key 4; brown hen recolour (Wood ramp) in
@@ -526,6 +526,21 @@ they're done, and keep this section in sync with it.
   `src/data/boomerang.ts`; the spin atlas comes from `assets-source/items/boomerang/clean.py`.
   Test map: `test-boomerang.tmj` (no door; `assets-source/maps/test-boomerang.py`, built
   from the same room as `test-keys.py`).
+- Thorn snapper and puffshroom (Dungeon 1 build step 10): two new enemy brains in
+  `ENEMIES`. `Enemy.takeHit` now returns a `HitOutcome` (`hurt`, `defeated` or `blocked`).
+  The thorn snapper (`snapper`, `entities/ThornSnapper.ts`, `systems/snapperBrain.ts`) stands
+  still until the leader comes near, plods after him (four ways) and snaps (a short lunge) up
+  close. Every blow clinks off its shell (`blocked`: it hides for `hideMs`, sparks fly and
+  the boy is pushed back, `CLINK` and `CLINK_PUSH_SPEED` in `src/data/combat.ts`) until the
+  boomerang flips it (its `stun` flips it for `flipMs`, harmless); on its back blows hurt,
+  then it gets up (`flip-back`). 2 HP: one Tanner hit or two Oliver hits. The puffshroom
+  (`waddler`, `entities/Puffshroom.ts`, reuses the slime's chase rules) waddles slowly; a hit
+  makes it flinch, then squash and puff a spore cloud (`spores_released` event). Clouds
+  (`entities/SporeClouds.ts`, `systems/spores.ts`, numbers in `src/data/spores.ts`) last
+  `SPORE_CLOUD_MS`; a boy whose feet are inside walks at `SPORE_SLOW`, a dash isn't slowed.
+  Clouds go with the room. Sheets packed by `assets-source/sheets.py` (snapper) and
+  `assets-source/puffshroom/pack.py` (puffshroom and cloud). Test map: `test-enemies.tmj`
+  (no door; `assets-source/maps/test-enemies.py`).
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room
@@ -635,7 +650,7 @@ they're done, and keep this section in sync with it.
   `boomerang-spin.png` (64x16, 4 frames turning clockwise, with an atlas JSON), from a PixelLab Pixen draft snapped to the Wood ramp with hand-placed Gold tips by
   `assets-source/items/boomerang/clean.py` (drafts kept there).
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
-  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (puffshroom, dusk
+  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), Rocktopus and
   the Gloom Knight.
 - Known bugs: none. Art note: the placeholder HUD hearts are hard to see over the red roofs. Touch controls are tested and working on a real phone. Art note:

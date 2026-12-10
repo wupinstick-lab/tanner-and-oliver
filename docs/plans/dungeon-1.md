@@ -1,7 +1,8 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
-(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs), 8 (small keys and doors) and 9 (the boomerang), and step 11 (the tiles, built early). No rooms yet.
+(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs), 8 (small keys and doors), 9 (the boomerang) and 10 (thorn snapper and
+puffshroom), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -178,14 +179,14 @@ STORY.md: "hits far switches, stuns enemies, grabs items".
 ### 4.1 Slime (made, in the game)
 Rooms 1 and 8.
 
-### 4.2 Thorn snapper (art made, not in the game yet)
+### 4.2 Thorn snapper (in the game)
 It plods toward the nearby leader and snaps (a short lunge, `snap` anim) when close. A sword
 hit while it's upright makes it hide in its shell (`hide`): the hit clinks off, and the boy is
 pushed back a little. The boomerang flips it (`flipped`) for ~3 s. Any hit then does damage,
 and it flips back (`flip-back`) if it isn't beaten in time. 2 HP, so one Tanner hit or two
 Oliver hits. Rooms 7 and 8. Sheets packed by `assets-source/sheets.py`.
 
-### 4.3 Puffshroom (planned, needs art)
+### 4.3 Puffshroom (in the game)
 It waddles slowly and never chases fast. When hit, it puffs a spore cloud (~24 px across,
 ~2.5 s). A boy inside walks at half speed. Oliver's dash gets out of it. 2 HP. Rooms 2, 5
 and 8.
@@ -467,6 +468,13 @@ step is made at the start of that step, after you've seen the drafts.
    `src/data/boomerang.ts`. The thorn snapper flip and Croakwart's puffed-sac rule come with
    them. Test map `test-boomerang.tmj`.
 10. **Thorn snapper and puffshroom** (puffshroom art first).
+   **Done 2026-12-09:** both in `ENEMIES` with their own brains (`snapper`, `waddler`);
+   `takeHit` returns `hurt`/`defeated`/`blocked`. Snapper: plods after the leader and snaps
+   up close; blows clink off (it hides, the boy is pushed back) until the boomerang flips it
+   for 3 s; on its back blows hurt, then it gets up. Puffshroom: waddles; a hit makes it
+   flinch, then puff a spore cloud (2.5 s, about 24 px across) where boys walk at half
+   speed; a dash isn't slowed. The snapper's hurt frames aren't used. Test map
+   `test-enemies.tmj`.
 11. **Dungeon tiles:** `tiles-thornroot` by `build.py` in look A, bark hollow (picked from the
     §7 mock-ups), plus the hollow-tree archway in `tiles-outdoors`.
     **Done 2026-12-08** (built ahead of steps 3 to 10): `tiles-thornroot` (pit terrain, roof

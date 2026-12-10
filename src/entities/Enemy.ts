@@ -3,12 +3,15 @@ import type { EnemyDef } from '../data/enemies';
 import type { Rect } from '../systems/combat';
 import type { Point } from '../systems/dash';
 
-/** One blow landing on an enemy (the sword now; the boomerang later). */
+/** One blow landing on an enemy (a sword, a thrown pot or rock). */
 export interface HitSource {
   damage: number;
   /** Velocity the enemy is pushed away with. */
   knockback: Point;
 }
+
+/** What a blow did: hurt it, beat it, or clinked off (a thorn snapper's shell). */
+export type HitOutcome = 'hurt' | 'defeated' | 'blocked';
 
 /**
  * What WorldScene needs from any enemy, whatever its brain. Each brain is its own class
@@ -25,9 +28,11 @@ export interface Enemy {
   readonly canHurt: boolean;
   readonly defeated: boolean;
   update(deltaMs: number, target: Point): void;
-  /** Takes a hit. Returns true if this defeated it. */
-  takeHit(source: HitSource): boolean;
-  /** Freezes it on the spot for `ms`, blinking and harmless (the boomerang). */
+  takeHit(source: HitSource): HitOutcome;
+  /**
+   * The boomerang hit it: most enemies freeze on the spot for `ms`, blinking and harmless; a
+   * thorn snapper is flipped onto its back for its own `flipMs` instead.
+   */
   stun(ms: number): void;
   /** Stops moving on the spot (pausing, talking, room changes). */
   stop(): void;

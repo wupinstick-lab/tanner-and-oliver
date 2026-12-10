@@ -7,7 +7,7 @@ import { animationKey } from '../data/sprites';
 import { applyDamage, createHealth, isDefeated, type Health } from '../components/health';
 import { boxAtFeet, type Rect } from '../systems/combat';
 import { hopVelocity, nextSlimeMode, type SlimeMode } from '../systems/slimeBrain';
-import type { Enemy, HitSource } from './Enemy';
+import type { Enemy, HitOutcome, HitSource } from './Enemy';
 
 /** Slimes only face the viewer, so every animation uses the 'down' row. */
 const FACING = 'down';
@@ -75,8 +75,7 @@ export class Slime implements Enemy {
     this.syncDepthAndShadow();
   }
 
-  /** Takes a hit. Returns true if this defeated the slime. */
-  takeHit({ damage, knockback }: HitSource): boolean {
+  takeHit({ damage, knockback }: HitSource): HitOutcome {
     this.endStun();
     applyDamage(this.health, damage);
     this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
@@ -86,7 +85,7 @@ export class Slime implements Enemy {
     this.hopping = false;
     this.sprite.setVelocity(knockback.x, knockback.y);
     this.sprite.play(animationKey(this.def.sheets.hurt, FACING));
-    return this.defeated;
+    return this.defeated ? 'defeated' : 'hurt';
   }
 
   stun(ms: number): void {
