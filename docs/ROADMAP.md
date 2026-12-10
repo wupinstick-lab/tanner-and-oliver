@@ -171,8 +171,10 @@ One session each, in this order. Maps are changed in Tiled (Claude Code gives th
 - [x] Session 3: `treehouse-yard` rebuilt as 1x2 (20x22), same tutorial order, drafted by
   `assets-source/maps/treehouse-yard-1x2.py`; `tests/world.test.ts` puts it at x 20 until
   Session 4
-- [ ] Session 4: check the village's and woods' crossing doors against the new positions
-  (report first), then move `tests/world.test.ts` to the v2 positions
+- [x] Session 4: the village's `north-edge` moved to map x 4-7 (a new short path) and the
+  woods' `south-edge` to x 24-27 (the trail jogs east), by targeted edits
+  (`assets-source/maps/world-v2-doors.py`); the layout is data in `src/data/world.ts` and
+  `tests/world.test.ts` checks it at the v2 positions
 - [ ] Build `farm-fields` (1x2) with its `south-edge` and `west-edge`; add the village's
   `north-edge-farm` and the woods' `east-edge`; move the chicken chase there from the
   village (saves from partway through Quest 1 must still finish it)
