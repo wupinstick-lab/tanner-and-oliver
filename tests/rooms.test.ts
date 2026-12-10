@@ -130,6 +130,7 @@ describe('parseRoomObjects', () => {
       torchGates: [],
       glows: [],
       crystals: [],
+      liftables: [],
       triggers: [],
       inspects: [],
       clearGates: [],
@@ -694,6 +695,25 @@ describe('dark rooms, torches and glows', () => {
       { color: 'crystal', size: 'small', x: 40, y: 32 },
       { color: 'violet', size: 'small', x: 40, y: 32 },
     ]);
+  });
+
+  it('reads liftables by their look, and needs a known one', () => {
+    const liftable = (properties: TiledProperty[]): TiledObject => ({
+      id: 1,
+      name: '',
+      type: 'liftable',
+      x: 24,
+      y: 40,
+      point: true,
+      properties,
+    });
+    expect(parseRoomObjects(makeMap([liftable([str('look', 'pot')])]), 'm').liftables).toEqual([
+      { look: 'pot', x: 24, y: 40 },
+    ]);
+    expect(() => parseRoomObjects(makeMap([liftable([])]), 'm')).toThrow(/look/);
+    expect(() => parseRoomObjects(makeMap([liftable([str('look', 'anvil')])]), 'm')).toThrow(
+      /anvil/,
+    );
   });
 
   it('rejects an unknown glow colour or size, and a glow object without a glow', () => {

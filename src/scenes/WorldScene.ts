@@ -76,10 +76,10 @@ import {
 } from '../data/sprites';
 import { ENEMIES } from '../data/enemies';
 import { PICKUPS, type PickupId } from '../data/pickups';
-import type { Enemy } from '../entities/Enemy';
+import type { Enemy, HitSource } from '../entities/Enemy';
 import { createEnemy } from '../entities/enemyFactory';
 import { Drop } from '../entities/Drop';
-import { DROPS, LOOT_TABLES } from '../data/loot';
+import { DROPS, LOOT_TABLES, type LootTable } from '../data/loot';
 import { collectDrop, rollLoot } from '../systems/loot';
 import { Chicken } from '../entities/Chicken';
 import { LockedDoor } from '../entities/LockedDoor';
@@ -88,6 +88,18 @@ import { ClearGates } from '../entities/ClearGates';
 import { CHICKEN_CAUGHT_DIALOGUE, CHICKEN_SWALLOWED } from '../data/chicken';
 import { ITEMS, type ItemDef } from '../data/items';
 import { PushPuzzle, type Lean, type Pusher } from '../entities/PushPuzzle';
+import { Liftables, type Broken, type LyingLiftable } from '../entities/Liftables';
+import { throwKnockback } from '../systems/lifting';
+import {
+  CARRY_SPEED_FACTOR,
+  LIFT_BOY,
+  LIFT_MS,
+  LIFTABLE_LOOKS,
+  LIFTABLE_POOF_HEIGHT,
+  THROW_DAMAGE,
+  THROW_KNOCKBACK_SPEED,
+  type LiftableLookDef,
+} from '../data/liftables';
 import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
 import { Darkness, type LightSource } from '../entities/Darkness';
 import { GLOW_ALPHA, GLOW_COLORS, LANTERN_GLOW_ALPHA, LANTERN_HEIGHT } from '../data/lighting';
@@ -133,6 +145,7 @@ import {
   doorAt,
   parseRoom,
   resolveStart,
+  isWalkable,
   spotBehind,
   triggerAt,
   type ChestSpot,
@@ -266,6 +279,9 @@ export class WorldScene extends Phaser.Scene {
   private lean: Lean | undefined;
   /** Time left stepping back with a block he is pulling; input is ignored meanwhile. */
   private pullMs = 0;
+  private liftables!: Liftables;
+  /** Time left raising a rock or pot over his head; input is ignored meanwhile. */
+  private liftMs = 0;
   /** Control hints a trigger shows once its conversation is over. */
   private hintsAfterTalk: HintId[] = [];
   /**
@@ -293,6 +309,7 @@ export class WorldScene extends Phaser.Scene {
     this.doorsArmed = false;
     this.lean = undefined;
     this.pullMs = 0;
+    this.liftMs = 0;
     this.hintsAfterTalk = [];
 
     const state = getState();
@@ -317,6 +334,8 @@ export class WorldScene extends Phaser.Scene {
     ];
     this.puzzle = new PushPuzzle(this, this.room, state);
     blockers.push(...this.puzzle.solids);
+    this.liftables = new Liftables(this, objects.liftables);
+    blockers.push(...this.liftables.solids);
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
     this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
@@ -437,10 +456,22 @@ export class WorldScene extends Phaser.Scene {
     const leader = this.leader;
     // Counted down before `busy`, so the frame a pull ends he still has hold of the block.
     this.pullMs = Math.max(0, this.pullMs - delta);
+    this.liftMs = Math.max(0, this.liftMs - delta);
     const busy =
-      leader.swingMs > 0 || leader.knockbackMs > 0 || leader.dashMs > 0 || this.pullMs > 0;
-    if (this.controls.justPressed('dash') && !busy) this.startDash();
-    const occupied = busy || leader.dashMs > 0;
+      leader.swingMs > 0 ||
+      leader.knockbackMs > 0 ||
+      leader.dashMs > 0 ||
+      this.pullMs > 0 ||
+      this.liftMs > 0;
+    const carrying = this.liftables.carrying !== undefined;
+    // Carrying, Attack or Interact throws; both presses are used up so neither swings next.
+    if (carrying) {
+      const attack = this.controls.justPressed('attack');
+      const interact = this.controls.justPressed('interact');
+      if ((attack || interact) && !busy) this.throwCarried();
+    }
+    if (this.controls.justPressed('dash') && !busy && !carrying) this.startDash();
+    const occupied = busy || carrying;
     if (this.controls.justPressed('swap') && !occupied) this.swap();
     if (this.controls.justPressed('attack') && !occupied && this.hasSword) this.startSwing();
     const talkTo = occupied ? undefined : this.talkableNpc();
@@ -450,6 +481,10 @@ export class WorldScene extends Phaser.Scene {
     const lock = occupied || talkTo || look || chest || torch ? undefined : this.facedLock();
     const pedestal =
       occupied || talkTo || look || chest || torch || lock ? undefined : this.facedPedestal();
+    const liftable =
+      occupied || talkTo || look || chest || torch || lock || pedestal
+        ? undefined
+        : this.liftableInFront();
     if (this.controls.justPressed('interact')) {
       if (talkTo) {
         this.startTalk(talkTo);
@@ -472,16 +507,20 @@ export class WorldScene extends Phaser.Scene {
         this.takeFromPedestal(pedestal);
         return;
       }
+      if (liftable) this.startLift(liftable);
     }
 
     this.tickTimers(delta);
     const gripping = this.isGripping(occupied);
-    // Gripping a block he stands still facing it; pulling moves him with the block.
-    if (gripping || this.pullMs > 0) leader.sprite.setVelocity(0, 0);
+    // Gripping a block he stands still facing it; pulling moves him with the block; lifting
+    // he stands still.
+    if (gripping || this.pullMs > 0 || this.liftMs > 0) leader.sprite.setVelocity(0, 0);
     else this.moveLeader();
+    if (this.liftMs <= 0) this.liftables.carryAt(leader.sprite);
     this.moveFollower();
     this.updatePuzzle(delta, occupied, gripping);
     this.checkSwordHits();
+    this.updateThrows(delta);
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
     this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
@@ -499,7 +538,8 @@ export class WorldScene extends Phaser.Scene {
         (chest && this.chestBubbleSpot(chest)) ??
         (torch && this.torchBubbleSpot(torch)) ??
         lock?.bubbleSpot ??
-        pedestal?.bubbleSpot,
+        pedestal?.bubbleSpot ??
+        (liftable && this.liftables.bubbleSpot(liftable)),
     );
     if (this.checkDoors() || this.checkTriggers()) return;
 
@@ -709,7 +749,8 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     const input = this.controls.direction();
-    const v = velocityFromInput(input, SPEEDS[boy.id]);
+    const carrying = this.liftables.carrying !== undefined;
+    const v = velocityFromInput(input, SPEEDS[boy.id] * (carrying ? CARRY_SPEED_FACTOR : 1));
     boy.sprite.setVelocity(v.x, v.y);
     if (v.x !== 0 || v.y !== 0) events.emit('ability_used', { ability: 'move' });
     boy.facing = facingFromInput(input, boy.facing);
@@ -912,13 +953,20 @@ export class WorldScene extends Phaser.Scene {
       this.hitThisSwing.add(enemy);
       this.hitEnemy(boy, enemy);
     }
+    for (const broken of this.liftables.smash(blade)) this.shatter(broken);
   }
 
   private hitEnemy(boy: Boy, enemy: Enemy): void {
     const combat = BOY_COMBAT[boy.id];
     const knockback = knockbackVelocity(boy.sprite, enemy.feet, combat.knockbackSpeed);
-    const defeated = enemy.takeHit({ damage: combat.damage, knockback });
     if (combat.shakesScreen) this.cameras.main.shake(SCREEN_SHAKE_MS, SCREEN_SHAKE_INTENSITY);
+    this.damageEnemy(enemy, { damage: combat.damage, knockback });
+  }
+
+  /** A blow lands; a beaten enemy poofs and may leave a drop. */
+  private damageEnemy(enemy: Enemy, source: HitSource): void {
+    if (!this.enemies.includes(enemy)) return;
+    const defeated = enemy.takeHit(source);
     if (!defeated) return;
     this.poof(enemy.feet.x, enemy.feet.y - enemy.def.hurtbox.height / 2);
     enemy.destroy();
@@ -930,10 +978,56 @@ export class WorldScene extends Phaser.Scene {
 
   /** A beaten enemy may leave a heart or a coin where it stood. */
   private dropLoot(enemy: Enemy): void {
-    const kind = rollLoot(LOOT_TABLES[enemy.def.loot], Math.random);
+    this.dropFrom(LOOT_TABLES[enemy.def.loot], enemy.feet);
+  }
+
+  private dropFrom(table: LootTable, { x, y }: Point): void {
+    const kind = rollLoot(table, Math.random);
     if (kind === null) return;
-    const { x, y } = enemy.feet;
     this.drops.push(new Drop(this, kind, x, y - DROPS[kind].groundY));
+  }
+
+  /** The rock or pot in front of Tanner, if he's the one leading. */
+  private liftableInFront(): LyingLiftable | undefined {
+    const { id, sprite, facing } = this.leader;
+    if (id !== LIFT_BOY) return undefined;
+    return this.liftables.inFront(sprite.x, sprite.y, facing, TALK.front);
+  }
+
+  private startLift(lying: LyingLiftable): void {
+    const boy = this.leader;
+    boy.sprite.setVelocity(0, 0);
+    this.liftMs = LIFT_MS;
+    this.liftables.lift(lying, boy.sprite, LIFT_MS);
+    if (boy.art.lift) boy.sprite.play(animationKey(boy.art.lift, boy.facing));
+    events.emit('ability_used', { ability: 'interact' });
+  }
+
+  /** Throws what he carries ahead; it flies over pits but walls, blocks and gates stop it. */
+  private throwCarried(): void {
+    const { sprite, facing } = this.leader;
+    this.liftables.throwCarried(sprite, facing, ({ x, y }) => {
+      const spot = { x: x - 1, y: y - 2, width: 2, height: 2 };
+      return isWalkable(this.room, x, y - 1) && !this.puzzle.covers(spot);
+    });
+    events.emit('ability_used', { ability: 'attack' });
+  }
+
+  /** Thrown things hurt whatever they hit, and break where they stop. */
+  private updateThrows(delta: number): void {
+    const { hits, broken } = this.liftables.update(delta, this.enemies);
+    for (const { target, facing } of hits) {
+      const knockback = throwKnockback(facing, THROW_KNOCKBACK_SPEED);
+      this.damageEnemy(target, { damage: THROW_DAMAGE, knockback });
+    }
+    for (const b of broken) this.shatter(b);
+  }
+
+  /** A broken rock or pot puffs to dust; a pot may leave a heart or a coin. */
+  private shatter({ look, x, y }: Broken): void {
+    const def: LiftableLookDef = LIFTABLE_LOOKS[look];
+    this.poof(x, y - LIFTABLE_POOF_HEIGHT);
+    if (def.loot) this.dropFrom(LOOT_TABLES[def.loot], { x, y });
   }
 
   /** Drops age (and vanish in the end); the leader picks one up by walking over it. */
@@ -981,6 +1075,10 @@ export class WorldScene extends Phaser.Scene {
 
     startInvulnerability(this.teamInvulnerability, INVULNERABLE_MS);
     boy.swingMs = 0;
+    // A hit makes him let go of what he's lifting or carrying; it breaks at his feet.
+    this.liftMs = 0;
+    const dropped = this.liftables.dropCarried(boy.sprite);
+    if (dropped) this.shatter(dropped);
     boy.knockbackMs = KNOCKBACK_MS;
     const push = knockbackVelocity(from, boy.sprite, BOY_KNOCKBACK_SPEED);
     boy.sprite.setVelocity(push.x, push.y);
@@ -1165,8 +1263,28 @@ export class WorldScene extends Phaser.Scene {
     const walk = armed?.walk ?? boy.art.walk;
     const body = boy.sprite.body as Phaser.Physics.Arcade.Body;
     const moving = body.velocity.x !== 0 || body.velocity.y !== 0;
+    if (this.animateCarry(boy, moving)) return;
     const sheet = this.leanSheet(armed, boy) ?? (moving && walk ? walk : idle);
     boy.sprite.play(animationKey(sheet, boy.facing), true);
+  }
+
+  /**
+   * Lifting (the animation startLift began plays out), then walking with it overhead or
+   * standing still on the carry's first frame. False when he isn't holding anything.
+   */
+  private animateCarry(boy: Boy, moving: boolean): boolean {
+    if (this.liftMs <= 0 && this.liftables.carrying === undefined) return false;
+    if (boy !== this.leader || !boy.art.carry) return false;
+    if (this.liftMs > 0) return true;
+    const key = animationKey(boy.art.carry, boy.facing);
+    if (moving) {
+      boy.sprite.play(key, true);
+      return true;
+    }
+    const first = this.anims.get(key)?.frames[0];
+    boy.sprite.anims.stop();
+    if (first) boy.sprite.setTexture(first.textureKey, first.textureFrame);
+    return true;
   }
 
   /**
