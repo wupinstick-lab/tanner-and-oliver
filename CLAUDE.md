@@ -125,8 +125,9 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 
 - **Before creating or resizing any map, read `docs/plans/overworld.md`.** It fixes where
   every area sits in the world, its map key, and the names of its doors, spawns and gates.
-  Build the map to match it (edge crossings must line up with the neighbouring maps), and
-  add each new outdoor area to the table in `tests/world.test.ts`.
+  Build the map to match it (edge crossings must line up with the neighbouring maps). The
+  same layout is data in `src/data/world.ts` (`WORLD_AREAS`, `WORLD_CROSSINGS`), checked by
+  `tests/world.test.ts`; change both together.
 - Layers (bottom → top): `Ground`, `Decor`, `Collision`, `Objects`, `Above` (drawn over player).
 - Spawn points, doors, chests, NPCs and triggers are placed as objects in the `Objects`
   layer with properties (`target_map`, `target_spawn`, `flag`, `item_id`, `dialogue_id`).
@@ -208,16 +209,18 @@ Whispering Woods is converted too (`assets-source/maps/whispering-woods-srw.py`,
 including the invisible collision round the back of the shrine): a thick tree border (rows two
 tiles apart, so crowns in Above lie over the next row's trunks in Decor, never over another
 crown), trees, logs, mushrooms and ferns inside. Its south trail is now as wide as the
-village's north road and on the same world columns. The north trail stops under one border
+village's north road; for world plan v2 it jogs east to a gap at map x 23-27, meeting the
+village's new north path (`assets-source/maps/world-v2-doors.py`). The north trail stops under one border
 tree, the one to take out for the Thornroot Hollow gap (Dungeon 1). New `tiles-outdoors`
 pieces (appended, the yard's ids did not move): three green trees, a stump and log pile, a
 log stack, roots, a hollow log and mossy boulders (Nature Dungeon), and mushrooms, glowing
 mushrooms, ferns and bushes (Dungeon pack). Pack survey for the woods: the Ranch and Odyssey
 trees and rocks only repeat these in colours further from ART.md; the Gigantic Tree roots
 and vines, the Nature Dungeon hollow-tree archway and the Ranch light-ray overlays are kept
-in mind for Thornroot Hollow and the effects pass. `tests/world.test.ts` places the outdoor
-maps at their world positions from `docs/plans/overworld.md` and checks that every edge
-crossing lines up on both sides (add each new area to its table).
+in mind for Thornroot Hollow and the effects pass. `tests/world.test.ts` checks the layout in
+`src/data/world.ts` (from `docs/plans/overworld.md`): sizes, whole screens, no overlaps,
+every crossing at least a screen of shared edge, doors lining up both ways, and no edge door
+the plan doesn't list.
 The Hero's Shrine rooms are converted too (`assets-source/maps/heros-shrine-srw.py`; Objects
 and Collision layers kept): style B, "bright holy stone", picked from three
 mock-ups (`assets-source/maps/heros-shrine-srw-options.png`). Their own snapped sheet,
@@ -642,10 +645,12 @@ they're done, and keep this section in sync with it.
   start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not built):
   `farm-fields` (the chicken chase moves there from the village), `lighthouse-hill`,
   `firefly-meadow`, `glimmer-lake`, `mines-trail`, `foggy-peak`, `foggy-pass`, and the
-  optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2. Still to do for v2:
-  move the village's and woods' crossing doors and add `north-edge-farm` and the woods'
-  `east-edge` (ROADMAP Phase 4.6); until then `tests/world.test.ts` still uses the
-  2026-12-08 positions, with the yard at x 20 beside the village. The overworld pack is kept for
+  optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2, and the village's
+  `north-edge` (map x 4-7, a short path west of Grandpa's cabin) and the woods' `south-edge`
+  (map x 24-27) meet at world x 24-27 (`assets-source/maps/world-v2-doors.py`, targeted
+  edits). The village's old north road (map x 29-33) is a dead end until the farm fields are
+  built; it becomes `north-edge-farm`. Still to do for v2: `farm-fields` with
+  `north-edge-farm` and the woods' `east-edge` (ROADMAP Phase 4.6). The overworld pack is kept for
   an in-game world map screen later.
 - Thornroot Hollow rooms 1 to 5 (Dungeon 1 build step 12): `thornroot-gate` (entrance hall,
   vine wall, slimes, pots), `-hub` (crossroads; the north gate to room 7 opens from an orb on

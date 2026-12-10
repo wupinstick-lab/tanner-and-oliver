@@ -139,22 +139,24 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
   (boulder, then creek gap, then exit). The treehouse is bottom left and the path climbs
   north; its `east-edge` door is at rows 6-8, like the village's `west-edge`.
 - `pinebrook-village`:
-  - its `north-edge` door must lie in its left screen (map x 0-19), meeting the woods'
-    right half;
-  - a new `north-edge-farm` door and spawn in its middle screen (map x 20-39);
+  - done: its `north-edge` door is at map x 4-7 (a short path north, west of Grandpa's
+    cabin), meeting the woods' right half;
+  - a new `north-edge-farm` door and spawn in its middle screen: the old north road (map
+    x 29-33), a dead end until then, is the place;
   - a new `east-edge` door and spawn at the east end of the main road (the "Lighthouse Hill"
     sign is already there and says the path is closed by fog), and the fog wall `gate` with
     flag `d1_cleared`;
   - the chicken chase moves out to `farm-fields` (the `chicken` area, the farm gate trigger
     and hints; the farmer's lines may need a variant). Saves from partway through Quest 1
     must still load and let the quest finish.
-- `whispering-woods`: its `south-edge` door must lie in its right half (map x 20-39), and a
-  new `east-edge` door and spawn to the farm fields.
+- `whispering-woods`: done: its `south-edge` door is at map x 24-27 (the trail jogs east to
+  a new gap in the tree line). Still to add: an `east-edge` door and spawn to the farm
+  fields.
 - `prologue-storm` (cutscene map): the rowboat and its jetty move out of the cove below the
   lighthouse; the boat now lies in Pebble Cove.
 - Nothing is renamed, so saves and `src/data/maps.ts` stay as they are.
-- `tests/world.test.ts` places the outdoor maps at these positions (handoff Session 4; until
-  then it still uses the 2026-12-08 positions).
+- These positions and crossings are data in `src/data/world.ts`; `tests/world.test.ts`
+  checks the layout and the doors of every map that exists. Change both together.
 
 ## Still to make
 
