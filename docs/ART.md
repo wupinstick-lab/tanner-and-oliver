@@ -82,6 +82,35 @@ Layers: cliff walls and shadows in `Decor`; solid walls also in `Collision`; tre
 roof edges in `Above`. Lighthouse Hill and Foggy Peak are the most vertical areas: start the
 look there.
 
+### Painting a raised area in Tiled (the cliff kits in `tiles-outdoors`)
+
+Two kits, the same shapes in two rocks: **slate** (grey; hills, peak, coast, like the
+prologue) and **earth** (brown; low ledges in the green areas). Stamp them in `Decor` over
+grass; the pieces are named in the tileset preview (`assets-source/tilesets/srw/tiles-outdoors-preview.png`).
+Tiles marked `solid` go in `Collision` too.
+
+1. **Top:** the plateau is plain grass (Ground). Put the north edge (`cliff edges`, top row)
+   along its top, the faced west and east sides down its sides (second row; or the plain
+   grass-rim sides, third row, for a low mound).
+2. **Front face (south side):** three rows: the rim (walkable; the boys can stand on it),
+   then two rows of rock (solid). Slate: the `slate cliff` piece; earth: `earth cliff face`.
+   Its corners are the bottom two rows of `cliff edges` plus the face's end tiles.
+3. **Shadows (light from the top-left):** swap the face's bottom row for `cliff foot in
+   shadow` and the east side for `cliff east in shadow`; then `grass shadows` on the
+   lowland: `foot` along the row under the face, `side` down the column east of the cliff,
+   `corner` where they meet. The same side strip works east of a house.
+4. **Stairs:** `cliff stairs` replaces the two rock rows where a path goes up (the steps
+   are walkable, the rails solid).
+5. **Higher terraces:** stand another plateau on top of the first. There are no inside
+   corners, so an L-shape is two plateaus side by side or one on the other.
+6. **Water:** `bank over water` is a low grass edge (no face) with its rock lip over the
+   water terrain.
+
+A map only has the tiles its own copy of the tileset had when it was made. After
+`build.py` adds pieces, refresh a map's copy with
+`python assets-source/maps/refresh-tileset.py tiles-outdoors <map key>` before editing it
+in Tiled.
+
 ## Effects (Minishoot-inspired polish)
 
 - **Glow:** light sources (lantern, torches, crystals, Glow Stones, fireflies) use

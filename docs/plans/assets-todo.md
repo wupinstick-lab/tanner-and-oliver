@@ -53,7 +53,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 16: Quest 2, Firefly Meadow, Pip, the Lantern
 | Asset | Status |
 |-------|--------|
-| Lighthouse Hill and Firefly Meadow tiles (dusk teal grass) | new |
+| Lighthouse Hill and Firefly Meadow tiles (dusk teal grass) | cliffs done (slate kit in `tiles-outdoors`); dusk grass new |
 | Pip's lighthouse interior | new |
 | Firefly (glowing, a few frames of flying) | new |
 | Dusk bat (16x16) | new |
@@ -74,7 +74,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 18: Foggy Peak trail
 | Asset | Status |
 |-------|--------|
-| Foggy mountain trail tiles | new |
+| Foggy mountain trail tiles | cliffs done (slate kit in `tiles-outdoors`); trail ground and fog to do |
 | Fog wisp (16x16) | new |
 | Drifting fog sprites | partly made (`gloom-fog.png`) |
 
