@@ -161,6 +161,22 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 
 ---
 
+## Phase 4.6 — World layout v2 (docs/plans/overworld.md, handoff in docs/plans/overworld-handoff.md)
+One session each, in this order. Maps are changed in Tiled (Claude Code gives the steps).
+- [x] Session 1: docs to the v2 layout (overworld.md, CLAUDE.md, STORY.md, TRILOGY.md,
+  this file, ART.md "Making maps look 3D")
+- [ ] Session 2: point overworld.md at `overworld-v2.png`, retire `overworld-plan.png` (and
+  its script, if any), update the root sketch `overworld.tmj` if it is still used
+- [ ] Session 3: rebuild `treehouse-yard` as 1x2 (20x22), same tutorial order; update code
+  and tests that assume the old size
+- [ ] Session 4: check the village's and woods' crossing doors against the new positions
+  (report first), then move `tests/world.test.ts` to the v2 positions
+- [ ] Build `farm-fields` (1x2) with its `south-edge` and `west-edge`; add the village's
+  `north-edge-farm` and the woods' `east-edge`; move the chicken chase there from the
+  village (saves from partway through Quest 1 must still finish it)
+
+---
+
 ## Assets to replace and to make (keep this up to date)
 The full list, grouped by the step that first needs each asset, is
 `docs/plans/assets-todo.md`. Every session that adds, replaces or finishes art updates it.
@@ -200,9 +216,19 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
 - [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (in progress; build order in docs/plans/dungeon-1.md §8)
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
+  - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
+    (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
+  - Take the rowboat and jetty out of the `prologue-storm` cutscene (the boat lies in
+    Pebble Cove now)
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus (on hold until the asset switch is done)
+  - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
 - [ ] 18. Foggy Peak trail (on hold until the asset switch is done)
+  - Maps: `foggy-peak` (2x2, bomb boulders and fog wall on its south crossing) and the dark
+    `foggy-pass` (2x1, with `tower-door`)
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases) (on hold until the asset switch is done)
+- [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
+  (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
+  (1x2: telescope, unsent invitations)
 - [ ] 20. Ending: festival cutscene and credits
 
 Prompt pattern: "Build [part] following docs/STORY.md and docs/ART.md. Show me the plan

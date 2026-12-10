@@ -19,7 +19,10 @@ The boys recover the Glow Stones from Morty Muks, who turns out to be lonely, no
 ### Seeds to plant (small details, no gameplay)
 - A painting in Grandpa Bramble's house of young Grandpa with a pirate friend.
 - Grandpa's rambling stories sometimes mention "Old Squall."
-- An old rowboat tied up near the lighthouse that Grandpa won't talk about.
+- An old rowboat tied to a little dock in Pebble Cove, just east of the lighthouse, that
+  Grandpa won't talk about. Carved initials hint at Grandpa and his pirate friend.
+- Morty's old lookout has a telescope; on a clear evening it shows a faint pirate-ship
+  shape far out at sea (the same ship as the post-credits scene). No gameplay.
 - At the very end, a hint that something in the Gloom is still stirring.
 
 ### Post-credits scene (the bridge to Game 2)

@@ -140,7 +140,9 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 - Dungeon rooms: 1 screen (20x11), fixed camera.
 - Interiors (houses, shops, caves): 1 screen or smaller.
 - Pinebrook Village: 3x2 screens (60x22 tiles).
-- Overworld areas: 2x2 screens (40x22 tiles).
+- Overworld areas: 2x2 screens (40x22 tiles), except the treehouse yard, farm fields,
+  Pebble Cove and Morty's lookout (1x2, 20x22) and Foggy Pass (2x1, 40x11).
+- The whole world is 10x5 screens (200x55 tiles); positions in `docs/plans/overworld.md`.
 - Boss rooms: 1–1.5 screens.
 - Dungeon sizes: about 8, 12 and 15 rooms (dungeons 1, 2 and 3).
 
@@ -244,9 +246,10 @@ door mat (Exterior pack), a grandfather clock, armchair and cupboard (Interior p
 uses `tiles-interior` any more. Some furniture is to be moved about later in Tiled.
 The prologue storm is converted too, so every map is (`assets-source/maps/prologue-storm-srw.py`;
 look A, "slate headland", picked from three mock-ups, `assets-source/maps/prologue-storm-srw-options.png`).
-It was laid out afresh to agree with STORY.md, TRILOGY.md and the world plan, which moved
-`lighthouse-hill` to world x 92 so it stands over the village's north-east corner
-(`docs/plans/overworld.md`; the village side is cliff, no crossing). Top to bottom: the open
+It was laid out afresh to agree with STORY.md, TRILOGY.md and the 2026-12-08 world plan
+(`lighthouse-hill` at world x 92, over the village's north-east corner; the village side is
+cliff, no crossing). World plan v2 moves the hill to x 60 (over the village's right screen)
+and the rowboat to Pebble Cove, so the cutscene's jetty and boat are to come out later. Top to bottom: the open
 sea (the lighthouse beam sweeps it in the post-credits scene), the lighthouse on the high
 coast with Grandpa's old rowboat tied to a jetty in a cove, the hill's dark slate rock face
 cut by the path, Firefly Meadow, and two Pinebrook red houses on the village road. New
@@ -586,7 +589,7 @@ they're done, and keep this section in sync with it.
   takes bool `hidden` (marks where a boulder stays; a puzzle needn't have a gate). Control
   hints: `src/data/hints.ts`, `systems/hints.ts` (`HintQueue`), `ui/HintBanner.ts` (keys or
   touch icon; cleared by the `ability_used` event). Maps: `treehouse` (morning talk,
-  window/rules/snacks), `treehouse-yard` (2x1: boulder in a hedge gap for Tanner, broken
+  window/rules/snacks), `treehouse-yard` (2x1, to be rebuilt 1x2 for world plan v2: boulder in a hedge gap for Tanner, broken
   bridge `gap` over the creek for Oliver, `prologue_done` trigger, east edge to
   Pinebrook Village). The treehouse (4x5 tiles),
   the lighthouse (3x8) and the rowboat (3x3) are their own tilesets, `tiles-treehouse`,
@@ -630,11 +633,18 @@ they're done, and keep this section in sync with it.
   `assets-source/sheets.py`. Map drafts in `assets-source/maps/*.py`. Save version 4: the
   3 → 4 migration moves saves in a test room to the village and marks Quest 1 done (Shrine
   Key and the shrine flags) for teams that already have the sword.
-- World layout (agreed): `docs/plans/overworld.md` fixes where every outdoor area sits (separate
-  maps joined by edge doors), each area's map key, and the names of every door, spawn and gate
-  between them (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside,
-  dungeons start in `<dungeon>-gate`). Build new areas to match it. The overworld pack is kept
-  for an in-game world map screen later.
+- World layout (v2, agreed 2026-12-10): `docs/plans/overworld.md` fixes where every outdoor
+  area sits (separate maps joined by edge doors, on whole-screen positions in a 10x5-screen
+  world), each area's map key, and the names of every door, spawn and gate between them
+  (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside, dungeons
+  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not built):
+  `farm-fields` (the chicken chase moves there from the village), `lighthouse-hill`,
+  `firefly-meadow`, `glimmer-lake`, `mines-trail`, `foggy-peak`, `foggy-pass`, and the
+  optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. Still to do for v2: rebuild
+  `treehouse-yard` as 1x2, move the village's and woods' crossing doors and add
+  `north-edge-farm` and the woods' `east-edge` (ROADMAP Phase 4.6); until then
+  `tests/world.test.ts` still uses the 2026-12-08 positions. The overworld pack is kept for
+  an in-game world map screen later.
 - Thornroot Hollow rooms 1 to 5 (Dungeon 1 build step 12): `thornroot-gate` (entrance hall,
   vine wall, slimes, pots), `-hub` (crossroads; the north gate to room 7 opens from an orb on
   a ledge ringed by pits too wide to dash: boomerang only), `-stumps` (one stump pushed, one
