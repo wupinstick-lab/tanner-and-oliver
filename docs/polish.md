@@ -10,6 +10,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 - [ ] [HUD] the placeholder hearts are hard to see over the red roofs, try real heart art with a dark outline or a backing plate.
 - [ ] [combat] the boys' sword-swing frames show only 5-8 px of blade so the swing looks small, try a longer blade or a swoosh arc.
 - [ ] [boomerang] when thrown it spins so fast it looks like a flat disk, not a boomerang. Try a slower spin, a clearer bent shape in each frame, or more frames.
+- [ ] [whispering-woods] the hollow-tree archway into Thornroot Hollow looks like a plain log lying beside the path's end, not a doorway into the dungeon. Try a darker opening in the trunk, roots framing the path, or a door shadow.
 
 ## Done
 
