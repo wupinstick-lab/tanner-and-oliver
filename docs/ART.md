@@ -42,6 +42,25 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 - **Ambient animation:** water shimmer (4 frames), swaying flowers and grass,
   flickering torches, drifting leaves or fireflies.
 
+## Dungeon rooms: walls have thickness
+
+Every dungeon room is a box seen from 3/4 view, never a flat floor with a border round it.
+A one-screen room (20x11) keeps 3 rows for the north wall and 1 tile for each other side.
+
+- **North wall:** a wall top (cap) over a front face 2 tiles tall. Doorways cut through both.
+- **East and west walls:** a 1-tile cap with a visible inner lip: a light edge along its
+  top-left, a dark edge where it drops to the floor.
+- **South wall:** a 1-tile cap only (we see its top, not its face), in the `Above` layer so
+  the boys walk behind it in a south doorway.
+- **Corners** join the caps with no seams.
+- **Contact shadow:** a dark band on the floor along the foot of the north wall and the
+  west wall's lip (light from the top-left). Pillars, blocks and other raised things cast a
+  short shadow down and to the right.
+- **Value order:** the cap is the lightest part of a wall, its face mid-tone, the floor darker
+  than the cap, so the walls read as raised round a sunken floor.
+- **Features inside a room** (pillars, ledges, platforms, water channels, stairs) follow the
+  same rule: a top, a front face and a shadow.
+
 ## Effects (Minishoot-inspired polish)
 
 - **Glow:** light sources (lantern, torches, crystals, Glow Stones, fireflies) use

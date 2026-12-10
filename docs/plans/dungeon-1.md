@@ -494,6 +494,14 @@ step is made at the start of that step, after you've seen the drafts.
     `trigger_thornroot_gate_arrive`, `trigger_thornroot_hub_arrive` (a banter trigger hints
     at the boomerang instead of a sign: the hollow has no sign tile). Not yet: the boomerang
     get line (chests have no dialogue).
+12b. **Walls with thickness** (ART.md "Dungeon rooms"; added 2026-12-09): rooms 1 to 5 have a
+    north wall face but only a flat leafy ring on the other sides. Search the packs for wall
+    caps with a lip (`docs/asset-needs.md`; candidates: nature-dungeon / tileset_B boulder wall
+    9-slice, gigantic-tree / tileset_0 72-122 tall wall with a dark top, the Hero's Shrine
+    rim), make three mock-ups of room 2, append the picked pieces to `tiles-thornroot`
+    (ids don't move) and redraw rooms 1 to 5 with `thornroot-srw.py`, keeping Objects and
+    Collision. Same wall space as now, so no puzzle moves. Before step 13, so rooms 6 to 9
+    are built the new way.
 13. **Rooms 6 to 8** and their dialogue.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
