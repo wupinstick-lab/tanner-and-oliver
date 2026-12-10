@@ -1,4 +1,5 @@
 import { DARK_ROOM_BLOCKED } from './dark-room';
+import { BIG_DOOR_LOCKED, KEY_DOOR_LOCKED } from './dungeon1';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
   PROLOGUE_MORNING,
@@ -48,6 +49,8 @@ import type { FlagName } from '../flags';
 export const DIALOGUES = {
   grandpa_intro: GRANDPA_INTRO,
   dark_room_blocked: DARK_ROOM_BLOCKED,
+  key_door_locked: KEY_DOOR_LOCKED,
+  big_door_locked: BIG_DOOR_LOCKED,
   prologue_storm_gloat: PROLOGUE_STORM_GLOAT,
   prologue_storm_interrupted: PROLOGUE_STORM_INTERRUPTED,
   prologue_storm_gloom: PROLOGUE_STORM_GLOOM,

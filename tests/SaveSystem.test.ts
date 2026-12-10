@@ -33,10 +33,14 @@ describe('SaveSystem', () => {
   it('keeps an opened chest open and its treasure owned after reloading', () => {
     const storage = memoryStorage();
     const state = createNewGameState();
-    openChest(state, {
-      flag: 'chest_test_room_key',
-      contents: { kind: 'item', item: 'shrine_key' },
-    });
+    openChest(
+      state,
+      {
+        flag: 'chest_test_room_key',
+        contents: { kind: 'item', item: 'shrine_key' },
+      },
+      undefined,
+    );
     new SaveSystem(storage).save(state);
 
     // A new SaveSystem on the same storage is what a page reload does.

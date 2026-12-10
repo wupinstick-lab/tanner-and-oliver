@@ -4,6 +4,7 @@ import {
   triggerAt,
   parseRoom,
   parseRoomObjects,
+  usesSmallKeys,
   resolveStart,
   spotBehind,
   clearSpotAhead,
@@ -199,7 +200,7 @@ describe('parseRoomObjects', () => {
       {
         look: 'shrine',
         flag: 'shrine_unlocked',
-        item: 'shrine_key',
+        opener: { kind: 'item', item: 'shrine_key' },
         dialogueId: 'shrine_locked',
         openedDialogueId: 'shrine_opened',
         x: 24,
@@ -427,10 +428,10 @@ describe('parseRoomObjects', () => {
     expect(() =>
       parseRoomObjects(one([str('flag', 'treasure'), str('item_id', 'sword')]), 'm'),
     ).toThrow(/unknown flag "treasure"/);
-    expect(() => parseRoomObjects(one([flag]), 'm')).toThrow(/item_id or coins/);
+    expect(() => parseRoomObjects(one([flag]), 'm')).toThrow(/item_id, coins or small_key/);
     expect(() =>
       parseRoomObjects(one([flag, str('item_id', 'sword'), int('coins', 5)]), 'm'),
-    ).toThrow(/not both/);
+    ).toThrow(/one of item_id, coins or small_key/);
     expect(() => parseRoomObjects(one([flag, str('item_id', 'laser')]), 'm')).toThrow(/item_id/);
     expect(() => parseRoomObjects(one([flag, int('coins', 0)]), 'm')).toThrow(/whole number/);
     expect(() => parseRoomObjects(one([flag, int('coins', 5), str('size', 'huge')]), 'm')).toThrow(
@@ -761,6 +762,63 @@ describe('dark rooms, torches and glows', () => {
     expect(() =>
       parseRoomObjects(makeMap([sw([flag, timer, bool('hidden', true)]), gate]), 'm'),
     ).toThrow(/hidden/);
+  });
+
+  it('reads small keys in chests and lying about, and doors they open', () => {
+    const bool = (name: string, value: boolean) => ({ name, type: 'bool', value });
+    const at = { x: 32, y: 48, point: true };
+    const objects = parseRoomObjects(
+      makeMap([
+        chest(1, [str('flag', 'chest_test_keys_key'), bool('small_key', true)]),
+        {
+          id: 2,
+          name: '',
+          type: 'pickup',
+          ...at,
+          properties: [str('pickup_id', 'small-key'), str('flag', 'pickup_test_keys_key')],
+        },
+        {
+          id: 3,
+          name: '',
+          type: 'lock',
+          ...at,
+          properties: [
+            str('look', 'key_door_n'),
+            str('flag', 'door_test_keys_north'),
+            str('key', 'small'),
+          ],
+        },
+      ]),
+      'm',
+    );
+    expect(objects.chests[0]!.contents).toEqual({ kind: 'small_key' });
+    expect(objects.pickups).toEqual([
+      { pickupId: 'small-key', flag: 'pickup_test_keys_key', x: 32, y: 48 },
+    ]);
+    expect(objects.locks[0]).toMatchObject({
+      look: 'key_door_n',
+      opener: { kind: 'small_key' },
+      dialogueId: 'key_door_locked',
+    });
+    expect(usesSmallKeys(objects)).toBe(true);
+  });
+
+  it('rejects a lying-about key without a flag, and a lock with an item and a key', () => {
+    const at = { x: 32, y: 48, point: true };
+    const one = (type: string, properties: TiledProperty[]) =>
+      makeMap([{ id: 1, name: '', type, ...at, properties }]);
+    expect(() => parseRoomObjects(one('pickup', [str('pickup_id', 'small-key')]), 'm')).toThrow(
+      /needs a flag/,
+    );
+    const lock = [str('look', 'key_door_n'), str('flag', 'door_test_keys_north')];
+    expect(() =>
+      parseRoomObjects(
+        one('lock', [...lock, str('key', 'small'), str('item_id', 'croak_key')]),
+        'm',
+      ),
+    ).toThrow(/not both/);
+    expect(() => parseRoomObjects(one('lock', lock), 'm')).toThrow(/item_id or key small/);
+    expect(() => parseRoomObjects(one('lock', [...lock, str('key', 'big')]), 'm')).toThrow(/key/);
   });
 
   it('reads log lanes, two tiles across', () => {

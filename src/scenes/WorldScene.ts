@@ -142,8 +142,12 @@ import {
   MAPS,
   ROOM_FADE_MS,
   START_MAP,
+  dungeonOf,
   type MapKey,
 } from '../data/maps';
+import type { DungeonId } from '../data/dungeons';
+import type { FlagName } from '../data/flags';
+import { addSmallKey, isPickupThere, useOpener } from '../systems/keys';
 import {
   clearSpotAhead,
   doorAt,
@@ -158,6 +162,7 @@ import {
   type InspectSpot,
   type OrbSpot,
   type NpcSpot,
+  type PickupSpot,
   type Room,
   type TiledMap,
   type TriggerSpot,
@@ -225,6 +230,8 @@ interface Npc {
 
 interface Pickup {
   id: PickupId;
+  /** Set once it's taken (a small key lying in the room). */
+  flag?: FlagName;
   image: Phaser.GameObjects.Sprite;
   shadow: Phaser.GameObjects.Image;
   /** Plays the shine now and then; stopped when the pickup is taken. */
@@ -276,6 +283,10 @@ export class WorldScene extends Phaser.Scene {
   /** Enemies already hit by the current swing; one swing hits each enemy once. */
   private hitThisSwing = new Set<Enemy>();
   private room!: Room;
+  /** The dungeon this room belongs to (its small keys), if any. */
+  private get dungeon(): DungeonId | undefined {
+    return dungeonOf(this.room.key);
+  }
   private puzzle!: PushPuzzle;
   private torches!: TorchPuzzle;
   /** Only in dark rooms. */
@@ -432,7 +443,7 @@ export class WorldScene extends Phaser.Scene {
     }
     for (const spot of objects.pickups) {
       const { items } = PICKUPS[spot.pickupId];
-      if (missingItems(state, items).length > 0) this.createPickup(spot.pickupId, spot.x, spot.y);
+      if (isPickupThere(state, items, spot.flag)) this.createPickup(spot);
     }
 
     this.darkness = this.room.dark ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH) : undefined;
@@ -681,7 +692,7 @@ export class WorldScene extends Phaser.Scene {
    * Something lying on the ground, drawn at its centre with a shadow where it touches the
    * ground. Y-sorted by that ground point, and shines now and then if it has a shine.
    */
-  private createPickup(id: PickupId, x: number, y: number): void {
+  private createPickup({ pickupId: id, flag, x, y }: PickupSpot): void {
     const def = PICKUPS[id];
     const groundY = y + def.groundY;
     const shadow = this.add
@@ -689,7 +700,7 @@ export class WorldScene extends Phaser.Scene {
       .setAlpha(SHADOW_ALPHA)
       .setDepth(groundY - 0.5);
     const image = this.add.sprite(x, y, def.icon).setDepth(groundY);
-    const pickup: Pickup = { id, image, shadow };
+    const pickup: Pickup = { id, flag, image, shadow };
     if ('shine' in def) {
       const shineKey = animationKey(def.shine.sheet, 'down');
       // After a shine, show the still picture again until the next one.
@@ -1251,6 +1262,8 @@ export class WorldScene extends Phaser.Scene {
         addItem(state, item);
         events.emit('item_collected', { id: item });
       }
+      if (pickup.flag) setFlag(state, pickup.flag);
+      if ('smallKey' in PICKUPS[pickup.id] && this.dungeon) addSmallKey(state, this.dungeon);
       events.emit('stats_changed', undefined);
       saves.save(state);
       this.poof(x, y);
@@ -1484,7 +1497,7 @@ export class WorldScene extends Phaser.Scene {
     this.freezeAction();
     this.talkBubble.setVisible(false);
     const state = getState();
-    if (!openChest(state, chest.spot)) {
+    if (!openChest(state, chest.spot, this.dungeon)) {
       modes.transition('Playing');
       return;
     }
@@ -1560,19 +1573,23 @@ export class WorldScene extends Phaser.Scene {
     return this.locks.find((lock) => lock.facedBy(sprite, facing, TALK.front, state));
   }
 
-  /** Without its item the boys say why it won't open; with it, it swings open for good. */
+  /**
+   * Without its item or a small key the boys say why it won't open; with it, it swings open
+   * for good (using up the key).
+   */
   private tryLock(lock: LockedDoor): void {
     const state = getState();
-    const { item, dialogueId, openedDialogueId } = lock.spot;
+    const { opener, dialogueId, openedDialogueId } = lock.spot;
     if (!modes.transition('Dialogue')) return;
     this.freezeAction();
     this.talkBubble.setVisible(false);
     events.emit('ability_used', { ability: 'interact' });
-    if (missingItems(state, [item]).length > 0) {
+    if (!useOpener(state, opener, this.dungeon)) {
       events.emit('dialogue_started', { dialogueId });
       return;
     }
     lock.unlock(state);
+    events.emit('stats_changed', undefined);
     const { x, y, height } = lock.bubbleSpot;
     this.poof(x, y - height / 2);
     saves.save(state);

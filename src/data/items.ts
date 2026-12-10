@@ -40,6 +40,13 @@ export const ITEMS = {
     flag: 'has_boomerang',
     icon: 'item-boomerang',
   },
+  croak_key: {
+    id: 'croak_key',
+    name: 'Croak Key',
+    description: 'Opens the big door in Thornroot Hollow. Wears a tiny crown.',
+    flag: 'has_croak_key',
+    icon: 'item-croak-key',
+  },
   lantern: {
     id: 'lantern',
     name: 'Lantern',

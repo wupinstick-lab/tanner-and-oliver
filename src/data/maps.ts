@@ -1,3 +1,5 @@
+import type { DungeonId } from './dungeons';
+
 /**
  * Every Tiled map in public/assets/maps/<key>.tmj, the tilesets it embeds (Tiled tileset
  * name = texture key = public/assets/tilesets/<key>.png) and the spawn used when a saved
@@ -19,6 +21,15 @@ export const MAPS = {
   'test-timed': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   /** Rolling logs Oliver dashes through (Dungeon 1 build step 7); no door leads here. */
   'test-logs': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
+  /**
+   * Small keys, key doors and the big door (Dungeon 1 build step 8); no door leads here. It
+   * counts as Thornroot Hollow so its keys show on the HUD.
+   */
+  'test-keys': {
+    tilesets: ['tiles-thornroot'],
+    defaultSpawn: 'start',
+    dungeon: 'thornroot',
+  },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {
@@ -44,10 +55,16 @@ export const MAPS = {
   },
 } as const satisfies Record<
   string,
-  { tilesets: readonly string[]; defaultSpawn: string; cutscene?: boolean }
+  { tilesets: readonly string[]; defaultSpawn: string; cutscene?: boolean; dungeon?: DungeonId }
 >;
 
 export type MapKey = keyof typeof MAPS;
+
+/** The dungeon a map belongs to (its small keys and key doors count there), if any. */
+export function dungeonOf(key: MapKey): DungeonId | undefined {
+  const entry = MAPS[key];
+  return 'dungeon' in entry ? entry.dungeon : undefined;
+}
 
 /** Where a new game starts, after the storm cutscene: the boys' treehouse (Prologue). */
 export const START_MAP: MapKey = 'treehouse';

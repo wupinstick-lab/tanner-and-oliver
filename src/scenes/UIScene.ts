@@ -8,18 +8,25 @@ import { Controls } from '../core/Controls';
 import { DialogueBox } from '../ui/DialogueBox';
 import { TreasureBanner } from '../ui/TreasureBanner';
 import { HintBanner } from '../ui/HintBanner';
+import { dungeonOf, isMapKey } from '../data/maps';
+import { keysHeld } from '../systems/keys';
 
 const HEART_SPACING = 9;
 const MARGIN = 4;
+/** Coins and keys sit in lines under the hearts, this far apart (px). */
+const HUD_LINE = 10;
 const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
 
 /**
- * HUD drawn over the World scene: hearts, coins, the active boy's name, the dialogue box,
+ * HUD drawn over the World scene: hearts, coins, small keys (in a dungeon), the active
+ * boy's name, the dialogue box,
  * the "You got ...!" banner, control hints and touch controls.
  */
 export class UIScene extends Phaser.Scene {
   private hearts: Phaser.GameObjects.Image[] = [];
   private coinText!: Phaser.GameObjects.Text;
+  /** The small keys of the dungeon the boys are in; only shown inside a dungeon. */
+  private keyText!: Phaser.GameObjects.Text;
   private nameText!: Phaser.GameObjects.Text;
   private dialogueBox!: DialogueBox;
   private hintBanner!: HintBanner;
@@ -30,7 +37,8 @@ export class UIScene extends Phaser.Scene {
 
   create(): void {
     this.hearts = [];
-    this.coinText = this.add.text(MARGIN, MARGIN + 10, '', SMALL_TEXT);
+    this.coinText = this.add.text(MARGIN, MARGIN + HUD_LINE, '', SMALL_TEXT);
+    this.keyText = this.add.text(MARGIN, MARGIN + 2 * HUD_LINE, '', SMALL_TEXT);
     this.nameText = this.add
       .text(this.scale.width - MARGIN, MARGIN, '', SMALL_TEXT)
       .setOrigin(1, 0);
@@ -38,6 +46,7 @@ export class UIScene extends Phaser.Scene {
     const offs = [
       events.on('stats_changed', () => this.refresh()),
       events.on('boy_swapped', () => this.refresh()),
+      events.on('room_entered', () => this.refresh()),
     ];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
     this.refresh();
@@ -59,6 +68,12 @@ export class UIScene extends Phaser.Scene {
     for (const heart of this.hearts) heart.setVisible(visible);
     this.coinText.setVisible(visible);
     this.nameText.setVisible(visible);
+    this.keyText.setVisible(visible && this.inDungeon());
+  }
+
+  private inDungeon(): boolean {
+    const { room } = getState();
+    return isMapKey(room) && dungeonOf(room) !== undefined;
   }
 
   /** The touch pause button sits in the top-right corner, so the name moves left of it. */
@@ -71,6 +86,9 @@ export class UIScene extends Phaser.Scene {
     const state = getState();
     this.drawHearts(state.hp, state.maxHp);
     this.coinText.setText(`Coins ${state.coins}`);
+    const dungeon = isMapKey(state.room) ? dungeonOf(state.room) : undefined;
+    this.keyText.setText(dungeon ? `Keys ${keysHeld(state, dungeon)}` : '');
+    this.keyText.setVisible(this.coinText.visible && dungeon !== undefined);
     this.nameText.setText(BOY_NAMES[state.activeBoy]);
   }
 

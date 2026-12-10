@@ -40,8 +40,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Rolling log, 4-frame roll (horizontal and vertical) | 32x16, 16x32 | done (`log-roll`, painted) |
 | Glow-bulb orb switch (off, on) | 16x32 | done (`orb-on`, `orb-off`; no glow yet, see the effects pass) |
 | Timed switch (up, pressed) and timer pips | 16x16, code | done (`timed-switch-up`, `timed-switch-down`; pips drawn in code) |
-| Small key and Croak Key icons | 16x16 | new |
-| Key doors (N/S/E/W) and big boss door | 32x32, 48x32 | new |
+| Small key and Croak Key icons | 16x16 | done (`item-small-key`, `item-croak-key`, hand-painted) |
+| Key doors (N/S/E/W) and big boss door | 32x32, 48x32 | done (look C, root-bound planks, hand-painted) |
 | Heart container, small heart drop | 16x16, 8x8 | new |
 | Glow Stone 1 icon | 16x16 | made (`objects/glow-stones/glow-stone.png`) |
 | Tanner pull (4 frames x 4 directions) | 32x32 | done (`tanner-pull-armed`) |
