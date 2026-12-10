@@ -182,6 +182,7 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 3. After changing code: run the tests, then summarise what changed and how to test it in-game.
 4. If something is ambiguous or would touch more than ~3 files, ask first.
 5. If you find a bug unrelated to the task, mention it — don't fix it silently.
+6. If you notice something cosmetic that works but looks off (an object that should be moved or swapped, odd spacing, a rough placeholder), don't fix it now. Add one line to docs/polish.md under Open and mention it in your summary. Puzzle pieces, collision and anything that blocks play are not cosmetic; fix those as part of the task.
 
 ---
 
@@ -666,3 +667,4 @@ they're done, and keep this section in sync with it.
   the Gloom Knight.
 - Known bugs: none. Art note: the placeholder HUD hearts are hard to see over the red roofs. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
+- Polish list: cosmetic fixes to do later go in `docs/polish.md` (both art notes above are there too).
