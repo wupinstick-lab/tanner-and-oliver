@@ -1,5 +1,8 @@
 import type { DungeonId } from './dungeons';
 
+/** Thornroot Hollow's rooms: the bark hollow, with mushrooms and such from the outdoors. */
+const THORNROOT_TILESETS = ['tiles-thornroot', 'tiles-outdoors'];
+
 /**
  * Every Tiled map in public/assets/maps/<key>.tmj, the tilesets it embeds (Tiled tileset
  * name = texture key = public/assets/tilesets/<key>.png) and the spawn used when a saved
@@ -38,6 +41,32 @@ export const MAPS = {
   },
   /** The thorn snapper and the puffshroom (Dungeon 1 build step 10); no door leads here. */
   'test-enemies': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
+  // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
+  'thornroot-gate': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'entrance',
+    dungeon: 'thornroot',
+  },
+  'thornroot-hub': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'south-door',
+    dungeon: 'thornroot',
+  },
+  'thornroot-stumps': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'east-door',
+    dungeon: 'thornroot',
+  },
+  'thornroot-logs': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'north-door',
+    dungeon: 'thornroot',
+  },
+  'thornroot-grotto': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'west-door',
+    dungeon: 'thornroot',
+  },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

@@ -2,7 +2,7 @@
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
 (enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs), 8 (small keys and doors), 9 (the boomerang) and 10 (thorn snapper and
-puffshroom), and step 11 (the tiles, built early). No rooms yet.
+puffshroom), step 11 (the tiles, built early) and 12 (the woods entrance and rooms 1 to 5).
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -191,7 +191,7 @@ It waddles slowly and never chases fast. When hit, it puffs a spore cloud (~24 p
 ~2.5 s). A boy inside walks at half speed. Oliver's dash gets out of it. 2 HP. Rooms 2, 5
 and 8.
 
-### 4.4 King Croakwart (boss, needs art)
+### 4.4 King Croakwart (boss, art done)
 A big, grumpy toad wearing a crown that's too small. He sits in a lily-pad pond (room 9: one
 screen, water at the edges as collision, a few lily pads as safe floor). His hit points are
 in `src/data/bosses.ts`. A sketch: 12 HP, so 6 Tanner hits or 12 Oliver hits.
@@ -481,8 +481,22 @@ step is made at the start of that step, after you've seen the drafts.
     ring, bark walls and doorways, earth, ring of stones, moss, vines, roots, bridge, platform)
     and both hollow-tree archways appended to `tiles-outdoors`.
 12. **Rooms 1 to 4** in Tiled, plus the woods entrance (vine, door, trigger) and dialogue.
-13. **Rooms 5 to 8** and their dialogue.
-14. **King Croakwart:** art drafts → approval → brain with tests → room 9.
+    **Done 2026-12-09, with room 5** (room 3's key door needs its key): drafted by
+    `assets-source/maps/thornroot-srw.py` (tiles-thornroot plus tiles-outdoors decor; pits
+    from the Pit terrain, their `gap` objects not drawn). The woods: the border tree over
+    the trail's end is now the mossy hollow-tree archway (crown in Above, legs solid), with
+    the `hollow-door` door, the flagged vine in its mouth, the spawn and a `has_sword`
+    trigger; its embedded `tiles-outdoors` was refreshed (it predated the archways). Room 2's
+    north doorway is shut by the orb's gate and leads nowhere until room 7. Flags follow
+    FLAGS' naming (`<kind>_<map>_<what>`), so they differ from §6: `puzzle_thornroot_hub_orb`,
+    `puzzle_thornroot_stumps_gate`, `puzzle_thornroot_logs_gate`,
+    `door_thornroot_stumps_south`, `gate_thornroot_grotto_puffshrooms`,
+    `trigger_thornroot_gate_arrive`, `trigger_thornroot_hub_arrive` (a banter trigger hints
+    at the boomerang instead of a sign: the hollow has no sign tile). Not yet: the boomerang
+    get line (chests have no dialogue).
+13. **Rooms 6 to 8** and their dialogue.
+14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
+    2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,
     `d1_cleared`, Grandpa's new lines. Full playthrough from the woods, on PC and on a phone.
 16. **Docs:** tick ROADMAP step 15, update CLAUDE.md "Current status" and STORY.md/ART.md

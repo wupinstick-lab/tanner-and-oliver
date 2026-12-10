@@ -24,3 +24,30 @@ export const BIG_DOOR_LOCKED: Conversation = {
     { speaker: 'tanner', text: 'A fancy lock needs a fancy key. Bet it smells like pond.' },
   ],
 };
+
+/** Whispering Woods: the boys come back to the Hollow's door with the sword. */
+export const HOLLOW_ARRIVE: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'The thorny tree by the sign! It has a door in it.' },
+    { speaker: 'tanner', text: 'And now we have a sword. Stand back, thorns!' },
+  ],
+};
+
+/** Room 1: just inside the Hollow, before the thorny wall. */
+export const THORNROOT_GATE: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: "Whoa. We're right under the roots of the woods." },
+    { speaker: 'tanner', text: 'It smells like a wet sock in here. A big, rooty sock.' },
+    { speaker: 'oliver', text: 'More thorns up ahead. Swing away!' },
+  ],
+};
+
+/** Room 2: the orb on its ledge, out of reach behind the pit. */
+export const THORNROOT_HUB: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Look, a glowing bulb on that ledge. I bet it opens the gate.' },
+    { speaker: 'tanner', text: 'Too far to jump. Even for you, Speedy.' },
+    { speaker: 'oliver', text: 'We need something that flies over there and comes back.' },
+    { speaker: 'tanner', text: 'Like a really well-trained pigeon.' },
+  ],
+};

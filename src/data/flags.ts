@@ -39,6 +39,11 @@ export const FLAGS = [
   'chest_test_enemies_boomerang',
   'puzzle_test_boomerang_orb',
   'pickup_test_boomerang_key',
+  // Thornroot Hollow (Dungeon 1).
+  'chest_thornroot_hub_coins',
+  'chest_thornroot_grotto_key',
+  'chest_thornroot_logs_boomerang',
+  'door_thornroot_stumps_south',
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
   'puzzle_test_pull_gate',
@@ -49,15 +54,23 @@ export const FLAGS = [
   'puzzle_treehouse_yard_boulder',
   'puzzle_whispering_woods_shrine_stone',
   'puzzle_heros_shrine_trial',
+  'puzzle_thornroot_hub_orb',
+  'puzzle_thornroot_stumps_gate',
+  'puzzle_thornroot_logs_gate',
   // Flagged vines stay cut: one flag per vine, named vine_<map>_<what>.
   'vine_test_vine_gap',
+  'vine_whispering_woods_hollow',
   // Room-clear gates stay open: one flag per gate, named gate_<map>_<what>.
   'gate_heros_shrine_slimes',
+  'gate_thornroot_grotto_puffshrooms',
   // Triggers happen once: one flag per trigger, named trigger_<map>_<what>.
   'trigger_treehouse_morning',
   'trigger_treehouse_yard_boulder',
   'trigger_treehouse_yard_creek',
   'trigger_pinebrook_arrive',
+  'trigger_whispering_woods_hollow',
+  'trigger_thornroot_gate_arrive',
+  'trigger_thornroot_hub_arrive',
   'trigger_pinebrook_farm',
   'trigger_whispering_woods_stone',
   'trigger_heros_shrine_trial',
