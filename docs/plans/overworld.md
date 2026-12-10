@@ -135,9 +135,9 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 
 ## What this changes in the existing maps (later, targeted edits)
 
-- `treehouse-yard`: rebuilt from 40x11 to 20x22 tiles, keeping the tutorial order (boulder,
-  then creek gap, then exit). Its `east-edge` door runs down the east edge to meet the
-  village's `west-edge` (handoff Session 3; steps given for Tiled).
+- `treehouse-yard`: done. Rebuilt from 40x11 to 20x22 tiles, keeping the tutorial order
+  (boulder, then creek gap, then exit). The treehouse is bottom left and the path climbs
+  north; its `east-edge` door is at rows 6-8, like the village's `west-edge`.
 - `pinebrook-village`:
   - its `north-edge` door must lie in its left screen (map x 0-19), meeting the woods'
     right half;

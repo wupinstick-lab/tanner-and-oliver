@@ -168,8 +168,9 @@ One session each, in this order. Maps are changed in Tiled (Claude Code gives th
 - [x] Session 2: overworld.md points at `overworld-v2.png`; `overworld-plan.png` deleted (no
   script made it). The first sketch, `assets-source/maps/overworld.tmj` (local only), is
   not read by the game or the tests, so it was left as it was
-- [ ] Session 3: rebuild `treehouse-yard` as 1x2 (20x22), same tutorial order; update code
-  and tests that assume the old size
+- [x] Session 3: `treehouse-yard` rebuilt as 1x2 (20x22), same tutorial order, drafted by
+  `assets-source/maps/treehouse-yard-1x2.py`; `tests/world.test.ts` puts it at x 20 until
+  Session 4
 - [ ] Session 4: check the village's and woods' crossing doors against the new positions
   (report first), then move `tests/world.test.ts` to the v2 positions
 - [ ] Build `farm-fields` (1x2) with its `south-edge` and `west-edge`; add the village's

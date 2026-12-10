@@ -11,7 +11,9 @@ import { parseRoom, type Door, type TiledMap } from '../src/systems/rooms';
  */
 const WORLD: Partial<Record<MapKey, { x: number; y: number }>> = {
   'whispering-woods': { x: 52, y: 11 },
-  'treehouse-yard': { x: 0, y: 33 },
+  // Rebuilt 1x2 for plan v2 (world x 0). Until the village and woods doors move to the v2
+  // positions (overworld-handoff.md, Session 4), it sits right beside the old village spot.
+  'treehouse-yard': { x: 20, y: 33 },
   'pinebrook-village': { x: 40, y: 33 },
 };
 
