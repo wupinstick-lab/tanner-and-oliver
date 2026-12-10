@@ -295,7 +295,9 @@ redistributing the packs, which the licence forbids). Their script,
 instead. Phaser 4's WebGL tilemap layers play Tiled tile animations by themselves (the water
 in `tiles-outdoors`). `tests/tilesets.test.ts` checks the picks' `.tsj` files.
 
-Build plan and step-by-step checklist: `docs/ROADMAP.md`. Tick off steps there as
+Build plan and step-by-step checklist: `docs/ROADMAP.md`. Its "Assets to replace and to
+make" section (details in `docs/plans/assets-todo.md`) lists placeholder art still in the
+game and art still to make; update it whenever art is added, replaced or finished. Tick off steps there as
 they're done, and keep this section in sync with it.
 
 - Done: project setup (Vite, TypeScript, ESLint/Prettier, Vitest, Pages deploy);
@@ -461,6 +463,16 @@ they're done, and keep this section in sync with it.
   `entities/Liftables.ts`. Art: the Dungeon pack's clay pot (whole and broken) and small rock,
   appended to `tiles-thornroot` and cut out by `assets-source/objects/liftables/cut.py`.
   Test map: `test-lift.tmj` (no door; `assets-source/maps/test-lift.py`).
+- Vine walls (Dungeon 1 build step 5): Tiled `vine` point (the tile it sits at the base of)
+  or tile-aligned rectangle (a vine per tile), optional `flag` (`vine_<map>_<what>`, in
+  FLAGS). Solid; either boy's sword cuts every vine tile the blade touches, with a leaf burst
+  (`LEAF_BURST` in `src/data/vines.ts`, the white `leaf` pattern in `placeholderArt.ts`
+  tinted with Foliage colours). Cut vines grow back when the room loads; a flagged vine's
+  flag is set and saved once all its tiles are cut, and it isn't drawn again. Thrown things
+  stop at vines. Pure logic in `systems/vines.ts`, drawing in `entities/Vines.ts`. Art
+  (`sprites/vine.png`): look B, "bramble knot", picked from three mock-ups built from
+  `tiles-thornroot` pieces (`assets-source/objects/vine/mockups.py`), tidied by `finish.py`. Test map: `test-vine.tmj` (no door;
+  `assets-source/maps/test-vine.py`).
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room

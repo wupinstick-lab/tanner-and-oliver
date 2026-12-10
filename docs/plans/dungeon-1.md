@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
-(enemy refactor), 2 (drops), 3 (pulling) and 4 (lifting), and step 11 (the tiles, built early). No rooms yet.
+(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting) and 5 (vines), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -421,6 +421,13 @@ step is made at the start of that step, after you've seen the drafts.
    and shield away to lift; approved). Test map `test-lift.tmj`. Getting hurt while lifting or
    carrying makes him drop it; it breaks at his feet.
 5. **Vines:** cut with the sword; regrow unless they have a flag.
+   **Done 2026-12-09:** `vine` point (the tile it sits at the base of) or tile-aligned
+   rectangle (one vine per tile); a blade cuts every tile it touches, with a leaf burst; a
+   flagged vine's flag is set (and saved) once all its tiles are cut. The hit check lives in
+   `systems/vines.ts` rather than `combat.ts`. Thrown pots and rocks stop at vines. Art: look B,
+   "bramble knot" (roots tangled with vines, thorns), picked from three mock-ups built from
+   `tiles-thornroot` pieces (`assets-source/objects/vine/mockups.py`, `vine-options.png`)
+   and tidied by `finish.py`. Test map `test-vine.tmj`.
 6. **Timed switches, orbs and `stays_open_flag`.**
 7. **Rolling logs.**
 8. **Small keys, key doors, big door, HUD key count**, chest `small_key`, pickup `flag`.

@@ -13,6 +13,7 @@ import { CRYSTAL_TEXTURE } from '../data/crystals';
 import { BLOCK_LOOKS, GATE_LOOKS, SWITCH_DOWN, SWITCH_UP } from '../data/blocks';
 import { LOCK_LOOKS } from '../data/locks';
 import { LIFTABLE_LOOKS } from '../data/liftables';
+import { VINE_TEXTURE } from '../data/vines';
 import { PEDESTAL } from '../data/pedestal';
 import { CUTSCENE_TEXTURES } from '../data/cutscenes/effects';
 
@@ -49,6 +50,7 @@ export class PreloadScene extends Phaser.Scene {
     const stills = [
       TORCH_UNLIT,
       CRYSTAL_TEXTURE,
+      VINE_TEXTURE,
       SWITCH_UP,
       SWITCH_DOWN,
       ...Object.values(GATE_LOOKS),

@@ -158,6 +158,37 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 
 ---
 
+## Assets to replace and to make (keep this up to date)
+The full list, grouped by the step that first needs each asset, is
+`docs/plans/assets-todo.md`. Every session that adds, replaces or finishes art updates it.
+Rules (CLAUDE.md): read ART.md first, search every Super Retro World pack before drawing or
+using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build.py`.
+
+**To replace** (in the game now as code placeholders or old stand-ins):
+- HUD hearts (hard to see over red roofs), coin, heart drop, drop shadow, touch button icons.
+- Dialogue portraits: 16x16 face crops now; ART.md wants 32x32 or 48x48 portraits.
+- The boys' sword swing shows only 5-8 px of blade: redo the frames or add a slash effect.
+- Pinebrook's fountain and hen coop (old `tiles-overworld`, the last old tiles on a real map).
+- The Hero's Shrine pit and the test rooms' gaps (drawn in code).
+- The test rooms and their old sheets (`tiles-overworld`, `tiles-trees`, `tiles-cave`):
+  delete them once Quest 2 moves the lantern to Pip.
+- Particles (sparkle, leaf) are tinted code patterns: fine for now, revisit in step 23.
+
+**To make** (new, by step; details in `docs/plans/assets-todo.md`):
+- Step 15, Dungeon 1: rolling log, glow-bulb orb switch, small key and Croak Key icons, key
+  doors and the boss door, heart container, shockwave ring. Drafted, not in the game yet:
+  King Croakwart, puffshroom, thorn snapper.
+- Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.
+- Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
+  boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.
+- Step 18, Foggy Peak: trail tiles, fog wisp, drifting fog.
+- Step 19, Dungeon 3: tower tiles (Buch's tileset recoloured), storm puff, Gloom Knight.
+- Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
+- Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,
+  ambient flower and grass sway, additive glow sprites.
+
+---
+
 ## Phase 5 — The story (follow docs/STORY.md)
 Make maps in Tiled (or ask Claude Code to draft them), then ask Claude Code to build
 each part. Check the gating rules in STORY.md every time. Where each outdoor area sits, and
