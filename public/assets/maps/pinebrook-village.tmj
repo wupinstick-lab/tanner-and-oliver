@@ -3,7 +3,7 @@
  "height": 22,
  "infinite": false,
  "nextlayerid": 6,
- "nextobjectid": 22,
+ "nextobjectid": 25,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",
@@ -1595,7 +1595,7 @@
     0,
     0,
     0,
-    761,
+    303,
     761,
     598,
     599,
@@ -2928,7 +2928,7 @@
     0,
     0,
     0,
-    0,
+    1,
     0,
     1,
     1,
@@ -4318,18 +4318,6 @@
      ]
     },
     {
-     "id": 13,
-     "name": "runaway",
-     "type": "chicken",
-     "x": 736,
-     "y": 208,
-     "width": 176,
-     "height": 112,
-     "rotation": 0,
-     "visible": true,
-     "properties": []
-    },
-    {
      "id": 14,
      "name": "bakery-door",
      "type": "inspect",
@@ -4385,7 +4373,7 @@
     },
     {
      "id": 17,
-     "name": "woods-sign",
+     "name": "farm-sign",
      "type": "inspect",
      "x": 464,
      "y": 48,
@@ -4397,7 +4385,7 @@
       {
        "name": "dialogue_id",
        "type": "string",
-       "value": "sign_woods"
+       "value": "sign_farm"
       }
      ]
     },
@@ -4461,37 +4449,66 @@
      ]
     },
     {
-     "id": 21,
-     "name": "farm-gate",
-     "type": "trigger",
-     "x": 640,
-     "y": 224,
-     "width": 32,
-     "height": 48,
-     "rotation": 0,
-     "visible": true,
+     "height": 8.0,
+     "id": 22,
+     "name": "north-edge-farm",
+     "point": false,
      "properties": [
       {
-       "name": "flag",
+       "name": "target_map",
        "type": "string",
-       "value": "trigger_pinebrook_farm"
+       "value": "farm-fields"
       },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-edge"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 48,
+     "x": 480,
+     "y": 0
+    },
+    {
+     "height": 0,
+     "id": 23,
+     "name": "north-edge-farm",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 504.0,
+     "y": 24.0
+    },
+    {
+     "height": 16,
+     "id": 24,
+     "name": "woods-sign",
+     "point": false,
+     "properties": [
       {
        "name": "dialogue_id",
        "type": "string",
-       "value": "pinebrook_farm_gate"
-      },
-      {
-       "name": "hints",
-       "type": "string",
-       "value": "swap_to_oliver, catch_chicken"
-      },
-      {
-       "name": "needs_flag",
-       "type": "string",
-       "value": "quest1_started"
+       "value": "sign_woods"
       }
-     ]
+     ],
+     "rotation": 0,
+     "type": "inspect",
+     "visible": true,
+     "width": 16,
+     "x": 112,
+     "y": 64
     }
    ],
    "opacity": 1,

@@ -175,9 +175,9 @@ One session each, in this order. Maps are changed in Tiled (Claude Code gives th
   woods' `south-edge` to x 24-27 (the trail jogs east), by targeted edits
   (`assets-source/maps/world-v2-doors.py`); the layout is data in `src/data/world.ts` and
   `tests/world.test.ts` checks it at the v2 positions
-- [ ] Build `farm-fields` (1x2) with its `south-edge` and `west-edge`; add the village's
+- [x] Build `farm-fields` (1x2) with its `south-edge` and `west-edge`; add the village's
   `north-edge-farm` and the woods' `east-edge`; move the chicken chase there from the
-  village (saves from partway through Quest 1 must still finish it)
+  village (the trigger keeps its flag, so saves from partway through Quest 1 finish it)
 
 ---
 

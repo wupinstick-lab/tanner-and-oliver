@@ -104,8 +104,9 @@ export const FARMER: Conversation = {
     { speaker: 'tanner', text: 'Something shiny... like a KEY?' },
     {
       speaker: 'farmer',
-      text: "Could be! She's in the field. You'd have to be really, really fast to catch her.",
+      text: "Could be! She ran up the north road to the farm fields. And she's FAST.",
     },
+    { speaker: 'farmer', text: "You'd have to be really, really fast to catch her." },
     { speaker: 'oliver', text: "Really, really fast? That's my favorite kind of fast." },
   ],
 };
@@ -185,6 +186,29 @@ export const SIGN_WOODS: Conversation = {
       byBoy: {
         tanner: '"Whispering Woods, this way." Why are they whispering? Did they forget lunch?',
         oliver: '"Whispering Woods, this way." I race faster in the woods. Trees cheer me on.',
+      },
+    },
+  ],
+};
+
+export const SIGN_FARM: Conversation = {
+  lines: [
+    {
+      byBoy: {
+        tanner: '"Farm fields, this way." Fields of food. My favourite kind of field.',
+        oliver: '"Farm fields, this way." Lots of room to run. Perfect.',
+      },
+    },
+  ],
+};
+
+/** The crop sign in the farm fields. */
+export const SIGN_CROPS: Conversation = {
+  lines: [
+    {
+      byBoy: {
+        tanner: `"Please don't eat the pumpkins." Not even a little bit? Not even one?`,
+        oliver: `"Please don't eat the pumpkins." Easy. I'm too fast to stop and eat.`,
       },
     },
   ],

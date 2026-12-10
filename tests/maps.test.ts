@@ -201,19 +201,23 @@ describe('test-room', () => {
 
 describe('Quest 1 maps', () => {
   const village = rooms['pinebrook-village'];
+  const farm = rooms['farm-fields'];
   const woods = rooms['whispering-woods'];
   const trial = rooms['heros-shrine'];
   const altar = rooms['heros-shrine-altar'];
 
-  it('leads from the treehouse yard to the village, its houses, the woods and the shrine', () => {
+  it('leads from the treehouse yard to the village, its houses, the farm, the woods and the shrine', () => {
     const targets = (key: MapKey) => rooms[key].objects.doors.map((d) => d.targetMap).sort();
     expect(targets('treehouse-yard')).toContain('pinebrook-village');
     expect(targets('pinebrook-village')).toEqual([
+      'farm-fields',
       'grandpa-house',
       'treehouse-yard',
       'whispering-woods',
     ]);
+    expect(targets('farm-fields')).toEqual(['pinebrook-village', 'whispering-woods']);
     expect(targets('whispering-woods')).toEqual([
+      'farm-fields',
       'heros-shrine',
       'pinebrook-village',
       'thornroot-gate',
@@ -221,15 +225,31 @@ describe('Quest 1 maps', () => {
     expect(targets('heros-shrine')).toEqual(['heros-shrine-altar', 'whispering-woods']);
   });
 
-  it('keeps the runaway chicken in an open field', () => {
-    const [pen] = village.objects.chickens;
-    expect(village.objects.chickens).toHaveLength(1);
+  it('keeps the runaway chicken in an open field in the farm fields, not the village', () => {
+    expect(village.objects.chickens).toHaveLength(0);
+    const [pen] = farm.objects.chickens;
+    expect(farm.objects.chickens).toHaveLength(1);
     const inset = 2;
     for (const x of [pen!.x + inset, pen!.x + pen!.width - inset]) {
       for (const y of [pen!.y + inset, pen!.y + pen!.height - inset]) {
-        expect(isWalkable(village, x, y), `${x},${y}`).toBe(true);
+        expect(isWalkable(farm, x, y), `${x},${y}`).toBe(true);
       }
     }
+  });
+
+  it('plays the farm-gate hints as the boys step into the meadow, from either way in', () => {
+    const [gate] = farm.objects.triggers;
+    expect(farm.objects.triggers).toHaveLength(1);
+    expect(gate).toMatchObject({
+      flag: 'trigger_pinebrook_farm',
+      dialogueId: 'pinebrook_farm_gate',
+      needsFlag: 'quest1_started',
+    });
+    const [pen] = farm.objects.chickens;
+    expect(gate!.x).toBeLessThanOrEqual(pen!.x);
+    expect(gate!.x + gate!.width).toBeGreaterThanOrEqual(pen!.x + pen!.width);
+    const arrive = farm.objects.spawns.find((s) => s.name === 'south-edge')!;
+    expect(arrive.y).toBeGreaterThan(gate!.y + gate!.height);
   });
 
   it('locks the shrine with the Shrine Key, and the doorway behind the lock is open ground', () => {
