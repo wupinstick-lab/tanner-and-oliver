@@ -133,6 +133,7 @@ describe('parseRoomObjects', () => {
       crystals: [],
       liftables: [],
       vines: [],
+      logs: [],
       triggers: [],
       inspects: [],
       clearGates: [],
@@ -760,6 +761,21 @@ describe('dark rooms, torches and glows', () => {
     expect(() =>
       parseRoomObjects(makeMap([sw([flag, timer, bool('hidden', true)]), gate]), 'm'),
     ).toThrow(/hidden/);
+  });
+
+  it('reads log lanes, two tiles across', () => {
+    const lane = (width: number, properties: TiledProperty[]): TiledMap =>
+      makeMap([{ id: 1, name: '', type: 'log', x: 16, y: 0, width, height: 48, properties }]);
+    const interval = { name: 'interval_ms', type: 'int', value: 500 } as TiledProperty;
+    expect(parseRoomObjects(lane(32, [str('direction', 'down'), interval]), 'm').logs).toEqual([
+      { x: 16, y: 0, width: 32, height: 48, direction: 'down', intervalMs: 500, offsetMs: 0 },
+    ]);
+    expect(() => parseRoomObjects(lane(48, [str('direction', 'down'), interval]), 'm')).toThrow(
+      /32 px across/,
+    );
+    expect(() => parseRoomObjects(lane(32, [str('direction', 'down')]), 'm')).toThrow(
+      /interval_ms/,
+    );
   });
 
   it('reads vines as a tile or a tile-aligned area, with an optional flag', () => {

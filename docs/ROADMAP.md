@@ -175,7 +175,7 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Particles (sparkle, leaf) are tinted code patterns: fine for now, revisit in step 23.
 
 **To make** (new, by step; details in `docs/plans/assets-todo.md`):
-- Step 15, Dungeon 1: rolling log, a soft glow on a lit orb, small key and Croak Key icons, key
+- Step 15, Dungeon 1: a soft glow on a lit orb, small key and Croak Key icons, key
   doors and the boss door, heart container, shockwave ring. Drafted, not in the game yet:
   King Croakwart, puffshroom, thorn snapper.
 - Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.

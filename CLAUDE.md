@@ -488,6 +488,15 @@ they're done, and keep this section in sync with it.
   orange pressure plate, appended to `tiles-thornroot`, cut out by
   `assets-source/objects/orb/cut.py`. Test map: `test-timed.tmj` (no door;
   `assets-source/maps/test-timed.py`).
+- Rolling logs (Dungeon 1 build step 7): a Tiled `log` rectangle is a lane, 32 px across,
+  with `direction` (which way they roll), `interval_ms` and optional `offset_ms` (int). Logs
+  roll along it again and again at `LOG_SPEED`, sliding out from under its start edge and
+  away under its end (cropped to the lane), lying across it. Not solid: touching a trunk
+  costs the leader half a heart with knockback, like a slime; a dash passes unhurt, and
+  walking across a lane always gets hit. Pure timing in `systems/logs.ts`, drawing in
+  `entities/RollingLogs.ts`, numbers in `src/data/logs.ts`. Art: the `log-roll` atlas
+  (4 frames per direction), painted by `assets-source/objects/log/paint.py` (no pack has a
+  rolling log). Test map: `test-logs.tmj` (no door; `assets-source/maps/test-logs.py`).
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room

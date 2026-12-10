@@ -62,7 +62,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets now in `public
 | Stump block (D1) | none (new) | nature-dungeon / tileset_C 144, 240-241 (stumps); gigantic-tree / tileset_2 53 |
 | Huge shrine stone | `shrine-stone.png` (made) | keep ours |
 | Liftable rock, pot, pot shards | none (new) | dungeon / tileset_1 64-69, 83-85 (pots and broken pots), tileset_0 35; market / tileset_B 24-31; rocks: nature-dungeon / tileset_D 134-183 |
-| Rolling log (32x16, 16x32, 4-frame roll) | none (new) | nature-dungeon / tileset_C 251-255 (fallen hollow log) as a base; roll frames: no match - make with PixelLab |
+| Rolling log (32x16, 16x32, 4-frame roll) | `sprites/log-roll.png` (+ .json), painted in ART.md Wood and Path colours by `assets-source/objects/log/paint.py` (the pack's fallen log is broken and mossy) | nature-dungeon / tileset_C 251-255 (fallen hollow log) as a base; roll frames: no match - make with PixelLab |
 | Mine cart and track switch | none (new) | dungeon / mz-characters 47-51 (mine carts, 4 directions); nature-dungeon / mz-characters 40; ranch / sprites-extra 132-146 (kart and rails) |
 | Gap / pit | drawn in code | nature-dungeon / autotile_A2 1 (black pit with rim); dungeon / tileset_0 30, tileset_1 18; gigantic-tree / tileset_1 102 |
 | Pedestal | `pedestal-*` (made) | keep ours (nature-dungeon / tileset_D 12,28,44 is a sword-in-stone alternative) |

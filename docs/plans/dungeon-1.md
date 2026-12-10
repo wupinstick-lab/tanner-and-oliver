@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
-(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines) and 6 (timed switches and orbs), and step 11 (the tiles, built early). No rooms yet.
+(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs) and 7 (rolling logs), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -437,6 +437,13 @@ step is made at the start of that step, after you've seen the drafts.
    plate, appended to `tiles-thornroot` and cut out by `assets-source/objects/orb/cut.py`.
    Test map `test-timed.tmj`.
 7. **Rolling logs.**
+   **Done 2026-12-09:** a `log` lane is 32 px across (`direction`, `interval_ms`, optional
+   `offset_ms`); logs slide out from under its start edge and away under its end (cropped
+   to the lane). Not solid; touching the trunk costs half a heart with knockback, a dash
+   passes. 120 px/s every 500 ms: walking across a lane always gets hit, a dash never does
+   (checked in the browser). Art painted by `assets-source/objects/log/paint.py` (the pack's
+   fallen log is broken and mossy): `log-roll` atlas, 4 frames per direction. Test map
+   `test-logs.tmj`.
 8. **Small keys, key doors, big door, HUD key count**, chest `small_key`, pickup `flag`.
 9. **Boomerang:** flight, stun, orbs, fetching, Item input, HUD item box, `item` hint. Art:
    icon and spin.
