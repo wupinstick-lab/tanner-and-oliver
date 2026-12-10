@@ -15,8 +15,8 @@ import {
   parseRoom,
   type TiledMap,
 } from '../src/systems/rooms';
-import { boxAtFeet, rectsOverlap } from '../src/systems/combat';
-import { canSlideTo } from '../src/systems/blocks';
+import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
+import { canPull, canSlideTo, pulledTo, pushedTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS } from '../src/data/blocks';
 
 /** The real map files, exactly as the game loads them. */
@@ -213,7 +213,11 @@ describe('Quest 1 maps', () => {
       'treehouse-yard',
       'whispering-woods',
     ]);
-    expect(targets('whispering-woods')).toEqual(['heros-shrine', 'pinebrook-village']);
+    expect(targets('whispering-woods')).toEqual([
+      'heros-shrine',
+      'pinebrook-village',
+      'thornroot-gate',
+    ]);
     expect(targets('heros-shrine')).toEqual(['heros-shrine-altar', 'whispering-woods']);
   });
 
@@ -306,5 +310,113 @@ describe('test-dark', () => {
       const inGate = row * TILE_SIZE >= gate.y && row * TILE_SIZE < gate.y + gate.height;
       expect(room.collision[row]![column] !== 0 || inGate, `row ${row}`).toBe(true);
     }
+  });
+});
+
+describe('Thornroot Hollow, rooms 1 to 5', () => {
+  const woods = rooms['whispering-woods'];
+  const doorTo = (key: MapKey, target: MapKey) =>
+    rooms[key].objects.doors.find((d) => d.targetMap === target)!;
+
+  it('keeps the woods door behind a vine wall that stays cut once cut', () => {
+    const door = doorTo('whispering-woods', 'thornroot-gate');
+    const vine = woods.objects.vines.find((v) => v.flag === 'vine_whispering_woods_hollow')!;
+    expect(vine.x).toBeLessThanOrEqual(door.x);
+    expect(vine.x + vine.width).toBeGreaterThanOrEqual(door.x + door.width);
+    expect(vine.y).toBeGreaterThan(door.y);
+  });
+
+  it('walls off the hall beyond the thorns from side to side', () => {
+    const hall = rooms['thornroot-gate'];
+    const vine = hall.objects.vines[0]!;
+    const row = vine.y / TILE_SIZE;
+    for (let col = 0; col < hall.collision[row]!.length; col++) {
+      const x = col * TILE_SIZE;
+      const inVine = x >= vine.x && x < vine.x + vine.width;
+      expect(hall.collision[row]![col] !== 0 || inVine, `column ${col}`).toBe(true);
+    }
+  });
+
+  it("puts the hub's orb on a ledge ringed by pits too wide to dash across", () => {
+    const hub = rooms['thornroot-hub'];
+    const orb = hub.objects.orbs[0]!;
+    expect(hub.objects.gates.map((g) => g.flag)).toEqual([orb.flag]);
+    // The orb stands on the left tile of a two-tile ledge.
+    const ledge: Rect = {
+      x: orb.x - TILE_SIZE / 2,
+      y: orb.y - TILE_SIZE,
+      width: 2 * TILE_SIZE,
+      height: TILE_SIZE,
+    };
+    const around = {
+      x: ledge.x - 1,
+      y: ledge.y - 1,
+      width: ledge.width + 2,
+      height: ledge.height + 2,
+    };
+    const ring = hub.objects.gaps.filter((g) => rectsOverlap(g, around));
+    expect(ring.length).toBeGreaterThanOrEqual(3);
+    const narrowest = Math.min(
+      ...ring.filter((g) => g.y > ledge.y).map((g) => g.height),
+      ...ring.filter((g) => g.x + g.width <= ledge.x).map((g) => g.width),
+    );
+    expect(narrowest).toBeGreaterThanOrEqual(4 * TILE_SIZE);
+  });
+
+  it('lets Tanner push one stump onto its switch, and pull the other out of its corner first', () => {
+    const room = rooms['thornroot-stumps'];
+    const [free, corner] = room.objects.blocks;
+    const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
+    const tile = (p: { x: number; y: number }): Rect => ({
+      x: p.x,
+      y: p.y,
+      width: TILE_SIZE,
+      height: TILE_SIZE,
+    });
+    const switches = room.objects.switches.map((s) => ({ x: s.x, y: s.y }));
+    const onSwitch = (r: Rect) => switches.some((s) => s.x === r.x && s.y === r.y);
+    // Pushed down from open floor: the floor above it is free every step.
+    let block = tile(free!);
+    for (let i = 0; i < 2; i++) {
+      expect(isWalkable(room, block.x + 8, block.y - 8)).toBe(true);
+      block = pushedTo(block, 'down', TILE_SIZE);
+      expect(canSlideTo(block, room, [])).toBe(true);
+    }
+    expect(onSwitch(block)).toBe(true);
+    // The corner stump can't be pushed anywhere: every side he'd push from is wall.
+    let stuck = tile(corner!);
+    expect(isWalkable(room, stuck.x + 8, stuck.y - 8)).toBe(false);
+    expect(isWalkable(room, stuck.x + TILE_SIZE + 8, stuck.y + 8)).toBe(false);
+    // Pulled: down three tiles (he stands below it), then left two (he stands to its left).
+    const pull = (facing: 'up' | 'right', times: number) => {
+      for (let i = 0; i < times; i++) {
+        const feet =
+          facing === 'up'
+            ? { x: stuck.x + 8, y: stuck.y + TILE_SIZE + BOY_BODY_HEIGHT }
+            : { x: stuck.x - BOY_BODY_WIDTH / 2, y: stuck.y + 12 };
+        expect(canPull(stuck, feet, body, facing, room, [tile(free!)])).toBe(true);
+        stuck = pulledTo(stuck, facing, TILE_SIZE);
+      }
+    };
+    pull('up', 3);
+    pull('right', 2);
+    expect(onSwitch(stuck)).toBe(true);
+  });
+
+  it('gives Small Key 1 in the grotto, for the key door in the stump room', () => {
+    const chest = rooms['thornroot-grotto'].objects.chests[0]!;
+    expect(chest.contents).toEqual({ kind: 'small_key' });
+    const lock = rooms['thornroot-stumps'].objects.locks[0]!;
+    expect(lock.opener).toEqual({ kind: 'small_key' });
+  });
+
+  it('keeps the boomerang chest behind a timed gate that stays open once it is opened', () => {
+    const logs = rooms['thornroot-logs'];
+    const chest = logs.objects.chests[0]!;
+    expect(chest.contents).toEqual({ kind: 'item', item: 'boomerang' });
+    const gate = logs.objects.gates[0]!;
+    expect(gate.staysOpenFlag).toBe(chest.flag);
+    expect(chest.x).toBeGreaterThan(gate.x + gate.width);
+    expect(logs.objects.switches.find((s) => s.flag === gate.flag)?.timerMs).toBeGreaterThan(0);
   });
 });

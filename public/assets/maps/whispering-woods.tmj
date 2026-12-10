@@ -3,7 +3,7 @@
  "height": 22,
  "infinite": false,
  "nextlayerid": 6,
- "nextobjectid": 15,
+ "nextobjectid": 19,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",
@@ -978,9 +978,9 @@
     428,
     429,
     0,
-    1126,
-    1127,
-    1128,
+    0,
+    0,
+    0,
     0,
     0,
     427,
@@ -1018,10 +1018,10 @@
     0,
     0,
     0,
+    1241,
     0,
     0,
-    0,
-    0,
+    1244,
     0,
     0,
     0,
@@ -1058,10 +1058,10 @@
     1125,
     0,
     303,
+    1257,
     0,
     0,
-    0,
-    1148,
+    1260,
     465,
     466,
     467,
@@ -1098,10 +1098,10 @@
     0,
     0,
     0,
+    1273,
     0,
     0,
-    0,
-    0,
+    1276,
     0,
     0,
     0,
@@ -1912,8 +1912,8 @@
     1,
     1,
     1,
-    1,
-    1,
+    0,
+    0,
     1,
     1,
     1,
@@ -1951,8 +1951,7 @@
     1,
     0,
     1,
-    0,
-    0,
+    1,
     0,
     0,
     1,
@@ -1963,6 +1962,7 @@
     1,
     1,
     1,
+    1,
     0,
     0,
     0,
@@ -1991,10 +1991,10 @@
     0,
     0,
     0,
+    1,
     0,
     0,
-    0,
-    0,
+    1,
     0,
     0,
     0,
@@ -3019,6 +3019,97 @@
        "value": "has_sword"
       }
      ]
+    },
+    {
+     "height": 8,
+     "id": 15,
+     "name": "hollow-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "thornroot-gate"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "entrance"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 32,
+     "x": 496,
+     "y": 32
+    },
+    {
+     "height": 16,
+     "id": 16,
+     "name": "hollow thorns",
+     "point": false,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "vine_whispering_woods_hollow"
+      }
+     ],
+     "rotation": 0,
+     "type": "vine",
+     "visible": true,
+     "width": 32,
+     "x": 496,
+     "y": 48
+    },
+    {
+     "height": 0,
+     "id": 17,
+     "name": "hollow-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 512,
+     "y": 88
+    },
+    {
+     "height": 32,
+     "id": 18,
+     "name": "hollow",
+     "point": false,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "trigger_whispering_woods_hollow"
+      },
+      {
+       "name": "dialogue_id",
+       "type": "string",
+       "value": "hollow_arrive"
+      },
+      {
+       "name": "needs_flag",
+       "type": "string",
+       "value": "has_sword"
+      }
+     ],
+     "rotation": 0,
+     "type": "trigger",
+     "visible": true,
+     "width": 80,
+     "x": 464,
+     "y": 80
     }
    ],
    "opacity": 1,
@@ -3059,10 +3150,10 @@
     412,
     413,
     0,
-    1110,
-    1111,
-    1112,
-    0,
+    1209,
+    1210,
+    1211,
+    1212,
     0,
     411,
     412,
@@ -3099,10 +3190,10 @@
     1093,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
+    1225,
+    1226,
+    1227,
+    1228,
     433,
     434,
     435,
@@ -8219,12 +8310,12 @@
    "columns": 16,
    "firstgid": 961,
    "image": "../tilesets/tiles-outdoors.png",
-   "imageheight": 288,
+   "imageheight": 320,
    "imagewidth": 256,
    "margin": 0,
    "name": "tiles-outdoors",
    "spacing": 0,
-   "tilecount": 288,
+   "tilecount": 320,
    "tileheight": 16,
    "tilewidth": 16,
    "tiles": [
@@ -9361,6 +9452,386 @@
     },
     {
      "id": 234,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 248,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 249,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 250,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 251,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 252,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 253,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 254,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 255,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 259,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 260,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 261,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 262,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 263,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 264,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 265,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 266,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 267,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 268,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 269,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 270,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 271,
+     "properties": [
+      {
+       "name": "above",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 275,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 276,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 277,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 278,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 279,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 280,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 283,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 284,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 287,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 296,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 299,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 300,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 303,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 312,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 315,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 316,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 319,
      "properties": [
       {
        "name": "solid",

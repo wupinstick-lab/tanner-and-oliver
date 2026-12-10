@@ -1,5 +1,11 @@
 import { DARK_ROOM_BLOCKED } from './dark-room';
-import { BIG_DOOR_LOCKED, KEY_DOOR_LOCKED } from './dungeon1';
+import {
+  BIG_DOOR_LOCKED,
+  HOLLOW_ARRIVE,
+  KEY_DOOR_LOCKED,
+  THORNROOT_GATE,
+  THORNROOT_HUB,
+} from './dungeon1';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
   PROLOGUE_MORNING,
@@ -80,6 +86,9 @@ export const DIALOGUES = {
   shop_house_door: SHOP_HOUSE_DOOR,
   sign_shrine: SIGN_SHRINE,
   sign_hollow: SIGN_HOLLOW,
+  hollow_arrive: HOLLOW_ARRIVE,
+  thornroot_gate: THORNROOT_GATE,
+  thornroot_hub: THORNROOT_HUB,
   sign_woods_inside: SIGN_WOODS_INSIDE,
   woods_huge_stone: WOODS_HUGE_STONE,
   shrine_locked: SHRINE_LOCKED,

@@ -634,6 +634,17 @@ they're done, and keep this section in sync with it.
   between them (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside,
   dungeons start in `<dungeon>-gate`). Build new areas to match it. The overworld pack is kept
   for an in-game world map screen later.
+- Thornroot Hollow rooms 1 to 5 (Dungeon 1 build step 12): `thornroot-gate` (entrance hall,
+  vine wall, slimes, pots), `-hub` (crossroads; the north gate to room 7 opens from an orb on
+  a ledge ringed by pits too wide to dash: boomerang only), `-stumps` (one stump pushed, one
+  pulled out of its corner; both switches open the gate before the key door south), `-logs`
+  (two log lanes, timed switch, the boomerang's big chest behind a gate that stays open) and
+  `-grotto` (rocks to lift, puffshrooms behind a clear gate, a pit to dash, Small Key 1).
+  All in dungeon `thornroot`, drafted by `assets-source/maps/thornroot-srw.py` (tiles-thornroot
+  plus tiles-outdoors; side-door spawns are two tiles in so the follower lands clear of a
+  doorway gate). The woods' north trail now ends in the mossy hollow-tree archway with the
+  `hollow-door` door, a flagged vine and a banter trigger. `maps.test.ts` checks the rooms'
+  key, gates, the hub's ledge and both stump routes.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
@@ -641,7 +652,7 @@ they're done, and keep this section in sync with it.
   terrain made from the Nature Dungeon A2 autotile by `a2_terrain`, drawn in Decor, not solid,
   since `gap` objects block) and two hollow-tree archways appended to `tiles-outdoors` (the
   woods' dungeon door and the boss room's exit tunnel); the asset to-do list is `docs/plans/assets-todo.md`. ART.md now
-  has a Mushroom ramp and King Croakwart's colours. King Croakwart art is drafted (not in
+  has a Mushroom ramp and King Croakwart's colours. King Croakwart art is done and approved (not in
   the game yet): `assets-source/king-croakwart/` (base pose `base-south.png`, 64x64 frames,
   feet at row 62; idle 4, crouch 4, throat-puff 8, tongue 6, dizzy 4, hurt 4, defeated 8,
   each in `<animation>/drafts/snapped_N.png`, frame 0 = the base pose; hand-painted tongue
