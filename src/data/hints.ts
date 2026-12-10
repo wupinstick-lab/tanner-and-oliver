@@ -1,7 +1,7 @@
 import type { BoyId } from '../core/GameState';
 
 /** What the player does that makes a hint go away. */
-export type HintAction = 'move' | 'interact' | 'swap' | 'push' | 'dash' | 'attack';
+export type HintAction = 'move' | 'interact' | 'swap' | 'push' | 'dash' | 'attack' | 'item';
 
 /**
  * A control hint shown in the bar at the top of the screen until the player does it.
@@ -69,6 +69,13 @@ export const HINTS = {
     keys: 'J/Space',
     touchIcon: 'touch-icon-attack',
     doneBy: 'attack',
+  },
+  /** Shown once the boys get the boomerang (its `hint` in ITEMS). */
+  item: {
+    text: 'throw the boomerang',
+    keys: 'L',
+    touchIcon: 'touch-icon-item',
+    doneBy: 'item',
   },
 } as const satisfies Record<string, HintDef>;
 

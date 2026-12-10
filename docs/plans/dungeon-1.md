@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
-(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs) and 8 (small keys and doors), and step 11 (the tiles, built early). No rooms yet.
+(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs), 8 (small keys and doors) and 9 (the boomerang), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -455,6 +455,17 @@ step is made at the start of that step, after you've seen the drafts.
    key-door/`), key icons hand-painted. Test map `test-keys.tmj` (bark hollow tiles).
 9. **Boomerang:** flight, stun, orbs, fetching, Item input, HUD item box, `item` hint. Art:
    icon and spin.
+   **Done 2026-12-09:** Item (L / touch Item) throws it with `has_boomerang`, not while busy
+   or carrying, one at a time; 96 px out at 200 px/s, back at 220 px/s to whoever threw it
+   (even after a swap). Walls, blocks, gates and vines turn it back; it flies over pits and
+   Tiled `flyover` rectangles (water). Enemies are stunned for `STUN_MS` (Enemy `stun`;
+   slimes freeze, blink and can't hurt), orbs switch on, and drops and pickups (keys) ride
+   back and are collected on the catch. A point-blank throw at a wall or an enemy turns
+   straight back. Throw sheets `<boy>-throw-armed`; the `item` hint shows after the boomerang
+   is held up (an item's `hint` in ITEMS); the HUD shows it in a small box under the name.
+   Pure flight in `systems/boomerang.ts`, drawing in `entities/Boomerang.ts`, numbers in
+   `src/data/boomerang.ts`. The thorn snapper flip and Croakwart's puffed-sac rule come with
+   them. Test map `test-boomerang.tmj`.
 10. **Thorn snapper and puffshroom** (puffshroom art first).
 11. **Dungeon tiles:** `tiles-thornroot` by `build.py` in look A, bark hollow (picked from the
     §7 mock-ups), plus the hollow-tree archway in `tiles-outdoors`.

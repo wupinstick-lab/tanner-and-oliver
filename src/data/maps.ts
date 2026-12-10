@@ -30,6 +30,12 @@ export const MAPS = {
     defaultSpawn: 'start',
     dungeon: 'thornroot',
   },
+  /** The boomerang: stun, orb, fetching (Dungeon 1 build step 9); no door leads here. */
+  'test-boomerang': {
+    tilesets: ['tiles-thornroot'],
+    defaultSpawn: 'start',
+    dungeon: 'thornroot',
+  },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

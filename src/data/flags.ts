@@ -34,6 +34,10 @@ export const FLAGS = [
   'door_test_keys_north',
   'door_test_keys_east',
   'door_test_keys_big',
+  'chest_test_boomerang_boomerang',
+  'chest_test_boomerang_coins',
+  'puzzle_test_boomerang_orb',
+  'pickup_test_boomerang_key',
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
   'puzzle_test_pull_gate',

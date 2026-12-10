@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import { SHADOW_ALPHA } from '../data/constants';
+import { BOOMERANG_DEPTH } from '../data/boomerang';
 import { DROPS, type DropKind } from '../data/loot';
 import type { Rect } from '../systems/combat';
 import { dropExpired, dropVisible } from '../systems/loot';
@@ -16,9 +17,10 @@ export class Drop {
   constructor(
     scene: Phaser.Scene,
     readonly kind: DropKind,
-    readonly x: number,
-    readonly y: number,
+    private x_: number,
+    private y_: number,
   ) {
+    const { x, y } = this;
     const def = DROPS[kind];
     const groundY = y + def.groundY;
     this.shadow = scene.add
@@ -26,6 +28,25 @@ export class Drop {
       .setAlpha(SHADOW_ALPHA)
       .setDepth(groundY - 0.5);
     this.image = scene.add.image(x, y, def.icon).setDepth(groundY);
+  }
+
+  get x(): number {
+    return this.x_;
+  }
+
+  get y(): number {
+    return this.y_;
+  }
+
+  /** Carried by the boomerang: it rides in the air, without its shadow. */
+  carryTo(x: number, y: number): void {
+    this.x_ = x;
+    this.y_ = y;
+    this.image
+      .setPosition(x, y)
+      .setVisible(true)
+      .setDepth(BOOMERANG_DEPTH + 1);
+    this.shadow.setVisible(false);
   }
 
   /** The area the leader walks into to pick it up. */

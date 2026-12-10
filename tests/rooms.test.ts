@@ -135,6 +135,7 @@ describe('parseRoomObjects', () => {
       liftables: [],
       vines: [],
       logs: [],
+      flyovers: [],
       triggers: [],
       inspects: [],
       clearGates: [],
@@ -819,6 +820,13 @@ describe('dark rooms, torches and glows', () => {
     ).toThrow(/not both/);
     expect(() => parseRoomObjects(one('lock', lock), 'm')).toThrow(/item_id or key small/);
     expect(() => parseRoomObjects(one('lock', [...lock, str('key', 'big')]), 'm')).toThrow(/key/);
+  });
+
+  it('reads flyover areas (water the boomerang passes over)', () => {
+    const map = makeMap([
+      { id: 1, name: '', type: 'flyover', x: 16, y: 32, width: 48, height: 16 },
+    ]);
+    expect(parseRoomObjects(map, 'm').flyovers).toEqual([{ x: 16, y: 32, width: 48, height: 16 }]);
   });
 
   it('reads log lanes, two tiles across', () => {

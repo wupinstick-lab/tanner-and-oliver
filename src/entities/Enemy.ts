@@ -27,6 +27,8 @@ export interface Enemy {
   update(deltaMs: number, target: Point): void;
   /** Takes a hit. Returns true if this defeated it. */
   takeHit(source: HitSource): boolean;
+  /** Freezes it on the spot for `ms`, blinking and harmless (the boomerang). */
+  stun(ms: number): void;
   /** Stops moving on the spot (pausing, talking, room changes). */
   stop(): void;
   destroy(): void;

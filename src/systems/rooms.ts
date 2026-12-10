@@ -299,6 +299,11 @@ export interface RoomObjects {
   vines: VineSpot[];
   /** Lanes rolling logs cross again and again. */
   logs: LogLane[];
+  /**
+   * Solid ground low enough to fly over (water): the boomerang passes over it, where a
+   * wall would turn it back.
+   */
+  flyovers: Rect[];
   triggers: TriggerSpot[];
   inspects: InspectSpot[];
   /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
@@ -476,6 +481,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     liftables: [],
     vines: [],
     logs: [],
+    flyovers: [],
     triggers: [],
     inspects: [],
     chickens: [],
@@ -616,6 +622,9 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.vines.push({ ...area, flag: stringProp(obj, 'flag', where, isFlagName) });
         break;
       }
+      case 'flyover':
+        out.flyovers.push(rectOf(obj, where));
+        break;
       case 'log': {
         const lane = rectOf(obj, where);
         const direction = requiredProp(obj, 'direction', where, isFacing);

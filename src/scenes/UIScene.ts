@@ -1,7 +1,10 @@
 import * as Phaser from 'phaser';
 import { HP_PER_HEART } from '../data/constants';
 import { events, getState } from '../core/GameContext';
-import { SMALL_TEXT } from '../ui/textStyles';
+import { SMALL_TEXT, UI_CREAM, UI_NAVY } from '../ui/textStyles';
+import { BOOMERANG_ITEM } from '../data/boomerang';
+import { ITEMS } from '../data/items';
+import { hasFlag } from '../core/GameState';
 import { TouchControls } from '../ui/TouchControls';
 import { TOUCH_PAUSE_RESERVED_WIDTH } from '../data/touch';
 import { Controls } from '../core/Controls';
@@ -15,6 +18,9 @@ const HEART_SPACING = 9;
 const MARGIN = 4;
 /** Coins and keys sit in lines under the hearts, this far apart (px). */
 const HUD_LINE = 10;
+/** The item box under the leader's name (px), and the item it shows until bombs exist. */
+const ITEM_BOX_SIZE = 20;
+const ITEM_BOX_ITEM = BOOMERANG_ITEM;
 const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
 
 /**
@@ -27,6 +33,8 @@ export class UIScene extends Phaser.Scene {
   private coinText!: Phaser.GameObjects.Text;
   /** The small keys of the dungeon the boys are in; only shown inside a dungeon. */
   private keyText!: Phaser.GameObjects.Text;
+  /** The Item button's item (the boomerang, for now) in a small framed box. */
+  private itemBox!: Phaser.GameObjects.Container;
   private nameText!: Phaser.GameObjects.Text;
   private dialogueBox!: DialogueBox;
   private hintBanner!: HintBanner;
@@ -39,6 +47,7 @@ export class UIScene extends Phaser.Scene {
     this.hearts = [];
     this.coinText = this.add.text(MARGIN, MARGIN + HUD_LINE, '', SMALL_TEXT);
     this.keyText = this.add.text(MARGIN, MARGIN + 2 * HUD_LINE, '', SMALL_TEXT);
+    this.itemBox = this.makeItemBox();
     this.nameText = this.add
       .text(this.scale.width - MARGIN, MARGIN, '', SMALL_TEXT)
       .setOrigin(1, 0);
@@ -69,6 +78,26 @@ export class UIScene extends Phaser.Scene {
     this.coinText.setVisible(visible);
     this.nameText.setVisible(visible);
     this.keyText.setVisible(visible && this.inDungeon());
+    this.itemBox.setVisible(visible && this.hasItem());
+  }
+
+  private hasItem(): boolean {
+    return hasFlag(getState(), ITEMS[ITEM_BOX_ITEM].flag);
+  }
+
+  /** A navy box with a cream border, like the dialogue box, round the item's icon. */
+  private makeItemBox(): Phaser.GameObjects.Container {
+    const size = ITEM_BOX_SIZE;
+    const frame = this.add
+      .graphics()
+      .fillStyle(UI_NAVY, 1)
+      .fillRect(0, 0, size, size)
+      .lineStyle(1, UI_CREAM, 1)
+      .strokeRect(0.5, 0.5, size - 1, size - 1);
+    const icon = this.add.image(size / 2, size / 2, ITEMS[ITEM_BOX_ITEM].icon);
+    return this.add
+      .container(this.scale.width - MARGIN - size, MARGIN + HUD_LINE, [frame, icon])
+      .setVisible(false);
   }
 
   private inDungeon(): boolean {
@@ -80,6 +109,7 @@ export class UIScene extends Phaser.Scene {
   private placeName(touchVisible: boolean): void {
     const reserved = touchVisible ? TOUCH_PAUSE_RESERVED_WIDTH : 0;
     this.nameText.setX(this.scale.width - MARGIN - reserved);
+    this.itemBox.setX(this.scale.width - MARGIN - reserved - ITEM_BOX_SIZE);
   }
 
   private refresh(): void {
@@ -89,6 +119,7 @@ export class UIScene extends Phaser.Scene {
     const dungeon = isMapKey(state.room) ? dungeonOf(state.room) : undefined;
     this.keyText.setText(dungeon ? `Keys ${keysHeld(state, dungeon)}` : '');
     this.keyText.setVisible(this.coinText.visible && dungeon !== undefined);
+    this.itemBox.setVisible(this.coinText.visible && this.hasItem());
     this.nameText.setText(BOY_NAMES[state.activeBoy]);
   }
 

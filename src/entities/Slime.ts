@@ -1,6 +1,7 @@
 import * as Phaser from 'phaser';
 import { CHARACTER_FRAME_SIZE, SHADOW_ALPHA } from '../data/constants';
 import { HIT_FLASH_MS, KNOCKBACK_MS } from '../data/combat';
+import { STUN_BLINK_MS } from '../data/boomerang';
 import type { HopperDef } from '../data/enemies';
 import { animationKey } from '../data/sprites';
 import { applyDamage, createHealth, isDefeated, type Health } from '../components/health';
@@ -26,6 +27,8 @@ export class Slime implements Enemy {
   private hurtMs = 0;
   private knockbackMs = 0;
   private flashMs = 0;
+  /** Time left frozen by the boomerang. */
+  private stunMs = 0;
 
   constructor(
     scene: Phaser.Scene,
@@ -57,7 +60,7 @@ export class Slime implements Enemy {
 
   /** A stunned slime can't hurt anyone, so the boy isn't punished for hitting it up close. */
   get canHurt(): boolean {
-    return this.hurtMs <= 0;
+    return this.hurtMs <= 0 && this.stunMs <= 0;
   }
 
   get defeated(): boolean {
@@ -66,13 +69,15 @@ export class Slime implements Enemy {
 
   update(deltaMs: number, target: { x: number; y: number }): void {
     this.tickFlash(deltaMs);
-    if (this.hurtMs > 0) this.tickHurt(deltaMs);
+    if (this.stunMs > 0) this.tickStun(deltaMs);
+    else if (this.hurtMs > 0) this.tickHurt(deltaMs);
     else this.tickHops(deltaMs, target);
     this.syncDepthAndShadow();
   }
 
   /** Takes a hit. Returns true if this defeated the slime. */
   takeHit({ damage, knockback }: HitSource): boolean {
+    this.endStun();
     applyDamage(this.health, damage);
     this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     this.flashMs = HIT_FLASH_MS;
@@ -82,6 +87,13 @@ export class Slime implements Enemy {
     this.sprite.setVelocity(knockback.x, knockback.y);
     this.sprite.play(animationKey(this.def.sheets.hurt, FACING));
     return this.defeated;
+  }
+
+  stun(ms: number): void {
+    this.stunMs = ms;
+    this.hopping = false;
+    this.sprite.setVelocity(0, 0);
+    this.sprite.anims.pause();
   }
 
   stop(): void {
@@ -97,6 +109,22 @@ export class Slime implements Enemy {
     if (this.flashMs <= 0) return;
     this.flashMs -= deltaMs;
     if (this.flashMs <= 0) this.sprite.clearTint();
+  }
+
+  /** Frozen and blinking; once it wears off the slime rests, then carries on. */
+  private tickStun(deltaMs: number): void {
+    this.stunMs -= deltaMs;
+    this.sprite.setVelocity(0, 0);
+    this.sprite.setVisible(Math.floor(this.stunMs / STUN_BLINK_MS) % 2 === 0);
+    if (this.stunMs > 0) return;
+    this.endStun();
+    this.rest();
+  }
+
+  private endStun(): void {
+    this.stunMs = 0;
+    this.sprite.setVisible(true);
+    this.sprite.anims.resume();
   }
 
   private tickHurt(deltaMs: number): void {
