@@ -31,6 +31,8 @@ export const FLAGS = [
   'puzzle_treehouse_yard_boulder',
   'puzzle_whispering_woods_shrine_stone',
   'puzzle_heros_shrine_trial',
+  // Flagged vines stay cut: one flag per vine, named vine_<map>_<what>.
+  'vine_test_vine_gap',
   // Room-clear gates stay open: one flag per gate, named gate_<map>_<what>.
   'gate_heros_shrine_slimes',
   // Triggers happen once: one flag per trigger, named trigger_<map>_<what>.

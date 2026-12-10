@@ -90,6 +90,7 @@ import { ITEMS, type ItemDef } from '../data/items';
 import { PushPuzzle, type Lean, type Pusher } from '../entities/PushPuzzle';
 import { Liftables, type Broken, type LyingLiftable } from '../entities/Liftables';
 import { throwKnockback } from '../systems/lifting';
+import { Vines } from '../entities/Vines';
 import {
   CARRY_SPEED_FACTOR,
   LIFT_BOY,
@@ -280,6 +281,7 @@ export class WorldScene extends Phaser.Scene {
   /** Time left stepping back with a block he is pulling; input is ignored meanwhile. */
   private pullMs = 0;
   private liftables!: Liftables;
+  private vines!: Vines;
   /** Time left raising a rock or pot over his head; input is ignored meanwhile. */
   private liftMs = 0;
   /** Control hints a trigger shows once its conversation is over. */
@@ -336,6 +338,8 @@ export class WorldScene extends Phaser.Scene {
     blockers.push(...this.puzzle.solids);
     this.liftables = new Liftables(this, objects.liftables);
     blockers.push(...this.liftables.solids);
+    this.vines = new Vines(this, objects.vines, this.room.tileSize, state);
+    blockers.push(...this.vines.solids);
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
     this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
@@ -954,6 +958,9 @@ export class WorldScene extends Phaser.Scene {
       this.hitEnemy(boy, enemy);
     }
     for (const broken of this.liftables.smash(blade)) this.shatter(broken);
+    const state = getState();
+    // A flagged vine (e.g. the woods entrance) is gone for good: save straight away.
+    if (this.vines.cut(blade, state).flagged) saves.save(state);
   }
 
   private hitEnemy(boy: Boy, enemy: Enemy): void {
@@ -1008,7 +1015,9 @@ export class WorldScene extends Phaser.Scene {
     const { sprite, facing } = this.leader;
     this.liftables.throwCarried(sprite, facing, ({ x, y }) => {
       const spot = { x: x - 1, y: y - 2, width: 2, height: 2 };
-      return isWalkable(this.room, x, y - 1) && !this.puzzle.covers(spot);
+      return (
+        isWalkable(this.room, x, y - 1) && !this.puzzle.covers(spot) && !this.vines.covers(spot)
+      );
     });
     events.emit('ability_used', { ability: 'attack' });
   }

@@ -47,7 +47,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets now in `public
 | Small-key doors (N/S/E/W) | none (new) | dungeon / mz-characters 2-5 (locked stone doors: keyhole, emblem; 4-frame opening); nature-dungeon / mz-characters 25 |
 | Big boss door (Croak Key) | none (new) | dungeon / mz-characters 2-3 (emblem locks) as a base; 48x32 boss door: no match - make with PixelLab |
 | Dungeon doorways and stairs | old pack | exterior / tileset_1 8, 10, 12; dungeon / tileset_3 192, 196; nature-dungeon / tileset_D 206, 222, 238 |
-| Vine wall (cut with the sword) + leaf particles | none (new) | no match - make with PixelLab (gigantic-tree / tileset_2 16-20 hanging vines can be the base) |
+| Vine wall (cut with the sword) + leaf particles | `sprites/vine.png`, built from `tiles-thornroot` pieces (gigantic-tree / tileset_2 16-20 hanging vines and 32-36 roots, tileset_0 roof-ring leaves) by `assets-source/objects/vine/mockups.py` (look B, tidied by `finish.py`); leaves are a code pattern tinted with Foliage colours | no ready-made match (all packs searched 2026-12-09: Nature Dungeon bushes are single plants, Gigantic Tree bushes overlap branches) |
 | Cracked wall and bomb-able boulder | `block-boulder.png` (made) for the boulder | cracked wall: no match - make with PixelLab; boulders: nature-dungeon / tileset_D 134-183 |
 
 ## Chests, switches, puzzle objects

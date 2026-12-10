@@ -1,6 +1,6 @@
 # Assets still to make
 
-Checked on 2026-12-07 against `public/assets/`, `assets-source/`, `placeholderArt.ts`,
+Checked on 2026-12-07 (updated 2026-12-09 after Dungeon 1 build steps 3 to 5) against `public/assets/`, `assets-source/`, `placeholderArt.ts`,
 STORY.md, ART.md, ROADMAP.md and the Dungeon 1 plan (`docs/plans/dungeon-1.md`). Grouped by
 the ROADMAP step that first needs them. Everything must follow ART.md (check it before any
 PixelLab use).
@@ -9,34 +9,41 @@ Legend: **new** = nothing exists yet. **placeholder** = drawn in code, needs rea
 **made** = finished in `assets-source/` (nothing to generate); it only needs packing into
 `public/assets/` when the game uses it.
 
-## Already in the game with placeholder art
+## In the game now, to replace
+Placeholders drawn in code (`src/data/placeholderArt.ts` unless said otherwise) and stand-ins
+from old sheets. Replace each with pack art (search every pack first, CLAUDE.md) or ART.md art.
 | Asset | Now | Note |
 |-------|-----|------|
 | HUD hearts (full, half, empty) | placeholder | Hard to see over red roofs |
-| Coin (HUD and chests) | placeholder | |
+| Coin (HUD, chests, drops) | placeholder | |
+| Heart drop | placeholder (`drop-heart`, 8x8) | |
 | Drop shadow | placeholder | |
 | Touch button icons (attack, interact, item, swap, dash, pause) | placeholder | |
-| Gaps and pits | drawn in code | Real pit tiles come with dungeon tiles |
-| Hero's Shrine interior | stand-in overworld tiles | Needs real shrine tiles |
+| Dialogue "more" arrow | placeholder | Fine as is unless the dialogue box is redrawn |
+| Sparkle (poof, chest, pickups) and leaf (vine cut) particles | 3x3 / 3x2 code patterns, tinted | ART.md particles; may stay, or become 2-4 frame sprites in the effects pass |
+| Gaps (test rooms) and the Hero's Shrine pit | drawn in code | Thornroot pits use the `Pit` terrain in `tiles-thornroot`; the shrine pit needs tiles too |
+| Pinebrook fountain and hen coop | old `tiles-overworld` (no pack match yet) | The last old tiles on a real map; once replaced, `tiles-overworld` can go with the test rooms |
+| Test rooms (`test-room`, `test-room-east`, `test-puzzle`, `test-push`, `test-dark`) | old `tiles-overworld`, `tiles-trees`, `tiles-cave` | Delete with the test rooms once Quest 2 moves the lantern to Pip |
 | Dialogue portraits | 16x16 face crops at 2x | ART.md wants detailed 32x32 or 48x48 portraits |
+| Boys' sword swing | real frames, but only 5-8 px of blade show | The swing looks small; redo the swing frames or add a slash effect |
 | Ambient flower and grass sway | new | ART.md asks for it, not made |
 
 ## Step 15: Dungeon 1, Thornroot Hollow
 | Asset | Size | Status |
 |-------|------|--------|
-| Thornroot tileset: root walls, dirt floor variants, moss, pits, root doorways | 16x16 | new |
-| Decor: giant roots, mushroom clusters, hanging vines | various | new |
-| Boomerang icon + 4-frame spin | 16x16 | new |
-| Vine wall + cut-leaf particles | 16x16 | new |
-| Stump block | 16x16 | new |
-| Liftable rock, pot, pot shards | 16x16 | new |
+| Thornroot tileset: root walls, dirt floor variants, moss, pits, root doorways | 16x16 | done (`tiles-thornroot`) |
+| Decor: giant roots, mushroom clusters, hanging vines | various | done (`tiles-thornroot`, `tiles-outdoors`) |
+| Boomerang icon + 4-frame spin | 16x16 | done (`item-boomerang`, `boomerang-spin`) |
+| Vine wall + cut-leaf particles | 16x16 | done (`vine.png`, look B; leaves are a code pattern) |
+| Stump block | 16x16 | done (`stump.png`) |
+| Liftable rock, pot, pot shards | 16x16 | done (`rock.png`, `pot.png`, `pot-broken.png`) |
 | Rolling log, 4-frame roll (horizontal and vertical) | 32x16, 16x32 | new |
 | Glow-bulb orb switch (off, on) | 16x16 | new |
 | Small key and Croak Key icons | 16x16 | new |
 | Key doors (N/S/E/W) and big boss door | 32x32, 48x32 | new |
 | Heart container, small heart drop | 16x16, 8x8 | new |
 | Glow Stone 1 icon | 16x16 | made (`objects/glow-stones/glow-stone.png`) |
-| Tanner pull (4 frames x 4 directions) | 32x32 | new |
+| Tanner pull (4 frames x 4 directions) | 32x32 | done (`tanner-pull-armed`) |
 | King Croakwart: idle, crouch, throat puff, tongue, dizzy, hurt, defeated + tongue piece | 64x64 | made (`assets-source/king-croakwart/`) |
 | Puffshroom: idle, walk, hurt, puff squash + spore cloud | 32x32 | made (`assets-source/puffshroom/`) |
 | Thorn snapper: idle, walk, snap, hide, hurt (4 directions), flipped, flip-back (south) | 32x32 | made (PixelLab Custom character, `assets-source/thorn-snapper/`) |

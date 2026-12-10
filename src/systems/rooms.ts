@@ -26,6 +26,7 @@ import {
 } from '../data/blocks';
 import { isHintId, type HintId } from '../data/hints';
 import { LIFTABLE_LOOKS, type LiftableLook } from '../data/liftables';
+import { isTileAligned, tileAtBase } from './vines';
 import { LOCK_LOOKS, type LockLook } from '../data/locks';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
@@ -157,6 +158,14 @@ export interface LiftableSpot {
   y: number;
 }
 
+/**
+ * A vine wall: one or more tiles, each cut by one sword hit. Cut vines grow back when the
+ * room is entered again, unless the vine has a flag (set once every tile is cut).
+ */
+export interface VineSpot extends Rect {
+  flag?: FlagName;
+}
+
 /** A pit the boys can't walk over but Oliver can dash across. */
 export interface GapSpot extends Rect {
   /** False when the map's own tiles show the gap (e.g. a creek), so no pit is drawn. */
@@ -260,6 +269,7 @@ export interface RoomObjects {
   crystals: { x: number; y: number }[];
   /** Rocks and pots Tanner lifts; they come back each time the room is loaded. */
   liftables: LiftableSpot[];
+  vines: VineSpot[];
   triggers: TriggerSpot[];
   inspects: InspectSpot[];
   /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
@@ -410,6 +420,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     glows: [],
     crystals: [],
     liftables: [],
+    vines: [],
     triggers: [],
     inspects: [],
     chickens: [],
@@ -530,6 +541,12 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       case 'liftable':
         out.liftables.push({ look: requiredProp(obj, 'look', where, isLiftableLook), x, y });
         break;
+      case 'vine': {
+        const area = obj.point ? tileAtBase(x, y, map.tilewidth) : rectOf(obj, where);
+        if (!isTileAligned(area, map.tilewidth)) fail(where, 'a vine must line up with the tiles');
+        out.vines.push({ ...area, flag: stringProp(obj, 'flag', where, isFlagName) });
+        break;
+      }
       case 'glow':
         // A light with nothing else to it, e.g. something glowing drawn on the tiles.
         if (!glow) fail(where, 'a glow object needs a glow property');

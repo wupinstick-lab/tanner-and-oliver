@@ -188,6 +188,8 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   },
   // White so the poof can tint each sparkle (see POOF.tints in src/data/combat.ts).
   pattern('sparkle', ['.#.', '###', '.#.'], 0xffffff),
+  // White so the leaf burst can tint each leaf (LEAF_BURST.tints in src/data/vines.ts).
+  pattern('leaf', ['##.', '.##'], 0xffffff),
   // "!" bubble over an NPC a boy can talk to, and the dialogue box's "more" arrow.
   pixels(
     'talk-bubble',
