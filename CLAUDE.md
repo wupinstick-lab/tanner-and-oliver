@@ -615,7 +615,10 @@ they're done, and keep this section in sync with it.
   test-room keeps the lantern until Quest 2). Story: arrival trigger, Grandpa starts the quest
   (`quest1_started`); conversations can have flag variants (`DIALOGUE_VARIANTS`,
   `resolveDialogue`: Grandpa and the farmer change their lines as the quest moves on). Farm
-  gate trigger + hints; the runaway chicken (Tiled `chicken` rect = the area it roams,
+  gate trigger + hints (since world plan v2 one trigger over the farm fields' meadow, so it
+  fires from either way in; the farmer stays by her empty pen in the village and sends the
+  boys up the north road); the runaway chicken (Tiled `chicken` rect = the area it roams,
+  in `farm-fields` since v2,
   `entities/Chicken.ts`, brain in `systems/chickenBrain.ts`, numbers in `src/data/chicken.ts`)
   flees the leader, is faster than walking and only a dashing Oliver catches it: cutscene,
   it coughs up the Shrine Key (`treasure_got` banner, held up, then `chicken_caught`). Woods:
@@ -642,15 +645,19 @@ they're done, and keep this section in sync with it.
   area sits (separate maps joined by edge doors, on whole-screen positions in a 10x5-screen
   world), each area's map key, and the names of every door, spawn and gate between them
   (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside, dungeons
-  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not built):
-  `farm-fields` (the chicken chase moves there from the village), `lighthouse-hill`,
+  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not built): `lighthouse-hill`,
   `firefly-meadow`, `glimmer-lake`, `mines-trail`, `foggy-peak`, `foggy-pass`, and the
   optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2, and the village's
   `north-edge` (map x 4-7, a short path west of Grandpa's cabin) and the woods' `south-edge`
   (map x 24-27) meet at world x 24-27 (`assets-source/maps/world-v2-doors.py`, targeted
-  edits). The village's old north road (map x 29-33) is a dead end until the farm fields are
-  built; it becomes `north-edge-farm`. Still to do for v2: `farm-fields` with
-  `north-edge-farm` and the woods' `east-edge` (ROADMAP Phase 4.6). The overworld pack is kept for
+  edits). `farm-fields` is built (1x2, drafted by
+  `assets-source/maps/farm-fields-srw.py`: a fenced crop plot, a well and barrels in the top
+  screen, the chicken's open meadow in the bottom one, two slimes once the boys have the
+  sword). It joins the village's old north road (`north-edge-farm`, map x 30-33) and the
+  woods' main path, which now runs on east to an `east-edge` door at rows 8-10
+  (`assets-source/maps/farm-fields-doors.py`, targeted edits with the shared
+  `mapedit.py`). The village's woods sign moved to its new woods path; the sign by the
+  old north road now points to the farm. World plan v2's area work is done. The overworld pack is kept for
   an in-game world map screen later.
 - Thornroot Hollow rooms 1 to 5 (Dungeon 1 build step 12): `thornroot-gate` (entrance hall,
   vine wall, slimes, pots), `-hub` (crossroads; the north gate to room 7 opens from an orb on

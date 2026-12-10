@@ -78,6 +78,11 @@ export const MAPS = {
     tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors'],
     defaultSpawn: 'south-edge',
   },
+  /** The farmer's land north of the village: the runaway chicken's meadow (Quest 1). */
+  'farm-fields': {
+    tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors'],
+    defaultSpawn: 'south-edge',
+  },
   'heros-shrine': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   'heros-shrine-altar': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   treehouse: { tilesets: ['tiles-home'], defaultSpawn: 'start' },
