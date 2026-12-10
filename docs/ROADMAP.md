@@ -165,8 +165,9 @@ Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license 
 One session each, in this order. Maps are changed in Tiled (Claude Code gives the steps).
 - [x] Session 1: docs to the v2 layout (overworld.md, CLAUDE.md, STORY.md, TRILOGY.md,
   this file, ART.md "Making maps look 3D")
-- [ ] Session 2: point overworld.md at `overworld-v2.png`, retire `overworld-plan.png` (and
-  its script, if any), update the root sketch `overworld.tmj` if it is still used
+- [x] Session 2: overworld.md points at `overworld-v2.png`; `overworld-plan.png` deleted (no
+  script made it). The first sketch, `assets-source/maps/overworld.tmj` (local only), is
+  not read by the game or the tests, so it was left as it was
 - [ ] Session 3: rebuild `treehouse-yard` as 1x2 (20x22), same tutorial order; update code
   and tests that assume the old size
 - [ ] Session 4: check the village's and woods' crossing doors against the new positions

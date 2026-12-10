@@ -3,8 +3,11 @@
 Agreed on 2026-12-10 (v2; replaces the 2026-12-08 layout). This fixes where every outdoor area
 sits, which edges join, the name of every door and spawn between areas, and the gate on each
 crossing. Each area built later only needs the doors and spawns listed here. Picture:
-`overworld-plan.png` next to this file (still the 2026-12-08 layout; the v2 picture is
-`overworld-v2.png`). The proposal and its decisions are in `overworld-v2.md`.
+`overworld-v2.png` next to this file (a schematic made from the Super Retro World overworld
+pack: white circles are open crossings, red circles A to D are gated ones, green squares are
+doors into buildings and dungeons, a solid outline is a map that exists, a dashed one a map
+to build). It draws `north-edge-farm` as optional; it is decided now, so build it. The
+proposal and its decisions are in `overworld-v2.md`.
 
 The world is **separate area maps joined by edge doors** (as the game works today), not one
 big scrolling map. Each map is a whole number of screens (1 screen = 20x11 tiles, 16x16 px

@@ -133,4 +133,5 @@ optional later: `pebble-cove` / `sea-cave-door` to a tiny cave (bombs, heart pie
 - Whether the optional village door to the farm fields is wanted.
 - Whether the farm fields are where the chicken chase happens (STORY.md is silent).
 - How `overworld-plan.png` was made (it needs redrawing for this layout; the new picture
-  `overworld-v2.png` can replace it).
+  `overworld-v2.png` can replace it). Done: no script made it; it is deleted and
+  `overworld-v2.png` replaces it.
