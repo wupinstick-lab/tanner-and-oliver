@@ -13,6 +13,9 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 - [ ] [whispering-woods] the hollow-tree archway into Thornroot Hollow looks like a plain log lying beside the path's end, not a doorway into the dungeon. Try a darker opening in the trunk, roots framing the path, or a door shadow.
 - [ ] [pinebrook-village] the fence behind the hen coop runs into and behind the coop, so it looks cut off and tangled. Try ending the fence short of the coop or moving the coop clear of it.
 - [ ] [pinebrook-village] the barrel on the left by the crops looks like half a barrel. Try swapping it for a whole barrel or a matching pair.
+- [ ] [grandpa-house] the interior looks messy: furniture is crowded along the top wall, the armchair floats in the middle and the bed overlaps the log wall. Try a tidier layout with furniture against the walls and clear floor in the middle.
+- [ ] [doors] the boys walk too far into a house or door before the room change starts. Try moving the door trigger to the doorway's edge so the change starts when they reach the door.
+- [ ] [houses] the house buildings are too small for their doors, so a door is only as tall as the boys. Try larger buildings with doors tall enough to fit the characters.
 
 ## Done
 
