@@ -84,11 +84,23 @@ game ends with the festival and both boys arguing over who did the most saving.
 | 2 | Whispering Woods | No | — |
 | 3 | Hero's Shrine (in the woods) | No | Shrine Key |
 | 4 | **Dungeon 1: Thornroot Hollow** | No | Sword + Shield |
-| 5 | Lighthouse Hill & Firefly Meadow | No | Dungeon 1 cleared |
+| 5 | Lighthouse Hill & Firefly Meadow (two separate maps) | No | Dungeon 1 cleared |
 | 6 | Glimmer Lake | No | Lantern (to reach the mines path) |
 | 7 | **Dungeon 2: Gloomstone Mines** | **Yes** | Lantern |
-| 8 | Foggy Peak trail | Parts | Lantern + Bombs |
+| 8 | Foggy Peak trail, then Foggy Pass (dark) | Pass: Yes | Lantern + Bombs |
 | 9 | **Dungeon 3: Muks's Cloud Tower** | Some floors | Lantern + Bombs + Boomerang |
+
+### Optional areas (dead ends, never needed for the story)
+| Area | Dark? | Needs | What is there |
+|------|-------|-------|---------------|
+| Farm fields (above the village; reached from Whispering Woods) | No | — | The farmer's land; home of the runaway chicken chase (Quest 1) |
+| Pebble Cove (east of Lighthouse Hill) | No | Dungeon 1 cleared | Old rowboat, calm crabs, tide-pool puzzle, bomb secret (heart piece) |
+| Morty's lookout (east of the cove) | No | Dungeon 1 cleared | Morty's old spying post, telescope, unsent festival invitations |
+
+The cove and the lookout are only reachable through Firefly Meadow and Lighthouse Hill, so
+they need `d1_cleared` like the rest of that side of the map. Layout, sizes and doors:
+`docs/plans/overworld-v2.md`. These areas have no door on their cliff edges, so they can
+never be used to skip a gate.
 
 **Dark-area rule:** any area marked dark cannot be entered without the Lantern. If
 the player tries, a boy says a funny line ("Nope. Too dark. I can't even see my
@@ -201,9 +213,13 @@ and can drop a heart or coins. Each dungeon has one enemy that teaches its new i
 | Hero's Shrine trial room | Slime (2–3, sword tutorial) | — |
 | **Thornroot Hollow (D1)** | Slime, Thorn snapper, Puffshroom | King Croakwart |
 | Lighthouse Hill & Firefly Meadow | Slime, Dusk bat (evening) | — |
+| Farm fields (optional) | Slime (a few) | — |
+| Pebble Cove (optional) | Slime, Dusk bat (evening); harmless crabs and seagull | — |
+| Morty's lookout (optional) | Dusk bat, Slime, a few Gloom puffs near the telescope | — |
 | Glimmer Lake | Slime, Dusk bat | — |
 | **Gloomstone Mines (D2)** | Gloom slime, Rock beetle, Crystal bat | Rocktopus |
 | Foggy Peak trail | Gloom slime, Fog wisp, Rock beetle | — |
+| Foggy Pass (dark, below the Cloud Tower) | Gloom slime, Fog wisp | — |
 | **Morty's Cloud Tower (D3)** | Gloom slime, Fog wisp, Storm puff, Crystal bat | Gloom Knight (mid-boss), Morty Muks |
 
 Item-teaching enemies: Thorn snapper (boomerang, D1), Rock beetle (bombs, D2),
@@ -217,6 +233,9 @@ Fog wisp (lantern, Foggy Peak), Storm puff (shield reflect, D3).
 - Dungeon 2 needs `d1_cleared` and `has_lantern`.
 - Dungeon 3 needs `d2_cleared`, `has_bombs` and `has_lantern`.
 - Every puzzle must be solvable with items the player is guaranteed to have at that point.
+- Optional areas (farm fields, Pebble Cove, Morty's lookout) use only the sword, shield and
+  boomerang, except one bomb secret in the cove (a reason to come back after Dungeon 2).
+- The farm fields, cove and lookout are dead ends with no door on their cliff edges.
 
 ---
 
@@ -225,7 +244,10 @@ Small details to plant in this game. The plan for all three games is in `docs/TR
 
 - A painting in Grandpa Bramble's house of young Grandpa with a pirate friend.
 - Grandpa's rambling stories sometimes mention "Old Squall."
-- An old rowboat tied up near the lighthouse that Grandpa won't talk about.
+- An old rowboat tied up near the lighthouse that Grandpa won't talk about (it lies in
+  Pebble Cove; carved initials hint at Grandpa and his pirate friend).
+- Morty's lookout telescope: on a clear evening it shows a faint pirate-ship shape far out
+  at sea. No gameplay.
 - At the very end, a hint that something in the Gloom is still stirring.
 
 ### Post-credits scene
