@@ -44,8 +44,8 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets now in `public
 | House doors (village) | old pack tiles | exterior / mz-characters 1-7 (4-frame opening, awning colours) |
 | Shrine lock (Shrine Key) | `shrine-closed/open` (made) | keep ours |
 | Gates and barred doors in dungeons | `gate.png`, `gate-barred-door.png` (made) | nature-dungeon / mz-characters 23 (barred gates opening), 24 (portcullis); exterior / tileset_1 9 (barred iron gate) |
-| Small-key doors (N/S/E/W) | none (new) | dungeon / mz-characters 2-5 (locked stone doors: keyhole, emblem; 4-frame opening); nature-dungeon / mz-characters 25 |
-| Big boss door (Croak Key) | none (new) | dungeon / mz-characters 2-3 (emblem locks) as a base; 48x32 boss door: no match - make with PixelLab |
+| Small-key doors (N/S/E/W) | `sprites/key-door-{n,s,e,w}.png`, look C "root-bound planks" hand-painted by `assets-source/objects/key-door/finish.py` (picked over the pack slab in Stone and in Wood, `key-door-options.png`) | dungeon / mz-characters 2-5 (locked stone doors: keyhole, emblem; 4-frame opening); nature-dungeon / mz-characters 25 |
+| Big boss door (Croak Key) | `sprites/big-door.png`, look C planks with a gold plate and King Croakwart's crowned face (`finish.py`) | dungeon / mz-characters 2-3 (emblem locks) as a base; 48x32 boss door: no match - make with PixelLab |
 | Dungeon doorways and stairs | old pack | exterior / tileset_1 8, 10, 12; dungeon / tileset_3 192, 196; nature-dungeon / tileset_D 206, 222, 238 |
 | Vine wall (cut with the sword) + leaf particles | `sprites/vine.png`, built from `tiles-thornroot` pieces (gigantic-tree / tileset_2 16-20 hanging vines and 32-36 roots, tileset_0 roof-ring leaves) by `assets-source/objects/vine/mockups.py` (look B, tidied by `finish.py`); leaves are a code pattern tinted with Foliage colours | no ready-made match (all packs searched 2026-12-09: Nature Dungeon bushes are single plants, Gigantic Tree bushes overlap branches) |
 | Cracked wall and bomb-able boulder | `block-boulder.png` (made) for the boulder | cracked wall: no match - make with PixelLab; boulders: nature-dungeon / tileset_D 134-183 |
@@ -87,7 +87,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets now in `public
 | Heart container | none (new) | exterior / mz-characters 10 (container) |
 | Coin (HUD, chests, drops) | placeholder | ranch / sprites-extra 126 (spinning coin, 8 frames); gigantic-tree / mz-characters 1 (spinning gold coin); exterior / mz-characters 11 |
 | Gems / rupee-style currency (if wanted) | none | exterior / mz-characters 11 (6 gems); ranch / sprites-extra 76-81 |
-| Small key, Croak Key | none (new) | no key icon in the new packs: no match - make with PixelLab (Shrine Key is made) |
+| Small key, Croak Key | `item-small-key.png`, `item-croak-key.png`, hand-painted in the Gold ramp by `assets-source/objects/key-door/finish.py` | no key icon in the new packs: no match - make with PixelLab (Shrine Key is made) |
 | Sword, shield, Hero's Gear | made (PixelLab) | keep ours |
 | Boomerang icon + 4-frame spin | none (new) | no match - make with PixelLab |
 | Lantern icon | made | keep ours |

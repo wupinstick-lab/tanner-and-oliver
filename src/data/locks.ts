@@ -1,12 +1,15 @@
+import type { DialogueId } from './dialogue';
+
 /**
  * How a locked door looks (Tiled `lock` object, `look`): a closed and an open picture
  * placed by the middle of their bottom edge, the solid part of the building, and the
  * doorway in the middle of it that stays shut until the door is unlocked. Pictures are in
- * public/assets/sprites (source in assets-source/objects/shrine).
+ * public/assets/sprites (sources in assets-source/objects/shrine and .../key-door).
  */
 export interface LockLookDef {
   closed: string;
-  open: string;
+  /** Without one the door is simply gone once open (a key door sinks into the floor). */
+  open?: string;
   /** The front of the building that nobody walks through, up from the bottom edge (px). */
   bodyWidth: number;
   bodyHeight: number;
@@ -17,6 +20,24 @@ export interface LockLookDef {
   tryHeight: number;
   /** Where the "!" floats, above the bottom edge (px). */
   bubbleHeight: number;
+}
+
+/** How far in front of a door the leader may stand and still try it (px). */
+const DOOR_TRY_DEPTH = 12;
+/** The "!" floats this far above a door's top edge (px). */
+const DOOR_BUBBLE_GAP = -2;
+
+/** A door filling a gap in a wall: all of it is doorway, shut until it's unlocked. */
+function wallDoor(closed: string, width: number, height: number): LockLookDef {
+  return {
+    closed,
+    bodyWidth: width,
+    bodyHeight: height,
+    doorwayWidth: width,
+    tryWidth: width,
+    tryHeight: Math.max(height, DOOR_TRY_DEPTH),
+    bubbleHeight: height + DOOR_BUBBLE_GAP,
+  };
 }
 
 export const LOCK_LOOKS = {
@@ -31,6 +52,19 @@ export const LOCK_LOOKS = {
     tryHeight: 12,
     bubbleHeight: 34,
   },
+  /**
+   * Thornroot Hollow's small-key doors, one per wall they sit in (docs/plans/dungeon-1.md
+   * 2.6): the whole picture is the doorway, two tiles wide, in the gap in the wall.
+   */
+  key_door_n: wallDoor('key-door-n', 32, 32),
+  key_door_s: wallDoor('key-door-s', 32, 16),
+  key_door_e: wallDoor('key-door-e', 16, 32),
+  key_door_w: wallDoor('key-door-w', 16, 32),
+  /** The big door to King Croakwart's pond, opened with the Croak Key (north wall). */
+  big_door: wallDoor('big-door', 48, 32),
 } as const satisfies Record<string, LockLookDef>;
 
 export type LockLook = keyof typeof LOCK_LOOKS;
+
+/** Said when a small-key door is tried with no key, unless the lock names its own line. */
+export const KEY_DOOR_DIALOGUE: DialogueId = 'key_door_locked';

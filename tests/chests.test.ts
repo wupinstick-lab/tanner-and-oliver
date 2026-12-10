@@ -21,7 +21,7 @@ describe('openChest', () => {
   it('sets the chest flag and gives the item with its own flag', () => {
     const state = createNewGameState();
     expect(isChestOpen(state, keyChest)).toBe(false);
-    expect(openChest(state, keyChest)).toBe(true);
+    expect(openChest(state, keyChest, undefined)).toBe(true);
     expect(isChestOpen(state, keyChest)).toBe(true);
     expect(state.inventory).toEqual(['shrine_key']);
     expect(hasFlag(state, 'has_shrine_key')).toBe(true);
@@ -30,14 +30,14 @@ describe('openChest', () => {
   it('adds coins', () => {
     const state = createNewGameState();
     state.coins = 3;
-    openChest(state, coinChest);
+    openChest(state, coinChest, undefined);
     expect(state.coins).toBe(13);
   });
 
   it('gives nothing the second time', () => {
     const state = createNewGameState();
-    openChest(state, coinChest);
-    expect(openChest(state, coinChest)).toBe(false);
+    openChest(state, coinChest, undefined);
+    expect(openChest(state, coinChest, undefined)).toBe(false);
     expect(state.coins).toBe(10);
   });
 });

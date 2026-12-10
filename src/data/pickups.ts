@@ -1,3 +1,4 @@
+import { SMALL_KEY_ICON, SMALL_KEY_NAME } from './dungeons';
 import type { ItemId } from './items';
 
 /** The shine an item on the ground plays now and then to catch the eye. */
@@ -24,6 +25,11 @@ export interface PickupDef {
   /** Distance from the centre down to where it touches the ground, for its shadow (px). */
   groundY: number;
   shine?: PickupShine;
+  /**
+   * A small key of the room's dungeon instead of items (`items` is empty). Placed with a
+   * `flag`, so it's picked up only once.
+   */
+  smallKey?: true;
 }
 
 /** How long one shine takes to play: 4 frames. */
@@ -44,6 +50,15 @@ export const PICKUPS = {
    * room so dark rooms and torches can be tried. Owning it is enough: nobody holds it.
    */
   lantern: { name: 'Lantern', items: ['lantern'], icon: 'item-lantern', size: 16, groundY: 7 },
+  /** A small key lying in a room (Thornroot room 6: on the island, fetched by boomerang). */
+  'small-key': {
+    name: SMALL_KEY_NAME,
+    items: [],
+    icon: SMALL_KEY_ICON,
+    size: 16,
+    groundY: 7,
+    smallKey: true,
+  },
 } as const satisfies Record<string, PickupDef>;
 
 export type PickupId = keyof typeof PICKUPS;

@@ -11,8 +11,8 @@ import {
   type ChestSize,
 } from '../data/chests';
 import { isFlagName, type FlagName } from '../data/flags';
-import { isItemId, type ItemId } from '../data/items';
-import { MAPS, isMapKey, type MapKey } from '../data/maps';
+import { isItemId } from '../data/items';
+import { MAPS, dungeonOf, isMapKey, type MapKey } from '../data/maps';
 import { GLOW_COLORS, GLOW_SIZES, type GlowColor, type GlowSize } from '../data/lighting';
 import { CRYSTAL_GLOW_HEIGHT } from '../data/crystals';
 import { parseTorchList, torchFlagName } from './torches';
@@ -29,7 +29,8 @@ import { LIFTABLE_LOOKS, type LiftableLook } from '../data/liftables';
 import { isTileAligned, tileAtBase } from './vines';
 import { isUpDown, type LogLane } from './logs';
 import { LOG_LENGTH } from '../data/logs';
-import { LOCK_LOOKS, type LockLook } from '../data/locks';
+import { KEY_DOOR_DIALOGUE, LOCK_LOOKS, type LockLook } from '../data/locks';
+import type { LockOpener } from './keys';
 
 /** The parts of a Tiled JSON map (.tmj) the game reads. */
 export interface TiledProperty {
@@ -117,6 +118,8 @@ export interface EnemySpot {
 
 export interface PickupSpot {
   pickupId: PickupId;
+  /** Set once it's picked up, so it's gone for good (a small key lying in a room). */
+  flag?: FlagName;
   x: number;
   y: number;
 }
@@ -224,12 +227,15 @@ export interface ClearGateSpot extends Rect {
   flag: FlagName;
 }
 
-/** A locked door, opened for good (its flag) by Interact once the team owns its item. */
+/**
+ * A locked door, opened for good (its flag) by Interact once the team owns its item, or
+ * with one of the dungeon's small keys (Tiled `key: small`), which it uses up.
+ */
 export interface LockSpot {
   look: LockLook;
   flag: FlagName;
-  item: ItemId;
-  /** Said when the boys try it without the item. */
+  opener: LockOpener;
+  /** Said when the boys try it without the item or a key. */
   dialogueId: DialogueId;
   /** Said once it swings open. */
   openedDialogueId?: DialogueId;
@@ -412,10 +418,34 @@ function glowOf(obj: TiledObject, where: string): GlowSpot | undefined {
 function chestContents(obj: TiledObject, where: string): ChestContents {
   const item = stringProp(obj, 'item_id', where, isItemId);
   const coins = countProp(obj, 'coins', where);
-  if (item && coins) fail(where, 'a chest holds an item_id or coins, not both');
+  const smallKey = boolProp(obj, 'small_key', where) ?? false;
+  if ([item, coins, smallKey || undefined].filter((v) => v).length > 1) {
+    fail(where, 'a chest holds one of item_id, coins or small_key');
+  }
   if (item) return { kind: 'item', item };
   if (coins) return { kind: 'coins', amount: coins };
-  return fail(where, 'a chest needs an item_id or coins property');
+  if (smallKey) return { kind: 'small_key' };
+  return fail(where, 'a chest needs an item_id, coins or small_key property');
+}
+
+/**
+ * What opens a `lock`: its `item_id`, or `key` `small` (one of the dungeon's small keys). A
+ * key door says `key_door_locked` unless it names its own `dialogue_id`.
+ */
+function lockOpener(
+  obj: TiledObject,
+  where: string,
+): { opener: LockOpener; dialogueId: DialogueId } {
+  const item = stringProp(obj, 'item_id', where, isItemId);
+  const key = stringProp(obj, 'key', where, (v): v is 'small' => v === 'small');
+  if (item && key) fail(where, 'a lock opens with an item_id or a key, not both');
+  const dialogueId = stringProp(obj, 'dialogue_id', where, isDialogue);
+  if (key) return { opener: { kind: 'small_key' }, dialogueId: dialogueId ?? KEY_DOOR_DIALOGUE };
+  if (!item) return fail(where, 'a lock needs an item_id or key small');
+  return {
+    opener: { kind: 'item', item },
+    dialogueId: dialogueId ?? fail(where, 'needs dialogue_id'),
+  };
 }
 
 /**
@@ -627,8 +657,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.locks.push({
           look: requiredProp(obj, 'look', where, isLockLook),
           flag: requiredProp(obj, 'flag', where, isFlagName),
-          item: requiredProp(obj, 'item_id', where, isItemId),
-          dialogueId: requiredProp(obj, 'dialogue_id', where, isDialogue),
+          ...lockOpener(obj, where),
           openedDialogueId: stringProp(obj, 'opened_dialogue_id', where, isDialogue),
           x,
           y,
@@ -642,9 +671,15 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           y,
         });
         break;
-      case 'pickup':
-        out.pickups.push({ pickupId: requiredProp(obj, 'pickup_id', where, isPickup), x, y });
+      case 'pickup': {
+        const pickupId = requiredProp(obj, 'pickup_id', where, isPickup);
+        const flag = stringProp(obj, 'flag', where, isFlagName);
+        if ('smallKey' in PICKUPS[pickupId] && !flag) {
+          fail(where, 'a small key lying about needs a flag, so it is only picked up once');
+        }
+        out.pickups.push({ pickupId, flag, x, y });
         break;
+      }
       case 'chest':
         out.chests.push({
           flag: requiredProp(obj, 'flag', where, isFlagName),
@@ -714,10 +749,22 @@ export function isDarkMap(map: TiledMap, mapName: string): boolean {
   return value;
 }
 
+/** True if the room has a small key to find or a door one opens. */
+export function usesSmallKeys(objects: RoomObjects): boolean {
+  return (
+    objects.chests.some((c) => c.contents.kind === 'small_key') ||
+    objects.pickups.some((p) => 'smallKey' in PICKUPS[p.pickupId]) ||
+    objects.locks.some((l) => l.opener.kind === 'small_key')
+  );
+}
+
 /** Reads and checks a whole map. */
 export function parseRoom(key: MapKey, map: TiledMap): Room {
   if (map.tilewidth !== map.tileheight) fail(key, 'tiles must be square');
   const objects = parseRoomObjects(map, key);
+  if (!dungeonOf(key) && usesSmallKeys(objects)) {
+    fail(key, 'small keys and key doors only work in a dungeon map (a dungeon in MAPS)');
+  }
   const spawnName = MAPS[key].defaultSpawn;
   const defaultSpawn =
     objects.spawns.find((s) => s.name === spawnName) ??

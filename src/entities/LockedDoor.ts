@@ -8,9 +8,10 @@ import type { LockSpot } from '../systems/rooms';
 import type { Point } from '../systems/dash';
 
 /**
- * A building with a locked door (Tiled `lock`): drawn closed until its flag is set, then
- * open. The building is solid; its doorway is too until the door is unlocked, after which
- * the boys can walk in to the room's `door` object inside it.
+ * A building or wall gap with a locked door (Tiled `lock`): drawn closed until its flag is
+ * set, then open (or gone, for a door with no open picture). The building is solid; its
+ * doorway is too until the door is unlocked, after which the boys can walk in to the
+ * room's `door` object inside it.
  */
 export class LockedDoor {
   readonly solids: Phaser.GameObjects.Zone[] = [];
@@ -26,17 +27,16 @@ export class LockedDoor {
     this.look = LOCK_LOOKS[spot.look];
     const { x, y } = spot;
     const open = hasFlag(state, spot.flag);
-    this.image = scene.add
-      .image(x, y, open ? this.look.open : this.look.closed)
-      .setOrigin(0.5, 1)
-      .setDepth(y);
+    this.image = scene.add.image(x, y, this.look.closed).setOrigin(0.5, 1).setDepth(y);
     const { bodyWidth, bodyHeight, doorwayWidth } = this.look;
     const sideWidth = (bodyWidth - doorwayWidth) / 2;
     const top = y - bodyHeight / 2;
-    this.addSolid(x - bodyWidth / 2 + sideWidth / 2, top, sideWidth, bodyHeight);
-    this.addSolid(x + bodyWidth / 2 - sideWidth / 2, top, sideWidth, bodyHeight);
+    if (sideWidth > 0) {
+      this.addSolid(x - bodyWidth / 2 + sideWidth / 2, top, sideWidth, bodyHeight);
+      this.addSolid(x + bodyWidth / 2 - sideWidth / 2, top, sideWidth, bodyHeight);
+    }
     this.doorway = this.addSolid(x, top, doorwayWidth, bodyHeight);
-    if (open) this.setDoorwayOpen();
+    if (open) this.showOpen();
   }
 
   isOpen(state: GameState): boolean {
@@ -58,11 +58,12 @@ export class LockedDoor {
   /** Opens it for good (sets its flag) and swings the doors open. */
   unlock(state: GameState): void {
     setFlag(state, this.spot.flag);
-    this.image.setTexture(this.look.open);
-    this.setDoorwayOpen();
+    this.showOpen();
   }
 
-  private setDoorwayOpen(): void {
+  private showOpen(): void {
+    if (this.look.open) this.image.setTexture(this.look.open);
+    else this.image.setVisible(false);
     (this.doorway.body as Phaser.Physics.Arcade.StaticBody).enable = false;
   }
 

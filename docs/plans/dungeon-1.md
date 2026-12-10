@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
-(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs) and 7 (rolling logs), and step 11 (the tiles, built early). No rooms yet.
+(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs) and 8 (small keys and doors), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -445,6 +445,14 @@ step is made at the start of that step, after you've seen the drafts.
    fallen log is broken and mossy): `log-roll` atlas, 4 frames per direction. Test map
    `test-logs.tmj`.
 8. **Small keys, key doors, big door, HUD key count**, chest `small_key`, pickup `flag`.
+   **Done 2026-12-09:** keys are `keys_<dungeon>` counters; a map belongs to a dungeon by
+   its `dungeon` in MAPS (`src/data/dungeons.ts`), and a room with keys or key doors outside
+   one is refused. `lock` takes `key: small` (default line `key_door_locked`); looks
+   `key_door_n/s/e/w` and `big_door` are wall doors, gone once open. The Croak Key is an
+   item (`has_croak_key`); the big door is an item lock (`big_door_locked`). The HUD shows
+   "Keys N" in dungeon rooms (text; an icon later). `maps.test.ts` checks each dungeon has
+   as many keys as key doors. Art: look C "root-bound planks" (`assets-source/objects/
+   key-door/`), key icons hand-painted. Test map `test-keys.tmj` (bark hollow tiles).
 9. **Boomerang:** flight, stun, orbs, fetching, Item input, HUD item box, `item` hint. Art:
    icon and spin.
 10. **Thorn snapper and puffshroom** (puffshroom art first).

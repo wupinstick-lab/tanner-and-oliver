@@ -1,7 +1,11 @@
 import type { ItemId } from './items';
 
 /** What a chest holds: one item, or some coins. */
-export type ChestContents = { kind: 'item'; item: ItemId } | { kind: 'coins'; amount: number };
+export type ChestContents =
+  | { kind: 'item'; item: ItemId }
+  | { kind: 'coins'; amount: number }
+  /** One of the room's dungeon's small keys. */
+  | { kind: 'small_key' };
 
 /**
  * How a chest of one size looks and how big it is. Pictures are in public/assets/sprites

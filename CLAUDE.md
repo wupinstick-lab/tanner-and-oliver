@@ -497,6 +497,22 @@ they're done, and keep this section in sync with it.
   `entities/RollingLogs.ts`, numbers in `src/data/logs.ts`. Art: the `log-roll` atlas
   (4 frames per direction), painted by `assets-source/objects/log/paint.py` (no pack has a
   rolling log). Test map: `test-logs.tmj` (no door; `assets-source/maps/test-logs.py`).
+- Small keys and doors (Dungeon 1 build step 8): a map belongs to a dungeon through its
+  `dungeon` in MAPS (`DUNGEONS` in `src/data/dungeons.ts`); small keys are a count per
+  dungeon in `GameState.counters` (`keys_<dungeon>`, so the save version is unchanged). A
+  `chest` with bool `small_key` holds one; a `pickup` `small-key` lying about needs a `flag`
+  (any pickup may take one: it's there until the flag is set). A `lock` takes `key` `small`
+  instead of `item_id` (its `dialogue_id` defaults to `key_door_locked`): Interact uses a
+  key and opens it for good. `LOCK_LOOKS` `key_door_n/s/e/w` (32x32, 32x16, 16x32) and
+  `big_door` (48x32) fill a gap in a wall and are gone once open (`open` is optional). The
+  Croak Key is an item (`croak_key`, `has_croak_key`) opening the `big_door` lock
+  (`big_door_locked`). The HUD shows "Keys N" under the coins only in dungeon rooms. A room
+  with keys or key doors outside a dungeon is refused; `maps.test.ts` checks each dungeon
+  has as many keys as key doors. Pure logic in `systems/keys.ts`; lines in
+  `src/data/dialogue/dungeon1.ts`. Art: look C "root-bound planks" (picked from
+  `assets-source/objects/key-door/key-door-options.png`), doors and key icons hand-painted
+  by `finish.py` there. Test map: `test-keys.tmj` (no door; the first map built from
+  `tiles-thornroot`, `assets-source/maps/test-keys.py`).
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room

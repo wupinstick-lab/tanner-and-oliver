@@ -6,7 +6,8 @@ import {
   SCREEN_WIDTH_TILES,
   TILE_SIZE,
 } from '../src/data/constants';
-import { MAPS, MAP_TILESETS, START_MAP, type MapKey } from '../src/data/maps';
+import { MAPS, MAP_TILESETS, START_MAP, dungeonOf, type MapKey } from '../src/data/maps';
+import { PICKUPS } from '../src/data/pickups';
 import {
   MAP_LAYERS,
   clearSpotAhead,
@@ -107,6 +108,23 @@ describe('map files', () => {
   it('gives every torch in the game its own flag', () => {
     const flags = keys.flatMap((key) => rooms[key].objects.torches.map((t) => t.flag));
     expect(new Set(flags).size).toBe(flags.length);
+  });
+
+  it('has as many small keys to find in each dungeon as doors they open', () => {
+    const count = new Map<string, { keys: number; doors: number }>();
+    for (const key of keys) {
+      const dungeon = dungeonOf(key);
+      const { chests, pickups, locks } = rooms[key].objects;
+      if (!dungeon) continue;
+      const tally = count.get(dungeon) ?? { keys: 0, doors: 0 };
+      tally.keys += chests.filter((c) => c.contents.kind === 'small_key').length;
+      tally.keys += pickups.filter((p) => 'smallKey' in PICKUPS[p.pickupId]).length;
+      tally.doors += locks.filter((l) => l.opener.kind === 'small_key').length;
+      count.set(dungeon, tally);
+    }
+    for (const [dungeon, { keys: found, doors }] of count) {
+      expect(found, `${dungeon} keys`).toBeGreaterThanOrEqual(doors);
+    }
   });
 
   it('gives every chest in the game its own flag', () => {
@@ -212,7 +230,10 @@ describe('Quest 1 maps', () => {
 
   it('locks the shrine with the Shrine Key, and the doorway behind the lock is open ground', () => {
     const [lock] = woods.objects.locks;
-    expect(lock).toMatchObject({ item: 'shrine_key', flag: 'shrine_unlocked' });
+    expect(lock).toMatchObject({
+      opener: { kind: 'item', item: 'shrine_key' },
+      flag: 'shrine_unlocked',
+    });
     const door = woods.objects.doors.find((d) => d.targetMap === 'heros-shrine')!;
     expect(isWalkable(woods, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
     expect(isWalkable(woods, lock!.x, lock!.y)).toBe(true);

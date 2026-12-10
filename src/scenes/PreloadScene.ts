@@ -20,7 +20,7 @@ import {
   TIMED_SWITCH_DOWN,
   TIMED_SWITCH_UP,
 } from '../data/blocks';
-import { LOCK_LOOKS } from '../data/locks';
+import { LOCK_LOOKS, type LockLookDef } from '../data/locks';
 import { LIFTABLE_LOOKS } from '../data/liftables';
 import { VINE_TEXTURE } from '../data/vines';
 import { PEDESTAL } from '../data/pedestal';
@@ -52,7 +52,9 @@ export class PreloadScene extends Phaser.Scene {
       for (const key of [look.closed, look.open]) this.load.image(key, `assets/sprites/${key}.png`);
     }
     const blocks = Object.values(BLOCK_LOOKS).map((look) => look.texture);
-    const locks = Object.values(LOCK_LOOKS).flatMap((look) => [look.closed, look.open]);
+    const locks = Object.values(LOCK_LOOKS).flatMap((look: LockLookDef) =>
+      look.open ? [look.closed, look.open] : [look.closed],
+    );
     const liftables = Object.values(LIFTABLE_LOOKS).flatMap((look) =>
       'broken' in look ? [look.texture, look.broken] : [look.texture],
     );
