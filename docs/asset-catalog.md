@@ -37,8 +37,6 @@ Name the pack, the sheet and the number on its contact sheet, e.g. **exterior / 
 | Super Retro World: Water Dungeon | [water-dungeon](catalog/water-dungeon.md) | 17 | 15 | LICENCE.txt is only a fragment; collection terms confirmed by the author (credit required) |
 | Super Retro World: Water animation | [water-animation](catalog/water-animation.md) | 2 | 0 | LICENCE.txt (Super Retro World terms, credit required) |
 
-Also in the folder: `Package_Water_Dungeon_week35 (1)`, a byte-for-byte copy of the Water Dungeon pack (not catalogued again).
-
 Total: 1076 PNGs in the chosen folders, 176 of them duplicates.
 
 ## Totals per category
