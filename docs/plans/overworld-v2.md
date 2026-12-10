@@ -1,5 +1,10 @@
 # Plan v2: the world layout (proposed 2026-12-10)
 
+**Applied on 2026-12-10:** `docs/plans/overworld.md` now holds this layout and is the source
+of truth. Decisions: the three names are kept, the yard is rebuilt as 1x2, the village gets
+`north-edge-farm`, the chicken chase moves to the farm fields, and the rowboat moves to
+Pebble Cove. This file is kept as the record of the proposal.
+
 Proposed replacement for `docs/plans/overworld.md` (repo, agreed 2026-12-08). Nothing here is
 applied to the repo yet. Same rules as before: **separate area maps joined by edge doors**,
 every map a whole number of screens (1 screen = 20x11 tiles, 16x16 px tiles), matching edge

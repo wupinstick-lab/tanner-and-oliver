@@ -80,7 +80,7 @@ game ends with the festival and both boys arguing over who did the most saving.
 
 | # | Area | Dark? | Needs |
 |---|------|-------|-------|
-| 1 | Pinebrook Village | No | Start |
+| 1 | Pinebrook Village, and the farm fields above it (chicken chase) | No | Start |
 | 2 | Whispering Woods | No | — |
 | 3 | Hero's Shrine (in the woods) | No | Shrine Key |
 | 4 | **Dungeon 1: Thornroot Hollow** | No | Sword + Shield |
@@ -90,16 +90,19 @@ game ends with the festival and both boys arguing over who did the most saving.
 | 8 | Foggy Peak trail, then Foggy Pass (dark) | Pass: Yes | Lantern + Bombs |
 | 9 | **Dungeon 3: Muks's Cloud Tower** | Some floors | Lantern + Bombs + Boomerang |
 
+The farm fields are a dead end above the village (the farmer's land, the runaway chicken
+chase of Quest 1), reached by a path north out of the village or from the east side of
+Whispering Woods. Both ways are open from the start.
+
 ### Optional areas (dead ends, never needed for the story)
 | Area | Dark? | Needs | What is there |
 |------|-------|-------|---------------|
-| Farm fields (above the village; reached from Whispering Woods) | No | — | The farmer's land; home of the runaway chicken chase (Quest 1) |
 | Pebble Cove (east of Lighthouse Hill) | No | Dungeon 1 cleared | Old rowboat, calm crabs, tide-pool puzzle, bomb secret (heart piece) |
 | Morty's lookout (east of the cove) | No | Dungeon 1 cleared | Morty's old spying post, telescope, unsent festival invitations |
 
 The cove and the lookout are only reachable through Firefly Meadow and Lighthouse Hill, so
 they need `d1_cleared` like the rest of that side of the map. Layout, sizes and doors:
-`docs/plans/overworld-v2.md`. These areas have no door on their cliff edges, so they can
+`docs/plans/overworld.md`. These areas have no door on their cliff edges, so they can
 never be used to skip a gate.
 
 **Dark-area rule:** any area marked dark cannot be entered without the Lantern. If
@@ -121,7 +124,8 @@ with it, a circle of light surrounds the active boy.
 - Grandpa Bramble says his old **Sword and Shield** are sealed in the Hero's Shrine
   in Whispering Woods. The **Shrine Key** is "somewhere in the village," because he
   hid it years ago and forgot exactly where.
-- Clues lead to the farmer's runaway chicken, which swallowed something shiny.
+- Clues lead to the farmer's runaway chicken, which swallowed something shiny. It is loose
+  in the farm fields just north of the village.
   Oliver has to dash to catch it (a speed puzzle; the Prologue taught the dash). It coughs
   up the Shrine Key.
 - The shrine door is blocked by a huge stone. Tanner pushes it aside (a strength puzzle; the
@@ -177,7 +181,7 @@ with it, a circle of light surrounds the active boy.
 
 | Item | Where | Use | Flag |
 |------|-------|-----|------|
-| Shrine Key | Village (chicken) | Opens Hero's Shrine | `has_shrine_key` |
+| Shrine Key | Farm fields (chicken) | Opens Hero's Shrine | `has_shrine_key` |
 | Sword | Hero's Shrine | Attack, cut vines | `has_sword` |
 | Shield | Hero's Shrine | Block, reflect magic | `has_shield` |
 | Boomerang | Dungeon 1 | Far switches, stun, fetch | `has_boomerang` |
@@ -213,7 +217,7 @@ and can drop a heart or coins. Each dungeon has one enemy that teaches its new i
 | Hero's Shrine trial room | Slime (2–3, sword tutorial) | — |
 | **Thornroot Hollow (D1)** | Slime, Thorn snapper, Puffshroom | King Croakwart |
 | Lighthouse Hill & Firefly Meadow | Slime, Dusk bat (evening) | — |
-| Farm fields (optional) | Slime (a few) | — |
+| Farm fields | Slime (a few) | — |
 | Pebble Cove (optional) | Slime, Dusk bat (evening); harmless crabs and seagull | — |
 | Morty's lookout (optional) | Dusk bat, Slime, a few Gloom puffs near the telescope | — |
 | Glimmer Lake | Slime, Dusk bat | — |
@@ -233,8 +237,9 @@ Fog wisp (lantern, Foggy Peak), Storm puff (shield reflect, D3).
 - Dungeon 2 needs `d1_cleared` and `has_lantern`.
 - Dungeon 3 needs `d2_cleared`, `has_bombs` and `has_lantern`.
 - Every puzzle must be solvable with items the player is guaranteed to have at that point.
-- Optional areas (farm fields, Pebble Cove, Morty's lookout) use only the sword, shield and
-  boomerang, except one bomb secret in the cove (a reason to come back after Dungeon 2).
+- Optional areas (Pebble Cove, Morty's lookout) use only the sword, shield and boomerang,
+  except one bomb secret in the cove (a reason to come back after Dungeon 2). The farm
+  fields need nothing but Oliver's dash.
 - The farm fields, cove and lookout are dead ends with no door on their cliff edges.
 
 ---
@@ -244,8 +249,8 @@ Small details to plant in this game. The plan for all three games is in `docs/TR
 
 - A painting in Grandpa Bramble's house of young Grandpa with a pirate friend.
 - Grandpa's rambling stories sometimes mention "Old Squall."
-- An old rowboat tied up near the lighthouse that Grandpa won't talk about (it lies in
-  Pebble Cove; carved initials hint at Grandpa and his pirate friend).
+- An old rowboat tied to a little dock in Pebble Cove, just east of the lighthouse, that
+  Grandpa won't talk about. Carved initials hint at Grandpa and his pirate friend.
 - Morty's lookout telescope: on a clear evening it shows a faint pirate-ship shape far out
   at sea. No gameplay.
 - At the very end, a hint that something in the Gloom is still stirring.

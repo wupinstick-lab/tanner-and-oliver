@@ -1,60 +1,90 @@
 # Plan: the world layout (overworld)
 
-Agreed on 2026-12-08. This fixes where every outdoor area sits, which edges join, the name of
-every door and spawn between areas, and the gate on each crossing. Each area built later only
-needs the doors and spawns listed here. Picture: `overworld-plan.png` next to this file.
+Agreed on 2026-12-10 (v2; replaces the 2026-12-08 layout). This fixes where every outdoor area
+sits, which edges join, the name of every door and spawn between areas, and the gate on each
+crossing. Each area built later only needs the doors and spawns listed here. Picture:
+`overworld-plan.png` next to this file (still the 2026-12-08 layout; the v2 picture is
+`overworld-v2.png`). The proposal and its decisions are in `overworld-v2.md`.
 
 The world is **separate area maps joined by edge doors** (as the game works today), not one
-big scrolling map. The user's sketch `overworld.tmj` (repo root, placeholder tiles) is the
-source of the layout; this plan keeps its order and puts in the real map sizes.
+big scrolling map. Each map is a whole number of screens (1 screen = 20x11 tiles, 16x16 px
+tiles), and every map sits on whole-screen positions.
+
+## What changed from the 2026-12-08 plan
+
+1. `treehouse-yard` becomes **1x2 screens** (20x22 tiles), standing upright west of the
+   village. The existing map is 2x1 (40x11) and must be rebuilt.
+2. Three new areas: `farm-fields` (where the runaway-chicken chase of Quest 1 moves to),
+   and the optional `pebble-cove` and `morty-lookout`.
+3. `whispering-woods` moves to the far left of the top row (x 52 → 0); it stays 2x2.
+4. `lighthouse-hill` moves from x 92 to x 60 and now sits over the village's whole right
+   screen.
+5. Pinebrook Village gets a second north door, `north-edge-farm`, straight to the farm fields.
+6. Grandpa's old rowboat lies in Pebble Cove (the prologue storm cutscene's jetty boat moves
+   there).
+7. Unchanged: the order of play, every gate, every flag, every door name inside buildings and
+   dungeons.
 
 ## Areas
 
-Positions are in tiles from the world's top-left corner (the ocean row is above them all).
-Each map is a whole number of screens (CLAUDE.md map sizes). Matching edge doors line up in
+Positions are in tiles from the world's top-left corner. The ocean runs along the top (no
+map: it is the coast in the top row of the maps beside it). Matching edge doors line up in
 world space, so walking out of one map puts the boys at the same spot in the next.
 
 | Map | Size (screens) | World tile x, y | Exists? | Notes |
 |-----|----------------|-----------------|---------|-------|
-| `foggy-pass` | 2x1 | 180, 0 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
-| `whispering-woods` | 2x2 | 52, 11 | yes | Hero's Shrine inside; Thornroot Hollow door at the top right. |
-| `lighthouse-hill` | 2x2 | 92, 11 | new | On the coast: Pip's lighthouse and the crashed boat. Right against the woods, so it stands over the village's north-east corner (STORY.md: "on a hill above the village"). |
-| `foggy-peak` | 2x2 | 180, 11 | new | Rocky trail, bomb boulders. |
-| `treehouse-yard` | 2x1 | 0, 33 | yes | Prologue tutorial; ladder up to the treehouse. |
-| `pinebrook-village` | 3x2 | 40, 33 | yes | The hub. |
-| `firefly-meadow` | 2x2 | 100, 33 | new | Quest 2 fireflies. |
-| `glimmer-lake` | 2x2 | 140, 33 | new | The lake and its long bridge east. |
-| `mines-trail` | 2x2 | 180, 33 | new | **Dark** (`dark: true`). Gloomstone Mines entrance. |
+| `foggy-pass` | 2x1 | 140, 0 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
+| `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
+| `farm-fields` | 1x2 | 40, 11 | new | Dead end. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
+| `lighthouse-hill` | 2x2 | 60, 11 | new | Pip's lighthouse on the north coast, above the village. |
+| `pebble-cove` | 1x2 | 100, 11 | new | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
+| `morty-lookout` | 1x2 | 120, 11 | new | Optional dead end. Morty's old spying post. |
+| `foggy-peak` | 2x2 | 140, 11 | new | Rocky trail, bomb boulders. |
+| `treehouse-yard` | 1x2 | 0, 33 | yes, rebuild | Prologue tutorial; ladder up to the treehouse. Was 2x1. |
+| `pinebrook-village` | 3x2 | 20, 33 | yes | The hub. |
+| `firefly-meadow` | 2x2 | 80, 33 | new | Quest 2 fireflies. |
+| `glimmer-lake` | 2x2 | 120, 33 | new | The lake. |
+| `mines-trail` | 2x2 | 160, 33 | new | **Dark** (`dark: true`). Gloomstone Mines entrance. |
 
-The ocean runs along the top of the world (no map: it is the coast in the top row of
-`lighthouse-hill` and the maps beside it).
+The whole world is 200x55 tiles (10x5 screens, about 3200x880 px).
 
-`lighthouse-hill` was moved from x 100 to 92 on 2026-12-08 (no map existed yet), so the
-lighthouse is right above the village. Its south edge borders both the village (x 92-99)
-and Firefly Meadow (x 100-131). The village side is the hill's cliff face, with no crossing:
-the only way up is still from the meadow, behind the `d1_cleared` fog. The prologue storm
-cutscene shows this corner of the world: the village's north-east houses, the cliff and
-the lighthouse on the coast.
+Maps that touch along an edge (world x ranges): woods over yard (0-20) and village (20-40);
+farm over village (40-60); lighthouse hill over village (60-80) and meadow (80-100); cove over
+meadow (100-120); lookout over lake (120-140); peak over lake (140-160) and mines trail
+(160-180); pass exactly over peak (140-180). Side by side: woods | farm | hill | cove | lookout
+| peak along the top row; yard | village | meadow | lake | mines trail along the bottom row.
 
 ## Crossings between areas
 
 Both sides of a crossing are `door` strips along the map edge with a `spawn` of the same name
 just inside, named for the edge they sit on (`north-edge`, `south-edge`, `east-edge`,
-`west-edge`). If a map ever needs two crossings on one edge, add a word: `east-edge-north`.
+`west-edge`). A map with two crossings on one edge adds a word (`north-edge-farm`). Existing
+names stay as they are.
 
-| From map / door | To map / spawn | Gate on the way | Opens with |
-|-----------------|----------------|-----------------|------------|
-| `treehouse-yard` / `east-edge` | `pinebrook-village` / `west-edge` | — | (exists) |
-| `pinebrook-village` / `north-edge` | `whispering-woods` / `south-edge` | — | (exists) |
-| `pinebrook-village` / `east-edge` | `firefly-meadow` / `west-edge` | Gloom fog wall on the village side | `d1_cleared` |
-| `firefly-meadow` / `north-edge` | `lighthouse-hill` / `south-edge` | — | — |
-| `firefly-meadow` / `east-edge` | `glimmer-lake` / `west-edge` | — | — |
-| `glimmer-lake` / `east-edge` | `mines-trail` / `west-edge` | `mines-trail` is dark | `has_lantern` |
-| `mines-trail` / `north-edge` | `foggy-peak` / `south-edge` | Bomb boulders, and a Gloom fog wall | `has_bombs` and `d2_cleared` |
-| `foggy-peak` / `north-edge` | `foggy-pass` / `south-edge` | `foggy-pass` is dark | `has_lantern` |
+| From map / door | To map / spawn | World span of the crossing | Gate on the way | Opens with |
+|-----------------|----------------|----------------------------|-----------------|------------|
+| `treehouse-yard` / `east-edge` | `pinebrook-village` / `west-edge` | x 20, y 33-55 | — | (exists; yard rebuilt) |
+| `pinebrook-village` / `north-edge` | `whispering-woods` / `south-edge` | y 33, x 20-40 | — | (exists; must move) |
+| `pinebrook-village` / `north-edge-farm` | `farm-fields` / `south-edge` | y 33, x 40-60 | — | — |
+| `whispering-woods` / `east-edge` | `farm-fields` / `west-edge` | x 40, y 11-33 | — | — |
+| `pinebrook-village` / `east-edge` | `firefly-meadow` / `west-edge` | x 80, y 33-55 | **A:** Gloom fog wall on the village side | `d1_cleared` |
+| `firefly-meadow` / `north-edge` | `lighthouse-hill` / `south-edge` | y 33, x 80-100 | — | — |
+| `firefly-meadow` / `east-edge` | `glimmer-lake` / `west-edge` | x 120, y 33-55 | — | — |
+| `glimmer-lake` / `east-edge` | `mines-trail` / `west-edge` | x 160, y 33-55 | **B:** `mines-trail` is dark | `has_lantern` |
+| `mines-trail` / `north-edge` | `foggy-peak` / `south-edge` | y 33, x 160-180 | **C:** bomb boulders and a Gloom fog wall | `has_bombs` and `d2_cleared` |
+| `foggy-peak` / `north-edge` | `foggy-pass` / `south-edge` | y 11, x 140-180 | **D:** `foggy-pass` is dark | `has_lantern` |
+| `lighthouse-hill` / `east-edge` | `pebble-cove` / `west-edge` | x 100, y 11-33 | — | — |
+| `pebble-cove` / `east-edge` | `morty-lookout` / `west-edge` | x 120, y 11-33 | — | — |
 
-Every crossing also has its way back (the same pair the other way round), as
-`tests/maps.test.ts` requires.
+The door itself only needs to cover the path where it crosses; the span is the stretch of
+edge the two maps share, and the door must lie inside it on both sides. Every crossing also
+has its way back (the same pair the other way round), as `tests/maps.test.ts` requires.
+
+**No door on these touching edges** (cliffs or coast), so no gate can be skipped: woods /
+yard; farm fields / lighthouse hill; lighthouse hill / village (the hill's cliff face, as
+before); cove and lookout / lake and meadow; lookout / foggy peak; peak / lake; mines trail /
+anything but the lake and the peak. `farm-fields`, `pebble-cove` and `morty-lookout` are dead
+ends: the only way out is back the way the boys came.
 
 ## Doors into buildings and dungeons
 
@@ -70,8 +100,9 @@ out and its arrival spawn are both `entrance`. Dungeons start in a room called
 | `pinebrook-village` | `bakery-door` | `bakery` / `entrance` | later; inspect-only today |
 | `pinebrook-village` | `shop-door` | `shop` / `entrance` | later; inspect-only today |
 | `whispering-woods` | `shrine-door` | `heros-shrine` / `entrance` | (exists) Shrine Key |
-| `whispering-woods` | `hollow-door` | `thornroot-gate` / `entrance` (D1) | Vine wall: sword |
+| `whispering-woods` | `hollow-door` | `thornroot-gate` / `entrance` (D1) | (exists) Vine wall: sword |
 | `lighthouse-hill` | `lighthouse-door` | `lighthouse` / `entrance` | — |
+| `pebble-cove` | `sea-cave-door` | `sea-cave` / `entrance` | optional, later: cracked wall, bombs |
 | `mines-trail` | `mines-door` | `gloomstone-gate` / `entrance` (D2) | (the trail is dark: lantern) |
 | `foggy-pass` | `tower-door` | `tower-gate` / `entrance` (D3) | (route: bombs, `d2_cleared`, lantern) |
 
@@ -80,26 +111,47 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 
 ## Gating check (docs/STORY.md)
 
-- **Order:** woods and shrine → Dungeon 1 → the fog east of the village lifts → Firefly
-  Meadow and the lighthouse (Lantern) → Glimmer Lake → dark mines trail → Dungeon 2 (Bombs)
-  → Foggy Peak → dark Foggy Pass → Cloud Tower (Dungeon 3).
+- **Order:** farm fields (chicken, Shrine Key) → woods and shrine → Dungeon 1 → the fog east
+  of the village lifts (A) → Firefly Meadow and Lighthouse Hill (Pip, Lantern) → Glimmer Lake
+  → dark mines trail (B) → Dungeon 2 (Bombs) → Foggy Peak (C) → dark Foggy Pass (D) → Cloud
+  Tower (Dungeon 3).
+- **The farm fields need nothing:** both ways in (village `north-edge-farm`, woods
+  `east-edge`) are open from the start, so Quest 1 can always be finished.
 - **No dungeon without the Sword and Shield:** Thornroot's vine wall needs the sword, and the
   shield comes with it from the shrine pedestal. The other dungeons lie beyond `d1_cleared`.
+- **Lighthouse Hill, the cove and the lookout** can only be reached through Firefly Meadow, so
+  they all need `d1_cleared`.
 - **No dark area without the Lantern:** `mines-trail` and `foggy-pass` are dark maps, so the
   game's dark-room rule turns the boys back without it.
 - **Dungeon 2 needs `d1_cleared` and `has_lantern`:** the village fog and the dark trail.
 - **Dungeon 3 needs `d2_cleared`, `has_bombs` and `has_lantern`:** the bombs are found inside
   Dungeon 2 before its boss, so the boulders alone are not enough; the fog wall on Foggy
   Peak lifts only with `d2_cleared`. Then the dark pass needs the lantern.
+- **Optional areas** (cove, lookout) are solvable with the sword, shield and boomerang only,
+  except one bomb secret in the cove (a reason to come back after Dungeon 2).
 
 ## What this changes in the existing maps (later, targeted edits)
 
-- `pinebrook-village`: a new `east-edge` door and spawn at the east end of the main road
-  (the "Lighthouse Hill" sign is already there and says the path is closed by fog), and the
-  fog wall `gate` with flag `d1_cleared`.
-- `whispering-woods`: the `hollow-door` door, spawn and vine wall (already in the Dungeon 1
-  plan, which now uses these names).
+- `treehouse-yard`: rebuilt from 40x11 to 20x22 tiles, keeping the tutorial order (boulder,
+  then creek gap, then exit). Its `east-edge` door runs down the east edge to meet the
+  village's `west-edge` (handoff Session 3; steps given for Tiled).
+- `pinebrook-village`:
+  - its `north-edge` door must lie in its left screen (map x 0-19), meeting the woods'
+    right half;
+  - a new `north-edge-farm` door and spawn in its middle screen (map x 20-39);
+  - a new `east-edge` door and spawn at the east end of the main road (the "Lighthouse Hill"
+    sign is already there and says the path is closed by fog), and the fog wall `gate` with
+    flag `d1_cleared`;
+  - the chicken chase moves out to `farm-fields` (the `chicken` area, the farm gate trigger
+    and hints; the farmer's lines may need a variant). Saves from partway through Quest 1
+    must still load and let the quest finish.
+- `whispering-woods`: its `south-edge` door must lie in its right half (map x 20-39), and a
+  new `east-edge` door and spawn to the farm fields.
+- `prologue-storm` (cutscene map): the rowboat and its jetty move out of the cove below the
+  lighthouse; the boat now lies in Pebble Cove.
 - Nothing is renamed, so saves and `src/data/maps.ts` stay as they are.
+- `tests/world.test.ts` places the outdoor maps at these positions (handoff Session 4; until
+  then it still uses the 2026-12-08 positions).
 
 ## Still to make
 

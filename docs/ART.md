@@ -61,6 +61,27 @@ A one-screen room (20x11) keeps 3 rows for the north wall and 1 tile for each ot
 - **Features inside a room** (pillars, ledges, platforms, water channels, stairs) follow the
   same rule: a top, a front face and a shadow.
 
+## Making maps look 3D (outdoor areas)
+
+Outdoor maps get the same 3/4 depth as dungeon rooms, never a flat sheet of grass. Use the
+Super Retro World packs' cliff and mountain autotiles (snapped by `build.py`).
+
+- **Cliff faces:** a raised area is a light top plus a darker wall 1 to 2 tiles tall on its
+  south side.
+- **One light direction** (top-left): south and east sides are darker on cliffs, trees and
+  buildings alike.
+- **Shadows:** shadow tiles under trees and buildings and along the foot of cliffs, drawn in
+  the ramps' darker shades (hue-shifted, not a black overlay). They go in `Decor`: maps keep
+  exactly the five layers, so there is no separate shadow layer.
+- **Stacked heights:** terraces (lowland, hills, mountains) joined by stairs and ramps.
+- **Overlap:** tree crowns and roof edges hang over the tile above them, in `Above`.
+- **Water depth:** shore rims, and a darker edge where water meets a cliff.
+- **Break up big flat grass** with tufts, paths, rocks and flowers.
+
+Layers: cliff walls and shadows in `Decor`; solid walls also in `Collision`; tree crowns and
+roof edges in `Above`. Lighthouse Hill and Foggy Peak are the most vertical areas: start the
+look there.
+
 ## Effects (Minishoot-inspired polish)
 
 - **Glow:** light sources (lantern, torches, crystals, Glow Stones, fireflies) use
