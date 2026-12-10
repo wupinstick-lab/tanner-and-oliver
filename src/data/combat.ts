@@ -57,3 +57,15 @@ export const POOF = {
   /** Firefly glow, cloud white and the lightest grass green from the ART.md palette. */
   tints: [0xf8f08a, 0xeef0ff, 0xb8e07a],
 } as const;
+
+/** A blow that clinks off a shell pushes the boy back this fast (no damage). */
+export const CLINK_PUSH_SPEED = 90;
+/** The little burst of sparks where a blow clinks off a shell. */
+export const CLINK = {
+  count: 6,
+  speedMin: 30,
+  speedMax: 60,
+  lifespanMs: 200,
+  /** Cloud white and the light Stone colour from the ART.md palette. */
+  tints: [0xeef0ff, 0xdcdcec],
+} as const;

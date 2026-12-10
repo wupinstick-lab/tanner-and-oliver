@@ -15,6 +15,8 @@ export interface GameEvents {
   /** The boys got something not from a chest (a pedestal, a chicken); the HUD says what. */
   treasure_got: { message: string };
   enemy_died: { enemyId: string };
+  /** A hit puffshroom puffed a spore cloud out at its feet. */
+  spores_released: { x: number; y: number };
   /** The lantern lit a torch (its world flag is now set). */
   torch_lit: { flag: FlagName };
   room_entered: { room: string };

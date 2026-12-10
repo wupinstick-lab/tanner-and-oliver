@@ -41,7 +41,7 @@ Save everything under `assets-source/<character>/<animation>/` as PNG.
 | Slime (green) | 16x16 | [x] | — | [x] |
 | Gloom slime (recolour) | 16x16 | [x] | — | [x] |
 | Thorn snapper | 16x16 | [x] | — | [x] |
-| Puffshroom | 16x16 | [ ] | — | [ ] |
+| Puffshroom | 16x16 | [x] | — | [x] |
 | Dusk bat | 16x16 | [ ] | — | [ ] |
 | Rock beetle | 16x16 | [ ] | — | [ ] |
 | Crystal bat | 16x16 | [ ] | — | [ ] |
@@ -56,7 +56,10 @@ float, cast-spell, hurt, poof, summon-gloom, grumpy-stomp; south only: defeated,
 
 Slime done (idle 4 / move 4 / hurt 2, south only) plus a Gloom slime recolour.
 Thorn snapper done (turtle; S/E/N + mirrored W: idle 4 / walk 6 / snap 4 / hide 3 / hurt 2;
-south only: flipped 4 / flip back 3).
+south only: flipped 4 / flip back 3; in the game since Dungeon 1 step 10, the hurt frames
+aren't used: it's only hurt lying on its back).
+Puffshroom done (south only: idle 4 / walk 7 / hurt 5 / puff 7) and its spore cloud (5 frames,
+hand-painted, dithered); in the game since Dungeon 1 step 10.
 Chicken done (16x16 white hen; S/E/N + mirrored W: idle 4 / walk 4 / run 4; south only:
 caught 2 / cough up the key 4) plus a brown hen recolour (Wood ramp).
 Enemies: the roster, behaviour and areas are in the Enemies section of docs/STORY.md. Check
@@ -177,7 +180,7 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 **To make** (new, by step; details in `docs/plans/assets-todo.md`):
 - Step 15, Dungeon 1: a soft glow on a lit orb, a key icon for the HUD (it shows
   "Keys N" in text for now), heart container, shockwave ring. Drafted, not in the game yet:
-  King Croakwart, puffshroom, thorn snapper.
+  King Croakwart.
 - Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
   boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.

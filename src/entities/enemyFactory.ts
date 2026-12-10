@@ -1,7 +1,9 @@
 import type * as Phaser from 'phaser';
 import type { EnemyDef } from '../data/enemies';
 import type { Enemy } from './Enemy';
+import { Puffshroom } from './Puffshroom';
 import { Slime } from './Slime';
+import { ThornSnapper } from './ThornSnapper';
 
 /**
  * Builds the enemy for a def, standing with its feet at (x, y). One class per brain; the
@@ -11,5 +13,9 @@ export function createEnemy(scene: Phaser.Scene, def: EnemyDef, x: number, y: nu
   switch (def.brain) {
     case 'hopper':
       return new Slime(scene, def, x, y);
+    case 'snapper':
+      return new ThornSnapper(scene, def, x, y);
+    case 'waddler':
+      return new Puffshroom(scene, def, x, y);
   }
 }

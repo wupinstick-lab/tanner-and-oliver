@@ -46,8 +46,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Glow Stone 1 icon | 16x16 | made (`objects/glow-stones/glow-stone.png`) |
 | Tanner pull (4 frames x 4 directions) | 32x32 | done (`tanner-pull-armed`) |
 | King Croakwart: idle, crouch, throat puff, tongue, dizzy, hurt, defeated + tongue piece | 64x64 | made (`assets-source/king-croakwart/`) |
-| Puffshroom: idle, walk, hurt, puff squash + spore cloud | 32x32 | made (`assets-source/puffshroom/`) |
-| Thorn snapper: idle, walk, snap, hide, hurt (4 directions), flipped, flip-back (south) | 32x32 | made (PixelLab Custom character, `assets-source/thorn-snapper/`) |
+| Puffshroom: idle, walk, hurt, puff squash + spore cloud | 32x32 | done, in the game (`puffshroom-*`, `spore-cloud`; `assets-source/puffshroom/pack.py`) |
+| Thorn snapper: idle, walk, snap, hide, hurt (4 directions), flipped, flip-back (south) | 32x32 | done, in the game (`thorn-snapper-*`, PixelLab Custom character, `assets-source/thorn-snapper/`; hurt frames unused) |
 | Shockwave ring | effect | new (PVFX recolour or code); dizzy stars are in Croakwart's dizzy frames |
 
 ## Step 16: Quest 2, Firefly Meadow, Pip, the Lantern
