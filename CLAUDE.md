@@ -473,6 +473,21 @@ they're done, and keep this section in sync with it.
   (`sprites/vine.png`): look B, "bramble knot", picked from three mock-ups built from
   `tiles-thornroot` pieces (`assets-source/objects/vine/mockups.py`), tidied by `finish.py`. Test map: `test-vine.tmj` (no door;
   `assets-source/maps/test-vine.py`).
+- Timed switches and orbs (Dungeon 1 build step 6): a `switch` with `timer_ms` (int) is a
+  timed switch (orange plate): either boy's feet hold it pressed and its gates open; once he
+  steps off they stay open for `timer_ms` while a row of Gold pips over it ticks down, then
+  shut, but only once nobody stands in the gateway. Its flag names the gates and is never
+  set; blocks don't press it. A Tiled `orb` point (middle of its base; `flag`, optional
+  `timer_ms`) is a solid glow-bulb orb on a pedestal, lit while on: a sword hit sets its flag
+  for good (gates open, puff, save), or with `timer_ms` opens its gates for that long (pips
+  over it). A `gate` takes `stays_open_flag`: once that flag is set (the chest behind it), it
+  stays open. A flag's switches and orbs must all work alike. Pure logic in
+  `systems/switchTimers.ts`; gates and pips in `entities/PushPuzzle.ts` (`openFor`,
+  `openForGood`, `tickTimers`), orbs in `entities/Orbs.ts`; numbers and textures in
+  `src/data/blocks.ts`. Art: the Nature Dungeon orb on its pedestal (off = dull Stone) and
+  orange pressure plate, appended to `tiles-thornroot`, cut out by
+  `assets-source/objects/orb/cut.py`. Test map: `test-timed.tmj` (no door;
+  `assets-source/maps/test-timed.py`).
 - Darkness and lantern (ROADMAP step 12): a map with the bool property `dark` is dark. Without
   `has_lantern` the leader backs out of the doorway and says `dark_room_blocked` (a `byBoy`
   line, `src/data/dialogue/dark-room.ts`); rule in `systems/darkness.ts` (`entryBlock`, room

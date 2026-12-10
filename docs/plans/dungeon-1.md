@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
-(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting) and 5 (vines), and step 11 (the tiles, built early). No rooms yet.
+(enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines) and 6 (timed switches and orbs), and step 11 (the tiles, built early). No rooms yet.
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -429,6 +429,13 @@ step is made at the start of that step, after you've seen the drafts.
    `tiles-thornroot` pieces (`assets-source/objects/vine/mockups.py`, `vine-options.png`)
    and tidied by `finish.py`. Test map `test-vine.tmj`.
 6. **Timed switches, orbs and `stays_open_flag`.**
+   **Done 2026-12-09:** a timed switch is pressed by either boy's feet (not by blocks); its
+   timer stays full while he stands on it and counts down once he steps off. A timed gate
+   only shuts once nobody stands in it. Orbs are hit by the sword for now (the boomerang
+   comes in step 9). The timed flags are never set, but still have to be in FLAGS. Art: the
+   pack's orb on its pedestal (off = the orb recoloured to dull Stone) and orange pressure
+   plate, appended to `tiles-thornroot` and cut out by `assets-source/objects/orb/cut.py`.
+   Test map `test-timed.tmj`.
 7. **Rolling logs.**
 8. **Small keys, key doors, big door, HUD key count**, chest `small_key`, pickup `flag`.
 9. **Boomerang:** flight, stun, orbs, fetching, Item input, HUD item box, `item` hint. Art:

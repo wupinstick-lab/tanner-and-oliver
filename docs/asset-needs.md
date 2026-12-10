@@ -57,7 +57,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets now in `public
 | Small and big chests | `chest-small/big-*` (made, PixelLab) | exterior / mz-characters 12-19 (8 chests, 4-frame opening); interior / animation 1-4 (6 frames). Ours already match ART.md: keep |
 | Floor switch | `switch-up/down` (made) | dungeon / mz-characters 40 (push buttons), 41 (pressure plates); nature-dungeon / mz-characters 31-32 |
 | Lever | none | dungeon / mz-characters 39; nature-dungeon / mz-characters 30 |
-| Glow-bulb orb switch (boomerang target) | none (new) | nature-dungeon / tileset_D 232,248 (red orb on pedestal); crystals below as glowing variants |
+| Glow-bulb orb switch (boomerang target) | `sprites/orb-on.png` / `orb-off.png`: nature-dungeon / tileset_D 231/247 (pedestal) with 232/248 (red orb), off = orb in dull Stone; timed switch `timed-switch-up/down.png`: nature-dungeon / characters/!switches.png orange plate | nature-dungeon / tileset_D 232,248 (red orb on pedestal); crystals below as glowing variants |
 | Push block | `block.png` (made, hand-painted) | dungeon / tileset_1 167,183 (stone blocks): keep ours |
 | Stump block (D1) | none (new) | nature-dungeon / tileset_C 144, 240-241 (stumps); gigantic-tree / tileset_2 53 |
 | Huge shrine stone | `shrine-stone.png` (made) | keep ours |

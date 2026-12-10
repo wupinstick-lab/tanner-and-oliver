@@ -36,6 +36,36 @@ export const SWITCH_DOWN = 'switch-down';
 export const GATE_TEXTURE = 'gate';
 
 /**
+ * Timed switches and glow-bulb orbs (docs/plans/dungeon-1.md 2.4; Nature Dungeon pack pieces
+ * cut out of tiles-thornroot by assets-source/objects/orb/cut.py).
+ */
+export const TIMED_SWITCH_UP = 'timed-switch-up';
+export const TIMED_SWITCH_DOWN = 'timed-switch-down';
+export const ORB_ON = 'orb-on';
+export const ORB_OFF = 'orb-off';
+/** The orb's pedestal is solid at its base, like a torch. */
+export const ORB_BODY_WIDTH = 12;
+export const ORB_BODY_HEIGHT = 8;
+/** A sword hits the orb anywhere on the pedestal and bulb (centred, from the base up). */
+export const ORB_HIT_WIDTH = 12;
+export const ORB_HIT_HEIGHT = 26;
+/** Where the bulb sits above the orb's base (px), for the puff when it lights for good. */
+export const ORB_GLOW_HEIGHT = 22;
+
+/** The pips that tick down over a running timed switch or orb (ART.md Gold ramp). */
+export const TIMER_PIPS = {
+  count: 4,
+  size: 3,
+  gap: 1,
+  /** How far above the switch or orb the row of pips sits (px). */
+  above: 4,
+  fill: 0xf0c850,
+  outline: 0x6a3c2a,
+  /** Over everyone in the room, just under the Above layer (10 000) and puffs. */
+  depth: 9_990,
+} as const;
+
+/**
  * What a gate looks like (Tiled `look`): its picture, repeated across the gate's rectangle.
  * `bars` is the hand-painted iron gate; `barred_door` is the pack's barred stone arch, drawn
  * over the matching open arch tiles (a 16x32 gate on them).

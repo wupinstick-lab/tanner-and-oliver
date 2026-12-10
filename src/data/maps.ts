@@ -15,6 +15,8 @@ export const MAPS = {
   'test-lift': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   /** Vine walls the sword cuts (Dungeon 1 build step 5); no door leads here. */
   'test-vine': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
+  /** Timed switches, orbs and a gate kept open by its chest (Dungeon 1 build step 6). */
+  'test-timed': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

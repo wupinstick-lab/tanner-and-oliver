@@ -38,7 +38,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Stump block | 16x16 | done (`stump.png`) |
 | Liftable rock, pot, pot shards | 16x16 | done (`rock.png`, `pot.png`, `pot-broken.png`) |
 | Rolling log, 4-frame roll (horizontal and vertical) | 32x16, 16x32 | new |
-| Glow-bulb orb switch (off, on) | 16x16 | new |
+| Glow-bulb orb switch (off, on) | 16x32 | done (`orb-on`, `orb-off`; no glow yet, see the effects pass) |
+| Timed switch (up, pressed) and timer pips | 16x16, code | done (`timed-switch-up`, `timed-switch-down`; pips drawn in code) |
 | Small key and Croak Key icons | 16x16 | new |
 | Key doors (N/S/E/W) and big boss door | 32x32, 48x32 | new |
 | Heart container, small heart drop | 16x16, 8x8 | new |

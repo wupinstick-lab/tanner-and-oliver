@@ -5,6 +5,9 @@ import {
   GATE_LOOKS,
   SWITCH_DOWN,
   SWITCH_UP,
+  TIMED_SWITCH_DOWN,
+  TIMED_SWITCH_UP,
+  TIMER_PIPS,
   PUSH_DELAY_MS,
   PUSH_REACH,
   PUSH_SLIDE_MS,
@@ -25,6 +28,15 @@ import {
 import { rectsOverlap, type Rect } from '../systems/combat';
 import type { BodySize, Point } from '../systems/dash';
 import type { GateSpot, Room } from '../systems/rooms';
+import {
+  isOpenForGood,
+  isSteppedOn,
+  mayShut,
+  pipsLeft,
+  startTimer,
+  tickTimers,
+  type Timers,
+} from '../systems/switchTimers';
 
 /** Switches lie flat on the ground, under everyone's feet. */
 const SWITCH_DEPTH = -0.5;
@@ -41,6 +53,9 @@ interface Block {
 
 interface Gate {
   flag: FlagName;
+  staysOpenFlag?: FlagName;
+  /** Opened for a while by a timed switch or orb. */
+  open: boolean;
   rect: Rect;
   image: Phaser.GameObjects.TileSprite;
   blocker: Phaser.GameObjects.Zone;
@@ -67,16 +82,33 @@ export interface PuzzleStep {
   stepBack?: Point;
 }
 
+/** What the timed switches and orbs did this frame. */
+export interface TimerStep {
+  /** A timed switch was stepped on and its gates have just opened. */
+  opened: boolean;
+  /** Time ran out and a timed gate has just shut. */
+  shut: boolean;
+}
+
+/** The tallest thing pips sit over: the orb on its pedestal (px). */
+const ORB_HEIGHT = 32;
+
 /**
  * A room's blocks, floor switches and gates. Covering every switch of a flag sets the flag,
  * which opens its gates for good. Unsolved blocks go back when the room is loaded again.
+ * Timed switches (stepped on) and orbs (hit; see `entities/Orbs.ts`) open their gates for a
+ * while instead, or for good once a gate's `stays_open_flag` is set.
  */
 export class PushPuzzle {
   /** Everything the boys and slimes bump into. */
   readonly solids: Phaser.GameObjects.Zone[] = [];
   private blocks: Block[] = [];
   private gates: Gate[] = [];
-  private switchImages: { flag: FlagName; image: Phaser.GameObjects.Image }[] = [];
+  private switchImages: { flag: FlagName; timed: boolean; image: Phaser.GameObjects.Image }[] = [];
+  private timers: Timers = new Map();
+  /** Timed flags whose time is up, waiting for their gateways to be clear to shut. */
+  private closing = new Set<FlagName>();
+  private pips: Phaser.GameObjects.Graphics;
   private leanMs = 0;
   private lean: Lean | undefined;
 
@@ -86,14 +118,13 @@ export class PushPuzzle {
     state: GameState,
   ) {
     const { switches, blocks, gates } = room.objects;
-    for (const { flag, hidden, x, y } of switches) {
+    for (const { flag, hidden, timerMs, x, y } of switches) {
       // A hidden switch only marks where a boulder stays; there's nothing to see.
       if (hidden) continue;
-      const image = scene.add
-        .image(x, y, hasFlag(state, flag) ? SWITCH_DOWN : SWITCH_UP)
-        .setOrigin(0)
-        .setDepth(SWITCH_DEPTH);
-      this.switchImages.push({ flag, image });
+      const timed = timerMs !== undefined;
+      const up = timed ? TIMED_SWITCH_UP : hasFlag(state, flag) ? SWITCH_DOWN : SWITCH_UP;
+      const image = scene.add.image(x, y, up).setOrigin(0).setDepth(SWITCH_DEPTH);
+      this.switchImages.push({ flag, timed, image });
     }
     // Solved puzzles start with their blocks already on the switches.
     const filled = new Set<object>();
@@ -106,8 +137,9 @@ export class PushPuzzle {
       this.addBlock(home ?? spot, spot.look, home !== undefined);
     }
     for (const gate of gates) {
-      if (!hasFlag(state, gate.flag)) this.addGate(gate);
+      if (!isOpenForGood(gate, (flag) => hasFlag(state, flag))) this.addGate(gate);
     }
+    this.pips = scene.add.graphics().setDepth(TIMER_PIPS.depth);
   }
 
   /** True if he is right up against a movable block on the side he faces. */
@@ -138,7 +170,7 @@ export class PushPuzzle {
     const taken = [
       ...occupied(),
       ...this.blocks.filter((b) => b !== block).map((b) => b.rect),
-      ...this.gates.map((g) => g.rect),
+      ...this.closedGates().map((g) => g.rect),
     ];
     const { feet, body, direction } = pusher;
     const size = this.room.tileSize;
@@ -163,32 +195,133 @@ export class PushPuzzle {
     const opened: Point[] = [];
     let solved = false;
     const still = this.blocks.filter((b) => !b.sliding).map((b) => b.rect);
-    const { switches } = this.room.objects;
+    // Blocks only press untimed switches.
+    const switches = this.room.objects.switches.filter((s) => s.timerMs === undefined);
     for (const flag of new Set(switches.map((s) => s.flag))) {
       const mine = switches.filter((s) => s.flag === flag);
       if (hasFlag(state, flag) || !allPressed(mine, still)) continue;
-      setFlag(state, flag);
       solved = true;
       for (const s of this.switchImages) if (s.flag === flag) s.image.setTexture(SWITCH_DOWN);
       for (const block of this.blocks) {
         if (mine.some((s) => s.x === block.rect.x && s.y === block.rect.y)) block.locked = true;
       }
-      for (const gate of this.gates.filter((g) => g.flag === flag)) {
-        const { x, y, width, height } = gate.rect;
-        for (let dy = 0; dy < height; dy += this.room.tileSize) {
-          opened.push({ x: x + width / 2, y: y + dy + this.room.tileSize / 2 });
-        }
-        gate.image.destroy();
-        gate.blocker.destroy();
-      }
-      this.gates = this.gates.filter((g) => g.flag !== flag);
+      opened.push(...this.openForGood(flag, state));
     }
     return { solved, opened };
   }
 
+  /** Sets the flag and opens its gates for good; returns where they were. */
+  openForGood(flag: FlagName, state: GameState): Point[] {
+    setFlag(state, flag);
+    this.timers.delete(flag);
+    this.closing.delete(flag);
+    return this.removeGates((g) => g.flag === flag);
+  }
+
+  /** Opens the flag's gates for `ms` (again from the top if they're open already). */
+  openFor(flag: FlagName, ms: number): void {
+    startTimer(this.timers, flag, ms);
+    this.closing.delete(flag);
+    for (const gate of this.gates) if (gate.flag === flag) this.setOpen(gate, true);
+  }
+
+  /** True while the flag is set for good or its timer runs. */
+  isOn(flag: FlagName, state: GameState): boolean {
+    return hasFlag(state, flag) || this.timers.has(flag) || this.closing.has(flag);
+  }
+
+  /**
+   * Call every frame: timed switches under the boys' feet (re)start their timers, timers
+   * count down, and gates whose time is up shut once nobody stands in them. A timed gate
+   * whose `stays_open_flag` is set stays open for good.
+   */
+  tickTimers(
+    delta: number,
+    feet: readonly Point[],
+    bodies: readonly Rect[],
+    state: GameState,
+  ): TimerStep {
+    let opened = false;
+    let shut = false;
+    for (const s of this.room.objects.switches) {
+      if (s.timerMs === undefined || !isSteppedOn(s, this.room.tileSize, feet)) continue;
+      if (!this.isOn(s.flag, state)) opened = true;
+      this.openFor(s.flag, s.timerMs);
+    }
+    for (const flag of tickTimers(this.timers, delta)) this.closing.add(flag);
+    const has = (flag: FlagName) => hasFlag(state, flag);
+    this.removeGates((g) => g.open && isOpenForGood(g, has));
+    for (const flag of this.closing) {
+      const mine = this.gates.filter((g) => g.flag === flag);
+      if (!mine.every((g) => mayShut(g.rect, bodies))) continue;
+      for (const gate of mine) this.setOpen(gate, false);
+      this.closing.delete(flag);
+      shut ||= mine.length > 0;
+    }
+    for (const s of this.switchImages) {
+      if (s.timed)
+        s.image.setTexture(this.isOn(s.flag, state) ? TIMED_SWITCH_DOWN : TIMED_SWITCH_UP);
+    }
+    this.drawPips();
+    return { opened, shut };
+  }
+
   /** True if a block or closed gate overlaps the area. */
   covers(area: Rect): boolean {
-    return [...this.blocks, ...this.gates].some(({ rect }) => rectsOverlap(rect, area));
+    return [...this.blocks, ...this.closedGates()].some(({ rect }) => rectsOverlap(rect, area));
+  }
+
+  private closedGates(): Gate[] {
+    return this.gates.filter((g) => !g.open);
+  }
+
+  private setOpen(gate: Gate, open: boolean): void {
+    gate.open = open;
+    gate.image.setVisible(!open);
+    (gate.blocker.body as Phaser.Physics.Arcade.StaticBody).enable = !open;
+  }
+
+  /** Takes gates away for good; returns the middle of each of their tiles (for a puff). */
+  private removeGates(which: (gate: Gate) => boolean): Point[] {
+    const points: Point[] = [];
+    const size = this.room.tileSize;
+    for (const gate of this.gates.filter(which)) {
+      const { x, y, width, height } = gate.rect;
+      for (let dy = 0; dy < height; dy += size) {
+        points.push({ x: x + width / 2, y: y + dy + size / 2 });
+      }
+      gate.image.destroy();
+      gate.blocker.destroy();
+    }
+    this.gates = this.gates.filter((g) => !which(g));
+    return points;
+  }
+
+  /** A row of pips over each running timed switch and orb, one going out at a time. */
+  private drawPips(): void {
+    const { count, size, gap, above, fill, outline } = TIMER_PIPS;
+    const g = this.pips.clear();
+    const tile = this.room.tileSize;
+    const { switches, orbs } = this.room.objects;
+    const anchors = [
+      ...switches
+        .filter((s) => s.timerMs)
+        .map((s) => ({ flag: s.flag, x: s.x + tile / 2, y: s.y })),
+      ...orbs.filter((o) => o.timerMs).map((o) => ({ flag: o.flag, x: o.x, y: o.y - ORB_HEIGHT })),
+    ];
+    const row = count * size + (count - 1) * gap;
+    for (const { flag, x, y } of anchors) {
+      const timer = this.timers.get(flag);
+      if (!timer) continue;
+      const lit = pipsLeft(timer, count);
+      const left = Math.round(x - row / 2);
+      const top = y - above - size;
+      for (let i = 0; i < lit; i++) {
+        const px = left + i * (size + gap);
+        g.fillStyle(outline).fillRect(px - 1, top - 1, size + 2, size + 2);
+        g.fillStyle(fill).fillRect(px, top, size, size);
+      }
+    }
   }
 
   private blockAgainst({ feet, body, direction }: Pusher): Block | undefined {
@@ -209,13 +342,14 @@ export class PushPuzzle {
     this.blocks.push({ rect, image, blocker, sliding: false, locked });
   }
 
-  private addGate({ flag, look, x, y, width, height }: GateSpot): void {
+  private addGate({ flag, look, staysOpenFlag, x, y, width, height }: GateSpot): void {
     const rect = { x, y, width, height };
     const image = this.scene.add
       .tileSprite(x, y, width, height, GATE_LOOKS[look])
       .setOrigin(0)
       .setDepth(y + height);
-    this.gates.push({ flag, rect, image, blocker: this.addBlocker(rect) });
+    const blocker = this.addBlocker(rect);
+    this.gates.push({ flag, staysOpenFlag, open: false, rect, image, blocker });
   }
 
   private addBlocker({ x, y, width, height }: Rect): Phaser.GameObjects.Zone {
