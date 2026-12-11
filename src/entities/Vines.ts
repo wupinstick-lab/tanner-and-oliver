@@ -40,10 +40,15 @@ export class Vines {
     for (const spot of spots) {
       if (spot.flag && hasFlag(state, spot.flag)) continue;
       const look = VINE_LOOKS[spot.look];
-      if (look.kind === 'whole') this.wholes.set(spot, this.addWhole(spot, look.sheet));
-      for (const tile of tilesOf(spot, tileSize)) {
-        this.add(spot, tile, look.kind === 'tiles' ? look.texture : undefined);
+      if (look.kind === 'tiles') {
+        for (const tile of tilesOf(spot, tileSize)) this.add(spot, tile, look.texture);
+        continue;
       }
+      // Drawn whole: one sprite, and one solid block over the whole area (it may sit off
+      // the tile grid, so it isn't split into tiles).
+      this.wholes.set(spot, this.addWhole(spot, look.sheet));
+      const { x, y, width, height } = spot;
+      this.add(spot, { x, y, width, height });
     }
   }
 

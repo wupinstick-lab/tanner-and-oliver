@@ -868,6 +868,12 @@ describe('dark rooms, torches and glows', () => {
       properties: [str('look', 'thorn_bush')],
     });
     expect(parseRoomObjects(bush, 'm').vines[0]?.look).toBe('thorn_bush');
+    // A bush may sit off the grid (rounded to whole pixels); a bramble may not.
+    const offGrid = { x: 489.12, y: 71.53, width: 32, height: 16 };
+    expect(
+      parseRoomObjects(vine({ ...offGrid, properties: [str('look', 'thorn_bush')] }), 'm').vines,
+    ).toEqual([{ x: 489, y: 72, width: 32, height: 16, flag: undefined, look: 'thorn_bush' }]);
+    expect(() => parseRoomObjects(vine(offGrid), 'm')).toThrow(/line up/);
     const odd = vine({ x: 0, y: 0, width: 16, height: 16, properties: [str('look', 'cactus')] });
     expect(() => parseRoomObjects(odd, 'm')).toThrow(/unknown look/);
     expect(() => parseRoomObjects(vine({ x: 8, y: 16, width: 16, height: 16 }), 'm')).toThrow(

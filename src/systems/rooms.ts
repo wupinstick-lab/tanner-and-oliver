@@ -390,6 +390,16 @@ const isGateLook = (v: string): v is GateLook => Object.hasOwn(GATE_LOOKS, v);
 const isLockLook = (v: string): v is LockLook => Object.hasOwn(LOCK_LOOKS, v);
 const isVineLook = (v: string): v is VineLook => Object.hasOwn(VINE_LOOKS, v);
 
+/** The area moved to whole pixels (Tiled drags objects to fractions of one). */
+function roundRect({ x, y, width, height }: Rect): Rect {
+  return {
+    x: Math.round(x),
+    y: Math.round(y),
+    width: Math.round(width),
+    height: Math.round(height),
+  };
+}
+
 /** A rectangle object's area; points and zero-sized shapes are a mistake in the map. */
 function rectOf(obj: TiledObject, where: string): Rect {
   const { x, y, width = 0, height = 0 } = obj;
@@ -620,13 +630,17 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.liftables.push({ look: requiredProp(obj, 'look', where, isLiftableLook), x, y });
         break;
       case 'vine': {
-        const area = obj.point ? tileAtBase(x, y, map.tilewidth) : rectOf(obj, where);
-        if (!isTileAligned(area, map.tilewidth)) fail(where, 'a vine must line up with the tiles');
-        out.vines.push({
-          ...area,
-          flag: stringProp(obj, 'flag', where, isFlagName),
-          look: stringProp(obj, 'look', where, isVineLook) ?? DEFAULT_VINE_LOOK,
-        });
+        const look = stringProp(obj, 'look', where, isVineLook) ?? DEFAULT_VINE_LOOK;
+        const placed = obj.point ? tileAtBase(x, y, map.tilewidth) : rectOf(obj, where);
+        // A tile-by-tile vine is cut a tile at a time, so it must sit on the grid. One drawn
+        // whole (a bush) is cut all at once and may sit anywhere, e.g. centred in an archway
+        // whose opening is off the grid; it's rounded to whole pixels so it stays crisp.
+        const whole = VINE_LOOKS[look].kind === 'whole';
+        const area = whole ? roundRect(placed) : placed;
+        if (!whole && !isTileAligned(area, map.tilewidth)) {
+          fail(where, 'a vine must line up with the tiles');
+        }
+        out.vines.push({ ...area, flag: stringProp(obj, 'flag', where, isFlagName), look });
         break;
       }
       case 'flyover':

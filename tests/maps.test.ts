@@ -341,8 +341,9 @@ describe('Thornroot Hollow, rooms 1 to 5', () => {
   it('keeps the woods door behind a vine wall that stays cut once cut', () => {
     const door = doorTo('whispering-woods', 'thornroot-gate');
     const vine = woods.objects.vines.find((v) => v.flag === 'vine_whispering_woods_hollow')!;
-    expect(vine.x).toBeLessThanOrEqual(door.x);
-    expect(vine.x + vine.width).toBeGreaterThanOrEqual(door.x + door.width);
+    // The bush may leave a sliver of the doorway beside it, as long as no boy fits there.
+    expect(vine.x - door.x).toBeLessThan(BOY_BODY_WIDTH);
+    expect(door.x + door.width - (vine.x + vine.width)).toBeLessThan(BOY_BODY_WIDTH);
     expect(vine.y).toBeGreaterThan(door.y);
     expect(vine.look).toBe('thorn_bush');
   });
