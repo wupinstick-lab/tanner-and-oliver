@@ -691,8 +691,9 @@ they're done, and keep this section in sync with it.
   `-grotto` (rocks to lift, puffshrooms behind a clear gate, a pit to dash, Small Key 1).
   All in dungeon `thornroot`, drafted by `assets-source/maps/thornroot-srw.py` (tiles-thornroot
   plus tiles-outdoors; side-door spawns are two tiles in so the follower lands clear of a
-  doorway gate). The woods' north trail now ends in the mossy hollow-tree archway with the
-  `hollow-door` door, a flagged vine and a banter trigger. `maps.test.ts` checks the rooms'
+  doorway gate). The woods' north trail now ends in the mossy hollow-tree archway (whole
+  since PR #77) with the `hollow-door` door in its mouth, the animated thorn bush plugging
+  it (a flagged `thorn_bush` vine, PR #76) and a banter trigger. `maps.test.ts` checks the rooms'
   key, gates, the hub's ledge and both stump routes. Walls with thickness (step 12b): look B
   "earth slab" (picked from `assets-source/maps/thornroot-walls-options.png`), the Nature
   Dungeon A2 raised slab in Path appended to `tiles-thornroot` as 47 blob tiles (`a2_blob` in
