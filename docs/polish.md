@@ -12,12 +12,16 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 - [ ] [combat] the boys' sword-swing frames show only 5-8 px of blade so the swing looks small, try a longer blade or a swoosh arc.
 - [ ] [boomerang] when thrown it spins so fast it looks like a flat disk, not a boomerang. Try a slower spin, a clearer bent shape in each frame, or more frames.
 - [ ] [whispering-woods] the hollow-tree archway into Thornroot Hollow looks like a plain log lying beside the path's end, not a doorway into the dungeon. Try a darker opening in the trunk, roots framing the path, or a door shadow.
-- [ ] [pinebrook-village] the fence behind the hen coop runs into and behind the coop, so it looks cut off and tangled. Try ending the fence short of the coop or moving the coop clear of it.
 - [ ] [pinebrook-village] the barrel on the left by the crops looks like half a barrel. Try swapping it for a whole barrel or a matching pair.
 - [ ] [grandpa-house] the interior looks messy: furniture is crowded along the top wall, the armchair floats in the middle and the bed overlaps the log wall. Try a tidier layout with furniture against the walls and clear floor in the middle.
 - [ ] [doors] the boys walk too far into a house or door before the room change starts. Try moving the door trigger to the doorway's edge so the change starts when they reach the door.
 - [ ] [houses] the house buildings are too small for their doors, so a door is only as tall as the boys. Try larger buildings with doors tall enough to fit the characters.
+- [ ] [pinebrook-village] the fountain now stands on plain grass in the south field, away from the road. Try a small cobble square round it, or a path to it from the road.
+- [ ] [pinebrook-village] the south-east field is empty since the paddock went. Try trees, flowers or a small garden there.
+- [ ] [farm-fields] the hen pen and the crop garden in the village stop at the map edge. Try carrying the fence posts and the tilled rows up into the bottom of the farm fields (move the tree there) so they run on.
 
 ## Done
 
 (move ticked items here)
+
+- [x] [pinebrook-village] the fence behind the hen coop ran into and behind the coop. The old pen is gone; the coop has its own pen by the farm road now.
