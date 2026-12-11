@@ -626,8 +626,8 @@ they're done, and keep this section in sync with it.
   (`quest1_started`); conversations can have flag variants (`DIALOGUE_VARIANTS`,
   `resolveDialogue`: Grandpa and the farmer change their lines as the quest moves on). Farm
   gate trigger + hints (since world plan v2 one trigger over the farm fields' meadow, so it
-  fires from either way in; the farmer stays by her empty pen in the village and sends the
-  boys up the north road); the runaway chicken (Tiled `chicken` rect = the area it roams,
+  fires from either way in; the farmer stands by her hen pen beside the village's farm road
+  and sends the boys up the north road); the runaway chicken (Tiled `chicken` rect = the area it roams,
   in `farm-fields` since v2,
   `entities/Chicken.ts`, brain in `systems/chickenBrain.ts`, numbers in `src/data/chicken.ts`)
   flees the leader, is faster than walking and only a dashing Oliver catches it: cutscene,
@@ -667,7 +667,13 @@ they're done, and keep this section in sync with it.
   woods' main path, which now runs on east to an `east-edge` door at rows 8-10
   (`assets-source/maps/farm-fields-doors.py`, targeted edits with the shared
   `mapedit.py`). The village's woods sign moved to its new woods path; the sign by the
-  old north road now points to the farm. World plan v2's area work is done. The overworld pack is kept for
+  old north road now points to the farm. World plan v2's area work is done. Village layout since PR #73
+  (`assets-source/maps/village-farm-swap.py`, `village-farm-garden.py`, `village-cobble-roads.py`,
+  from the user's sketch): the farm corner sits beside the farm road (the hen pen, open at the
+  top so it seems to run on into the farm fields, the coop, the crop garden and the well), with
+  the farmer in front and the two brown hens inside; the fountain and both benches are in the
+  south field, the shop house and market stall across the road from the farm corner; every road
+  is cobble except the dirt farm road. Edit the village in Tiled from here. The overworld pack is kept for
   an in-game world map screen later.
 - Thornroot Hollow rooms 1 to 5 (Dungeon 1 build step 12): `thornroot-gate` (entrance hall,
   vine wall, slimes, pots), `-hub` (crossroads; the north gate to room 7 opens from an orb on
