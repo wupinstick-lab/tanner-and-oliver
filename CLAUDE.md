@@ -486,7 +486,12 @@ they're done, and keep this section in sync with it.
   (`LEAF_BURST` in `src/data/vines.ts`, the white `leaf` pattern in `placeholderArt.ts`
   tinted with Foliage colours). Cut vines grow back when the room loads; a flagged vine's
   flag is set and saved once all its tiles are cut, and it isn't drawn again. Thrown things
-  stop at vines. Pure logic in `systems/vines.ts`, drawing in `entities/Vines.ts`. Art
+  stop at vines. A vine's optional `look` (`VINE_LOOKS` in `src/data/vines.ts`) is `bramble`
+  (default, the tile above on every tile) or `thorn_bush`: one 32x32 bush rustling on the
+  bottom middle of the area (`thorn-bush` sheet, 4 frames, PixelLab Pixen draft and
+  `animate_image`, snapped by `assets-source/objects/thorn-bush/clean.py` and `pack.py`),
+  and one hit on any of its tiles cuts the lot. The woods' Thornroot Hollow gap uses it
+  (`assets-source/maps/woods-thorn-bush.py`). Pure logic in `systems/vines.ts`, drawing in `entities/Vines.ts`. Art
   (`sprites/vine.png`): look B, "bramble knot", picked from three mock-ups built from
   `tiles-thornroot` pieces (`assets-source/objects/vine/mockups.py`), tidied by `finish.py`. Test map: `test-vine.tmj` (no door;
   `assets-source/maps/test-vine.py`).

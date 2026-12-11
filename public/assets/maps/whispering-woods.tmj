@@ -3054,6 +3054,11 @@
        "name": "flag",
        "type": "string",
        "value": "vine_whispering_woods_hollow"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "thorn_bush"
       }
      ],
      "rotation": 0,

@@ -27,6 +27,7 @@ import {
 import { isHintId, type HintId } from '../data/hints';
 import { LIFTABLE_LOOKS, type LiftableLook } from '../data/liftables';
 import { isTileAligned, tileAtBase } from './vines';
+import { DEFAULT_VINE_LOOK, VINE_LOOKS, type VineLook } from '../data/vines';
 import { isUpDown, type LogLane } from './logs';
 import { LOG_LENGTH } from '../data/logs';
 import { KEY_DOOR_DIALOGUE, LOCK_LOOKS, type LockLook } from '../data/locks';
@@ -185,6 +186,7 @@ export interface LiftableSpot {
  */
 export interface VineSpot extends Rect {
   flag?: FlagName;
+  look: VineLook;
 }
 
 /** A pit the boys can't walk over but Oliver can dash across. */
@@ -386,6 +388,7 @@ const isBlockLook = (v: string): v is BlockLook => Object.hasOwn(BLOCK_LOOKS, v)
 const isLiftableLook = (v: string): v is LiftableLook => Object.hasOwn(LIFTABLE_LOOKS, v);
 const isGateLook = (v: string): v is GateLook => Object.hasOwn(GATE_LOOKS, v);
 const isLockLook = (v: string): v is LockLook => Object.hasOwn(LOCK_LOOKS, v);
+const isVineLook = (v: string): v is VineLook => Object.hasOwn(VINE_LOOKS, v);
 
 /** A rectangle object's area; points and zero-sized shapes are a mistake in the map. */
 function rectOf(obj: TiledObject, where: string): Rect {
@@ -619,7 +622,11 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       case 'vine': {
         const area = obj.point ? tileAtBase(x, y, map.tilewidth) : rectOf(obj, where);
         if (!isTileAligned(area, map.tilewidth)) fail(where, 'a vine must line up with the tiles');
-        out.vines.push({ ...area, flag: stringProp(obj, 'flag', where, isFlagName) });
+        out.vines.push({
+          ...area,
+          flag: stringProp(obj, 'flag', where, isFlagName),
+          look: stringProp(obj, 'look', where, isVineLook) ?? DEFAULT_VINE_LOOK,
+        });
         break;
       }
       case 'flyover':

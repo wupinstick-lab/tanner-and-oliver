@@ -7,6 +7,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 ## Open
 
+- [ ] [whispering-woods] the thorn bush's rim thorns are painted at fixed spots, so in some rustle frames one floats a pixel off the leaves. Move them per frame in `assets-source/objects/thorn-bush/pack.py`.
 - [ ] [treehouse-yard] three lily pads (rows 1, 14 and 20) sit half on the creek's west bank. Try nudging them one tile east in Tiled.
 - [ ] [HUD] the placeholder hearts are hard to see over the red roofs, try real heart art with a dark outline or a backing plate.
 - [ ] [HUD] in Thornroot Hollow the "Coins" and "Keys" text sits over the pale earth slab caps and is hard to read, try a dark outline or a backing plate.
