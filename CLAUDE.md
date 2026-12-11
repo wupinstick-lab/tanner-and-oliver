@@ -491,7 +491,9 @@ they're done, and keep this section in sync with it.
   bottom middle of the area (`thorn-bush` sheet, 4 frames, PixelLab Pixen draft and
   `animate_image`, snapped by `assets-source/objects/thorn-bush/clean.py` and `pack.py`),
   and one hit on any of its tiles cuts the lot. The woods' Thornroot Hollow gap uses it
-  (`assets-source/maps/woods-thorn-bush.py`). Pure logic in `systems/vines.ts`, drawing in `entities/Vines.ts`. Art
+  (`assets-source/maps/woods-thorn-bush.py`); `woods-archway-mouth.py` put back the archway's
+  missing middle tiles (lip, moss, dark mouth) and moved the bush and the `hollow-door` strip
+  down into its mouth. Pure logic in `systems/vines.ts`, drawing in `entities/Vines.ts`. Art
   (`sprites/vine.png`): look B, "bramble knot", picked from three mock-ups built from
   `tiles-thornroot` pieces (`assets-source/objects/vine/mockups.py`), tidied by `finish.py`. Test map: `test-vine.tmj` (no door;
   `assets-source/maps/test-vine.py`).
