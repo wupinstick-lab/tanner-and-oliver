@@ -685,7 +685,11 @@ they're done, and keep this section in sync with it.
   plus tiles-outdoors; side-door spawns are two tiles in so the follower lands clear of a
   doorway gate). The woods' north trail now ends in the mossy hollow-tree archway with the
   `hollow-door` door, a flagged vine and a banter trigger. `maps.test.ts` checks the rooms'
-  key, gates, the hub's ledge and both stump routes.
+  key, gates, the hub's ledge and both stump routes. Walls with thickness (step 12b): look B
+  "earth slab" (picked from `assets-source/maps/thornroot-walls-options.png`), the Nature
+  Dungeon A2 raised slab in Path appended to `tiles-thornroot` as 47 blob tiles (`a2_blob` in
+  `build.py`) with earth contact-shadow tiles; every room edge is a one-tile cap with a lit lip
+  (south caps in Above) and the bark face sits under the north cap. Objects and Collision kept.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic

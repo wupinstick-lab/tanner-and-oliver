@@ -508,6 +508,15 @@ step is made at the start of that step, after you've seen the drafts.
     lips and faces are only in the legacy atlas, not the MZ sheets: see
     [catalog/extras.md](../catalog/extras.md) (dungeon / legacy-atlas), which also lists
     earth-cave screenshots (shots 23, 24, 26, 32) closer to Thornroot's mood.
+    **Done 2026-12-10:** look B, "earth slab" (picked over a bark slab and a rimmed leafy
+    ring, `assets-source/maps/thornroot-walls-options.png`; search in `docs/asset-needs.md`):
+    the Nature Dungeon's raised slab with a light bevel (autotile_A2 block 3) in Path,
+    appended to `tiles-thornroot` as all 47 blob tiles (`a2_blob` in `build.py`: each
+    quarter tile picked from the cell's neighbours, so corners and doorway ends join), plus
+    earth tiles with a contact shadow (foot, west side, corner). `thornroot-srw.py` caps
+    the room's edge one tile thick (the south caps in Above), keeps the bark face under the
+    north cap and shades the floor along the north wall's foot and the west lip. Objects
+    and Collision are unchanged, so no puzzle moved.
 13. **Rooms 6 to 8** and their dialogue.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).

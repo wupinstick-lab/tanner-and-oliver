@@ -220,6 +220,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [x] 13. Prologue: storm cutscene, treehouse, tutorial
 - [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
 - [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (in progress; build order in docs/plans/dungeon-1.md §8)
+  - [x] Steps 1 to 12b: features, rooms 1 to 5, and walls with thickness (earth slab caps)
+  - [ ] Steps 13 to 16: rooms 6 to 8, King Croakwart, the ending, docs
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
