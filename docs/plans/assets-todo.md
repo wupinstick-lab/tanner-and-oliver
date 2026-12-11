@@ -35,6 +35,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Decor: giant roots, mushroom clusters, hanging vines | various | done (`tiles-thornroot`, `tiles-outdoors`) |
 | Boomerang icon + 4-frame spin | 16x16 | done (`item-boomerang`, `boomerang-spin`) |
 | Vine wall + cut-leaf particles | 16x16 | done (`vine.png`, look B; leaves are a code pattern) |
+| Thorn bush (woods' Thornroot Hollow gap) | 32x32, 4 frames | done (`thorn-bush.png`, PixelLab) |
 | Stump block | 16x16 | done (`stump.png`) |
 | Liftable rock, pot, pot shards | 16x16 | done (`rock.png`, `pot.png`, `pot-broken.png`) |
 | Rolling log, 4-frame roll (horizontal and vertical) | 32x16, 16x32 | done (`log-roll`, painted) |

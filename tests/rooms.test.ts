@@ -844,11 +844,11 @@ describe('dark rooms, torches and glows', () => {
     );
   });
 
-  it('reads vines as a tile or a tile-aligned area, with an optional flag', () => {
+  it('reads vines as a tile or a tile-aligned area, with an optional flag and look', () => {
     const vine = (obj: Partial<TiledObject>): TiledMap =>
       makeMap([{ id: 1, name: '', type: 'vine', x: 0, y: 0, ...obj }]);
     expect(parseRoomObjects(vine({ x: 24, y: 48, point: true }), 'm').vines).toEqual([
-      { x: 16, y: 32, width: 16, height: 16, flag: undefined },
+      { x: 16, y: 32, width: 16, height: 16, flag: undefined, look: 'bramble' },
     ]);
     const wall = vine({
       x: 32,
@@ -858,8 +858,18 @@ describe('dark rooms, torches and glows', () => {
       properties: [str('flag', 'puzzle_test_push_gate')],
     });
     expect(parseRoomObjects(wall, 'm').vines).toEqual([
-      { x: 32, y: 16, width: 48, height: 16, flag: 'puzzle_test_push_gate' },
+      { x: 32, y: 16, width: 48, height: 16, flag: 'puzzle_test_push_gate', look: 'bramble' },
     ]);
+    const bush = vine({
+      x: 0,
+      y: 0,
+      width: 32,
+      height: 16,
+      properties: [str('look', 'thorn_bush')],
+    });
+    expect(parseRoomObjects(bush, 'm').vines[0]?.look).toBe('thorn_bush');
+    const odd = vine({ x: 0, y: 0, width: 16, height: 16, properties: [str('look', 'cactus')] });
+    expect(() => parseRoomObjects(odd, 'm')).toThrow(/unknown look/);
     expect(() => parseRoomObjects(vine({ x: 8, y: 16, width: 16, height: 16 }), 'm')).toThrow(
       /line up/,
     );

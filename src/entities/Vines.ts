@@ -1,13 +1,15 @@
 import * as Phaser from 'phaser';
 import { hasFlag, setFlag, type GameState } from '../core/GameState';
-import { LEAF_BURST, VINE_TEXTURE } from '../data/vines';
+import { animationKey } from '../data/sprites';
+import { LEAF_BURST, VINE_LOOKS } from '../data/vines';
 import type { Rect } from '../systems/combat';
 import type { VineSpot } from '../systems/rooms';
 import { tilesOf, vinesCut } from '../systems/vines';
 
 interface VineTile extends Rect {
   spot: VineSpot;
-  image: Phaser.GameObjects.Image;
+  /** The tile's own picture; tiles of a `whole` look share their spot's sprite instead. */
+  image?: Phaser.GameObjects.Image;
   blocker: Phaser.GameObjects.Zone;
 }
 
@@ -26,6 +28,8 @@ export class Vines {
   /** Everything the boys and enemies bump into. */
   readonly solids: Phaser.GameObjects.Zone[] = [];
   private tiles: VineTile[] = [];
+  /** One sprite per vine drawn whole (a thorn bush), gone once it's cut. */
+  private readonly wholes = new Map<VineSpot, Phaser.GameObjects.Sprite>();
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -35,7 +39,11 @@ export class Vines {
   ) {
     for (const spot of spots) {
       if (spot.flag && hasFlag(state, spot.flag)) continue;
-      for (const tile of tilesOf(spot, tileSize)) this.add(spot, tile);
+      const look = VINE_LOOKS[spot.look];
+      if (look.kind === 'whole') this.wholes.set(spot, this.addWhole(spot, look.sheet));
+      for (const tile of tilesOf(spot, tileSize)) {
+        this.add(spot, tile, look.kind === 'tiles' ? look.texture : undefined);
+      }
     }
   }
 
@@ -46,12 +54,19 @@ export class Vines {
 
   /** Cuts the vines the blade touches; sets a vine's flag once its last tile is cut. */
   cut(blade: Rect, state: GameState): VineCut {
-    const hit = vinesCut(this.tiles, blade);
+    const touched = vinesCut(this.tiles, blade);
+    // A vine drawn whole goes all at once, whichever of its tiles the blade touched.
+    const hit = this.tiles.filter(
+      (t) =>
+        touched.includes(t) || (this.wholes.has(t.spot) && touched.some((h) => h.spot === t.spot)),
+    );
     let flagged = false;
     for (const tile of hit) {
       this.tiles = this.tiles.filter((t) => t !== tile);
-      tile.image.destroy();
+      tile.image?.destroy();
       tile.blocker.destroy();
+      this.wholes.get(tile.spot)?.destroy();
+      this.wholes.delete(tile.spot);
       this.leaves(tile);
       const { flag } = tile.spot;
       if (flag && !this.tiles.some((t) => t.spot === tile.spot)) {
@@ -62,12 +77,13 @@ export class Vines {
     return { cut: hit.map(({ x, y, width, height }) => ({ x, y, width, height })), flagged };
   }
 
-  private add(spot: VineSpot, tile: Rect): void {
-    const bottom = tile.y + tile.height;
-    const image = this.scene.add
-      .image(tile.x, tile.y, VINE_TEXTURE)
-      .setOrigin(0, 0)
-      .setDepth(bottom);
+  private add(spot: VineSpot, tile: Rect, texture?: string): void {
+    const image = texture
+      ? this.scene.add
+          .image(tile.x, tile.y, texture)
+          .setOrigin(0, 0)
+          .setDepth(tile.y + tile.height)
+      : undefined;
     const blocker = this.scene.add.zone(
       tile.x + tile.width / 2,
       tile.y + tile.height / 2,
@@ -77,6 +93,16 @@ export class Vines {
     this.scene.physics.add.existing(blocker, true);
     this.solids.push(blocker);
     this.tiles.push({ ...tile, spot, image, blocker });
+  }
+
+  /** A vine drawn as one animated sprite, standing on the bottom middle of its area. */
+  private addWhole(spot: VineSpot, sheet: string): Phaser.GameObjects.Sprite {
+    const bottom = spot.y + spot.height;
+    return this.scene.add
+      .sprite(spot.x + spot.width / 2, bottom, sheet)
+      .setOrigin(0.5, 1)
+      .setDepth(bottom)
+      .play(animationKey(sheet, 'down'));
   }
 
   /** ART.md: leaves when cutting bushes. */

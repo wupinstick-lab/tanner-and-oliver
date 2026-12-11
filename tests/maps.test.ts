@@ -344,6 +344,7 @@ describe('Thornroot Hollow, rooms 1 to 5', () => {
     expect(vine.x).toBeLessThanOrEqual(door.x);
     expect(vine.x + vine.width).toBeGreaterThanOrEqual(door.x + door.width);
     expect(vine.y).toBeGreaterThan(door.y);
+    expect(vine.look).toBe('thorn_bush');
   });
 
   it('walls off the hall beyond the thorns from side to side', () => {
