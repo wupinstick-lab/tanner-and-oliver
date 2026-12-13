@@ -45,6 +45,7 @@ export const FLAGS = [
   'chest_thornroot_grotto_key',
   'chest_thornroot_logs_boomerang',
   'chest_thornroot_bridge_croak_key',
+  'chest_test_boss_boomerang',
   'door_thornroot_stumps_south',
   'door_thornroot_snappers_north',
   'door_thornroot_snappers_east',

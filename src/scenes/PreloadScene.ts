@@ -8,6 +8,7 @@ import { CHEST_SIZES } from '../data/chests';
 import { DIALOGUE_FONT_FAMILY } from '../data/dialogueBox';
 import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
+import { CROAKWART_TONGUE } from '../data/bosses';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURE } from '../data/crystals';
 import {
@@ -75,6 +76,7 @@ export class PreloadScene extends Phaser.Scene {
       ...locks,
       ...liftables,
       ...CUTSCENE_TEXTURES,
+      ...CROAKWART_TONGUE,
     ];
     for (const key of stills) this.load.image(key, `assets/sprites/${key}.png`);
     this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');

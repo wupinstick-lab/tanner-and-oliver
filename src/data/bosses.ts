@@ -46,7 +46,37 @@ export interface CroakwartDef {
   grumpyPuffMs: number;
   /** Touching him (when he's on the ground and not dizzy). */
   contactDamage: number;
+  /**
+   * Where his feet may come down: the room less this much from each edge (the walls, and
+   * the water round the pond's rim).
+   */
+  arenaInset: { left: number; top: number; right: number; bottom: number };
+  /** His mouth, from his feet: where the tongue comes out. */
+  mouth: { x: number; y: number };
+  /** Space between the tongue's beads. */
+  tongueBeadGap: number;
+  /** The landing ring's line width and colour (Water ramp). */
+  ringLine: number;
+  ringColor: number;
+  /** His shadow on the ground, as a multiple of the small character shadow. */
+  shadowScale: number;
+  /** His health bar at the top of the screen: size, colours (Gold trim), distance from the top. */
+  healthBar: {
+    width: number;
+    height: number;
+    top: number;
+    fill: number;
+    back: number;
+    outline: number;
+  };
 }
+
+/** The tongue's bead and tip (assets-source/king-croakwart/pack.py). */
+export const CROAKWART_TONGUE = ['croakwart-tongue-segment', 'croakwart-tongue-tip'] as const;
+
+/** Where croaked slimes pop out: this far to either side of his feet, and a little in front. */
+export const CROAK_SLIME_SPREAD = 28;
+export const CROAK_SLIME_DROP = 6;
 
 export const KING_CROAKWART: CroakwartDef = {
   maxHp: 12,
@@ -71,4 +101,18 @@ export const KING_CROAKWART: CroakwartDef = {
   grumpySpeed: 0.7,
   grumpyPuffMs: 1500,
   contactDamage: 1,
+  arenaInset: { left: 40, top: 72, right: 40, bottom: 28 },
+  mouth: { x: 0, y: -22 },
+  tongueBeadGap: 5,
+  ringLine: 2,
+  ringColor: 0x7cc0f0,
+  shadowScale: 3,
+  healthBar: {
+    width: 96,
+    height: 4,
+    top: 4,
+    fill: 0xd89a32,
+    back: 0x2a1e2e,
+    outline: 0x6a3c2a,
+  },
 };

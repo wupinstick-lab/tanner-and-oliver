@@ -41,6 +41,8 @@ export const MAPS = {
   },
   /** The thorn snapper and the puffshroom (Dungeon 1 build step 10); no door leads here. */
   'test-enemies': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
+  // King Croakwart before his pond is built (assets-source/maps/test-boss.py).
+  'test-boss': { tilesets: THORNROOT_TILESETS, defaultSpawn: 'start' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
   'thornroot-gate': {
     tilesets: THORNROOT_TILESETS,

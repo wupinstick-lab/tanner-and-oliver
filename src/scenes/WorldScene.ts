@@ -76,9 +76,11 @@ import {
   type CharacterId,
   type CharacterSprite,
 } from '../data/sprites';
-import { ENEMIES } from '../data/enemies';
+import { ENEMIES, type EnemyDef } from '../data/enemies';
+import { CROAK_SLIME_DROP, CROAK_SLIME_SPREAD } from '../data/bosses';
 import { PICKUPS, type PickupId } from '../data/pickups';
 import type { Enemy, HitOutcome, HitSource } from '../entities/Enemy';
+import type { GameEvents } from '../core/EventBus';
 import { createEnemy } from '../entities/enemyFactory';
 import { Drop } from '../entities/Drop';
 import { DROPS, LOOT_TABLES, type LootTable } from '../data/loot';
@@ -280,6 +282,8 @@ export class WorldScene extends Phaser.Scene {
   private controls!: Controls;
   private boys!: Record<BoyId, Boy>;
   private enemies: Enemy[] = [];
+  /** What enemies bump into: the walls, blockers and gaps (kept for slimes a boss croaks up). */
+  private enemyWalls: Phaser.Types.Physics.Arcade.ArcadeColliderType[] = [];
   private pickups: Pickup[] = [];
   /** Hearts and coins left by beaten enemies. */
   private drops: Drop[] = [];
@@ -406,6 +410,7 @@ export class WorldScene extends Phaser.Scene {
     const offs = [
       events.on('dialogue_speaking', ({ speaker }) => this.showSpeaking(speaker)),
       events.on('spores_released', (at) => this.spores.puff(at)),
+      events.on('boss_croaked', (at) => this.croakSlimes(at)),
       events.on('dialogue_finished', () => {
         this.talkEndedFrame = this.game.loop.frame;
         this.showHintsAfterTalk();
@@ -452,14 +457,8 @@ export class WorldScene extends Phaser.Scene {
       }
     }
 
-    for (const spot of enemySpots) {
-      const enemy = createEnemy(this, ENEMIES[spot.enemyId], spot.x, spot.y);
-      this.physics.add.collider(enemy.sprite, solid);
-      for (const blocker of [...blockers, ...gaps]) {
-        this.physics.add.collider(enemy.sprite, blocker);
-      }
-      this.enemies.push(enemy);
-    }
+    this.enemyWalls = [solid, ...blockers, ...gaps];
+    for (const spot of enemySpots) this.addEnemy(ENEMIES[spot.enemyId], spot.x, spot.y);
     const calm = missingItems(state, [CHICKEN_SWALLOWED]).length === 0;
     for (const area of objects.chickens) {
       const chicken = new Chicken(this, area, calm);
@@ -576,7 +575,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateTimers(delta);
     this.checkSwordHits();
     this.updateThrows(delta);
-    for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
+    for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite, this.enemies);
     this.logs.update(delta);
     this.spores.update(delta);
     this.updateBoomerang(delta);
@@ -1070,6 +1069,24 @@ export class WorldScene extends Phaser.Scene {
     boy.sprite.setVelocity(push.x, push.y);
   }
 
+  private addEnemy(def: EnemyDef, x: number, y: number): Enemy {
+    const enemy = createEnemy(this, def, x, y);
+    for (const wall of this.enemyWalls) this.physics.add.collider(enemy.sprite, wall);
+    this.enemies.push(enemy);
+    return enemy;
+  }
+
+  /** King Croakwart croaked: slimes pop out on open floor either side of him. */
+  private croakSlimes({ x, y, count }: GameEvents['boss_croaked']): void {
+    for (let i = 0; i < count; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const spot = { x: x + side * CROAK_SLIME_SPREAD, y: y + CROAK_SLIME_DROP };
+      if (!isWalkable(this.room, spot.x, spot.y)) continue;
+      this.addEnemy(ENEMIES.slime, spot.x, spot.y);
+      this.poof(spot.x, spot.y - CROAK_SLIME_DROP);
+    }
+  }
+
   /** A blow lands; a beaten enemy poofs and may leave a drop. */
   private damageEnemy(enemy: Enemy, source: HitSource): HitOutcome | undefined {
     if (!this.enemies.includes(enemy)) return undefined;
@@ -1184,6 +1201,14 @@ export class WorldScene extends Phaser.Scene {
     if (enemy) {
       this.hurtLeader(enemy.def.contactDamage, enemy.feet);
       return;
+    }
+    // A boss's tongue or landing ring.
+    for (const reacher of this.enemies) {
+      const reach = reacher.defeated ? undefined : reacher.reach?.(body);
+      if (reach) {
+        this.hurtLeader(reach.damage, reach.from);
+        return;
+      }
     }
     // A rolling log hurts like a slime and knocks him away from its middle.
     const log = this.logs.touching(body);

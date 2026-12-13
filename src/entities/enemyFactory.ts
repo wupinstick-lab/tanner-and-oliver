@@ -1,6 +1,7 @@
 import type * as Phaser from 'phaser';
 import type { EnemyDef } from '../data/enemies';
 import type { Enemy } from './Enemy';
+import { KingCroakwart } from './KingCroakwart';
 import { Puffshroom } from './Puffshroom';
 import { Slime } from './Slime';
 import { ThornSnapper } from './ThornSnapper';
@@ -17,5 +18,7 @@ export function createEnemy(scene: Phaser.Scene, def: EnemyDef, x: number, y: nu
       return new ThornSnapper(scene, def, x, y);
     case 'waddler':
       return new Puffshroom(scene, def, x, y);
+    case 'croakwart':
+      return new KingCroakwart(scene, def, x, y);
   }
 }
