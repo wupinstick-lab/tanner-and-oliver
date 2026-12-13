@@ -235,7 +235,14 @@ Enemies: at least idle/move (2–4 frames) and hurt (1–2 frames). Bosses get f
 
 ## Assets and files
 
-- Starting assets: [chosen pack(s) + license]. Check every pack's license before
+- Starting assets: the **Super Retro** packs are the main tile source: Super Retro World
+  (Exterior, Market, Nature Dungeon, Dungeon, Interior, Gigantic Tree and others), Super
+  Retro Ranch and Super Retro Odyssey. Search them first (`docs/asset-catalog.md`), snap
+  every pick to the palette in this file with `assets-source/tilesets/srw/build.py`, and
+  never commit the packs or whole pack sheets (the license forbids distributing the assets).
+  Characters, bosses and key items are made in PixelLab. The older packs (ArMM1998, Ninja
+  Adventure, 0x72, PVFX Foundry, Redshrike, Buch) are fallbacks for what Super Retro lacks.
+  Credit Gif, Noiracide and Romi in the game credits. Check every pack's license before
   using it; record it in `/public/assets/LICENSES.md`.
 - Custom sprites (Tanner, Oliver, bosses) are drawn in Aseprite (or Piskel)
   and exported as PNG sprite sheets plus JSON.
