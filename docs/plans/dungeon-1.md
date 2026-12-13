@@ -517,6 +517,13 @@ step is made at the start of that step, after you've seen the drafts.
     the room's edge one tile thick (the south caps in Above), keeps the bark face under the
     north cap and shades the floor along the north wall's foot and the west lip. Objects
     and Collision are unchanged, so no puzzle moved.
+12c. **Restyle in the Dungeon pack's sample-room kit** (added 2026-12-12; plan and tile ids in
+    [dungeon-style.md](dungeon-style.md)): the earth slab caps read as a loud picture frame.
+    New ART.md "Dungeon rooms": bright slab floor, dark brick north wall under a walkway,
+    thin rims, near-black beyond, in Wood. Pieces appended to `tiles-thornroot`, rooms 1 to 5
+    redrawn by `thornroot-srw.py` (Objects kept), and the kit's chained door as new lock
+    looks (`chain_door_n`, and `chain_door_s` for room 3's south key door). Before step 13,
+    so rooms 6 to 9 are built the new way.
 13. **Rooms 6 to 8** and their dialogue.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).

@@ -42,24 +42,41 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 - **Ambient animation:** water shimmer (4 frames), swaying flowers and grass,
   flickering torches, drifting leaves or fireflies.
 
-## Dungeon rooms: walls have thickness
+## Dungeon rooms
 
-Every dungeon room is a box seen from 3/4 view, never a flat floor with a border round it.
-A one-screen room (20x11) keeps 3 rows for the north wall and 1 tile for each other side.
+Every dungeon is built from one kit, the Dungeon pack's sample dungeon rooms
+(`dungeon-pack-full_version/legacy/legacy_tiles/atlas_x16.png`), snapped by `build.py` to
+that dungeon's ramps: Thornroot Hollow (D1) in Wood, with iron in Stone; the other dungeons
+pick theirs when they're built. A room is a box seen from 3/4 view: a bright floor sunk
+between darker walls, with near-black beyond. A one-screen room (20x11) keeps 3 rows for
+the north wall and 1 tile for each other side. Reference mock-up:
+`assets-source/maps/thornroot-hub-brown.png`; plan and tile ids: `docs/plans/dungeon-style.md`.
 
-- **North wall:** a wall top (cap) over a front face 2 tiles tall. Doorways cut through both.
-- **East and west walls:** a 1-tile cap with a visible inner lip: a light edge along its
-  top-left, a dark edge where it drops to the floor.
-- **South wall:** a 1-tile cap only (we see its top, not its face), in the `Above` layer so
-  the boys walk behind it in a south doorway.
-- **Corners** join the caps with no seams.
+- **Value order:** the floor is the brightest large area, the wall brick a step or two
+  darker, everything outside the room near-black. The only bright parts of a wall are thin
+  lines: coping, ledges, rims, pillar tops. Never a full tile of light, textured cap.
+- **Floor:** big slab tiles in three values (light, mid, dark), with cracked and split ones
+  now and then. Mostly mid; light round lights and in the middle of the room, dark now and
+  then along the walls. Never one flat colour over a whole room.
+- **North wall, top to bottom:** a dark walkway (the top of the wall, seen from above),
+  brick under a light coping strip, brick over a light ledge where it meets the floor.
+  Break it up every few tiles with an alcove, a grate, a wall torch or hanging vines.
+  Doorways: a door or gate in the two brick rows, and the passage beyond it in the walkway
+  row, between light rims.
+- **East and west walls:** a thin light raised rim along the floor's edge, dark beyond.
+- **South wall:** a light band over a strip of brick, in `Above` so the boys walk behind it
+  in a south doorway.
+- **Pits and ledges:** a lit edge on top and a short brick face down into the dark (the
+  kit's platform edge).
+- **Doors:** the kit's chained double door (32x32) in north walls; the chain's gem colour
+  says what opens it (decided per dungeon). The kit has no side or top views: east, west
+  and south versions are made from the kit's own pieces when a room needs one.
+- **Moss and plants:** small moss patches and single sprigs on the floor, grass at the foot
+  of the north wall (no big patches). Other plant life to suit the dungeon.
 - **Contact shadow:** a dark band on the floor along the foot of the north wall and the
-  west wall's lip (light from the top-left). Pillars, blocks and other raised things cast a
-  short shadow down and to the right.
-- **Value order:** the cap is the lightest part of a wall, its face mid-tone, the floor darker
-  than the cap, so the walls read as raised round a sunken floor.
-- **Features inside a room** (pillars, ledges, platforms, water channels, stairs) follow the
-  same rule: a top, a front face and a shadow.
+  west rim (light from the top-left). Pillars, blocks and other raised things cast a short
+  shadow down and to the right.
+- **Light:** soft glows round fires, crystals and glowing things, and darker corners.
 
 ## Making maps look 3D (outdoor areas)
 
