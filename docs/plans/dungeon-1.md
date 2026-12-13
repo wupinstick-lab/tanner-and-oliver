@@ -531,8 +531,7 @@ step is made at the start of that step, after you've seen the drafts.
     side of the big door (`chain_door_big`: the chained door three panels wide under the kit's
     gold chain cross), pots in the corners, clear gates (`gate_thornroot_snappers_clear`) in
     the south and west doorways, arrival lines `thornroot_snappers`. The hub's north door was
-    added by `thornroot-hub-north-door.py`. Still to add: the east door strip (room 8) and
-    the north door strip (room 9).
+    added by `thornroot-hub-north-door.py`. Still to add: the north door strip (room 9).
     **Room 6 done 2026-12-13:** `thornroot-island`, look A "bushes" (picked from
     `assets-source/maps/thornroot-island-options.png`), drafted by
     `assets-source/maps/thornroot-island-srw.py`: a pond against the north wall (tiles-outdoors
@@ -542,6 +541,16 @@ step is made at the start of that step, after you've seen the drafts.
     one door and no long way round. Room 7's west door and east key door (`chain_door_e`,
     Small Key 2) were added by `thornroot-snappers-doors.py`. `maps.test.ts` checks that only
     the jetty can fetch the key, and only once the stump is pulled off.
+    **Room 8 done 2026-12-13:** `thornroot-bridge`, look A "plank bridge" (picked from
+    `assets-source/maps/thornroot-bridge-options.png`), drafted by
+    `assets-source/maps/thornroot-bridge-srw.py`: a bramble wall (kept; other barriers noted in
+    polish.md), a slime and a puffshroom, then a pit with a broken plank bridge (three tiles
+    apart, one dash). Tanner pulls the stump off the near stub; from its tip the boomerang
+    hits a timed orb (3.5 s, `ORB_TIMER_MS`) on a post in the pit, opening the gate on the far
+    stub for Oliver's dash. The big chest holds the Croak Key and keeps the gate open. The pit
+    reaches one tile further west above the bridge so the post is out of dash range. Room 7's
+    east door strip by `thornroot-snappers-east-door.py`. `maps.test.ts` checks the pull, that
+    only the tip's dash lands, and that only the boomerang reaches the orb.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,

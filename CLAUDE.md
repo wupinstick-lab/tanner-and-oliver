@@ -717,7 +717,7 @@ they're done, and keep this section in sync with it.
   statues (`kit statue`, appended to `tiles-thornroot`) by the gold-chained big door (lock look
   `chain_door_big`), pots, clear gates on the south and west doorways, `thornroot_snappers`
   arrival lines. The hub's north door now leads there. Its east doorway, behind the small-key
-  door `chain_door_e` (Small Key 2), is a dead end until room 8 is built. `cut.py` in
+  door `chain_door_e` (Small Key 2), leads to room 8. `cut.py` in
   `assets-source/objects/chain-door/` also writes the east and big chained doors. The old
   `big_door` look is only used by `test-keys` now.
 - Thornroot Hollow room 6: `thornroot-island`, look A "bushes"
@@ -726,6 +726,12 @@ they're done, and keep this section in sync with it.
   a grass island, a bush ring that turns the boomerang back except down a wooden jetty, a
   stump on the jetty for Tanner to pull off, two slimes, `thornroot_island` lines. No orb
   shortcut (one door, no long way round). `maps.test.ts` checks the throw spots and the pull.
+- Thornroot Hollow room 8: `thornroot-bridge`, look A "plank bridge"
+  (`assets-source/maps/thornroot-bridge-srw.py`; room 7's east door by
+  `thornroot-snappers-east-door.py`): brambles, a slime and a puffshroom, then a pit with a
+  broken bridge (`kit planks`, appended to `tiles-thornroot`). Tanner pulls the stump off the
+  near stub, the boomerang hits a timed orb on a post in the pit, Oliver dashes through the
+  gate it opens. The big chest holds the Croak Key and keeps the gate open.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic

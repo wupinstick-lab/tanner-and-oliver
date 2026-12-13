@@ -231,7 +231,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     tiles are back (PRs #76, #77)
   - [x] Step 13, room 7 (Snapper Hall), and the hub's north door to it
   - [x] Step 13, room 6 (Lily Island), and room 7's west door and east key door
-  - [ ] Steps 13 to 16: room 8, King Croakwart, the ending, docs
+  - [x] Step 13, room 8 (Bramble Bridge, the Croak Key), and room 7's east door
+  - [ ] Steps 14 to 16: King Croakwart, the ending, docs
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)

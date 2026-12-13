@@ -44,6 +44,7 @@ export const FLAGS = [
   'chest_thornroot_hub_coins',
   'chest_thornroot_grotto_key',
   'chest_thornroot_logs_boomerang',
+  'chest_thornroot_bridge_croak_key',
   'door_thornroot_stumps_south',
   'door_thornroot_snappers_north',
   'door_thornroot_snappers_east',
@@ -60,6 +61,7 @@ export const FLAGS = [
   'puzzle_thornroot_hub_orb',
   'puzzle_thornroot_stumps_gate',
   'puzzle_thornroot_logs_gate',
+  'puzzle_thornroot_bridge_gate',
   // Flagged vines stay cut: one flag per vine, named vine_<map>_<what>.
   'vine_test_vine_gap',
   'vine_whispering_woods_hollow',
@@ -77,6 +79,7 @@ export const FLAGS = [
   'trigger_thornroot_hub_arrive',
   'trigger_thornroot_snappers_arrive',
   'trigger_thornroot_island_arrive',
+  'trigger_thornroot_bridge_arrive',
   'trigger_pinebrook_farm',
   'trigger_whispering_woods_stone',
   'trigger_heros_shrine_trial',

@@ -18,6 +18,9 @@ import {
 import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
 import { canPull, canSlideTo, pulledTo, pushedTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS } from '../src/data/blocks';
+import { DASH_MS, DASH_SPEED } from '../src/data/dash';
+import { landingSpot } from '../src/systems/dash';
+import { SWORD_REACH } from '../src/data/combat';
 import { BOOMERANG_HEIGHT, BOOMERANG_HIT_SIZE, BOOMERANG_RANGE } from '../src/data/boomerang';
 
 /** The real map files, exactly as the game loads them. */
@@ -545,5 +548,82 @@ describe('Thornroot Hollow, rooms 6 and 7', () => {
     expect(east.opener).toEqual({ kind: 'small_key' });
     const big = snappers.objects.locks.find((l) => l.flag === 'door_thornroot_snappers_north')!;
     expect(big.opener).toEqual({ kind: 'item', item: 'croak_key' });
+  });
+});
+
+describe('Thornroot Hollow, room 8', () => {
+  const bridge = rooms['thornroot-bridge'];
+  const { blocks, gaps, orbs, gates, chests } = bridge.objects;
+  const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
+  const dash = (DASH_SPEED * DASH_MS) / 1000;
+  const tile = (p: { x: number; y: number }): Rect => ({
+    x: p.x,
+    y: p.y,
+    width: TILE_SIZE,
+    height: TILE_SIZE,
+  });
+  const stump = tile(blocks[0]!);
+  const tip = { x: stump.x + TILE_SIZE / 2, y: stump.y + 12 };
+
+  it('keeps the stump stuck on the bridge until Tanner pulls it off', () => {
+    for (const dir of ['up', 'down', 'right'] as const) {
+      expect(canSlideTo(pushedTo(stump, dir, TILE_SIZE), bridge, gaps), dir).toBe(false);
+    }
+    let block = stump;
+    for (let i = 0; i < 2; i++) {
+      const feet = { x: block.x - BOY_BODY_WIDTH / 2, y: block.y + 12 };
+      expect(canPull(block, feet, body, 'right', bridge, [])).toBe(true);
+      block = pulledTo(block, 'right', TILE_SIZE);
+    }
+    expect(canSlideTo(pushedTo(block, 'down', TILE_SIZE), bridge, gaps)).toBe(true);
+  });
+
+  it('lets Oliver dash across from the tip of the bridge, and nowhere else', () => {
+    const gate = gates.find((g) => g.flag === orbs[0]!.flag)!;
+    const landed = landingSpot({ x: tip.x + dash, y: tip.y }, body, gaps);
+    expect(landed).toBeDefined();
+    expect(rectsOverlap(boxAtFeet(landed!.x, landed!.y, 2, 2), gate)).toBe(true);
+    // From any other floor tile on the near side, a dash east comes down in the pit.
+    const pitLeft = Math.min(...gaps.map((g) => g.x));
+    for (let r = 3; r <= 9; r++) {
+      const feet = { x: pitLeft - BOY_BODY_WIDTH / 2, y: r * TILE_SIZE + 12 };
+      if (!isWalkable(bridge, feet.x, feet.y) || r * TILE_SIZE === stump.y) continue;
+      expect(landingSpot({ x: feet.x + dash, y: feet.y }, body, gaps), `row ${r}`).toBeUndefined();
+    }
+  });
+
+  it('opens the bridge gate for a moment from an orb only the boomerang reaches', () => {
+    const orb = orbs[0]!;
+    expect(orb.timerMs).toBeGreaterThan(0);
+    const gate = gates.find((g) => g.flag === orb.flag)!;
+    const chest = chests[0]!;
+    expect(chest.contents).toEqual({ kind: 'item', item: 'croak_key' });
+    expect(gate.staysOpenFlag).toBe(chest.flag);
+    // No floor within a sword's reach of the orb's post.
+    const post = tile({ x: orb.x - TILE_SIZE / 2, y: orb.y - TILE_SIZE });
+    for (let r = 0; r < bridge.collision.length; r++) {
+      for (let c = 0; c < bridge.collision[r]!.length; c++) {
+        const cell = tile({ x: c * TILE_SIZE, y: r * TILE_SIZE });
+        if (cell.x === post.x && cell.y === post.y) continue;
+        if (!isWalkable(bridge, cell.x + 8, cell.y + 8)) continue;
+        if (gaps.some((g) => rectsOverlap(g, cell))) continue;
+        const near = {
+          x: post.x - SWORD_REACH,
+          y: post.y - SWORD_REACH,
+          width: TILE_SIZE + 2 * SWORD_REACH,
+          height: TILE_SIZE + 2 * SWORD_REACH,
+        };
+        expect(rectsOverlap(cell, near), `${c},${r}`).toBe(false);
+      }
+    }
+    // From the tip it's in the boomerang's range.
+    expect(Math.hypot(orb.x - tip.x, orb.y - tip.y)).toBeLessThan(BOOMERANG_RANGE);
+  });
+
+  it('joins room 7 to room 8 behind the small-key door', () => {
+    const snappers = rooms['thornroot-snappers'];
+    const door = snappers.objects.doors.find((d) => d.targetMap === 'thornroot-bridge')!;
+    const lock = snappers.objects.locks.find((l) => l.flag === 'door_thornroot_snappers_east')!;
+    expect(rectsOverlap(door, { x: lock.x - 8, y: lock.y - 32, width: 16, height: 32 })).toBe(true);
   });
 });

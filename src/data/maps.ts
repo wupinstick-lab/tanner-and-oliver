@@ -79,6 +79,12 @@ export const MAPS = {
     defaultSpawn: 'south-door',
     dungeon: 'thornroot',
   },
+  // Room 8, drafted by assets-source/maps/thornroot-bridge-srw.py.
+  'thornroot-bridge': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'west-door',
+    dungeon: 'thornroot',
+  },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

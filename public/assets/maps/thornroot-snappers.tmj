@@ -1060,6 +1060,49 @@
        "value": "small"
       }
      ]
+    },
+    {
+     "id": 17,
+     "type": "door",
+     "name": "east-door",
+     "x": 312,
+     "y": 80,
+     "width": 8,
+     "height": 32,
+     "point": false,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "thornroot-bridge"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "west-door"
+      }
+     ]
+    },
+    {
+     "id": 18,
+     "type": "spawn",
+     "name": "east-door",
+     "x": 278,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -1303,7 +1346,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 17,
+ "nextobjectid": 19,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",
