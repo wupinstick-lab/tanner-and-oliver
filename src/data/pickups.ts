@@ -42,6 +42,9 @@ export interface PickupDef {
 /** How long one shine takes to play: 4 frames. */
 export const PICKUP_SHINE_FPS = 12;
 
+/** The Glow Stone's glow loop (9 frames from the Dungeon pack's crystals), a little slower. */
+export const GLOW_STONE_GLOW_FPS = 10;
+
 export const PICKUPS = {
   /** The Hero's Gear (docs/STORY.md Quest 1), on the pedestal in the Hero's Shrine. */
   'sword-and-shield': {
@@ -66,13 +69,18 @@ export const PICKUPS = {
     groundY: 7,
     smallKey: true,
   },
-  /** Glow Stone 1: King Croakwart coughs it up when he's beaten (docs/STORY.md Dungeon 1). */
+  /**
+   * Glow Stone 1: King Croakwart coughs it up when he's beaten (docs/STORY.md Dungeon 1).
+   * The Dungeon pack's crystal in Thornroot green (assets-source/objects/glow-stones/
+   * crystals.py), glowing and sparkling now and then.
+   */
   'glow-stone-1': {
     name: 'Glow Stone',
     items: ['glow_stone_1'],
-    icon: 'item-glow-stone',
+    icon: 'glow-stone-1',
     size: 16,
-    groundY: 7,
+    groundY: 15,
+    shine: { sheet: 'glow-stone-1-glow', everyMs: 2000 },
     holdUp: true,
   },
   /** A boss's reward: one more heart (the Exterior pack's heart container icon). */

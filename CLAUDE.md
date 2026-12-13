@@ -628,8 +628,12 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/` (edit the maps in Tiled now). Title: Continue / New game, and New
   game asks before erasing the save (`systems/titleMenu.ts`, `src/data/title.ts`). Save
   version 3: the 2 → 3 migration gives `prologue_done` to older saves. Art: the Glow Stones
-  are three copies of one PixelLab stone snapped to the Gold ramp
-  (`assets-source/objects/glow-stones/clean.py`, which also writes a single-stone icon);
+  are the Dungeon pack's crystals, one colour per dungeon (green Thornroot, cyan Mines,
+  violet Cloud Tower; picked from `assets-source/objects/glow-stones/pack-candidates/`), made
+  by `assets-source/objects/glow-stones/crystals.py`: the small gems grouped in the lighthouse
+  lamp (`glow-stones.png`), the tall glowing crystal on the ground (`glow-stone-1` with its
+  9-frame `glow-stone-1-glow` loop, played as the pickup's shine) and a small-gem icon for the
+  Pause screen (`item-glow-stone`). The old gold PixelLab stone (`clean.py`) is kept there;
   Morty's cloud, gloom fog and the boulder are hand-painted (`assets-source/objects/`).
 - Quest 1 (ROADMAP step 14): the treehouse yard's east edge leads to `pinebrook-village`
   (60x22; rebuilt with the Super Retro World tiles in Phase 4.5 step 4, see the asset switch
@@ -748,7 +752,7 @@ they're done, and keep this section in sync with it.
   hand-painted `big lily pad` (tiles-outdoors, walkable), the exit tunnel and the way back
   shut by clear gates (`d1_cleared`) until he's beaten, so his hops can't knock the boys out.
 - Dungeon 1 ending (build step 15): beaten, he reels, sits down hard and coughs Glow Stone 1
-  (item `glow_stone_1`, flag `glowstone_1`) onto the grass, says `croakwart_defeated` (speaker
+  (item `glow_stone_1`, flag `glowstone_1`; the green crystal, glowing) onto the grass, says `croakwart_defeated` (speaker
   `croakwart`, a 32x32 crop of his idle frame), flops into the pond and sinks
   (`KingCroakwart.sulk`, `flop`; numbers in `CROAKWART_DEFEAT`; scene in WorldScene
   `beatBoss`), then the clear gates open and the heart container appears. A `pickup` may
