@@ -78,6 +78,48 @@ the north wall and 1 tile for each other side. Reference mock-up:
   shadow down and to the right.
 - **Light:** soft glows round fires, crystals and glowing things, and darker corners.
 
+## Outdoor areas
+
+Every outdoor area follows the Super Retro World sample screenshots
+(`SuperRetroOdyssey_ExteriorPack_week4/package/screenshots`, mainly 1, 5, 12, 22 and 35; the
+model is screenshot 1, the Nature Dungeon pack's own sample), snapped by `build.py` to the
+ramps above. Picked look: C, "terraced" (2026-12-13), from
+`assets-source/maps/woods-style-options.png`; plan and tile ids:
+`docs/plans/overworld-style.md`. A screen is never a flat sheet of one green: it has a lit
+middle where the boys walk, darker ground under the trees round it, and at least one change
+of height.
+
+- **Grass:** the Nature Dungeon grass fill, with a tile of sprouts or tiny flowers now and
+  then (about one in six), never in rows.
+- **Forest floor:** dark grass in soft blobs round the trunks of trees and clumps (a tufted
+  light edge, no straight sides). Clearings, paths and the spots where the boys stop stay
+  light.
+- **Paths:** dirt with a tufted grass edge, lumpy rather than ruled: bulge it out a tile
+  here and there, round its corners, let it widen where paths meet. Cobble stays for the
+  village roads.
+- **Tree walls:** the edges of an area are dense trees, not single trees spaced out. Rows
+  two tiles apart, so each crown (in `Above`) lies over the trunks of the row behind it (in
+  `Decor`), never over another crown in the same layer; stagger the rows sideways. Single
+  trees only inside clearings.
+- **Terraces:** most screens have a raised area: the earth cliff kit (`tiles-outdoors`), a
+  grass rim row the boys can walk on and two rows of rock face, with stairs (two tiles wide
+  on a main path) up through it. The cliff tiles don't bring their own grass: the area's
+  grass shows through round the rock, so there are no seams. Where a terrace ends inside a
+  screen, its end column runs straight down to the ground; there is no rock line up its side
+  above the rim (the top just meets the grass beside it). Slate (grey) is for Lighthouse
+  Hill, the coast and Foggy Peak.
+- **Shadows:** one band along the foot of each face and down beside its end, meeting in one
+  corner. It is the ground there one ramp step darker (grass, dirt and dark grass alike),
+  with a wavy edge and a checkered fringe (see "Making maps look 3D"). Tiled can't darken
+  what's under a tile, so these are shaded copies of the ground tiles, in `Ground`; keep
+  the ground along a cliff foot plain (no sprouts) so the set stays small.
+- **Details:** mossy boulders, mushrooms, ferns, stumps, roots and fallen logs in the
+  clearings and along the tree walls, a few per screen, sitting on the ground (their tiles
+  carry no grass of their own).
+- **Light rays:** soft diagonal light from the top-left, over the whole screen (the Ranch
+  pack's ray overlays, drawn by the game, not by tiles): gold in the woods and the green
+  areas, none in dark areas, at night or in the Gloom. Each area may pick its colour.
+
 ## Making maps look 3D (outdoor areas)
 
 Outdoor maps get the same 3/4 depth as dungeon rooms, never a flat sheet of grass. Use the
@@ -88,8 +130,10 @@ Super Retro World packs' cliff and mountain autotiles (snapped by `build.py`).
 - **One light direction** (top-left): south and east sides are darker on cliffs, trees and
   buildings alike.
 - **Shadows:** shadow tiles under trees and buildings and along the foot of cliffs, drawn in
-  the ramps' darker shades (hue-shifted, not a black overlay). They go in `Decor`: maps keep
-  exactly the five layers, so there is no separate shadow layer.
+  the ramps' darker shades (hue-shifted, not a black overlay). Maps keep exactly the five
+  layers, so there is no separate shadow layer: the flat `grass shadows` go in `Decor` over
+  plain grass; in restyled areas the shadows are shaded copies of the ground tiles, in
+  `Ground` (see "Outdoor areas").
 - **Stacked heights:** terraces (lowland, hills, mountains) joined by stairs and ramps.
 - **Overlap:** tree crowns and roof edges hang over the tile above them, in `Above`.
 - **Water depth:** shore rims, and a darker edge where water meets a cliff.
