@@ -19,6 +19,9 @@ This game is **Tanner & Oliver: Into the Gloom**. It is the first of a trilogy
 Best friends **Tanner** and **Oliver** live in **Pinebrook Village**, a cozy town in
 a green valley. On a hill above the village, the **Old Lighthouse** holds three
 **Glow Stones** that keep the valley bright and keep the creeping **Gloom** away.
+Each stone is a glowing crystal in its own colour, and Morty hides each one in the dungeon
+that matches it: green in Thornroot Hollow, cyan in the Gloomstone Mines, violet in his
+Cloud Tower.
 
 One stormy night, the grumpy wizard **Morty Muks** swoops in on a cloud and steals
 all three Glow Stones. He hides one in each of three dungeons. The Gloom starts to

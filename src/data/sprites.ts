@@ -1,6 +1,6 @@
 import type { Facing } from '../components/movement';
 import { BOY_HURT_FPS, SWING_FPS } from './combat';
-import { PICKUP_SHINE_FPS } from './pickups';
+import { GLOW_STONE_GLOW_FPS, PICKUP_SHINE_FPS } from './pickups';
 import { DASH_FPS } from './dash';
 import { PUSH_FPS } from './blocks';
 import { LIFT_FPS } from './liftables';
@@ -206,6 +206,15 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     animation: 'shine',
     frames: 4,
     fps: PICKUP_SHINE_FPS,
+    directions: FACES_VIEWER,
+    once: true,
+  },
+  // Glow Stone 1 lying on the ground (assets-source/objects/glow-stones/crystals.py).
+  {
+    key: 'glow-stone-1-glow',
+    animation: 'glow',
+    frames: 9,
+    fps: GLOW_STONE_GLOW_FPS,
     directions: FACES_VIEWER,
     once: true,
   },
