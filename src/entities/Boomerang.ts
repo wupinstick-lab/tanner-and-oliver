@@ -2,7 +2,6 @@ import * as Phaser from 'phaser';
 import {
   BOOMERANG_CATCH_RADIUS,
   BOOMERANG_DEPTH,
-  BOOMERANG_GLOW,
   BOOMERANG_HIT_SIZE,
   BOOMERANG_RANGE,
   BOOMERANG_RETURN_SPEED,
@@ -31,28 +30,19 @@ export interface Fetched {
 }
 
 /**
- * The boomerang while it flies (only one at a time): it spins, glows faintly gold, and
- * carries back whatever it fetched. The flight itself is src/systems/boomerang.ts; what
+ * The boomerang while it flies (only one at a time): it spins and carries back
+ * whatever it fetched. The flight itself is src/systems/boomerang.ts; what
  * it hits is WorldScene's to decide.
  */
 export class Boomerang {
   private flight: Flight | undefined;
   private readonly sprite: Phaser.GameObjects.Sprite;
-  private readonly glow: Phaser.GameObjects.Graphics;
   readonly fetched: Fetched[] = [];
 
   constructor(scene: Phaser.Scene) {
     // Always over the boys and walls: it's in the air.
     this.sprite = scene.add.sprite(0, 0, BOOMERANG_TEXTURE).setDepth(BOOMERANG_DEPTH);
     this.sprite.setVisible(false);
-    const { color, alpha, radius } = BOOMERANG_GLOW;
-    this.glow = scene.add
-      .graphics()
-      .fillStyle(color, alpha)
-      .fillCircle(0, 0, radius)
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setDepth(BOOMERANG_DEPTH - 1)
-      .setVisible(false);
   }
 
   get flying(): boolean {
@@ -79,7 +69,6 @@ export class Boomerang {
     this.flight = startFlight(from, dir, thrower);
     this.fetched.length = 0;
     this.sprite.setVisible(true).play(animationKey(BOOMERANG_TEXTURE, 'down'));
-    this.glow.setVisible(true);
     this.draw();
   }
 
@@ -95,7 +84,6 @@ export class Boomerang {
     if (!caught) return undefined;
     this.flight = undefined;
     this.sprite.stop().setVisible(false);
-    this.glow.setVisible(false);
     return this.fetched.splice(0);
   }
 
@@ -104,7 +92,6 @@ export class Boomerang {
     this.flight = undefined;
     this.fetched.length = 0;
     this.sprite.stop().setVisible(false);
-    this.glow.setVisible(false);
   }
 
   private draw(): void {
@@ -112,7 +99,6 @@ export class Boomerang {
     const x = Math.round(this.flight.x);
     const y = Math.round(this.flight.y);
     this.sprite.setPosition(x, y);
-    this.glow.setPosition(x, y);
     for (const thing of this.fetched) thing.follow({ x, y });
   }
 }

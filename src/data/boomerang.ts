@@ -1,11 +1,14 @@
 /**
  * The boomerang (docs/plans/dungeon-1.md 3): thrown with the Item button, it flies out,
  * turns back and returns to whoever threw it. It stuns enemies, switches orbs on and
- * fetches hearts, coins and keys. Art: assets-source/items/boomerang/clean.py.
+ * fetches hearts, coins and keys. Art: the user's own frames, snapped by
+ * assets-source/items/boomerang/mine/preview.py.
  */
 export const BOOMERANG_ITEM = 'boomerang';
 export const BOOMERANG_TEXTURE = 'boomerang-spin';
-export const BOOMERANG_FPS = 16;
+/** The spin: 8 frames, an eighth of a turn each; 24 fps is three turns a second. */
+export const BOOMERANG_FRAMES = 8;
+export const BOOMERANG_FPS = 24;
 /** How far it flies out before turning back (px): 6 tiles. */
 export const BOOMERANG_RANGE = 96;
 /** Speed going out and coming back (px/s); back is a little faster so it never lags far. */
@@ -26,5 +29,3 @@ export const THROW_FPS = 15;
 export const THROW_MS = (3 / THROW_FPS) * 1000;
 /** In the air: over every Y-sorted thing (and the timer pips), under the Above layer. */
 export const BOOMERANG_DEPTH = 9_995;
-/** Its faint gold glow, a light drawn under it (docs/ART.md glow). */
-export const BOOMERANG_GLOW = { color: 0xf0c850, alpha: 0.35, radius: 7 } as const;

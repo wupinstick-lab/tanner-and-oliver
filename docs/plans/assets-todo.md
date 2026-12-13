@@ -33,7 +33,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 |-------|------|--------|
 | Thornroot tileset: root walls, dirt floor variants, moss, pits, root doorways | 16x16 | done (`tiles-thornroot`) |
 | Decor: giant roots, mushroom clusters, hanging vines | various | done (`tiles-thornroot`, `tiles-outdoors`) |
-| Boomerang icon + 4-frame spin | 16x16 | done (`item-boomerang`, `boomerang-spin`) |
+| Boomerang icon + 8-frame spin | 16x16 | done (`item-boomerang`, `boomerang-spin`; drawn by the user) |
 | Vine wall + cut-leaf particles | 16x16 | done (`vine.png`, look B; leaves are a code pattern) |
 | Thorn bush (woods' Thornroot Hollow gap) | 32x32, 4 frames | done (`thorn-bush.png`, PixelLab) |
 | Stump block | 16x16 | done (`stump.png`) |
