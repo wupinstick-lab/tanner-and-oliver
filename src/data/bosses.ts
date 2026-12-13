@@ -1,3 +1,5 @@
+import type { PickupId } from './pickups';
+
 /**
  * Boss numbers. King Croakwart, Dungeon 1's boss (docs/plans/dungeon-1.md §4.4): the rules
  * are in src/systems/croakwartBrain.ts. Times in ms, distances in px, damage in half-hearts.
@@ -73,6 +75,26 @@ export interface CroakwartDef {
 
 /** The tongue's bead and tip (assets-source/king-croakwart/pack.py). */
 export const CROAKWART_TONGUE = ['croakwart-tongue-segment', 'croakwart-tongue-tip'] as const;
+
+/**
+ * His defeat scene (dungeon-1.md §4.4): dizzy, he sits down hard and coughs up the Glow
+ * Stone, which arcs onto the grass in front of him; after his lines he flops into the pond
+ * behind him and sinks out of sight.
+ */
+export const CROAKWART_DEFEAT = {
+  /** The pickup he coughs up; it lands on its `pickup` spot in the room. */
+  coughs: 'glow-stone-1' satisfies PickupId,
+  dizzyMs: 900,
+  stoneFlightMs: 550,
+  /** How high the stone flies at the top of its arc (px). */
+  stoneArc: 24,
+  /** Where he flops to, from his feet (px): back into the water behind his pad. */
+  flopTo: { x: 0, y: -48 },
+  flopMs: 600,
+  flopHeight: 24,
+  /** How long he takes to sink out of sight once he's in the water. */
+  sinkMs: 500,
+} as const;
 
 /** Where croaked slimes pop out: this far to either side of his feet, and a little in front. */
 export const CROAK_SLIME_SPREAD = 28;

@@ -202,8 +202,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 
 **To make** (new, by step; details in `docs/plans/assets-todo.md`):
 - Step 15, Dungeon 1: a soft glow on a lit orb, a key icon for the HUD (it shows
-  "Keys N" in text for now), heart container, shockwave ring. Drafted, not in the game yet:
-  King Croakwart.
+  "Keys N" in text for now). Done: King Croakwart, his shockwave ring (drawn in code), the
+  heart container (Exterior pack) and the Glow Stone icon.
 - Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
   boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.
@@ -233,7 +233,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Step 13, room 6 (Lily Island), and room 7's west door and east key door
   - [x] Step 13, room 8 (Bramble Bridge, the Croak Key), and room 7's east door
   - [x] Step 14: King Croakwart (brain, drawing, test room) and room 9 (his pond)
-  - [ ] Steps 15 and 16: the ending, docs
+  - [x] Steps 15 and 16: the ending (defeat scene, Glow Stone 1, heart container, the
+    exit tunnel to the woods, Grandpa's new lines) and docs
+  - [ ] A full playthrough from the woods, on PC and on a phone
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)

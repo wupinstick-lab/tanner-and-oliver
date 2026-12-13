@@ -12,6 +12,7 @@ export const FLAGS = [
   'has_croak_key',
   'd1_cleared',
   'glowstone_1',
+  'heart_container_d1',
   'has_lantern',
   'has_bombs',
   'd2_cleared',

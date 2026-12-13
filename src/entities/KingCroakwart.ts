@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { SHADOW_ALPHA } from '../data/constants';
 import { HIT_FLASH_MS } from '../data/combat';
-import { CROAKWART_TONGUE, KING_CROAKWART } from '../data/bosses';
+import { CROAKWART_DEFEAT, CROAKWART_TONGUE, KING_CROAKWART } from '../data/bosses';
 import type { CroakwartEnemyDef } from '../data/enemies';
 import { animationKey } from '../data/sprites';
 import { events } from '../core/GameContext';
@@ -149,6 +149,68 @@ export class KingCroakwart implements Enemy {
 
   stop(): void {
     this.sprite.anims.pause();
+  }
+
+  /**
+   * Beaten (his defeat scene): his rings and bar go, he reels a moment, then sits down hard
+   * and coughs. `coughed` is told where his mouth is once the cough is over.
+   */
+  sulk(coughed: (mouth: Point) => void): void {
+    this.rings = [];
+    this.drawEffects();
+    this.drawBar();
+    this.sprite.clearTint();
+    this.play('dizzy');
+    this.scene.time.delayedCall(CROAKWART_DEFEAT.dizzyMs, () => {
+      this.play('defeated');
+      this.sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => coughed(this.mouth()));
+    });
+  }
+
+  /**
+   * He hops back into the pond behind him and sinks out of sight, sulking. `splashed` is told
+   * where he went under; he's gone after that (call `destroy`).
+   */
+  flop(splashed: (at: Point) => void): void {
+    const { flopTo, flopMs, flopHeight } = CROAKWART_DEFEAT;
+    const from = { ...this.brain.feet };
+    const to = { x: from.x + flopTo.x, y: from.y + flopTo.y };
+    this.sprite.anims.stop();
+    this.sprite.setFrame('crouch-down-0');
+    this.scene.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: flopMs,
+      onUpdate: (tween) => {
+        const t = tween.getValue() ?? 0;
+        const x = Math.round(from.x + (to.x - from.x) * t);
+        const y = Math.round(from.y + (to.y - from.y) * t);
+        // Up and down in one arc: highest halfway.
+        const height = Math.round(4 * flopHeight * t * (1 - t));
+        this.sprite.setPosition(x, y - height).setDepth(y);
+        this.shadow.setPosition(x, y - 1).setDepth(y - 1);
+      },
+      onComplete: () => {
+        this.shadow.setVisible(false);
+        splashed(to);
+        this.sink(to.y);
+      },
+    });
+  }
+
+  /** Down through the water line: the rows under it are cut off as he goes. */
+  private sink(waterY: number): void {
+    const { feetY, frameSize } = this.def;
+    this.scene.tweens.addCounter({
+      from: 0,
+      to: feetY,
+      duration: CROAKWART_DEFEAT.sinkMs,
+      onUpdate: (tween) => {
+        const sunk = Math.round(tween.getValue() ?? 0);
+        this.sprite.setY(waterY + sunk).setCrop(0, 0, frameSize, feetY - sunk);
+      },
+      onComplete: () => this.sprite.setVisible(false),
+    });
   }
 
   destroy(): void {

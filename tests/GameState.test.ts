@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  addHeartContainer,
   addItem,
   createNewGameState,
   hasFlag,
@@ -9,8 +10,18 @@ import {
 } from '../src/core/GameState';
 import { FLAGS, isFlagName } from '../src/data/flags';
 import { ITEMS } from '../src/data/items';
+import { HP_PER_HEART } from '../src/data/constants';
 
 describe('GameState', () => {
+  it('gives one more heart, all filled, for a heart container', () => {
+    const state = createNewGameState();
+    const before = state.maxHp;
+    state.hp = 1;
+    addHeartContainer(state);
+    expect(state.maxHp).toBe(before + HP_PER_HEART);
+    expect(state.hp).toBe(state.maxHp);
+  });
+
   it('sets and reads flags', () => {
     const state = createNewGameState();
     expect(hasFlag(state, 'prologue_done')).toBe(false);

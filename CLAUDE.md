@@ -745,9 +745,21 @@ they're done, and keep this section in sync with it.
   `boss_croaked`. `test-boss.tmj` (no door) to fight him alone. Room 9, `thornroot-pond`, look A
   "shore" (`assets-source/maps/thornroot-pond-srw.py`; room 7's north door by
   `thornroot-snappers-north-door.py`): grass, the pond round the north and sides, his
-  hand-painted `big lily pad` (tiles-outdoors), the exit tunnel shut by a clear gate
-  (`d1_cleared`). The defeat scene, Glow Stone, heart container and the tunnel's door are next.
-- Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
+  hand-painted `big lily pad` (tiles-outdoors, walkable), the exit tunnel and the way back
+  shut by clear gates (`d1_cleared`) until he's beaten, so his hops can't knock the boys out.
+- Dungeon 1 ending (build step 15): beaten, he reels, sits down hard and coughs Glow Stone 1
+  (item `glow_stone_1`, flag `glowstone_1`) onto the grass, says `croakwart_defeated` (speaker
+  `croakwart`, a 32x32 crop of his idle frame), flops into the pond and sinks
+  (`KingCroakwart.sulk`, `flop`; numbers in `CROAKWART_DEFEAT`; scene in WorldScene
+  `beatBoss`), then the clear gates open and the heart container appears. A `pickup` may
+  have `needs_flag` (both rewards: d1_cleared) and an `enemy` `until_flag` (him: gone once
+  cleared), via `spotShows` in `systems/rooms.ts`. Pickups may be `holdUp` (held up with a
+  "You got" banner) or `heartContainer` (needs a `flag`; `addHeartContainer` adds a heart
+  and fills them all; art from the Exterior pack, `assets-source/objects/heart-container/cut.py`).
+  The tunnel's `north-door` leads out to the woods' `hollow-door`, one way (the only door
+  `maps.test.ts` lets go without a way back). Grandpa's `grandpa_after_d1` sends the boys to
+  Pip. A full playthrough on PC and phone is still to do.
+- Next: a full Dungeon 1 playthrough, then Quest 2 (ROADMAP step 16). Dungeon 1's plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

@@ -51,6 +51,13 @@ export const ITEMS = {
     flag: 'has_croak_key',
     icon: 'item-croak-key',
   },
+  glow_stone_1: {
+    id: 'glow_stone_1',
+    name: 'Glow Stone',
+    description: 'The first of the three. King Croakwart says it kept him up all night.',
+    flag: 'glowstone_1',
+    icon: 'item-glow-stone',
+  },
   lantern: {
     id: 'lantern',
     name: 'Lantern',

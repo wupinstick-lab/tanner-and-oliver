@@ -2,7 +2,8 @@
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
 (enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs), 8 (small keys and doors), 9 (the boomerang) and 10 (thorn snapper and
-puffshroom), step 11 (the tiles, built early) and 12 (the woods entrance and rooms 1 to 5).
+puffshroom), step 11 (the tiles, built early), 12 (the woods entrance and rooms 1 to 5),
+13 (rooms 6 to 8), 14 (King Croakwart and room 9) and 15 (the ending).
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -564,9 +565,18 @@ step is made at the start of that step, after you've seen the drafts.
     down the sides, his `big lily pad` (hand-painted, `assets-source/objects/lily-pad/`) in an
     inlet, the exit tunnel (hollow-tree archway) shut by a clear gate with flag `d1_cleared`.
     Its door to the woods, the defeat scene, the Glow Stone and the heart container are
-    step 15; beaten, he still just poofs.
+    step 15.
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,
     `d1_cleared`, Grandpa's new lines. Full playthrough from the woods, on PC and on a phone.
+    **Done 2026-12-13** (the playthrough is still to do): beaten, he reels, sits down hard
+    and coughs Glow Stone 1 onto the grass (it lies there as a pickup, not on a pedestal:
+    no pedestal art needed), says his lines (`croakwart_defeated`, his own portrait), flops
+    into the pond and sinks; then the clear gates open (`d1_cleared`) and the heart container
+    appears. Both rewards are `pickup`s with `needs_flag` d1_cleared, held up with a banner
+    when taken (`holdUp`); the heart container (`heartContainer`, flag `heart_container_d1`)
+    adds a heart and fills them all. He has `until_flag` d1_cleared, so he's gone for good.
+    The tunnel's `north-door` leads out to the woods' `hollow-door`, one way. Grandpa's
+    `grandpa_after_d1` sends the boys to Pip at the lighthouse.
 16. **Docs:** tick ROADMAP step 15, update CLAUDE.md "Current status" and STORY.md/ART.md
     where they changed.
 

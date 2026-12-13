@@ -19,6 +19,7 @@ import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
 import { canPull, canSlideTo, fallsInto, pulledTo, pushedTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS } from '../src/data/blocks';
 import { DASH_MS, DASH_SPEED } from '../src/data/dash';
+import { CROAKWART_DEFEAT } from '../src/data/bosses';
 import { ENEMIES } from '../src/data/enemies';
 import { bossArena } from '../src/systems/croakwartBrain';
 import { landingSpot } from '../src/systems/dash';
@@ -149,8 +150,11 @@ describe('map files', () => {
   });
 
   it('gives every door a way back', () => {
+    // The pond's exit tunnel is a one-way way out of Thornroot Hollow (dungeon-1.md §5).
+    const oneWay = new Set(['thornroot-pond north-door']);
     for (const key of keys) {
       for (const door of rooms[key].objects.doors) {
+        if (oneWay.has(`${key} ${door.name}`)) continue;
         const back = rooms[door.targetMap].objects.doors.some((d) => d.targetMap === key);
         expect(back, `${key} door ${door.name} -> ${door.targetMap}`).toBe(true);
       }
@@ -672,6 +676,24 @@ describe('Thornroot Hollow, room 9', () => {
     const back = pond.objects.doors.find((d) => d.targetMap === 'thornroot-snappers')!;
     expect(gates).toHaveLength(2);
     expect(gates.some((g) => g.x <= back.x && g.x + g.width >= back.x + back.width)).toBe(true);
+  });
+
+  it('is gone once beaten, and leaves his rewards', () => {
+    expect(boss.untilFlag).toBe('d1_cleared');
+    const rewards = pond.objects.pickups.filter((p) => p.needsFlag === 'd1_cleared');
+    expect(rewards.map((p) => p.pickupId).sort()).toEqual(['glow-stone-1', 'heart-container']);
+    expect(rewards.find((p) => p.pickupId === 'heart-container')?.flag).toBe('heart_container_d1');
+    for (const { x, y } of rewards) expect(isWalkable(pond, x, y)).toBe(true);
+    expect(rewards.some((p) => p.pickupId === CROAKWART_DEFEAT.coughs)).toBe(true);
+  });
+
+  it('lets the boys out through the tunnel to the woods, behind its gate', () => {
+    const exit = pond.objects.doors.find((d) => d.targetMap === 'whispering-woods')!;
+    expect(exit.targetSpawn).toBe('hollow-door');
+    const gate = pond.objects.clearGates.find((g) => g.y < 4 * TILE_SIZE)!;
+    expect(gate.x).toBeLessThanOrEqual(exit.x);
+    expect(gate.x + gate.width).toBeGreaterThanOrEqual(exit.x + exit.width);
+    expect(gate.y).toBeGreaterThan(exit.y);
   });
 
   it('joins room 7 to the pond behind the big door, and back', () => {

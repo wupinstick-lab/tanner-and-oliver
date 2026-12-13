@@ -7,7 +7,7 @@ import {
   wrapText,
 } from '../src/systems/dialogue';
 import { createNewGameState, hasFlag } from '../src/core/GameState';
-import type { Conversation } from '../src/data/dialogue';
+import { DIALOGUE_VARIANTS, type Conversation } from '../src/data/dialogue';
 
 // 1000 letters a second = 1 letter per millisecond, so the numbers stay exact.
 const options = { charsPerSecond: 1000, maxChars: 12 };
@@ -125,6 +125,11 @@ describe('resolveDialogue', () => {
     expect(resolveDialogue('grandpa', variants, has('quest1_started', 'has_sword'))).toBe(
       'grandpa_after_gear',
     );
+  });
+
+  it('has Grandpa send the boys on to Quest 2 once Thornroot Hollow is cleared', () => {
+    const has = (flag: string) => ['quest1_started', 'has_sword', 'd1_cleared'].includes(flag);
+    expect(resolveDialogue('grandpa', DIALOGUE_VARIANTS, has)).toBe('grandpa_after_d1');
   });
 
   it('leaves conversations without variants alone', () => {

@@ -35,7 +35,14 @@ export const PORTRAIT_SIZE = 32;
 const SOUTH_IDLE = 'idle-down-0';
 
 export type SpeakerId =
-  'tanner' | 'oliver' | 'grandpa-bramble' | 'farmer' | 'baker' | 'shopkeeper' | 'morty';
+  | 'tanner'
+  | 'oliver'
+  | 'grandpa-bramble'
+  | 'farmer'
+  | 'baker'
+  | 'shopkeeper'
+  | 'morty'
+  | 'croakwart';
 
 /** A 16x16 face cut from a character's south idle frame, shown at 2x. */
 function faceCrop(sheet: string, x: number, y: number): PortraitCrop {
@@ -94,6 +101,19 @@ export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
       width: 16,
       height: 16,
       scale: 2,
+    },
+  },
+  // His frames are 64x64, so his face and crown fill the portrait at 1x.
+  croakwart: {
+    name: 'King Croakwart',
+    portrait: {
+      sheet: 'croakwart-idle',
+      frame: 'idle-down-0',
+      x: 13,
+      y: 2,
+      width: 32,
+      height: 32,
+      scale: 1,
     },
   },
 };

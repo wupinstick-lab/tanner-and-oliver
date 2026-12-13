@@ -57,6 +57,12 @@ export function missingItems(state: GameState, ids: readonly ItemId[]): ItemId[]
   return ids.filter((id) => !state.inventory.includes(id));
 }
 
+/** A heart container: one more heart, and every heart filled. */
+export function addHeartContainer(state: GameState): void {
+  state.maxHp += HP_PER_HEART;
+  state.hp = state.maxHp;
+}
+
 export function swapBoy(state: GameState): BoyId {
   state.activeBoy = state.activeBoy === 'tanner' ? 'oliver' : 'tanner';
   return state.activeBoy;

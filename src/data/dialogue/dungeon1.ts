@@ -100,3 +100,32 @@ export const THORNROOT_POND: Conversation = {
     { speaker: 'tanner', text: 'Boomerang the puff, then bonk the frog. Got it.' },
   ],
 };
+
+/** Room 9: King Croakwart is beaten and coughs up Glow Stone 1 (dungeon-1.md §4.4). */
+export const CROAKWART_DEFEATED: Conversation = {
+  lines: [
+    { speaker: 'croakwart', text: 'Ribbit... FINE! Take your shiny rock.' },
+    { speaker: 'croakwart', text: 'It kept me up all night anyway. Glowing. ALL. NIGHT.' },
+    { speaker: 'oliver', text: 'He coughed it up. Just like the chicken!' },
+    { speaker: 'tanner', text: 'Why does everything around here keep swallowing stuff?' },
+  ],
+};
+
+/** Grandpa once Thornroot Hollow is cleared: on to Quest 2 (docs/STORY.md). */
+export const GRANDPA_AFTER_D1: Conversation = {
+  lines: [
+    {
+      speaker: 'grandpa-bramble',
+      text: 'A Glow Stone! And you beat a frog king? I once lost a staring contest to a frog.',
+    },
+    {
+      speaker: 'grandpa-bramble',
+      text: 'The Gloom has made the mine path too dark to walk. You will need a light.',
+    },
+    {
+      speaker: 'grandpa-bramble',
+      text: 'Go see Pip up at the lighthouse on the hill. He has an old lantern.',
+    },
+    { speaker: 'oliver', text: 'A lighthouse keeper with a lantern. Makes sense.' },
+  ],
+};

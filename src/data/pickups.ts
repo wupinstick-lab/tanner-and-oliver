@@ -30,6 +30,13 @@ export interface PickupDef {
    * `flag`, so it's picked up only once.
    */
   smallKey?: true;
+  /**
+   * One more heart, all hearts filled (`items` is empty). Placed with a `flag`, so it's
+   * picked up only once.
+   */
+  heartContainer?: true;
+  /** A treasure: the leader holds it up with "You got ...!", like a chest's. */
+  holdUp?: true;
 }
 
 /** How long one shine takes to play: 4 frames. */
@@ -58,6 +65,25 @@ export const PICKUPS = {
     size: 16,
     groundY: 7,
     smallKey: true,
+  },
+  /** Glow Stone 1: King Croakwart coughs it up when he's beaten (docs/STORY.md Dungeon 1). */
+  'glow-stone-1': {
+    name: 'Glow Stone',
+    items: ['glow_stone_1'],
+    icon: 'item-glow-stone',
+    size: 16,
+    groundY: 7,
+    holdUp: true,
+  },
+  /** A boss's reward: one more heart (the Exterior pack's heart container icon). */
+  'heart-container': {
+    name: 'Heart Container',
+    items: [],
+    icon: 'heart-container',
+    size: 16,
+    groundY: 7,
+    heartContainer: true,
+    holdUp: true,
   },
 } as const satisfies Record<string, PickupDef>;
 

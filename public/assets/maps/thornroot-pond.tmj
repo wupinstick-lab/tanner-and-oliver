@@ -814,11 +814,93 @@
        "name": "enemy_id",
        "type": "string",
        "value": "king_croakwart"
+      },
+      {
+       "name": "until_flag",
+       "type": "string",
+       "value": "d1_cleared"
       }
      ]
     },
     {
      "id": 6,
+     "type": "pickup",
+     "name": "glow stone",
+     "x": 144,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "pickup_id",
+       "type": "string",
+       "value": "glow-stone-1"
+      },
+      {
+       "name": "needs_flag",
+       "type": "string",
+       "value": "d1_cleared"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "type": "pickup",
+     "name": "heart container",
+     "x": 176,
+     "y": 136,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "pickup_id",
+       "type": "string",
+       "value": "heart-container"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "heart_container_d1"
+      },
+      {
+       "name": "needs_flag",
+       "type": "string",
+       "value": "d1_cleared"
+      }
+     ]
+    },
+    {
+     "id": 8,
+     "type": "door",
+     "name": "north-door",
+     "x": 224,
+     "y": 16,
+     "width": 32,
+     "height": 8,
+     "point": false,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "whispering-woods"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "hollow-door"
+      }
+     ]
+    },
+    {
+     "id": 9,
      "type": "trigger",
      "name": "arrive",
      "x": 128,
@@ -1083,7 +1165,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 7,
+ "nextobjectid": 10,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",
