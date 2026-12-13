@@ -61,3 +61,13 @@ export const THORNROOT_SNAPPERS: Conversation = {
     { speaker: 'tanner', text: "Turtle pancakes. Let's go." },
   ],
 };
+
+/** Room 6: Small Key 2 on the island, and a stump stuck on the jetty. */
+export const THORNROOT_ISLAND: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'A key! On that tiny island in the middle of the pond.' },
+    { speaker: 'tanner', text: "I'm not swimming. Ponds have... things in them." },
+    { speaker: 'oliver', text: 'The boomerang could fetch it. From the end of that jetty.' },
+    { speaker: 'tanner', text: "There's a stump on it. Leave that to me. I'm a stump expert now." },
+  ],
+};

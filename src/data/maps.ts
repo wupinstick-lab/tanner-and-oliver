@@ -67,6 +67,12 @@ export const MAPS = {
     defaultSpawn: 'west-door',
     dungeon: 'thornroot',
   },
+  // Room 6, drafted by assets-source/maps/thornroot-island-srw.py.
+  'thornroot-island': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'east-door',
+    dungeon: 'thornroot',
+  },
   // Room 7, drafted by assets-source/maps/thornroot-snappers-srw.py.
   'thornroot-snappers': {
     tilesets: THORNROOT_TILESETS,

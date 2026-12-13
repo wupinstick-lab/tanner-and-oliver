@@ -988,6 +988,78 @@
        "value": "thornroot_snappers"
       }
      ]
+    },
+    {
+     "id": 14,
+     "type": "door",
+     "name": "west-door",
+     "x": 0,
+     "y": 80,
+     "width": 8,
+     "height": 32,
+     "point": false,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "thornroot-island"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "east-door"
+      }
+     ]
+    },
+    {
+     "id": 15,
+     "type": "spawn",
+     "name": "west-door",
+     "x": 42,
+     "y": 104,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "right"
+      }
+     ]
+    },
+    {
+     "id": 16,
+     "type": "lock",
+     "name": "east key door",
+     "x": 312,
+     "y": 112,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "look",
+       "type": "string",
+       "value": "chain_door_e"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "door_thornroot_snappers_east"
+      },
+      {
+       "name": "key",
+       "type": "string",
+       "value": "small"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -1231,7 +1303,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 14,
+ "nextobjectid": 17,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",
