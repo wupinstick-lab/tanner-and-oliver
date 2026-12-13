@@ -60,6 +60,27 @@ export function canSlideTo(
   return !taken.some((r) => rectsOverlap(r, target));
 }
 
+/**
+ * True when every tile of `target` lies over a gap: a loose block pushed there drops into
+ * the pit. A block only partly over one is stopped at the edge instead.
+ */
+export function fallsInto(target: Rect, gaps: readonly Rect[], tileSize: number): boolean {
+  for (let y = target.y; y < target.y + target.height; y += tileSize) {
+    for (let x = target.x; x < target.x + target.width; x += tileSize) {
+      const middle = { x: x + tileSize / 2, y: y + tileSize / 2 };
+      const over = gaps.some(
+        (g) =>
+          middle.x >= g.x &&
+          middle.x < g.x + g.width &&
+          middle.y >= g.y &&
+          middle.y < g.y + g.height,
+      );
+      if (!over) return false;
+    }
+  }
+  return true;
+}
+
 /** Pulling: he faces the block and holds exactly the opposite way. */
 export function isPulling(facing: Facing, input: DirectionInput): boolean {
   return pushDirection(input) === OPPOSITE[facing];

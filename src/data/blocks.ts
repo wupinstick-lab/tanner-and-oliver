@@ -6,6 +6,10 @@ export const PUSH_BOY: BoyId = 'tanner';
 export const PUSH_DELAY_MS = 250;
 /** Time for a block to slide one tile. */
 export const PUSH_SLIDE_MS = 300;
+/** Time for a block pushed into a pit to shrink away once it's over the edge. */
+export const BLOCK_FALL_MS = 350;
+/** It drops this far (px) while it shrinks. */
+export const BLOCK_FALL_DROP = 6;
 /** 4 frames of straining, looped. */
 export const PUSH_FPS = 8;
 /** How close (px) his body must be to the block's side to count as touching. */

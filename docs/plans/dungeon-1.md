@@ -545,11 +545,11 @@ step is made at the start of that step, after you've seen the drafts.
     `assets-source/maps/thornroot-bridge-options.png`), drafted by
     `assets-source/maps/thornroot-bridge-srw.py`: a bramble wall (kept; other barriers noted in
     polish.md), a slime and a puffshroom, then a pit with a broken plank bridge (three tiles
-    apart, one dash). Tanner pulls the stump off the near stub; from its tip the boomerang
+    apart, one dash). Tanner pushes the stump off the near stub into the pit; from its tip the boomerang
     hits a timed orb (3.5 s, `ORB_TIMER_MS`) on a post in the pit, opening the gate on the far
     stub for Oliver's dash. The big chest holds the Croak Key and keeps the gate open. The pit
     reaches one tile further west above the bridge so the post is out of dash range. Room 7's
-    east door strip by `thornroot-snappers-east-door.py`. `maps.test.ts` checks the pull, that
+    east door strip by `thornroot-snappers-east-door.py`. `maps.test.ts` checks the push-off, that
     only the tip's dash lands, and that only the boomerang reaches the orb.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).

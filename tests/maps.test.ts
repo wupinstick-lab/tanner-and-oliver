@@ -16,7 +16,7 @@ import {
   type TiledMap,
 } from '../src/systems/rooms';
 import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
-import { canPull, canSlideTo, pulledTo, pushedTo } from '../src/systems/blocks';
+import { canPull, canSlideTo, fallsInto, pulledTo, pushedTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS } from '../src/data/blocks';
 import { DASH_MS, DASH_SPEED } from '../src/data/dash';
 import { landingSpot } from '../src/systems/dash';
@@ -565,17 +565,19 @@ describe('Thornroot Hollow, room 8', () => {
   const stump = tile(blocks[0]!);
   const tip = { x: stump.x + TILE_SIZE / 2, y: stump.y + 12 };
 
-  it('keeps the stump stuck on the bridge until Tanner pulls it off', () => {
-    for (const dir of ['up', 'down', 'right'] as const) {
-      expect(canSlideTo(pushedTo(stump, dir, TILE_SIZE), bridge, gaps), dir).toBe(false);
+  it('lets Tanner push the loose stump off the end of the bridge into the pit', () => {
+    expect(blocks[0]!.flag).toBeUndefined();
+    const off = pushedTo(stump, 'right', TILE_SIZE);
+    expect(fallsInto(off, gaps, TILE_SIZE)).toBe(true);
+    expect(canSlideTo(off, bridge, [])).toBe(true);
+    // Up and down there is pit too: it would fall in either way, so nothing gets stuck.
+    for (const dir of ['up', 'down'] as const) {
+      expect(fallsInto(pushedTo(stump, dir, TILE_SIZE), gaps, TILE_SIZE), dir).toBe(true);
     }
-    let block = stump;
-    for (let i = 0; i < 2; i++) {
-      const feet = { x: block.x - BOY_BODY_WIDTH / 2, y: block.y + 12 };
-      expect(canPull(block, feet, body, 'right', bridge, [])).toBe(true);
-      block = pulledTo(block, 'right', TILE_SIZE);
-    }
-    expect(canSlideTo(pushedTo(block, 'down', TILE_SIZE), bridge, gaps)).toBe(true);
+    // He has room behind it to push from.
+    const feet = { x: stump.x - BOY_BODY_WIDTH / 2, y: stump.y + 12 };
+    expect(isWalkable(bridge, feet.x, feet.y)).toBe(true);
+    expect(gaps.some((g) => rectsOverlap(g, boxAtFeet(feet.x, feet.y, 2, 2)))).toBe(false);
   });
 
   it('lets Oliver dash across from the tip of the bridge, and nowhere else', () => {

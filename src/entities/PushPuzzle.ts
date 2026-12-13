@@ -1,6 +1,8 @@
 import * as Phaser from 'phaser';
 import type { Facing } from '../components/movement';
 import {
+  BLOCK_FALL_DROP,
+  BLOCK_FALL_MS,
   BLOCK_LOOKS,
   GATE_LOOKS,
   SWITCH_DOWN,
@@ -20,6 +22,7 @@ import {
   allPressed,
   canPull,
   canSlideTo,
+  fallsInto,
   isAgainst,
   pullStep,
   pulledTo,
@@ -49,6 +52,8 @@ interface Block {
   sliding: boolean;
   /** Sitting on a solved switch: it stays there. */
   locked: boolean;
+  /** Not part of a switch puzzle (no `flag`): pushed into a pit, it falls in. */
+  loose: boolean;
 }
 
 interface Gate {
@@ -80,6 +85,8 @@ export interface PuzzleStep {
   lean?: Lean;
   /** A pull has just started: he steps back this far along with the block. */
   stepBack?: Point;
+  /** A block was pushed into a pit: where it vanishes, and in how long (ms). */
+  fell?: { at: Point; inMs: number };
 }
 
 /** What the timed switches and orbs did this frame. */
@@ -97,7 +104,8 @@ const ORB_HEIGHT = 32;
  * A room's blocks, floor switches and gates. Covering every switch of a flag sets the flag,
  * which opens its gates for good. Unsolved blocks go back when the room is loaded again.
  * Timed switches (stepped on) and orbs (hit; see `entities/Orbs.ts`) open their gates for a
- * while instead, or for good once a gate's `stays_open_flag` is set.
+ * while instead, or for good once a gate's `stays_open_flag` is set. Pits stop blocks, but a
+ * loose block (no `flag`) pushed right over one falls in and is gone until the room loads.
  */
 export class PushPuzzle {
   /** Everything the boys and slimes bump into. */
@@ -134,7 +142,7 @@ export class PushPuzzle {
         ? switches.find((s) => s.flag === spot.flag && !filled.has(s))
         : undefined;
       if (home) filled.add(home);
-      this.addBlock(home ?? spot, spot.look, home !== undefined);
+      this.addBlock(home ?? spot, spot.look, home !== undefined, spot.flag === undefined);
     }
     for (const gate of gates) {
       if (!isOpenForGood(gate, (flag) => hasFlag(state, flag))) this.addGate(gate);
@@ -167,11 +175,13 @@ export class PushPuzzle {
     this.lean = pusher.grip ? 'pull' : 'push';
     this.leanMs += delta;
     if (this.leanMs < PUSH_DELAY_MS) return { lean: this.lean };
-    const taken = [
+    const { gaps } = this.room.objects;
+    const inWay = [
       ...occupied(),
       ...this.blocks.filter((b) => b !== block).map((b) => b.rect),
       ...this.closedGates().map((g) => g.rect),
     ];
+    const taken = [...inWay, ...gaps];
     const { feet, body, direction } = pusher;
     const size = this.room.tileSize;
     if (pusher.grip) {
@@ -180,6 +190,12 @@ export class PushPuzzle {
       return { lean: this.lean, stepBack: pullStep(direction, size) };
     }
     const target = pushedTo(block.rect, direction, size);
+    if (block.loose && fallsInto(target, gaps, size) && canSlideTo(target, this.room, inWay)) {
+      this.fall(block, target);
+      events.emit('ability_used', { ability: 'push' });
+      const at = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
+      return { lean: this.lean, fell: { at, inMs: PUSH_SLIDE_MS + BLOCK_FALL_MS } };
+    }
     if (canSlideTo(target, this.room, taken)) {
       this.slide(block, target);
       events.emit('ability_used', { ability: 'push' });
@@ -331,7 +347,7 @@ export class PushPuzzle {
     );
   }
 
-  private addBlock({ x, y }: Point, look: BlockLook, locked: boolean): void {
+  private addBlock({ x, y }: Point, look: BlockLook, locked: boolean, loose: boolean): void {
     const { texture, tiles } = BLOCK_LOOKS[look];
     const size = this.room.tileSize * tiles;
     const rect = { x, y, width: size, height: size };
@@ -340,7 +356,7 @@ export class PushPuzzle {
       .setOrigin(0)
       .setDepth(y + size);
     const blocker = this.addBlocker(rect);
-    this.blocks.push({ rect, image, blocker, sliding: false, locked });
+    this.blocks.push({ rect, image, blocker, sliding: false, locked, loose });
   }
 
   private addGate({ flag, look, staysOpenFlag, x, y, width, height }: GateSpot): void {
@@ -374,6 +390,38 @@ export class PushPuzzle {
         this.followImage(block);
         block.sliding = false;
       },
+    });
+  }
+
+  /**
+   * Slides a block out over a pit, then it shrinks and drops out of sight. It stops being
+   * solid (and in the way of anything) as soon as it starts to go.
+   */
+  private fall(block: Block, target: Rect): void {
+    this.leanMs = 0;
+    this.blocks = this.blocks.filter((b) => b !== block);
+    (block.blocker.body as Phaser.Physics.Arcade.StaticBody).enable = false;
+    const { image } = block;
+    // Shrink about its middle, under everyone standing at the pit's edge.
+    image.setOrigin(0.5).setPosition(image.x + target.width / 2, image.y + target.height / 2);
+    image.setDepth(target.y);
+    this.scene.tweens.chain({
+      targets: image,
+      tweens: [
+        {
+          x: target.x + target.width / 2,
+          y: target.y + target.height / 2,
+          duration: PUSH_SLIDE_MS,
+        },
+        {
+          scale: 0,
+          alpha: 0,
+          y: target.y + target.height / 2 + BLOCK_FALL_DROP,
+          duration: BLOCK_FALL_MS,
+          ease: 'Quad.easeIn',
+        },
+      ],
+      onComplete: () => image.destroy(),
     });
   }
 

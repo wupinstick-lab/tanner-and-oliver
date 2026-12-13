@@ -451,6 +451,9 @@ they're done, and keep this section in sync with it.
   block and it slides a tile. Tiled `block` (optional `flag`), `switch` (`flag`) and `gate`
   (`flag`) objects, tile-aligned; covering every switch of a flag sets it and opens its
   gates for good (flags named `puzzle_<map>_<what>`). Unsolved blocks reset on re-entry.
+  Pits (`gap`) stop blocks, but a block with no `flag` pushed wholly over one slides off the
+  edge, shrinks and drops out of sight (`fallsInto`, `BLOCK_FALL_MS`); it's back when the room
+  loads. Puzzle blocks (with a `flag`) still stop at the edge.
   `systems/blocks.ts`, `entities/PushPuzzle.ts`, numbers in `src/data/blocks.ts`. The stone
   block (`block.png`) is hand-painted in the Stone ramp by `assets-source/objects/block/paint.py`
   (bevelled top, tall front face); two sets of PixelLab pro candidates are kept there too. Test puzzle: `test-push.tmj`, through the left edge of `test-puzzle`.
@@ -729,8 +732,8 @@ they're done, and keep this section in sync with it.
 - Thornroot Hollow room 8: `thornroot-bridge`, look A "plank bridge"
   (`assets-source/maps/thornroot-bridge-srw.py`; room 7's east door by
   `thornroot-snappers-east-door.py`): brambles, a slime and a puffshroom, then a pit with a
-  broken bridge (`kit planks`, appended to `tiles-thornroot`). Tanner pulls the stump off the
-  near stub, the boomerang hits a timed orb on a post in the pit, Oliver dashes through the
+  broken bridge (`kit planks`, appended to `tiles-thornroot`). Tanner pushes the stump off the
+  near stub into the pit, the boomerang hits a timed orb on a post in the pit, Oliver dashes through the
   gate it opens. The big chest holds the Croak Key and keeps the gate open.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

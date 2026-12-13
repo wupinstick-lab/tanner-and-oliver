@@ -866,6 +866,10 @@ export class WorldScene extends Phaser.Scene {
     const step = this.puzzle.update(delta, pusher, () => this.takenSpots(!gripping));
     this.lean = step.lean;
     if (step.stepBack) this.stepBack(step.stepBack);
+    if (step.fell) {
+      const { at, inMs } = step.fell;
+      this.time.delayedCall(inMs, () => this.poof(at.x, at.y));
+    }
 
     const state = getState();
     const { solved, opened } = this.puzzle.solve(state);
@@ -887,14 +891,14 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /**
-   * Where a block mustn't slide: people, enemies, chests, pickups, gaps and doorways.
+   * Where a block mustn't slide: people, enemies, chests, pickups and doorways (PushPuzzle
+   * deals with gaps, since a loose block may be pushed into one).
    * `withBoys` false leaves the boys out (a pulled block slides to where Tanner stands).
    */
   private takenSpots(withBoys = true): Rect[] {
-    const { gaps, doors, npcs, chests } = this.room.objects;
+    const { doors, npcs, chests } = this.room.objects;
     const boys = withBoys ? Object.values(this.boys) : [];
     return [
-      ...gaps,
       ...doors,
       ...boys.map((boy) => boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT)),
       ...this.enemies.map((enemy) => enemy.hurtbox),
