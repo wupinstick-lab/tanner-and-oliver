@@ -48,7 +48,7 @@ export interface CroakwartDef {
   contactDamage: number;
   /**
    * Where his feet may come down: the room less this much from each edge (the walls, and
-   * the water round the pond's rim).
+   * the water round the pond's rim in room 9: his body stays on the grass).
    */
   arenaInset: { left: number; top: number; right: number; bottom: number };
   /** His mouth, from his feet: where the tongue comes out. */
@@ -101,7 +101,7 @@ export const KING_CROAKWART: CroakwartDef = {
   grumpySpeed: 0.7,
   grumpyPuffMs: 1500,
   contactDamage: 1,
-  arenaInset: { left: 40, top: 72, right: 40, bottom: 28 },
+  arenaInset: { left: 52, top: 88, right: 52, bottom: 18 },
   mouth: { x: 0, y: -22 },
   tongueBeadGap: 5,
   ringLine: 2,

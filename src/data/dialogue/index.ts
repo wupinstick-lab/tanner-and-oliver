@@ -6,6 +6,7 @@ import {
   THORNROOT_GATE,
   THORNROOT_HUB,
   THORNROOT_BRIDGE,
+  THORNROOT_POND,
   THORNROOT_ISLAND,
   THORNROOT_SNAPPERS,
 } from './dungeon1';
@@ -99,6 +100,7 @@ export const DIALOGUES = {
   thornroot_snappers: THORNROOT_SNAPPERS,
   thornroot_island: THORNROOT_ISLAND,
   thornroot_bridge: THORNROOT_BRIDGE,
+  thornroot_pond: THORNROOT_POND,
   sign_woods_inside: SIGN_WOODS_INSIDE,
   woods_huge_stone: WOODS_HUGE_STONE,
   shrine_locked: SHRINE_LOCKED,

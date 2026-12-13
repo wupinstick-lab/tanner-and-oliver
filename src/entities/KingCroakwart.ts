@@ -8,6 +8,7 @@ import { events } from '../core/GameContext';
 import { boxAtFeet, type Rect } from '../systems/combat';
 import {
   CroakwartBrain,
+  bossArena,
   inRing,
   onTongue,
   shockwaveRadius,
@@ -54,9 +55,8 @@ export class KingCroakwart implements Enemy {
     x: number,
     y: number,
   ) {
-    const { left, top, right, bottom } = KING_CROAKWART.arenaInset;
     const { width, height } = scene.physics.world.bounds;
-    const arena = { x: left, y: top, width: width - left - right, height: height - top - bottom };
+    const arena = bossArena(width, height);
     // He starts on the big centre pad, so that's where he goes back to.
     this.brain = new CroakwartBrain({ x, y }, arena, { x, y });
 

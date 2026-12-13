@@ -531,7 +531,8 @@ step is made at the start of that step, after you've seen the drafts.
     side of the big door (`chain_door_big`: the chained door three panels wide under the kit's
     gold chain cross), pots in the corners, clear gates (`gate_thornroot_snappers_clear`) in
     the south and west doorways, arrival lines `thornroot_snappers`. The hub's north door was
-    added by `thornroot-hub-north-door.py`. Still to add: the north door strip (room 9).
+    added by `thornroot-hub-north-door.py`. Its north door strip to room 9 is added by
+    `thornroot-snappers-north-door.py`.
     **Room 6 done 2026-12-13:** `thornroot-island`, look A "bushes" (picked from
     `assets-source/maps/thornroot-island-options.png`), drafted by
     `assets-source/maps/thornroot-island-srw.py`: a pond against the north wall (tiles-outdoors
@@ -553,6 +554,17 @@ step is made at the start of that step, after you've seen the drafts.
     only the tip's dash lands, and that only the boomerang reaches the orb.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
+    **Done 2026-12-13:** the brain (`systems/croakwartBrain.ts`, numbers in
+    `src/data/bosses.ts`, `tests/croakwartBrain.test.ts`); `entities/KingCroakwart.ts` draws
+    him (sheets packed by `assets-source/king-croakwart/pack.py`), with an optional
+    `Enemy.reach` for the tongue and landing ring and a `boss_croaked` event for his slimes;
+    `test-boss.tmj` to fight him alone. Room 9, `thornroot-pond`, look A "shore" (picked
+    from `assets-source/maps/thornroot-pond-options.png`), drafted by
+    `assets-source/maps/thornroot-pond-srw.py`: grass floor, the pond along the north wall and
+    down the sides, his `big lily pad` (hand-painted, `assets-source/objects/lily-pad/`) in an
+    inlet, the exit tunnel (hollow-tree archway) shut by a clear gate with flag `d1_cleared`.
+    Its door to the woods, the defeat scene, the Glow Stone and the heart container are
+    step 15; beaten, he still just poofs.
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,
     `d1_cleared`, Grandpa's new lines. Full playthrough from the woods, on PC and on a phone.
 16. **Docs:** tick ROADMAP step 15, update CLAUDE.md "Current status" and STORY.md/ART.md

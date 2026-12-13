@@ -87,6 +87,12 @@ export const MAPS = {
     defaultSpawn: 'west-door',
     dungeon: 'thornroot',
   },
+  // Room 9, King Croakwart's pond, drafted by assets-source/maps/thornroot-pond-srw.py.
+  'thornroot-pond': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'south-door',
+    dungeon: 'thornroot',
+  },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

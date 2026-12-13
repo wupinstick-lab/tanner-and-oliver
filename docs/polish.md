@@ -24,6 +24,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 - [ ] [pinebrook-village] the south-east field is empty since the paddock went. Try trees, flowers or a small garden there.
 - [ ] [farm-fields] the hen pen and the crop garden in the village stop at the map edge. Try carrying the fence posts and the tilled rows up into the bottom of the farm fields (move the tree there) so they run on.
 - [ ] [thornroot-bridge] the bramble wall on the west side is the same column of bramble knots as room 1. Try the woods' animated thorn bushes (three stacked, `thorn_bush` look) or a row of rocks and pots; mock-ups in `assets-source/maps/thornroot-bridge-barrier-options.png`.
+- [ ] [thornroot-pond] the exit tunnel's doorway looks like a plain wooden door set in the hollow tree, not a way through: the dungeon kit's lit doorway shows in the archway's mouth, and the boys can walk into it. Try a dark tunnel mouth that fades to black, and roots across it (like the woods' thorn bush) instead of the old bars gate.
 
 ## Done
 

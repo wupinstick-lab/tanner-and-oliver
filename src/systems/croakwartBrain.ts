@@ -58,6 +58,16 @@ export function phaseFor(hp: number, def: CroakwartDef = KING_CROAKWART): Croakw
   return 'grumpy';
 }
 
+/** Where his feet may come down in a room this size: the room less his `arenaInset`. */
+export function bossArena(
+  width: number,
+  height: number,
+  inset: CroakwartDef['arenaInset'] = KING_CROAKWART.arenaInset,
+): Rect {
+  const { left, top, right, bottom } = inset;
+  return { x: left, y: top, width: width - left - right, height: height - top - bottom };
+}
+
 /** Where a hop at `toward` comes down: no further than `maxDistance`, and inside `arena`. */
 export function hopTarget(from: Point, toward: Point, maxDistance: number, arena: Rect): Point {
   const dx = toward.x - from.x;

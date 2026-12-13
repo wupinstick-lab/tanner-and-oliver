@@ -87,3 +87,16 @@ export const THORNROOT_BRIDGE: Conversation = {
     { speaker: 'tanner', text: 'Stump first. Then bonk. Then zoom.' },
   ],
 };
+
+/** Room 9: King Croakwart on his lily pad (his own intro comes with the ending, step 15). */
+export const THORNROOT_POND: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Whoa. That is the BIGGEST frog I have ever seen.' },
+    { speaker: 'tanner', text: "He's wearing a crown. A tiny crown." },
+    {
+      speaker: 'oliver',
+      text: "Look at his throat. When it puffs up, I bet that's his soft spot!",
+    },
+    { speaker: 'tanner', text: 'Boomerang the puff, then bonk the frog. Got it.' },
+  ],
+};

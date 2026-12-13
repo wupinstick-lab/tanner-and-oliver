@@ -81,6 +81,7 @@ export const FLAGS = [
   'trigger_thornroot_snappers_arrive',
   'trigger_thornroot_island_arrive',
   'trigger_thornroot_bridge_arrive',
+  'trigger_thornroot_pond_arrive',
   'trigger_pinebrook_farm',
   'trigger_whispering_woods_stone',
   'trigger_heros_shrine_trial',
