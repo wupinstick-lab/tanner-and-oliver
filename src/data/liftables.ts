@@ -28,9 +28,12 @@ export type LiftableLook = keyof typeof LIFTABLE_LOOKS;
 
 /** The picture is 16x16, standing on its base point. */
 export const LIFTABLE_SIZE = 16;
-/** Its solid body, a little narrower and lower than the picture. */
+/**
+ * Its solid body: a little narrower than the picture, but the whole tile tall, so a row of
+ * them stacked a tile apart (the grotto's rock wall) leaves no gap the boys' feet fit through.
+ */
 export const LIFTABLE_BODY_WIDTH = 14;
-export const LIFTABLE_BODY_HEIGHT = 10;
+export const LIFTABLE_BODY_HEIGHT = 16;
 
 /** Tanner's lift animation (4 frames) plays once at this speed, then he carries it. */
 export const LIFT_FPS = 12;
