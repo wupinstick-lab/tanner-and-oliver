@@ -56,7 +56,10 @@ export const THORNROOT_HUB: Conversation = {
 export const THORNROOT_SNAPPERS: Conversation = {
   lines: [
     { speaker: 'oliver', text: 'Turtles! With thorny shells. And grumpy faces.' },
-    { speaker: 'tanner', text: "A sword won't get through a shell like that. It'll just go clonk." },
+    {
+      speaker: 'tanner',
+      text: "A sword won't get through a shell like that. It'll just go clonk.",
+    },
     { speaker: 'oliver', text: 'Then we flip them over first. The boomerang can do it!' },
     { speaker: 'tanner', text: "Turtle pancakes. Let's go." },
   ],
@@ -69,5 +72,18 @@ export const THORNROOT_ISLAND: Conversation = {
     { speaker: 'tanner', text: "I'm not swimming. Ponds have... things in them." },
     { speaker: 'oliver', text: 'The boomerang could fetch it. From the end of that jetty.' },
     { speaker: 'tanner', text: "There's a stump on it. Leave that to me. I'm a stump expert now." },
+  ],
+};
+
+/** Room 8: the broken bridge, the stump on it and the glowing bulb in the pit. */
+export const THORNROOT_BRIDGE: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'A bridge! A broken bridge. Over a big dark hole.' },
+    { speaker: 'tanner', text: 'And a gate on the other side. And a stump on our side.' },
+    {
+      speaker: 'oliver',
+      text: "That glowy bulb must open the gate. Bonk it, then I'll zoom across!",
+    },
+    { speaker: 'tanner', text: 'Stump first. Then bonk. Then zoom.' },
   ],
 };

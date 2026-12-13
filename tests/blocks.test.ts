@@ -3,6 +3,7 @@ import {
   allPressed,
   canPull,
   canSlideTo,
+  fallsInto,
   isAgainst,
   isPulling,
   pullStep,
@@ -61,6 +62,23 @@ describe('pushing blocks', () => {
     expect(allPressed([block, other], [block])).toBe(false);
     expect(allPressed([block], [{ ...block, x: 33 }])).toBe(false);
     expect(allPressed([], [block])).toBe(false);
+  });
+});
+
+describe('blocks and pits', () => {
+  const pit = { x: 48, y: 32, width: 32, height: 16 };
+
+  it('falls in only when the whole block is over a pit', () => {
+    expect(fallsInto({ ...block, x: 48 }, [pit], 16)).toBe(true);
+    expect(fallsInto({ ...block, x: 64 }, [pit], 16)).toBe(true);
+    expect(fallsInto(block, [pit], 16)).toBe(false);
+    expect(fallsInto({ ...block, x: 48, y: 48 }, [pit], 16)).toBe(false);
+  });
+
+  it('needs every tile of a big block over a pit, from one gap or several', () => {
+    const big = { x: 48, y: 32, width: 32, height: 32 };
+    expect(fallsInto(big, [pit], 16)).toBe(false);
+    expect(fallsInto(big, [pit, { ...pit, y: 48 }], 16)).toBe(true);
   });
 });
 
