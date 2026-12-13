@@ -531,9 +531,17 @@ step is made at the start of that step, after you've seen the drafts.
     side of the big door (`chain_door_big`: the chained door three panels wide under the kit's
     gold chain cross), pots in the corners, clear gates (`gate_thornroot_snappers_clear`) in
     the south and west doorways, arrival lines `thornroot_snappers`. The hub's north door was
-    added by `thornroot-hub-north-door.py`. Still to add when rooms 6 and 8 are built: the
-    west door, the east door with its small-key lock (`chain_door_e`, already cut; it needs
-    Small Key 2 in the game first) and, with room 9, the north door strip.
+    added by `thornroot-hub-north-door.py`. Still to add: the east door strip (room 8) and
+    the north door strip (room 9).
+    **Room 6 done 2026-12-13:** `thornroot-island`, look A "bushes" (picked from
+    `assets-source/maps/thornroot-island-options.png`), drafted by
+    `assets-source/maps/thornroot-island-srw.py`: a pond against the north wall (tiles-outdoors
+    water, a `flyover`), Small Key 2 on a grass island, a ring of bushes turning the boomerang
+    back from every shore but a wooden jetty, and a stump on the jetty's tip that Tanner pulls
+    off (twice) before anyone can throw. Two slimes. The orb shortcut is left out: the room has
+    one door and no long way round. Room 7's west door and east key door (`chain_door_e`,
+    Small Key 2) were added by `thornroot-snappers-doors.py`. `maps.test.ts` checks that only
+    the jetty can fetch the key, and only once the stump is pulled off.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,

@@ -39,12 +39,14 @@ export const FLAGS = [
   'chest_test_enemies_boomerang',
   'puzzle_test_boomerang_orb',
   'pickup_test_boomerang_key',
+  'pickup_thornroot_island_key',
   // Thornroot Hollow (Dungeon 1).
   'chest_thornroot_hub_coins',
   'chest_thornroot_grotto_key',
   'chest_thornroot_logs_boomerang',
   'door_thornroot_stumps_south',
   'door_thornroot_snappers_north',
+  'door_thornroot_snappers_east',
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
   'puzzle_test_pull_gate',
@@ -74,6 +76,7 @@ export const FLAGS = [
   'trigger_thornroot_gate_arrive',
   'trigger_thornroot_hub_arrive',
   'trigger_thornroot_snappers_arrive',
+  'trigger_thornroot_island_arrive',
   'trigger_pinebrook_farm',
   'trigger_whispering_woods_stone',
   'trigger_heros_shrine_trial',

@@ -18,6 +18,7 @@ import {
 import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
 import { canPull, canSlideTo, pulledTo, pushedTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS } from '../src/data/blocks';
+import { BOOMERANG_HEIGHT, BOOMERANG_HIT_SIZE, BOOMERANG_RANGE } from '../src/data/boomerang';
 
 /** The real map files, exactly as the game loads them. */
 const files = import.meta.glob<string>('../public/assets/maps/*.tmj', {
@@ -440,5 +441,109 @@ describe('Thornroot Hollow, rooms 1 to 5', () => {
     expect(gate.staysOpenFlag).toBe(chest.flag);
     expect(chest.x).toBeGreaterThan(gate.x + gate.width);
     expect(logs.objects.switches.find((s) => s.flag === gate.flag)?.timerMs).toBeGreaterThan(0);
+  });
+});
+
+describe('Thornroot Hollow, rooms 6 and 7', () => {
+  const island = rooms['thornroot-island'];
+  const snappers = rooms['thornroot-snappers'];
+  const tile = (p: { x: number; y: number }): Rect => ({
+    x: p.x,
+    y: p.y,
+    width: TILE_SIZE,
+    height: TILE_SIZE,
+  });
+
+  /**
+   * Whether a boomerang thrown from these feet, in this direction, reaches the key: it flies
+   * at hand height and turns back at walls and blocks, but passes over flyover water (as
+   * WorldScene.boomerangCanPass decides).
+   */
+  const fetches = (feet: { x: number; y: number }, dx: number, dy: number, blocks: Rect[]) => {
+    const key = island.objects.pickups[0]!;
+    const size = PICKUPS[key.pickupId].size;
+    const keyArea = { x: key.x - size / 2, y: key.y - size / 2, width: size, height: size };
+    const step = 2;
+    const len = Math.hypot(dx, dy);
+    for (let d = step; d <= BOOMERANG_RANGE; d += step) {
+      const ground = { x: feet.x + (dx / len) * d, y: feet.y + (dy / len) * d };
+      const spot = { x: ground.x - 1, y: ground.y - 1, width: 2, height: 2 };
+      const low = island.objects.flyovers.some((area) => rectsOverlap(area, spot));
+      const open =
+        (low || isWalkable(island, ground.x, ground.y)) &&
+        !blocks.some((b) => rectsOverlap(b, spot));
+      if (!open) return false;
+      const half = BOOMERANG_HIT_SIZE / 2;
+      const hit = {
+        x: ground.x - half,
+        y: ground.y - BOOMERANG_HEIGHT - half,
+        width: BOOMERANG_HIT_SIZE,
+        height: BOOMERANG_HIT_SIZE,
+      };
+      if (rectsOverlap(hit, keyArea)) return true;
+    }
+    return false;
+  };
+
+  /** Every floor tile a boy can stand on from which some throw fetches the key. */
+  const throwSpots = (blocks: Rect[]) => {
+    const spots: string[] = [];
+    const dirs = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].map((dy) => [dx, dy] as const));
+    island.collision.forEach((row, r) =>
+      row.forEach((_, c) => {
+        const feet = { x: c * TILE_SIZE + 8, y: r * TILE_SIZE + 12 };
+        if (!isWalkable(island, feet.x, feet.y)) return;
+        // The island's middle (where the key lies) is open ground, but out in the pond.
+        if (
+          island.objects.flyovers.some((area) =>
+            rectsOverlap(area, boxAtFeet(feet.x, feet.y, 2, 2)),
+          )
+        )
+          return;
+        if (blocks.some((b) => rectsOverlap(b, boxAtFeet(feet.x, feet.y, 4, 4)))) return;
+        if (dirs.some(([dx, dy]) => (dx || dy) && fetches(feet, dx, dy, blocks))) {
+          spots.push(`${c},${r}`);
+        }
+      }),
+    );
+    return spots;
+  };
+
+  it('keeps Small Key 2 on the island, out of reach of every throw but from the jetty', () => {
+    const key = island.objects.pickups[0]!;
+    expect(PICKUPS[key.pickupId]).toHaveProperty('smallKey', true);
+    expect(key.flag).toBe('pickup_thornroot_island_key');
+    const stump = tile(island.objects.blocks[0]!);
+    // With the stump on the jetty's tip no throw gets there.
+    expect(throwSpots([stump])).toEqual([]);
+    // Without it, only from the jetty, straight up.
+    const spots = throwSpots([]);
+    expect(spots.length).toBeGreaterThan(0);
+    const col = stump.x / TILE_SIZE;
+    for (const spot of spots) expect(spot.startsWith(`${col},`)).toBe(true);
+  });
+
+  it('lets Tanner pull the stump off the jetty, where pushing it would sink it', () => {
+    const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
+    let stump = tile(island.objects.blocks[0]!);
+    // Pushed up from the jetty it would go into the pond.
+    expect(canSlideTo(pushedTo(stump, 'up', TILE_SIZE), island, [])).toBe(false);
+    for (let i = 0; i < 2; i++) {
+      const feet = { x: stump.x + 8, y: stump.y + TILE_SIZE + BOY_BODY_HEIGHT };
+      expect(canPull(stump, feet, body, 'up', island, [])).toBe(true);
+      stump = pulledTo(stump, 'up', TILE_SIZE);
+    }
+    // Off the jetty now: it can be pushed aside, out of the way.
+    expect(canSlideTo(pushedTo(stump, 'left', TILE_SIZE), island, [])).toBe(true);
+  });
+
+  it("joins room 7's west door to room 6, and opens its east door with Small Key 2", () => {
+    expect(snappers.objects.doors.find((d) => d.name === 'west-door')?.targetMap).toBe(
+      'thornroot-island',
+    );
+    const east = snappers.objects.locks.find((l) => l.flag === 'door_thornroot_snappers_east')!;
+    expect(east.opener).toEqual({ kind: 'small_key' });
+    const big = snappers.objects.locks.find((l) => l.flag === 'door_thornroot_snappers_north')!;
+    expect(big.opener).toEqual({ kind: 'item', item: 'croak_key' });
   });
 });

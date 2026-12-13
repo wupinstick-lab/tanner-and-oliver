@@ -716,10 +716,16 @@ they're done, and keep this section in sync with it.
   "open hall" (`assets-source/maps/thornroot-snappers-srw.py`): three thorn snappers, two kit
   statues (`kit statue`, appended to `tiles-thornroot`) by the gold-chained big door (lock look
   `chain_door_big`), pots, clear gates on the south and west doorways, `thornroot_snappers`
-  arrival lines. The hub's north door now leads there. Its west and east doorways are dead
-  ends until rooms 6 and 8 are built (the east key door `chain_door_e` is cut and waits for
-  Small Key 2). `cut.py` in `assets-source/objects/chain-door/` also writes the east and big
-  chained doors. The old `big_door` look is only used by `test-keys` now.
+  arrival lines. The hub's north door now leads there. Its east doorway, behind the small-key
+  door `chain_door_e` (Small Key 2), is a dead end until room 8 is built. `cut.py` in
+  `assets-source/objects/chain-door/` also writes the east and big chained doors. The old
+  `big_door` look is only used by `test-keys` now.
+- Thornroot Hollow room 6: `thornroot-island`, look A "bushes"
+  (`assets-source/maps/thornroot-island-srw.py`; room 7's doors to it by
+  `thornroot-snappers-doors.py`): a pond (tiles-outdoors water, `flyover`) with Small Key 2 on
+  a grass island, a bush ring that turns the boomerang back except down a wooden jetty, a
+  stump on the jetty for Tanner to pull off, two slimes, `thornroot_island` lines. No orb
+  shortcut (one door, no long way round). `maps.test.ts` checks the throw spots and the pull.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
