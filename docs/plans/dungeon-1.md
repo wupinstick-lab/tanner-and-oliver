@@ -525,6 +525,15 @@ step is made at the start of that step, after you've seen the drafts.
     looks (`chain_door_n`, and `chain_door_s` for room 3's south key door). Before step 13,
     so rooms 6 to 9 are built the new way.
 13. **Rooms 6 to 8** and their dialogue.
+    **Room 7 done 2026-12-13:** `thornroot-snappers`, look A "open hall" (picked from
+    `assets-source/maps/thornroot-snappers-options.png`), drafted by
+    `assets-source/maps/thornroot-snappers-srw.py`: three thorn snappers, a kit statue either
+    side of the big door (`chain_door_big`: the chained door three panels wide under the kit's
+    gold chain cross), pots in the corners, clear gates (`gate_thornroot_snappers_clear`) in
+    the south and west doorways, arrival lines `thornroot_snappers`. The hub's north door was
+    added by `thornroot-hub-north-door.py`. Still to add when rooms 6 and 8 are built: the
+    west door, the east door with its small-key lock (`chain_door_e`, already cut; it needs
+    Small Key 2 in the game first) and, with room 9, the north door strip.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,

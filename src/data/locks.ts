@@ -63,12 +63,15 @@ export const LOCK_LOOKS = {
   key_door_w: wallDoor('key-door-w', 16, 32),
   /**
    * The chained door of the dungeon kit (ART.md "Dungeon rooms"), for a north wall and,
-   * cut down, a south wall. East and west versions are made when a room needs one.
+   * cut down, a south and an east wall. A west version is made when a room needs one.
    */
   chain_door_n: wallDoor('chain-door-n', 32, 32),
   chain_door_s: wallDoor('chain-door-s', 32, 16),
+  chain_door_e: wallDoor('chain-door-e', 16, 32),
   /** The big door to King Croakwart's pond, opened with the Croak Key (north wall). */
   big_door: wallDoor('big-door', 48, 32),
+  /** The same big door in the dungeon kit: three panels under a gold chain cross. */
+  chain_door_big: wallDoor('chain-door-big', 48, 32),
 } as const satisfies Record<string, LockLookDef>;
 
 export type LockLook = keyof typeof LOCK_LOOKS;

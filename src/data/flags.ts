@@ -44,6 +44,7 @@ export const FLAGS = [
   'chest_thornroot_grotto_key',
   'chest_thornroot_logs_boomerang',
   'door_thornroot_stumps_south',
+  'door_thornroot_snappers_north',
   // Puzzles stay solved: one flag per puzzle, named puzzle_<map>_<what>.
   'puzzle_test_push_gate',
   'puzzle_test_pull_gate',
@@ -63,6 +64,7 @@ export const FLAGS = [
   // Room-clear gates stay open: one flag per gate, named gate_<map>_<what>.
   'gate_heros_shrine_slimes',
   'gate_thornroot_grotto_puffshrooms',
+  'gate_thornroot_snappers_clear',
   // Triggers happen once: one flag per trigger, named trigger_<map>_<what>.
   'trigger_treehouse_morning',
   'trigger_treehouse_yard_boulder',
@@ -71,6 +73,7 @@ export const FLAGS = [
   'trigger_whispering_woods_hollow',
   'trigger_thornroot_gate_arrive',
   'trigger_thornroot_hub_arrive',
+  'trigger_thornroot_snappers_arrive',
   'trigger_pinebrook_farm',
   'trigger_whispering_woods_stone',
   'trigger_heros_shrine_trial',
