@@ -6,6 +6,9 @@ import {
   THORNROOT_GATE,
   THORNROOT_HUB,
   THORNROOT_BRIDGE,
+  THORNROOT_POND,
+  CROAKWART_DEFEATED,
+  GRANDPA_AFTER_D1,
   THORNROOT_ISLAND,
   THORNROOT_SNAPPERS,
 } from './dungeon1';
@@ -99,6 +102,9 @@ export const DIALOGUES = {
   thornroot_snappers: THORNROOT_SNAPPERS,
   thornroot_island: THORNROOT_ISLAND,
   thornroot_bridge: THORNROOT_BRIDGE,
+  thornroot_pond: THORNROOT_POND,
+  croakwart_defeated: CROAKWART_DEFEATED,
+  grandpa_after_d1: GRANDPA_AFTER_D1,
   sign_woods_inside: SIGN_WOODS_INSIDE,
   woods_huge_stone: WOODS_HUGE_STONE,
   shrine_locked: SHRINE_LOCKED,
@@ -124,6 +130,7 @@ export interface DialogueVariant {
  */
 export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVariant[]>> = {
   grandpa: [
+    { when: 'd1_cleared', use: 'grandpa_after_d1' },
     { when: 'has_sword', use: 'grandpa_after_gear' },
     { when: 'has_shrine_key', use: 'grandpa_got_key' },
     { when: 'quest1_started', use: 'grandpa_waiting' },

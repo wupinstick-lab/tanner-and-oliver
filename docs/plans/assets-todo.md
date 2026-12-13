@@ -43,8 +43,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Timed switch (up, pressed) and timer pips | 16x16, code | done (`timed-switch-up`, `timed-switch-down`; pips drawn in code) |
 | Small key and Croak Key icons | 16x16 | done (`item-small-key`, `item-croak-key`, hand-painted) |
 | Key doors (N/S/E/W) and big boss door | 32x32, 48x32 | done (look C, root-bound planks, hand-painted) |
-| Heart container, small heart drop | 16x16, 8x8 | new |
-| Glow Stone 1 icon | 16x16 | made (`objects/glow-stones/glow-stone.png`) |
+| Heart container, small heart drop | 16x16, 8x8 | heart container done (`assets-source/objects/heart-container/cut.py`, Exterior pack); heart drop still the placeholder |
+| Glow Stone 1 icon | 16x16 | in the game (`sprites/item-glow-stone.png`, a copy of `objects/glow-stones/glow-stone.png`) |
 | Tanner pull (4 frames x 4 directions) | 32x32 | done (`tanner-pull-armed`) |
 | King Croakwart: idle, crouch, throat puff, tongue, dizzy, hurt, defeated + tongue piece | 64x64 | made (`assets-source/king-croakwart/`) |
 | Puffshroom: idle, walk, hurt, puff squash + spore cloud | 32x32 | done, in the game (`puffshroom-*`, `spore-cloud`; `assets-source/puffshroom/pack.py`) |

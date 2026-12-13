@@ -5,8 +5,8 @@ import { SPRITE_SHEETS } from '../src/data/sprites';
 
 describe('pickups', () => {
   it.each(Object.entries(PICKUPS))('%s gives known items and has a sensible size', (_, def) => {
-    // A small key gives no items; everything else gives at least one.
-    expect(def.items.length > 0).toBe(!('smallKey' in def));
+    // A small key or a heart container gives no items; everything else gives at least one.
+    expect(def.items.length > 0).toBe(!('smallKey' in def) && !('heartContainer' in def));
     for (const item of def.items) expect(Object.keys(ITEMS)).toContain(item);
     expect(def.size).toBeGreaterThan(0);
     expect(def.groundY).toBeGreaterThanOrEqual(0);

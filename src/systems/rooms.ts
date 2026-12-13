@@ -3,7 +3,7 @@ import type { Rect } from './combat';
 import { CHARACTER_SPRITES, type CharacterId } from '../data/sprites';
 import { DIALOGUES, type DialogueId } from '../data/dialogue';
 import { ENEMIES, type EnemyId } from '../data/enemies';
-import { PICKUPS, type PickupId } from '../data/pickups';
+import { PICKUPS, type PickupDef, type PickupId } from '../data/pickups';
 import {
   DEFAULT_CHEST_SIZE,
   isChestSize,
@@ -113,6 +113,8 @@ export interface EnemySpot {
   enemyId: EnemyId;
   /** Only there once this flag is set (e.g. slimes come out once the boys have a sword). */
   needsFlag?: FlagName;
+  /** Gone for good once this flag is set (a boss, once his dungeon is cleared). */
+  untilFlag?: FlagName;
   x: number;
   y: number;
 }
@@ -121,8 +123,20 @@ export interface PickupSpot {
   pickupId: PickupId;
   /** Set once it's picked up, so it's gone for good (a small key lying in a room). */
   flag?: FlagName;
+  /** Only there once this flag is set (a boss's reward, once he's beaten). */
+  needsFlag?: FlagName;
   x: number;
   y: number;
+}
+
+/** Whether a spot with `needs_flag` / `until_flag` is in the room for these flags. */
+export function spotShows(
+  { needsFlag, untilFlag }: { needsFlag?: FlagName; untilFlag?: FlagName },
+  has: (flag: FlagName) => boolean,
+): boolean {
+  return (
+    (needsFlag === undefined || has(needsFlag)) && (untilFlag === undefined || !has(untilFlag))
+  );
 }
 
 /**
@@ -676,6 +690,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.enemies.push({
           enemyId: requiredProp(obj, 'enemy_id', where, isEnemy),
           needsFlag: stringProp(obj, 'needs_flag', where, isFlagName),
+          untilFlag: stringProp(obj, 'until_flag', where, isFlagName),
           x,
           y,
         });
@@ -704,10 +719,12 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       case 'pickup': {
         const pickupId = requiredProp(obj, 'pickup_id', where, isPickup);
         const flag = stringProp(obj, 'flag', where, isFlagName);
-        if ('smallKey' in PICKUPS[pickupId] && !flag) {
-          fail(where, 'a small key lying about needs a flag, so it is only picked up once');
+        const def: PickupDef = PICKUPS[pickupId];
+        if ((def.smallKey || def.heartContainer) && !flag) {
+          fail(where, `a ${pickupId} lying about needs a flag, so it is only picked up once`);
         }
-        out.pickups.push({ pickupId, flag, x, y });
+        const needsFlag = stringProp(obj, 'needs_flag', where, isFlagName);
+        out.pickups.push({ pickupId, flag, needsFlag, x, y });
         break;
       }
       case 'chest':

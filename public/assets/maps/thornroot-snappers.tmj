@@ -1103,6 +1103,49 @@
        "value": "left"
       }
      ]
+    },
+    {
+     "id": 19,
+     "type": "door",
+     "name": "north-door",
+     "x": 144,
+     "y": 16,
+     "width": 48,
+     "height": 8,
+     "point": false,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "thornroot-pond"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-door"
+      }
+     ]
+    },
+    {
+     "id": 20,
+     "type": "spawn",
+     "name": "north-door",
+     "x": 168,
+     "y": 60,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
     }
    ],
    "opacity": 1,
@@ -1346,7 +1389,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 19,
+ "nextobjectid": 21,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

@@ -2,7 +2,8 @@
 
 Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
 (enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs), 8 (small keys and doors), 9 (the boomerang) and 10 (thorn snapper and
-puffshroom), step 11 (the tiles, built early) and 12 (the woods entrance and rooms 1 to 5).
+puffshroom), step 11 (the tiles, built early), 12 (the woods entrance and rooms 1 to 5),
+13 (rooms 6 to 8), 14 (King Croakwart and room 9) and 15 (the ending).
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -531,7 +532,8 @@ step is made at the start of that step, after you've seen the drafts.
     side of the big door (`chain_door_big`: the chained door three panels wide under the kit's
     gold chain cross), pots in the corners, clear gates (`gate_thornroot_snappers_clear`) in
     the south and west doorways, arrival lines `thornroot_snappers`. The hub's north door was
-    added by `thornroot-hub-north-door.py`. Still to add: the north door strip (room 9).
+    added by `thornroot-hub-north-door.py`. Its north door strip to room 9 is added by
+    `thornroot-snappers-north-door.py`.
     **Room 6 done 2026-12-13:** `thornroot-island`, look A "bushes" (picked from
     `assets-source/maps/thornroot-island-options.png`), drafted by
     `assets-source/maps/thornroot-island-srw.py`: a pond against the north wall (tiles-outdoors
@@ -553,8 +555,28 @@ step is made at the start of that step, after you've seen the drafts.
     only the tip's dash lands, and that only the boomerang reaches the orb.
 14. **King Croakwart:** art drafts → approval → brain with tests → room 9. Art approved
     2026-12-09 (`assets-source/king-croakwart/`, the `snapped_N` frames).
+    **Done 2026-12-13:** the brain (`systems/croakwartBrain.ts`, numbers in
+    `src/data/bosses.ts`, `tests/croakwartBrain.test.ts`); `entities/KingCroakwart.ts` draws
+    him (sheets packed by `assets-source/king-croakwart/pack.py`), with an optional
+    `Enemy.reach` for the tongue and landing ring and a `boss_croaked` event for his slimes;
+    `test-boss.tmj` to fight him alone. Room 9, `thornroot-pond`, look A "shore" (picked
+    from `assets-source/maps/thornroot-pond-options.png`), drafted by
+    `assets-source/maps/thornroot-pond-srw.py`: grass floor, the pond along the north wall and
+    down the sides, his `big lily pad` (hand-painted, `assets-source/objects/lily-pad/`) in an
+    inlet, the exit tunnel (hollow-tree archway) shut by a clear gate with flag `d1_cleared`.
+    Its door to the woods, the defeat scene, the Glow Stone and the heart container are
+    step 15.
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,
     `d1_cleared`, Grandpa's new lines. Full playthrough from the woods, on PC and on a phone.
+    **Done 2026-12-13** (the playthrough is still to do): beaten, he reels, sits down hard
+    and coughs Glow Stone 1 onto the grass (it lies there as a pickup, not on a pedestal:
+    no pedestal art needed), says his lines (`croakwart_defeated`, his own portrait), flops
+    into the pond and sinks; then the clear gates open (`d1_cleared`) and the heart container
+    appears. Both rewards are `pickup`s with `needs_flag` d1_cleared, held up with a banner
+    when taken (`holdUp`); the heart container (`heartContainer`, flag `heart_container_d1`)
+    adds a heart and fills them all. He has `until_flag` d1_cleared, so he's gone for good.
+    The tunnel's `north-door` leads out to the woods' `hollow-door`, one way. Grandpa's
+    `grandpa_after_d1` sends the boys to Pip at the lighthouse.
 16. **Docs:** tick ROADMAP step 15, update CLAUDE.md "Current status" and STORY.md/ART.md
     where they changed.
 

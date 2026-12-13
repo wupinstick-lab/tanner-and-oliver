@@ -7,6 +7,7 @@ import {
   usesSmallKeys,
   resolveStart,
   spotBehind,
+  spotShows,
   clearSpotAhead,
   type Room,
   type TiledMap,
@@ -911,5 +912,20 @@ describe('triggerAt', () => {
     expect(triggerAt(later, 8, 8, (flag) => flag === 'has_sword')?.flag).toBe(
       'trigger_treehouse_morning',
     );
+  });
+});
+
+describe('spotShows', () => {
+  const has = (set: string[]) => (flag: string) => set.includes(flag);
+
+  it('shows a spot with no flags always', () => {
+    expect(spotShows({}, has([]))).toBe(true);
+  });
+
+  it('waits for needs_flag and goes for good with until_flag', () => {
+    expect(spotShows({ needsFlag: 'd1_cleared' }, has([]))).toBe(false);
+    expect(spotShows({ needsFlag: 'd1_cleared' }, has(['d1_cleared']))).toBe(true);
+    expect(spotShows({ untilFlag: 'd1_cleared' }, has([]))).toBe(true);
+    expect(spotShows({ untilFlag: 'd1_cleared' }, has(['d1_cleared']))).toBe(false);
   });
 });

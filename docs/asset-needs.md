@@ -93,7 +93,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Need | Today | Best new-pack candidates |
 |------|-------|--------------------------|
 | Heart drop (8x8) and HUD hearts (full, half, empty) | placeholder (hard to see over red roofs) | exterior / mz-characters 10 (hearts full, half, empty, container); ranch / sprites-extra 82-87 (heart icons) |
-| Heart container | none (new) | exterior / mz-characters 10 (container) |
+| Heart container | exterior / mz-characters 10 (container), cut by `assets-source/objects/heart-container/cut.py` | exterior / mz-characters 10 (container) |
 | Coin (HUD, chests, drops) | placeholder | ranch / sprites-extra 126 (spinning coin, 8 frames); gigantic-tree / mz-characters 1 (spinning gold coin); exterior / mz-characters 11 |
 | Gems / rupee-style currency (if wanted) | none | exterior / mz-characters 11 (6 gems); ranch / sprites-extra 76-81 |
 | Small key, Croak Key | `item-small-key.png`, `item-croak-key.png`, hand-painted in the Gold ramp by `assets-source/objects/key-door/finish.py` | no key icon in the new packs: no match - make with PixelLab (Shrine Key is made) |

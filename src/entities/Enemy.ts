@@ -10,6 +10,14 @@ export interface HitSource {
   knockback: Point;
 }
 
+/** Something an enemy reaches the leader with beyond its body (a boss's tongue, a shockwave). */
+export interface EnemyReach {
+  /** Half-hearts. */
+  damage: number;
+  /** Where it came from: he's knocked away from here. */
+  from: Point;
+}
+
 /** What a blow did: hurt it, beat it, or clinked off (a thorn snapper's shell). */
 export type HitOutcome = 'hurt' | 'defeated' | 'blocked';
 
@@ -27,13 +35,16 @@ export interface Enemy {
   /** False while it can't hurt anyone (e.g. stunned after a hit). */
   readonly canHurt: boolean;
   readonly defeated: boolean;
-  update(deltaMs: number, target: Point): void;
+  /** `others` is every enemy in the room (King Croakwart counts the slimes about). */
+  update(deltaMs: number, target: Point, others?: readonly Enemy[]): void;
   takeHit(source: HitSource): HitOutcome;
   /**
    * The boomerang hit it: most enemies freeze on the spot for `ms`, blinking and harmless; a
    * thorn snapper is flipped onto its back for its own `flipMs` instead.
    */
   stun(ms: number): void;
+  /** Whether anything it has out beyond its hurtbox is touching this body (bosses). */
+  reach?(body: Rect): EnemyReach | undefined;
   /** Stops moving on the spot (pausing, talking, room changes). */
   stop(): void;
   destroy(): void;

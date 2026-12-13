@@ -43,7 +43,15 @@ import {
 import { crossesGap, dashVelocity, landingSpot, type Point } from '../systems/dash';
 import { Controls } from '../core/Controls';
 import { events, getState, modes, saves } from '../core/GameContext';
-import { addItem, hasFlag, missingItems, setFlag, swapBoy, type BoyId } from '../core/GameState';
+import {
+  addHeartContainer,
+  addItem,
+  hasFlag,
+  missingItems,
+  setFlag,
+  swapBoy,
+  type BoyId,
+} from '../core/GameState';
 import {
   facingFromInput,
   facingFromVelocity,
@@ -76,9 +84,12 @@ import {
   type CharacterId,
   type CharacterSprite,
 } from '../data/sprites';
-import { ENEMIES } from '../data/enemies';
-import { PICKUPS, type PickupId } from '../data/pickups';
+import { ENEMIES, type EnemyDef } from '../data/enemies';
+import { CROAK_SLIME_DROP, CROAK_SLIME_SPREAD, CROAKWART_DEFEAT } from '../data/bosses';
+import { KingCroakwart } from '../entities/KingCroakwart';
+import { PICKUPS, type PickupDef, type PickupId } from '../data/pickups';
 import type { Enemy, HitOutcome, HitSource } from '../entities/Enemy';
+import type { GameEvents } from '../core/EventBus';
 import { createEnemy } from '../entities/enemyFactory';
 import { Drop } from '../entities/Drop';
 import { DROPS, LOOT_TABLES, type LootTable } from '../data/loot';
@@ -168,6 +179,7 @@ import {
   resolveStart,
   isWalkable,
   spotBehind,
+  spotShows,
   triggerAt,
   type ChestSpot,
   type Door,
@@ -280,6 +292,8 @@ export class WorldScene extends Phaser.Scene {
   private controls!: Controls;
   private boys!: Record<BoyId, Boy>;
   private enemies: Enemy[] = [];
+  /** What enemies bump into: the walls, blockers and gaps (kept for slimes a boss croaks up). */
+  private enemyWalls: Phaser.Types.Physics.Arcade.ArcadeColliderType[] = [];
   private pickups: Pickup[] = [];
   /** Hearts and coins left by beaten enemies. */
   private drops: Drop[] = [];
@@ -392,9 +406,8 @@ export class WorldScene extends Phaser.Scene {
     this.pedestals = objects.pedestals.map((spot) => new Pedestal(this, spot, state));
     blockers.push(...this.pedestals.map((pedestal) => pedestal.blocker));
     // Some enemies only turn up later in the story (e.g. once the boys have a sword).
-    const enemySpots = objects.enemies.filter(
-      (spot) => spot.needsFlag === undefined || hasFlag(state, spot.needsFlag),
-    );
+    const has = (flag: FlagName) => hasFlag(state, flag);
+    const enemySpots = objects.enemies.filter((spot) => spotShows(spot, has));
     this.clearGates = new ClearGates(this, objects.clearGates, enemySpots.length > 0, state);
     blockers.push(...this.clearGates.solids);
     this.talkBubble = this.add
@@ -406,6 +419,7 @@ export class WorldScene extends Phaser.Scene {
     const offs = [
       events.on('dialogue_speaking', ({ speaker }) => this.showSpeaking(speaker)),
       events.on('spores_released', (at) => this.spores.puff(at)),
+      events.on('boss_croaked', (at) => this.croakSlimes(at)),
       events.on('dialogue_finished', () => {
         this.talkEndedFrame = this.game.loop.frame;
         this.showHintsAfterTalk();
@@ -452,14 +466,8 @@ export class WorldScene extends Phaser.Scene {
       }
     }
 
-    for (const spot of enemySpots) {
-      const enemy = createEnemy(this, ENEMIES[spot.enemyId], spot.x, spot.y);
-      this.physics.add.collider(enemy.sprite, solid);
-      for (const blocker of [...blockers, ...gaps]) {
-        this.physics.add.collider(enemy.sprite, blocker);
-      }
-      this.enemies.push(enemy);
-    }
+    this.enemyWalls = [solid, ...blockers, ...gaps];
+    for (const spot of enemySpots) this.addEnemy(ENEMIES[spot.enemyId], spot.x, spot.y);
     const calm = missingItems(state, [CHICKEN_SWALLOWED]).length === 0;
     for (const area of objects.chickens) {
       const chicken = new Chicken(this, area, calm);
@@ -468,8 +476,7 @@ export class WorldScene extends Phaser.Scene {
       this.chickens.push(chicken);
     }
     for (const spot of objects.pickups) {
-      const { items } = PICKUPS[spot.pickupId];
-      if (isPickupThere(state, items, spot.flag)) this.createPickup(spot);
+      if (this.pickupThere(spot)) this.createPickup(spot);
     }
 
     this.darkness = this.room.dark ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH) : undefined;
@@ -576,7 +583,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateTimers(delta);
     this.checkSwordHits();
     this.updateThrows(delta);
-    for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite);
+    for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite, this.enemies);
     this.logs.update(delta);
     this.spores.update(delta);
     this.updateBoomerang(delta);
@@ -719,6 +726,15 @@ export class WorldScene extends Phaser.Scene {
     );
     this.physics.add.existing(blocker, true);
     return blocker;
+  }
+
+  /** Whether a pickup spot is in the room now: not taken yet, and its `needs_flag` set. */
+  private pickupThere(spot: PickupSpot): boolean {
+    const state = getState();
+    const { items } = PICKUPS[spot.pickupId];
+    return (
+      isPickupThere(state, items, spot.flag) && spotShows(spot, (flag) => hasFlag(state, flag))
+    );
   }
 
   /**
@@ -1070,11 +1086,33 @@ export class WorldScene extends Phaser.Scene {
     boy.sprite.setVelocity(push.x, push.y);
   }
 
+  private addEnemy(def: EnemyDef, x: number, y: number): Enemy {
+    const enemy = createEnemy(this, def, x, y);
+    for (const wall of this.enemyWalls) this.physics.add.collider(enemy.sprite, wall);
+    this.enemies.push(enemy);
+    return enemy;
+  }
+
+  /** King Croakwart croaked: slimes pop out on open floor either side of him. */
+  private croakSlimes({ x, y, count }: GameEvents['boss_croaked']): void {
+    for (let i = 0; i < count; i++) {
+      const side = i % 2 === 0 ? -1 : 1;
+      const spot = { x: x + side * CROAK_SLIME_SPREAD, y: y + CROAK_SLIME_DROP };
+      if (!isWalkable(this.room, spot.x, spot.y)) continue;
+      this.addEnemy(ENEMIES.slime, spot.x, spot.y);
+      this.poof(spot.x, spot.y - CROAK_SLIME_DROP);
+    }
+  }
+
   /** A blow lands; a beaten enemy poofs and may leave a drop. */
   private damageEnemy(enemy: Enemy, source: HitSource): HitOutcome | undefined {
     if (!this.enemies.includes(enemy)) return undefined;
     const outcome = enemy.takeHit(source);
     if (outcome !== 'defeated') return outcome;
+    if (enemy instanceof KingCroakwart) {
+      this.beatBoss(enemy);
+      return outcome;
+    }
     this.poof(enemy.feet.x, enemy.feet.y - enemy.def.hurtbox.height / 2);
     enemy.destroy();
     this.dropLoot(enemy);
@@ -1184,6 +1222,14 @@ export class WorldScene extends Phaser.Scene {
     if (enemy) {
       this.hurtLeader(enemy.def.contactDamage, enemy.feet);
       return;
+    }
+    // A boss's tongue or landing ring.
+    for (const reacher of this.enemies) {
+      const reach = reacher.defeated ? undefined : reacher.reach?.(body);
+      if (reach) {
+        this.hurtLeader(reach.damage, reach.from);
+        return;
+      }
     }
     // A rolling log hurts like a slime and knocks him away from its middle.
     const log = this.logs.touching(body);
@@ -1337,7 +1383,9 @@ export class WorldScene extends Phaser.Scene {
       events.emit('item_collected', { id: item });
     }
     if (pickup.flag) setFlag(state, pickup.flag);
-    if ('smallKey' in PICKUPS[pickup.id] && this.dungeon) addSmallKey(state, this.dungeon);
+    const def: PickupDef = PICKUPS[pickup.id];
+    if (def.smallKey && this.dungeon) addSmallKey(state, this.dungeon);
+    if (def.heartContainer) addHeartContainer(state);
     events.emit('stats_changed', undefined);
     saves.save(state);
     this.poof(x, y);
@@ -1346,6 +1394,90 @@ export class WorldScene extends Phaser.Scene {
     pickup.shadow.destroy();
     this.pickups = this.pickups.filter((p) => p !== pickup);
     this.fetching.delete(pickup);
+    if (def.holdUp) this.holdUpPickup(def);
+  }
+
+  /** A treasure lying about: held up with its banner, like a chest's. */
+  private holdUpPickup(def: PickupDef): void {
+    if (!modes.transition('Cutscene')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    events.emit('treasure_got', { message: gotMessage(def.name) });
+    this.holdUpTreasure(def.icon);
+  }
+
+  /**
+   * King Croakwart is beaten (dungeon-1.md §4.4): his slimes poof, he sits down hard and
+   * coughs up the Glow Stone, says his bit, flops into the pond, and the way out opens with
+   * the heart container.
+   */
+  private beatBoss(boss: KingCroakwart): void {
+    this.enemies = this.enemies.filter((e) => e !== boss);
+    events.emit('enemy_died', { enemyId: boss.def.id });
+    modes.transition('Cutscene');
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    for (const slime of this.enemies) {
+      this.poof(slime.feet.x, slime.feet.y - slime.def.hurtbox.height / 2);
+      slime.destroy();
+    }
+    this.enemies = [];
+    const stone = this.room.objects.pickups.find((p) => p.pickupId === CROAKWART_DEFEAT.coughs);
+    boss.sulk((mouth) => {
+      const said = () => this.bossSays(boss, stone);
+      if (stone) this.throwOut(stone, mouth, said);
+      else said();
+    });
+  }
+
+  /** His lines, then he flops into the pond and the room opens up. */
+  private bossSays(boss: KingCroakwart, coughed: PickupSpot | undefined): void {
+    const dialogueId: DialogueId = 'croakwart_defeated';
+    const off = events.on('dialogue_finished', (done) => {
+      if (done.dialogueId !== dialogueId) return;
+      off();
+      boss.flop((at) => this.poof(at.x, at.y));
+      this.time.delayedCall(CROAKWART_DEFEAT.flopMs + CROAKWART_DEFEAT.sinkMs, () => {
+        boss.destroy();
+        this.openClearGates();
+        for (const spot of this.room.objects.pickups) {
+          if (spot === coughed || !this.pickupThere(spot)) continue;
+          this.createPickup(spot);
+          this.poof(spot.x, spot.y);
+        }
+        modes.transition('Playing');
+      });
+    });
+    if (modes.transition('Dialogue')) {
+      events.emit('dialogue_started', { dialogueId, returnTo: 'Cutscene' });
+    }
+  }
+
+  /** A coughed-up pickup arcs from `from` onto its spot, then lies there to be taken. */
+  private throwOut(spot: PickupSpot, from: Point, landed: () => void): void {
+    const { stoneFlightMs, stoneArc } = CROAKWART_DEFEAT;
+    const flying = this.add
+      .image(from.x, from.y, PICKUPS[spot.pickupId].icon)
+      .setDepth(ABOVE_DEPTH - 1);
+    this.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: stoneFlightMs,
+      onUpdate: (tween) => {
+        const t = tween.getValue() ?? 0;
+        const height = 4 * stoneArc * t * (1 - t);
+        flying.setPosition(
+          Math.round(from.x + (spot.x - from.x) * t),
+          Math.round(from.y + (spot.y - from.y) * t - height),
+        );
+      },
+      onComplete: () => {
+        flying.destroy();
+        this.createPickup(spot);
+        this.poof(spot.x, spot.y);
+        landed();
+      },
+    });
   }
 
   /**

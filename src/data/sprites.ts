@@ -38,6 +38,16 @@ const SLIME_MOVE_FPS = 10;
 const SLIME_HURT_FPS = 8;
 const SNAPPER_FPS = { idle: 5, walk: 8, snap: 14, hide: 12, flipped: 6, flipBack: 8 } as const;
 const PUFFSHROOM_FPS = { idle: 5, walk: 8, hurt: 14, puff: 14 } as const;
+const CROAKWART_FPS = {
+  idle: 5,
+  crouch: 10,
+  land: 12,
+  puff: 12,
+  tongue: 10,
+  dizzy: 6,
+  hurt: 16,
+  defeated: 8,
+} as const;
 const FACES_VIEWER: readonly Facing[] = ['down'];
 
 /** The sword-and-shield sheets each boy uses once he has the sword. */
@@ -218,6 +228,27 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     fps: BOOMERANG_FPS,
     directions: FACES_VIEWER,
   },
+  // King Croakwart, 64x64 frames (assets-source/king-croakwart/pack.py).
+  ...(
+    [
+      ['idle', 4, CROAKWART_FPS.idle, false],
+      ['crouch', 4, CROAKWART_FPS.crouch, true],
+      ['land', 4, CROAKWART_FPS.land, true],
+      ['puff', 5, CROAKWART_FPS.puff, true],
+      ['deflate', 3, CROAKWART_FPS.puff, true],
+      ['tongue', 6, CROAKWART_FPS.tongue, true],
+      ['dizzy', 4, CROAKWART_FPS.dizzy, false],
+      ['hurt', 4, CROAKWART_FPS.hurt, true],
+      ['defeated', 8, CROAKWART_FPS.defeated, true],
+    ] as const
+  ).map(([animation, frames, fps, once]) => ({
+    key: `croakwart-${animation}`,
+    animation,
+    frames,
+    fps,
+    directions: FACES_VIEWER,
+    once,
+  })),
   // Morty Muks (the Prologue's storm cutscene for now; his boss fight later).
   { key: 'morty-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
   { key: 'morty-float', animation: 'float', frames: 6, fps: WALK_FPS },

@@ -1,10 +1,11 @@
 import type { LootId } from './loot';
+import { KING_CROAKWART } from './bosses';
 
 /**
  * How an enemy behaves; each brain has its own entity class (src/entities/enemyFactory.ts)
  * and its own extra numbers in its def.
  */
-export const ENEMY_BRAINS = ['hopper', 'snapper', 'waddler'] as const;
+export const ENEMY_BRAINS = ['hopper', 'snapper', 'waddler', 'croakwart'] as const;
 export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 
 /** What every kind of enemy has, whatever its brain. */
@@ -86,8 +87,27 @@ export interface WaddlerDef extends EnemyBaseDef {
   puffMs: number;
 }
 
+/**
+ * King Croakwart, Dungeon 1's boss: his fight's numbers are in src/data/bosses.ts and its rules
+ * in src/systems/croakwartBrain.ts. His frames are 64x64.
+ */
+export interface CroakwartEnemyDef extends EnemyBaseDef {
+  brain: 'croakwart';
+  sheets: EnemyBaseDef['sheets'] & {
+    crouch: string;
+    land: string;
+    puff: string;
+    deflate: string;
+    tongue: string;
+    dizzy: string;
+    hurt: string;
+    defeated: string;
+  };
+  frameSize: number;
+}
+
 /** Everything that makes one kind of enemy; adding an enemy should only need a new entry. */
-export type EnemyDef = HopperDef | SnapperDef | WaddlerDef;
+export type EnemyDef = HopperDef | SnapperDef | WaddlerDef | CroakwartEnemyDef;
 
 export const ENEMIES = {
   slime: {
@@ -158,6 +178,30 @@ export const ENEMIES = {
     giveUpRadius: 112,
     hurtMs: 350,
     puffMs: 500,
+  },
+  king_croakwart: {
+    id: 'king_croakwart',
+    brain: 'croakwart',
+    loot: 'none',
+    sheets: {
+      idle: 'croakwart-idle',
+      move: 'croakwart-crouch',
+      crouch: 'croakwart-crouch',
+      land: 'croakwart-land',
+      puff: 'croakwart-puff',
+      deflate: 'croakwart-deflate',
+      tongue: 'croakwart-tongue',
+      dizzy: 'croakwart-dizzy',
+      hurt: 'croakwart-hurt',
+      defeated: 'croakwart-defeated',
+    },
+    frameSize: 64,
+    feetY: 62,
+    maxHp: KING_CROAKWART.maxHp,
+    contactDamage: KING_CROAKWART.contactDamage,
+    body: { width: 40, height: 12 },
+    hurtbox: { width: 44, height: 40 },
+    hurtMs: KING_CROAKWART.flinchMs,
   },
 } as const satisfies Record<string, EnemyDef>;
 
