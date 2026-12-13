@@ -221,6 +221,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
 - [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (in progress; build order in docs/plans/dungeon-1.md §8)
   - [x] Steps 1 to 12b: features, rooms 1 to 5, and walls with thickness (earth slab caps)
+  - [x] Step 12c: restyle rooms 1 to 5 in the Dungeon pack's sample-room kit, warm brown
+    (ART.md "Dungeon rooms"; plan in docs/plans/dungeon-style.md), with the chained door
   - [x] Woods entrance: an animated thorn bush (PixelLab, `thorn-bush` sheet) blocks the
     Thornroot Hollow archway until the sword cuts it, and the archway's missing middle
     tiles are back (PRs #76, #77)

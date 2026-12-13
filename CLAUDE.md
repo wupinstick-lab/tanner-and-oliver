@@ -699,6 +699,17 @@ they're done, and keep this section in sync with it.
   Dungeon A2 raised slab in Path appended to `tiles-thornroot` as 47 blob tiles (`a2_blob` in
   `build.py`) with earth contact-shadow tiles; every room edge is a one-tile cap with a lit lip
   (south caps in Above) and the bark face sits under the north cap. Objects and Collision kept.
+  Restyled (step 12c, 2026-12-12; ART.md "Dungeon rooms" rewritten, plan
+  `docs/plans/dungeon-style.md`): every dungeon is built from the Dungeon pack's sample-room
+  kit (legacy `atlas_x16.png`, 48 cells a row; `build.py` pieces take `cols=48`), Thornroot in
+  Wood: the `kit` pieces appended to `tiles-thornroot` (slab floor in three values, cracked and
+  split, with contact shadows; a north wall of walkway, brick under coping and brick on a
+  ledge, with an alcove and a grate; side rims; the south band in Above; a pit with the
+  floor's brick edge; wall grass; small moss). `thornroot-srw.py` redrew rooms 1 to 5 with
+  them (Objects and Collision unchanged). The kit's chained door is two new lock
+  looks, `chain_door_n` (32x32) and `chain_door_s` (32x16, room 3's key door), cut by
+  `assets-source/objects/chain-door/cut.py`; east and west ones are made when a room needs one.
+  The earth slab and bark tiles stay in the sheet (ids never move) but no room uses them.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic

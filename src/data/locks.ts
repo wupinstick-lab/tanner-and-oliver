@@ -4,7 +4,8 @@ import type { DialogueId } from './dialogue';
  * How a locked door looks (Tiled `lock` object, `look`): a closed and an open picture
  * placed by the middle of their bottom edge, the solid part of the building, and the
  * doorway in the middle of it that stays shut until the door is unlocked. Pictures are in
- * public/assets/sprites (sources in assets-source/objects/shrine and .../key-door).
+ * public/assets/sprites (sources in assets-source/objects/shrine, .../key-door and
+ * .../chain-door).
  */
 export interface LockLookDef {
   closed: string;
@@ -60,6 +61,12 @@ export const LOCK_LOOKS = {
   key_door_s: wallDoor('key-door-s', 32, 16),
   key_door_e: wallDoor('key-door-e', 16, 32),
   key_door_w: wallDoor('key-door-w', 16, 32),
+  /**
+   * The chained door of the dungeon kit (ART.md "Dungeon rooms"), for a north wall and,
+   * cut down, a south wall. East and west versions are made when a room needs one.
+   */
+  chain_door_n: wallDoor('chain-door-n', 32, 32),
+  chain_door_s: wallDoor('chain-door-s', 32, 16),
   /** The big door to King Croakwart's pond, opened with the Croak Key (north wall). */
   big_door: wallDoor('big-door', 48, 32),
 } as const satisfies Record<string, LockLookDef>;
