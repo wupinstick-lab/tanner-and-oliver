@@ -711,9 +711,11 @@ they're done, and keep this section in sync with it.
   feet at row 62; idle 4, crouch 4, throat-puff 8, tongue 6, dizzy 4, hurt 4, defeated 8,
   each in `<animation>/drafts/snapped_N.png`, frame 0 = the base pose; hand-painted tongue
   segment and tip in `tongue/`). Landing reuses crouch backwards; the hop is done in code.
-  Boomerang art is made: `item-boomerang.png` (16x16 icon, the `boomerang` item's `icon`) and
-  `boomerang-spin.png` (64x16, 4 frames turning clockwise, with an atlas JSON), from a PixelLab Pixen draft snapped to the Wood ramp with hand-placed Gold tips by
-  `assets-source/items/boomerang/clean.py` (drafts kept there).
+  Boomerang art is the user's own: three hand-drawn 16x16 frames in
+  `assets-source/items/boomerang/mine/`, snapped to the Water ramp and the general outline by
+  `preview.py` there, which writes `item-boomerang.png` (16x16 icon, the bend top-left) and
+  `boomerang-spin.png` (128x16, 8 frames turning clockwise, made only by mirroring and quarter
+  turns, with an atlas JSON; `BOOMERANG_FRAMES`, 24 fps) and a comparison board. No glow. The old PixelLab wood boomerang and `clean.py` are kept beside it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), Rocktopus and
