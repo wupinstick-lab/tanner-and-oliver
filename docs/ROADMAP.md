@@ -226,7 +226,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Woods entrance: an animated thorn bush (PixelLab, `thorn-bush` sheet) blocks the
     Thornroot Hollow archway until the sword cuts it, and the archway's missing middle
     tiles are back (PRs #76, #77)
-  - [ ] Steps 13 to 16: rooms 6 to 8, King Croakwart, the ending, docs
+  - [x] Step 13, room 7 (Snapper Hall), and the hub's north door to it
+  - [ ] Steps 13 to 16: rooms 6 and 8, King Croakwart, the ending, docs
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)

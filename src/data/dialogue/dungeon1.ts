@@ -20,8 +20,8 @@ export const KEY_DOOR_LOCKED: Conversation = {
 /** The big door to King Croakwart, tried without the Croak Key. */
 export const BIG_DOOR_LOCKED: Conversation = {
   lines: [
-    { speaker: 'oliver', text: "There's a crowned toad on the lock. Fancy." },
-    { speaker: 'tanner', text: 'A fancy lock needs a fancy key. Bet it smells like pond.' },
+    { speaker: 'oliver', text: 'Gold chains, all the way across. Fancy.' },
+    { speaker: 'tanner', text: 'A fancy door needs a fancy key. Bet it smells like pond.' },
   ],
 };
 
@@ -49,5 +49,15 @@ export const THORNROOT_HUB: Conversation = {
     { speaker: 'tanner', text: 'Too far to jump. Even for you, Speedy.' },
     { speaker: 'oliver', text: 'We need something that flies over there and comes back.' },
     { speaker: 'tanner', text: 'Like a really well-trained pigeon.' },
+  ],
+};
+
+/** Room 7: the thorn snappers, met for the first time. */
+export const THORNROOT_SNAPPERS: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Turtles! With thorny shells. And grumpy faces.' },
+    { speaker: 'tanner', text: "A sword won't get through a shell like that. It'll just go clonk." },
+    { speaker: 'oliver', text: 'Then we flip them over first. The boomerang can do it!' },
+    { speaker: 'tanner', text: "Turtle pancakes. Let's go." },
   ],
 };

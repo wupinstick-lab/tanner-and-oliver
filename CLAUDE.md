@@ -478,7 +478,9 @@ they're done, and keep this section in sync with it.
   `src/data/loot.ts`). Not saved: they're all back when the room loads. Pure logic in
   `systems/lifting.ts` (`landingPoint`, `flightPoint`, `thrownHit`...), drawing in
   `entities/Liftables.ts`. Art: the Dungeon pack's clay pot (whole and broken) and small rock,
-  appended to `tiles-thornroot` and cut out by `assets-source/objects/liftables/cut.py`.
+  appended to `tiles-thornroot` and cut out by `assets-source/objects/liftables/cut.py`,
+  which recolours the pots from Wood to Mushroom (terracotta) so they stand out on the dungeon
+  floor (`pot-colour-options.png` there, look A).
   Test map: `test-lift.tmj` (no door; `assets-source/maps/test-lift.py`).
 - Vine walls (Dungeon 1 build step 5): Tiled `vine` point (the tile it sits at the base of)
   or tile-aligned rectangle (a vine per tile), optional `flag` (`vine_<map>_<what>`, in
@@ -710,6 +712,14 @@ they're done, and keep this section in sync with it.
   looks, `chain_door_n` (32x32) and `chain_door_s` (32x16, room 3's key door), cut by
   `assets-source/objects/chain-door/cut.py`; east and west ones are made when a room needs one.
   The earth slab and bark tiles stay in the sheet (ids never move) but no room uses them.
+- Thornroot Hollow room 7 (Dungeon 1 build step 13, first room): `thornroot-snappers`, look A
+  "open hall" (`assets-source/maps/thornroot-snappers-srw.py`): three thorn snappers, two kit
+  statues (`kit statue`, appended to `tiles-thornroot`) by the gold-chained big door (lock look
+  `chain_door_big`), pots, clear gates on the south and west doorways, `thornroot_snappers`
+  arrival lines. The hub's north door now leads there. Its west and east doorways are dead
+  ends until rooms 6 and 8 are built (the east key door `chain_door_e` is cut and waits for
+  Small Key 2). `cut.py` in `assets-source/objects/chain-door/` also writes the east and big
+  chained doors. The old `big_door` look is only used by `test-keys` now.
 - Next: Dungeon 1 (ROADMAP step 15), plan approved in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic

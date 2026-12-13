@@ -5,6 +5,7 @@ import {
   KEY_DOOR_LOCKED,
   THORNROOT_GATE,
   THORNROOT_HUB,
+  THORNROOT_SNAPPERS,
 } from './dungeon1';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
@@ -93,6 +94,7 @@ export const DIALOGUES = {
   hollow_arrive: HOLLOW_ARRIVE,
   thornroot_gate: THORNROOT_GATE,
   thornroot_hub: THORNROOT_HUB,
+  thornroot_snappers: THORNROOT_SNAPPERS,
   sign_woods_inside: SIGN_WOODS_INSIDE,
   woods_huge_stone: WOODS_HUGE_STONE,
   shrine_locked: SHRINE_LOCKED,

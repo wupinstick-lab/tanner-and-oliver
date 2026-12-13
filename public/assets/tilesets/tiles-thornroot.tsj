@@ -5,10 +5,10 @@
  "name": "tiles-thornroot",
  "image": "tiles-thornroot.png",
  "imagewidth": 256,
- "imageheight": 432,
+ "imageheight": 448,
  "tilewidth": 16,
  "tileheight": 16,
- "tilecount": 432,
+ "tilecount": 448,
  "columns": 16,
  "margin": 0,
  "spacing": 0,
@@ -1048,6 +1048,66 @@
     },
     {
      "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 411,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 412,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 427,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 428,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 443,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 444,
+   "properties": [
+    {
+     "name": "solid",
      "type": "bool",
      "value": true
     }

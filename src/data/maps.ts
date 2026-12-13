@@ -67,6 +67,12 @@ export const MAPS = {
     defaultSpawn: 'west-door',
     dungeon: 'thornroot',
   },
+  // Room 7, drafted by assets-source/maps/thornroot-snappers-srw.py.
+  'thornroot-snappers': {
+    tilesets: THORNROOT_TILESETS,
+    defaultSpawn: 'south-door',
+    dungeon: 'thornroot',
+  },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {
