@@ -63,7 +63,7 @@ hand-painted, dithered); in the game since Dungeon 1 step 10.
 Chicken done (16x16 white hen; S/E/N + mirrored W: idle 4 / walk 4 / run 4; south only:
 caught 2 / cough up the key 4) plus a brown hen recolour (Wood ramp).
 Enemies: the roster, behaviour and areas are in the Enemies section of docs/STORY.md. Check
-the packs first (Ninja Adventure, Redshrike; recolour outlines to ART.md), otherwise make
+the packs first (Super Retro, Redshrike; recolour outlines to ART.md), otherwise make
 them in PixelLab.
 
 Boys' animations: unarmed idle 4 / walk 6; armed idle 4 / walk 6 / sword 5 /
@@ -76,8 +76,11 @@ Tip: generate the walk first and check it before spending credits on the rest.
 
 ## Phase 2 — Asset packs
 Download, **Extract All** into `assets-source/packs/<pack-name>/`, keep license files.
-- [x] Zelda-like tilesets and sprites — ArMM1998 (OpenGameArt) → main style
-- [x] Ninja Adventure — Pixel-boy (itch.io) → extra enemies, NPCs, items, UI, music, SFX
+**Main tile source since December 2026: the Super Retro packs** (World, Ranch, Odyssey;
+see Phase 4.5 and `docs/asset-catalog.md`). The packs below are fallbacks.
+- [x] Zelda-like tilesets and sprites — ArMM1998 (OpenGameArt) → fallback; only a few
+  leftover tiles in use (test rooms, Pinebrook's fountain and hen coop)
+- [x] Ninja Adventure — Pixel-boy (itch.io) → retired; nothing from it is in the game now
 - [x] 16x16 DungeonTileset II — 0x72 (itch.io) → dungeon props, tower
 - [x] PVFX Foundry — nerijs (itch.io) → magic and boss effects
 - [x] RPG Audio — Kenney (kenney.nl) → sound effects
