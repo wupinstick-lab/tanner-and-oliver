@@ -619,7 +619,9 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/treehouse-yard-1x2.py` from a saved copy of the 2x1 map, every object
   kept and moved: the treehouse bottom left, a boulder in a hedge gap for Tanner, the path
   north to a broken bridge `gap` over the creek for Oliver, `prologue_done` trigger, east
-  edge at rows 6-8 to Pinebrook Village). The treehouse (4x5 tiles),
+  edge at rows 6-8 to Pinebrook Village). The treehouse (9x9 tiles since
+  2026-12-15, one column over the west edge, put in by
+  `assets-source/maps/treehouse-yard-big-tree.py`),
   the lighthouse (3x8) and the rowboat (3x3) are their own tilesets, `tiles-treehouse`,
   `tiles-lighthouse` and `tiles-rowboat` (PixelLab Pixen, snapped to ART.md ramps by
   `assets-source/objects/<name>/clean.py`). Raised ground used `tiles-cliff` (hand-painted
