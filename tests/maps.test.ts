@@ -235,6 +235,39 @@ describe('Quest 1 maps', () => {
     expect(targets('heros-shrine')).toEqual(['heros-shrine-altar', 'whispering-woods']);
   });
 
+  it('cuts the village off from the yard at the broken bridge, the only way over the creek', () => {
+    const [gap] = village.objects.gaps;
+    expect(village.objects.gaps).toHaveLength(1);
+    /** Everywhere a boy can walk to from the yard, in half-tile steps. */
+    const walk = (blocked: readonly Rect[]): string[] => {
+      const step = TILE_SIZE / 4;
+      const start = village.objects.spawns.find((s) => s.name === 'west-edge')!;
+      const from = [start.x, start.y].map((n) => Math.round(n / step) * step) as [number, number];
+      const seen = new Set<string>();
+      const todo = [from];
+      while (todo.length > 0) {
+        const [x, y] = todo.pop()!;
+        if (seen.has(`${x},${y}`)) continue;
+        const body = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+        const right = body.x + body.width - 0.01;
+        const bottom = body.y + body.height - 0.01;
+        const open = [body.x, right].every((cx) =>
+          [body.y, bottom].every((cy) => isWalkable(village, cx, cy)),
+        );
+        if (!open || blocked.some((r) => rectsOverlap(body, r))) continue;
+        seen.add(`${x},${y}`);
+        todo.push([x + step, y], [x - step, y], [x, y + step], [x, y - step]);
+      }
+      return [...seen];
+    };
+    const furthest = (spots: string[]): number => Math.max(...spots.map((s) => parseInt(s, 10)));
+    expect(furthest(walk([gap!]))).toBeLessThan(gap!.x);
+    expect(furthest(walk([]))).toBeGreaterThan(gap!.x + gap!.width);
+    expect(gap!.width).toBeLessThan((DASH_SPEED * DASH_MS) / 1000);
+    const done = village.objects.triggers.find((t) => t.flag === 'prologue_done')!;
+    expect(done.x).toBeGreaterThanOrEqual(gap!.x + gap!.width);
+  });
+
   it('keeps the runaway chicken in an open field in the farm fields, not the village', () => {
     expect(village.objects.chickens).toHaveLength(0);
     const [pen] = farm.objects.chickens;
@@ -351,11 +384,11 @@ describe('Thornroot Hollow, rooms 1 to 5', () => {
   it('keeps the woods door behind a vine wall that stays cut once cut', () => {
     const door = doorTo('whispering-woods', 'thornroot-gate');
     const vine = woods.objects.vines.find((v) => v.flag === 'vine_whispering_woods_hollow')!;
-    // The bush may leave a sliver of the doorway beside it, as long as no boy fits there.
+    // The roots may leave a sliver of the doorway beside it, as long as no boy fits there.
     expect(vine.x - door.x).toBeLessThan(BOY_BODY_WIDTH);
     expect(door.x + door.width - (vine.x + vine.width)).toBeLessThan(BOY_BODY_WIDTH);
     expect(vine.y).toBeGreaterThan(door.y);
-    expect(vine.look).toBe('thorn_bush');
+    expect(vine.look).toBe('door_roots');
   });
 
   it('walls off the hall beyond the thorns from side to side', () => {

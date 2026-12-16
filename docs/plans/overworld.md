@@ -138,7 +138,12 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 
 - `treehouse-yard`: done. Rebuilt from 40x11 to 20x22 tiles, keeping the tutorial order
   (boulder, then creek gap, then exit). The treehouse is bottom left and the path climbs
-  north; its `east-edge` door is at rows 6-8, like the village's `west-edge`.
+  north; its `east-edge` door meets the village's `west-edge`. Coastal redraw (2026-12-15): the
+  yard keeps Tanner's boulder; the creek, its broken bridge and the `prologue_done` trigger are
+  now at the west end of the village.
+- Coastal redraw: the yard, village, woods and farm fields were repainted as one coast (brown
+  earth cliffs, beaches, sea). Doors keep their names and targets. The Thornroot Hollow door is
+  now a stone ruin in the woods (cols 36-37, row 12).
 - `pinebrook-village`:
   - done: its `north-edge` door is at map x 4-7 (a short path north, west of Grandpa's
     cabin), meeting the woods' right half;

@@ -120,7 +120,8 @@ with it, a circle of light surrounds the active boy.
 ### Prologue: The Night of the Storm
 - Cutscene: Muks steals the Glow Stones. Gloom fog rolls into the valley.
 - Morning: the boys meet at their treehouse and decide to go on an adventure.
-- Tutorial: movement, swapping, Tanner pushes a boulder, Oliver dashes.
+- Tutorial: movement, swapping, Tanner pushes a boulder (in the treehouse yard), Oliver dashes
+  over the broken bridge (just inside Pinebrook Village).
 - Flag: `prologue_done`
 
 ### Quest 1: The Hero's Gear (sword and shield)

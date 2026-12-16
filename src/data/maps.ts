@@ -97,23 +97,52 @@ export const MAPS = {
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {
     // tiles-overworld only for the old fountain and hen coop (no match in the new packs).
-    tilesets: ['tiles-exterior', 'tiles-market', 'tiles-ranch', 'tiles-overworld'],
+    tilesets: [
+      'tiles-exterior',
+      'tiles-market',
+      'tiles-ranch',
+      'tiles-overworld',
+      'tiles-outdoors',
+      'tiles-slope-cliff',
+      'tiles-pines',
+      'tiles-village-coast',
+    ],
     defaultSpawn: 'west-edge',
   },
   'whispering-woods': {
-    tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors'],
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-pines',
+      'tiles-slope-cliff',
+      'tiles-ruins',
+    ],
     defaultSpawn: 'south-edge',
   },
   /** The farmer's land north of the village: the runaway chicken's meadow (Quest 1). */
   'farm-fields': {
-    tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors'],
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-village-coast',
+      'tiles-farm',
+    ],
     defaultSpawn: 'south-edge',
   },
   'heros-shrine': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   'heros-shrine-altar': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   treehouse: { tilesets: ['tiles-home'], defaultSpawn: 'start' },
   'treehouse-yard': {
-    tilesets: ['tiles-exterior', 'tiles-ranch', 'tiles-outdoors', 'tiles-treehouse'],
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-slope-cliff',
+      'tiles-pines',
+      'tiles-treehouse',
+    ],
     defaultSpawn: 'treehouse-ladder',
   },
   'prologue-storm': {

@@ -21,6 +21,7 @@ const MIGRATIONS: Record<number, Migration> = {
   1: giveShieldWithSword,
   2: skipPrologue,
   3: moveIntoPinebrook,
+  4: wakeAtRedrawnEntrance,
 };
 
 /**
@@ -72,6 +73,24 @@ export function moveIntoPinebrook(state: Record<string, unknown>): Record<string
   out.inventory = inventory.includes('shrine_key') ? inventory : [...inventory, 'shrine_key'];
   out.flags = { ...oldFlags, ...QUEST_1_DONE_FLAGS };
   return out;
+}
+
+/** The maps the coastal redraw laid out afresh (version 5). */
+const REDRAWN_ROOMS: readonly unknown[] = [
+  'treehouse-yard',
+  'pinebrook-village',
+  'farm-fields',
+  'whispering-woods',
+];
+
+/**
+ * Version 4 → 5. These maps were repainted as a coast, with their fences, cliffs and trees in
+ * new places. An old spot could now be open ground with no way out, so saves left in one of
+ * them wake up at its default spawn instead.
+ */
+export function wakeAtRedrawnEntrance(state: Record<string, unknown>): Record<string, unknown> {
+  if (!REDRAWN_ROOMS.includes(state.room)) return state;
+  return { ...state, position: { x: -1, y: -1 } };
 }
 
 const QUEST_1_DONE_FLAGS = {

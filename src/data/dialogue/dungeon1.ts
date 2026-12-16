@@ -28,7 +28,7 @@ export const BIG_DOOR_LOCKED: Conversation = {
 /** Whispering Woods: the boys come back to the Hollow's door with the sword. */
 export const HOLLOW_ARRIVE: Conversation = {
   lines: [
-    { speaker: 'oliver', text: 'The thorny tree by the sign! It has a door in it.' },
+    { speaker: 'oliver', text: 'Old ruins! And the door is all tied up in thorns.' },
     { speaker: 'tanner', text: 'And now we have a sword. Stand back, thorns!' },
   ],
 };
