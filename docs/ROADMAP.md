@@ -184,6 +184,22 @@ One session each, in this order. Maps are changed in Tiled (Claude Code gives th
 
 ---
 
+## Phase 4.7 — Outdoor style (docs/plans/overworld-style.md; rules in ART.md "Outdoor areas")
+Every outdoor map redrawn after the Super Retro World samples (look C, "terraced"). Each map
+gets a preview picture to approve first; its doors, objects and puzzles stay where they are.
+- [x] Style rules and plan
+- [x] New tiles at the end of `tiles-outdoors`: `Woods` terrains (path, forest floor), shaded
+  ground, sprouts, earth terrace with straight ends and stairs, boulders without grass
+- [ ] Light rays: a map property and an overlay drawn by the game
+- [ ] Whispering Woods
+- [ ] Treehouse yard
+- [ ] Pinebrook Village
+- [ ] Farm fields
+
+New areas (Firefly Meadow, Lighthouse Hill and the rest) are built in this style from the start.
+
+---
+
 ## Assets to replace and to make (keep this up to date)
 The full list, grouped by the step that first needs each asset, is
 `docs/plans/assets-todo.md`. Every session that adds, replaces or finishes art updates it.

@@ -38,14 +38,22 @@ on desktop and phone.
 1. **Docs.** ART.md "Outdoor areas" (done) and this plan (done). Then: a "Phase 4.7 —
    Outdoor style" checklist in ROADMAP.md with the steps below, a line in CLAUDE.md's
    status, and `docs/plans/assets-todo.md` listing what gets replaced.
-2. **`build.py`: new options.**
+2. **`build.py`: new options.** (done 2026-12-15, with step 3)
    - `clear_edge`: make a piece's background colours see-through by a flood fill from the
      tile's edge up to the outline (what the mock-up's `clear_grass` does), so moss and
      leaves inside the outline keep their greens.
    - Shaded copies: a piece made from other tiles one ramp step darker inside a shadow
      region (foot, side, corner), for the shadows in `Ground` (ART.md: Tiled can't darken
      what's under a tile).
-3. **New pieces at the end of `tiles-outdoors`** (append-only; old tile ids don't move):
+3. **New pieces at the end of `tiles-outdoors`** (append-only; old tile ids don't move).
+   Done 2026-12-15 (`outdoor_style` in `build.py`), tried out in
+   `assets-source/maps/woods-tiles-check.py`, which shows how a map script uses them. What
+   came out different from the list below: the fill (121) is the same flat green as the old
+   grass, so old and new ground join without a seam; mushrooms, ferns and logs never had
+   grass of their own, so only the boulders got copies; the terrace ends are plain middle
+   face tiles with a dark edge (no mirroring); and the shadow lies inside the face's bottom
+   row, so every `Woods` tile has an `under a face` copy at the same place in its 4x4, plus
+   `beside a face` tiles (grass, floor) for the column east of the end:
    - `woods grass` (121) and `grass sprouts` (137-143);
    - a `Woods` corner terrain set with Grass, Path (A2 block 0) and Floor (A2 block 2),
      each over the grass. Path and Floor never touch (ART.md keeps a light gap round paths),
