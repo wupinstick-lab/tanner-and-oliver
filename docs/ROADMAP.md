@@ -251,7 +251,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Step 14: King Croakwart (brain, drawing, test room) and room 9 (his pond)
   - [x] Steps 15 and 16: the ending (defeat scene, Glow Stone 1, heart container, the
     exit tunnel to the woods, Grandpa's new lines) and docs
-  - [ ] A full playthrough from the woods, on PC and on a phone
+  - [x] A full playthrough from the woods, on PC and on a phone
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
