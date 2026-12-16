@@ -217,9 +217,9 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Particles (sparkle, leaf) are tinted code patterns: fine for now, revisit in step 23.
 
 **To make** (new, by step; details in `docs/plans/assets-todo.md`):
-- Step 15, Dungeon 1: a soft glow on a lit orb, a key icon for the HUD (it shows
-  "Keys N" in text for now). Done: King Croakwart, his shockwave ring (drawn in code), the
-  heart container (Exterior pack) and the Glow Stone icon.
+- Step 15, Dungeon 1: a soft glow on a lit orb. Done: King Croakwart, his shockwave ring
+  (drawn in code), the heart container (Exterior pack), the Glow Stone icon and the HUD's
+  key icon.
 - Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
   boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.

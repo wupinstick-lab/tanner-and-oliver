@@ -107,7 +107,7 @@ in `systems/logs.ts`, numbers in `src/data/logs.ts`.
 - `lock` gets `key: small` as an alternative to `item_id`. Interact with a key spends one and
   opens the door for good (`door_thornroot_<what>`). New `LOCK_LOOKS`: `key_door_n/s/e/w`
   (a wooden root door in each wall) and `big_door` (the boss door).
-- The HUD shows a key icon and count under the coins, only in maps whose key starts with
+- The HUD shows a key icon and count after the coins, only in maps whose key starts with
   `thornroot-` (a `dungeon` field in `MAPS`).
 
 ### 2.7 Big key (Croak Key)
@@ -452,7 +452,7 @@ step is made at the start of that step, after you've seen the drafts.
    one is refused. `lock` takes `key: small` (default line `key_door_locked`); looks
    `key_door_n/s/e/w` and `big_door` are wall doors, gone once open. The Croak Key is an
    item (`has_croak_key`); the big door is an item lock (`big_door_locked`). The HUD shows
-   "Keys N" in dungeon rooms (text; an icon later). `maps.test.ts` checks each dungeon has
+   the key icon and count after the coins in dungeon rooms (`src/data/hud.ts`). `maps.test.ts` checks each dungeon has
    as many keys as key doors. Art: look C "root-bound planks" (`assets-source/objects/
    key-door/`), key icons hand-painted. Test map `test-keys.tmj` (bark hollow tiles).
 9. **Boomerang:** flight, stun, orbs, fetching, Item input, HUD item box, `item` hint. Art:

@@ -383,7 +383,8 @@ they're done, and keep this section in sync with it.
   keeps running), leader at the spawn facing its way, follower behind, fade in → `Playing`.
   Doors stay shut until the leader stands outside every door, and being knocked back into
   one doesn't count. A saved position that isn't walkable falls back to the room's default
-  spawn; an unknown saved room starts at `START_MAP`. Defeat revives at the current room's
+  spawn, and so does any saved position in a room with a loose block (no `flag`): the block is
+  back in its place after a reload and could cut the boys off (`resolveStart`). An unknown saved room starts at `START_MAP`. Defeat revives at the current room's
   default spawn. `tests/maps.test.ts` checks the real map files (whole screens, five
   layers, door targets exist, every door has a way back).
 - Tanner/Oliver use real unarmed walk + idle sheets. Sheets/animations are listed in
