@@ -9,8 +9,6 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 - [ ] [whispering-woods] the thorn bush's rim thorns are painted at fixed spots, so in some rustle frames one floats a pixel off the leaves. Move them per frame in `assets-source/objects/thorn-bush/pack.py`.
 - [ ] [treehouse-yard] three lily pads (rows 1, 14 and 20) sit half on the creek's west bank. Try nudging them one tile east in Tiled.
-- [ ] [HUD] the placeholder hearts are hard to see over the red roofs, try real heart art with a dark outline or a backing plate.
-- [ ] [HUD] in Thornroot Hollow the "Coins" and "Keys" text sits over the pale earth slab caps and is hard to read, try a dark outline or a backing plate.
 - [ ] [thornroot] the gates (`gate.png` bars, the hub's orb gate and the others) are the old bars, not the dungeon kit. Try the kit's barred gate (Dungeon pack `!_srw_free_doors2` or the water dungeon bars), recoloured.
 - [ ] [heros-shrine] the shrine rooms follow the old wall rule (light textured caps), not ART.md's new "Dungeon rooms". Try rebuilding them from the Dungeon pack sample-room kit in their own colours.
 - [ ] [combat] the boys' sword-swing frames show only 5-8 px of blade so the swing looks small, try a longer blade or a swoosh arc.
@@ -31,4 +29,6 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 (move ticked items here)
 
+- [x] [HUD] the placeholder hearts are hard to see over the red roofs, try real heart art with a dark outline or a backing plate. Now bigger, bright red hearts with a white rim on a navy plate.
+- [x] [HUD] in Thornroot Hollow the "Coins" and "Keys" text sits over the pale earth slab caps and is hard to read, try a dark outline or a backing plate. Now coin and key icons with a number, in the same row as the hearts.
 - [x] [pinebrook-village] the fence behind the hen coop ran into and behind the coop. The old pen is gone; the coop has its own pen by the farm road now.

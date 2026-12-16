@@ -389,7 +389,7 @@ they're done, and keep this section in sync with it.
 - Tanner/Oliver use real unarmed walk + idle sheets. Sheets/animations are listed in
   `src/data/sprites.ts`.
 - Placeholder art in `src/data/placeholderArt.ts` is kept (boy and tile textures unused) until
-  the real sprites are confirmed; drop shadow and HUD hearts still use it.
+  the real sprites are confirmed; the drop shadow still uses it.
 - Character art (PixelLab, 32x32 frames, `#2a1e2e` outlines) is done and saved in
   `assets-source/<character>/<animation>/<direction>/frame_NNN.png` (west mirrored from east):
   Tanner and Oliver (unarmed + armed sets), Grandpa Bramble, Pip, baker, farmer,
@@ -538,7 +538,7 @@ they're done, and keep this section in sync with it.
   key and opens it for good. `LOCK_LOOKS` `key_door_n/s/e/w` (32x32, 32x16, 16x32) and
   `big_door` (48x32) fill a gap in a wall and are gone once open (`open` is optional). The
   Croak Key is an item (`croak_key`, `has_croak_key`) opening the `big_door` lock
-  (`big_door_locked`). The HUD shows "Keys N" under the coins only in dungeon rooms. A room
+  (`big_door_locked`). The HUD shows the key icon and count after the coins only in dungeon rooms. A room
   with keys or key doors outside a dungeon is refused; `maps.test.ts` checks each dungeon
   has as many keys as key doors. Pure logic in `systems/keys.ts`; lines in
   `src/data/dialogue/dungeon1.ts`. Art: look C "root-bound planks" (picked from
@@ -809,6 +809,9 @@ they're done, and keep this section in sync with it.
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), Rocktopus and
   the Gloom Knight.
-- Known bugs: none. Art note: the placeholder HUD hearts are hard to see over the red roofs. Touch controls are tested and working on a real phone. Art note:
+- Known bugs: none. Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
-- Polish list: cosmetic fixes to do later go in `docs/polish.md` (both art notes above are there too).
+- HUD: hearts (11x10, painted by `assets-source/ui/hearts/paint.py`), coin and key counts in one
+  row on a navy plate, the leader's name on its own plate; layout in `src/data/hud.ts`. It ends
+  above the hint bar.
+- Polish list: cosmetic fixes to do later go in `docs/polish.md` (the art note above is there too).

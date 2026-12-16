@@ -269,6 +269,8 @@ Enemies: at least idle/move (2–4 frames) and hurt (1–2 frames). Bosses get f
 ## UI
 
 - Hearts, coin counter, item slots and the active character's name at the top.
+- HUD hearts are brighter than the world so they stand out: red `#f02030` (light `#ff8078`,
+  shade `#b81830`) with a pure white `#ffffff` rim. Only the HUD hearts use these.
 - Dialogue box at the bottom: dark navy `#1c1c2b`, cream border `#e8d7b0`,
   speaker portrait on the left (32x32 or 48x48, more detailed than the sprite).
 - Font: a clean pixel font (8px or 16px), e.g. a free font from Google Fonts like

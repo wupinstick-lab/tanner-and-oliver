@@ -207,7 +207,7 @@ Rules (CLAUDE.md): read ART.md first, search every Super Retro World pack before
 using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build.py`.
 
 **To replace** (in the game now as code placeholders or old stand-ins):
-- HUD hearts (hard to see over red roofs), coin, heart drop, drop shadow, touch button icons.
+- Coin, heart drop, drop shadow, touch button icons.
 - Dialogue portraits: 16x16 face crops now; ART.md wants 32x32 or 48x48 portraits.
 - The boys' sword swing shows only 5-8 px of blade: redo the frames or add a slash effect.
 - Pinebrook's fountain and hen coop (old `tiles-overworld`, the last old tiles on a real map).

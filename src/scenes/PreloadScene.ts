@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
 import { MAPS, MAP_TILESETS } from '../data/maps';
+import { HEART_TEXTURES } from '../data/hud';
 import { ITEMS } from '../data/items';
 import { PICKUPS } from '../data/pickups';
 import { CHEST_SIZES } from '../data/chests';
@@ -77,6 +78,7 @@ export class PreloadScene extends Phaser.Scene {
       ...liftables,
       ...CUTSCENE_TEXTURES,
       ...CROAKWART_TONGUE,
+      ...Object.values(HEART_TEXTURES),
     ];
     for (const key of stills) this.load.image(key, `assets/sprites/${key}.png`);
     this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');

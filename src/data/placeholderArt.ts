@@ -152,40 +152,6 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
       { x: 0, y: 1, w: 12, h: 2, color: 0x1f3d2a },
     ],
   },
-  {
-    key: 'heart-full',
-    width: 8,
-    height: 8,
-    rects: [
-      { x: 0, y: 1, w: 8, h: 4, color: 0xc0453f },
-      { x: 1, y: 5, w: 6, h: 1, color: 0xc0453f },
-      { x: 2, y: 6, w: 4, h: 1, color: 0xc0453f },
-      { x: 1, y: 1, w: 2, h: 1, color: 0xe0705a },
-    ],
-  },
-  {
-    key: 'heart-half',
-    width: 8,
-    height: 8,
-    rects: [
-      { x: 0, y: 1, w: 8, h: 4, color: 0x5c1f24 },
-      { x: 1, y: 5, w: 6, h: 1, color: 0x5c1f24 },
-      { x: 2, y: 6, w: 4, h: 1, color: 0x5c1f24 },
-      { x: 0, y: 1, w: 4, h: 4, color: 0xc0453f },
-      { x: 1, y: 5, w: 3, h: 1, color: 0xc0453f },
-      { x: 2, y: 6, w: 2, h: 1, color: 0xc0453f },
-    ],
-  },
-  {
-    key: 'heart-empty',
-    width: 8,
-    height: 8,
-    rects: [
-      { x: 0, y: 1, w: 8, h: 4, color: 0x5c1f24 },
-      { x: 1, y: 5, w: 6, h: 1, color: 0x5c1f24 },
-      { x: 2, y: 6, w: 4, h: 1, color: 0x5c1f24 },
-    ],
-  },
   // White so the poof can tint each sparkle (see POOF.tints in src/data/combat.ts).
   pattern('sparkle', ['.#.', '###', '.#.'], 0xffffff),
   // White so the leaf burst can tint each leaf (LEAF_BURST.tints in src/data/vines.ts).
@@ -207,7 +173,7 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
     { o: OUTLINE, c: UI_CREAM, '#': UI_NAVY },
   ),
   pattern('dialogue-arrow', ['#####', '.###.', '..#..'], UI_CREAM),
-  // A heart dropped by an enemy: outlined so it shows on grass (the HUD hearts aren't).
+  // A heart dropped by an enemy: outlined so it shows on grass.
   pixels(
     'drop-heart',
     [
