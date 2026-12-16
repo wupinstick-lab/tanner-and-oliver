@@ -5,10 +5,10 @@
  "name": "tiles-outdoors",
  "image": "tiles-outdoors.png",
  "imagewidth": 256,
- "imageheight": 576,
+ "imageheight": 720,
  "tilewidth": 16,
  "tileheight": 16,
- "tilecount": 576,
+ "tilecount": 720,
  "columns": 16,
  "margin": 0,
  "spacing": 0,
@@ -2093,6 +2093,226 @@
      "value": true
     }
    ]
+  },
+  {
+   "id": 660,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 661,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 662,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 664,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 665,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 666,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 673,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 674,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 675,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 676,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 677,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 678,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 680,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 681,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 682,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 689,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 690,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 691,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 697,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 698,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 713,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 714,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
   }
  ],
  "wangsets": [
@@ -2531,6 +2751,449 @@
       1,
       0,
       0
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Woods",
+   "type": "corner",
+   "tile": -1,
+   "colors": [
+    {
+     "name": "Grass",
+     "color": "#5aa845",
+     "tile": 583,
+     "probability": 1
+    },
+    {
+     "name": "Path",
+     "color": "#c49a63",
+     "tile": 553,
+     "probability": 1
+    },
+    {
+     "name": "Forest floor",
+     "color": "#3f7d34",
+     "tile": 557,
+     "probability": 1
+    }
+   ],
+   "wangtiles": [
+    {
+     "tileid": 535,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 536,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 537,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 538,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 551,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 552,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 553,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 554,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 567,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 568,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 569,
+     "wangid": [
+      0,
+      2,
+      0,
+      2,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 570,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 583,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 584,
+     "wangid": [
+      0,
+      1,
+      0,
+      2,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 585,
+     "wangid": [
+      0,
+      2,
+      0,
+      1,
+      0,
+      2,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 586,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2
+     ]
+    },
+    {
+     "tileid": 539,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 540,
+     "wangid": [
+      0,
+      3,
+      0,
+      3,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 541,
+     "wangid": [
+      0,
+      1,
+      0,
+      3,
+      0,
+      3,
+      0,
+      3
+     ]
+    },
+    {
+     "tileid": 542,
+     "wangid": [
+      0,
+      1,
+      0,
+      3,
+      0,
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 555,
+     "wangid": [
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      0,
+      3
+     ]
+    },
+    {
+     "tileid": 556,
+     "wangid": [
+      0,
+      3,
+      0,
+      3,
+      0,
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 557,
+     "wangid": [
+      0,
+      3,
+      0,
+      3,
+      0,
+      3,
+      0,
+      3
+     ]
+    },
+    {
+     "tileid": 558,
+     "wangid": [
+      0,
+      3,
+      0,
+      1,
+      0,
+      3,
+      0,
+      3
+     ]
+    },
+    {
+     "tileid": 571,
+     "wangid": [
+      0,
+      3,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 572,
+     "wangid": [
+      0,
+      3,
+      0,
+      1,
+      0,
+      1,
+      0,
+      3
+     ]
+    },
+    {
+     "tileid": 573,
+     "wangid": [
+      0,
+      3,
+      0,
+      3,
+      0,
+      1,
+      0,
+      3
+     ]
+    },
+    {
+     "tileid": 574,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      3,
+      0,
+      3
+     ]
+    },
+    {
+     "tileid": 587,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 588,
+     "wangid": [
+      0,
+      1,
+      0,
+      3,
+      0,
+      1,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 589,
+     "wangid": [
+      0,
+      3,
+      0,
+      1,
+      0,
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "tileid": 590,
+     "wangid": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      3
      ]
     }
    ]

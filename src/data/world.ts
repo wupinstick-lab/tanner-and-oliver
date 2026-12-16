@@ -14,13 +14,13 @@ export interface WorldArea {
 }
 
 export const WORLD_AREAS = {
-  'foggy-pass': { x: 140, y: 0, screensWide: 2, screensTall: 1 },
+  'foggy-pass': { x: 140, y: 11, screensWide: 2, screensTall: 1 },
   'whispering-woods': { x: 0, y: 11, screensWide: 2, screensTall: 2 },
   'farm-fields': { x: 40, y: 11, screensWide: 1, screensTall: 2 },
   'lighthouse-hill': { x: 60, y: 11, screensWide: 2, screensTall: 2 },
   'pebble-cove': { x: 100, y: 11, screensWide: 1, screensTall: 2 },
   'morty-lookout': { x: 120, y: 11, screensWide: 1, screensTall: 2 },
-  'foggy-peak': { x: 140, y: 11, screensWide: 2, screensTall: 2 },
+  'foggy-peak': { x: 140, y: 22, screensWide: 2, screensTall: 1 },
   'treehouse-yard': { x: 0, y: 33, screensWide: 1, screensTall: 2 },
   'pinebrook-village': { x: 20, y: 33, screensWide: 3, screensTall: 2 },
   'firefly-meadow': { x: 80, y: 33, screensWide: 2, screensTall: 2 },

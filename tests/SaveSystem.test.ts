@@ -185,6 +185,17 @@ describe('parseSave', () => {
     expect(without?.flags).toEqual({});
   });
 
+  it('wakes version 4 saves at the way in of a map that was laid out afresh', () => {
+    const load = (version: number, room: string) =>
+      parseSave(JSON.stringify({ version, state: { room, position: { x: 700, y: 250 } } }));
+    expect(load(4, 'pinebrook-village')).toMatchObject({
+      room: 'pinebrook-village',
+      position: { x: -1, y: -1 },
+    });
+    expect(load(4, 'thornroot-hub')?.position).toEqual({ x: 700, y: 250 });
+    expect(load(5, 'pinebrook-village')?.position).toEqual({ x: 700, y: 250 });
+  });
+
   it('fills missing fields from a fresh state', () => {
     const state = parseSave(JSON.stringify({ version: 1, state: { coins: 3 } }));
     expect(state?.coins).toBe(3);

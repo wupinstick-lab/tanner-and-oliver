@@ -142,7 +142,7 @@ Cutscene, Transition, GameOver`. Input is routed by the current state only — e
 - Interiors (houses, shops, caves): 1 screen or smaller.
 - Pinebrook Village: 3x2 screens (60x22 tiles).
 - Overworld areas: 2x2 screens (40x22 tiles), except the treehouse yard, farm fields,
-  Pebble Cove and Morty's lookout (1x2, 20x22) and Foggy Pass (2x1, 40x11).
+  Pebble Cove and Morty's lookout (1x2, 20x22) and Foggy Pass and Foggy Peak (2x1, 40x11).
 - The whole world is 10x5 screens (200x55 tiles); positions in `docs/plans/overworld.md`.
 - Boss rooms: 1–1.5 screens.
 - Dungeon sizes: about 8, 12 and 15 rooms (dungeons 1, 2 and 3).
@@ -495,7 +495,9 @@ they're done, and keep this section in sync with it.
   (default, the tile above on every tile) or `thorn_bush`: one 32x32 bush rustling on the
   bottom middle of the area (`thorn-bush` sheet, 4 frames, PixelLab Pixen draft and
   `animate_image`, snapped by `assets-source/objects/thorn-bush/clean.py` and `pack.py`),
-  and one hit anywhere on it cuts the lot. A bush may sit off the tile grid (rounded to
+  and one hit anywhere on it cuts the lot. `door_roots` works the same way (crossed roots
+  filling a 32x32 doorway, `assets-source/objects/door-vines/pack.py`; on the ruins'
+  doorway in the woods, the Thornroot Hollow gate). A bush may sit off the tile grid (rounded to
   whole pixels; one solid block over its area); a bramble must line up with the tiles. The woods' Thornroot Hollow gap uses it
   (`assets-source/maps/woods-thorn-bush.py`); `woods-archway-mouth.py` put back the archway's
   missing middle tiles (lip, moss, dark mouth) and moved the bush and the `hollow-door` strip
@@ -765,7 +767,28 @@ they're done, and keep this section in sync with it.
   The tunnel's `north-door` leads out to the woods' `hollow-door`, one way (the only door
   `maps.test.ts` lets go without a way back). Grandpa's `grandpa_after_d1` sends the boys to
   Pip. A full playthrough on PC and phone is still to do.
-- Next: a full Dungeon 1 playthrough, then Quest 2 (ROADMAP step 16). Dungeon 1's plan is in `docs/plans/dungeon-1.md` (rooms,
+- Outdoor style (ROADMAP Phase 4.7, in progress; rules in ART.md "Outdoor areas", plan
+  `docs/plans/overworld-style.md`): the tiles are made, at the end of `tiles-outdoors`
+  (`outdoor_style` in `build.py`): a `Woods` corner terrain set (Grass, Path, Forest floor;
+  path and floor never touch), each tile again `under a face` (in a terrace's shadow) at the
+  same place in its 4x4, `beside a face` tiles, grass sprouts, the `earth terrace` with its
+  ends and stairs (no grass of their own) and boulders without grass.
+  `assets-source/maps/woods-tiles-check.py` shows how to use them. No map uses them yet:
+  refresh a map's copy (`refresh-tileset.py`) when it is redrawn. Next there: light rays,
+  then Whispering Woods, the yard, the village and the farm fields.
+- Coastal redraw (2026-12-15): the user repaints every outdoor map in Tiled outside the repo
+  (`Games/NEW tiled map/offline-world`). In the game: Whispering Woods, the treehouse yard,
+  Pinebrook and the farm fields, brought in by `assets-source/maps/import-coastal.py` (drops the
+  guide picture layer); **edit these four in `public/assets/maps` from now on**. Where older notes
+  here differ, this wins: the Thornroot Hollow door is a stone ruin gated by `door_roots`;
+  Oliver's broken bridge, the `creek` and `prologue-done` triggers are at the village's west end
+  (the yard keeps Tanner's boulder); the farm has no slimes. Save version 5: the 4 → 5
+  migration wakes saves left in these four maps at the map's default spawn. New sheets: `tiles-pines` (drawn by
+  the user), `tiles-slope-cliff`, `tiles-village-coast` (beach, animated sea and waterfall),
+  `tiles-ruins`, `tiles-farm`. Finished but waiting for Quest 2 outside the repo:
+  `lighthouse-hill`, `firefly-meadow`, `pebble-cove`, and the village's `east-edge` door with
+  its fog gate.
+- Next: the outdoor style and a full Dungeon 1 playthrough, then Quest 2 (ROADMAP step 16). Dungeon 1's plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

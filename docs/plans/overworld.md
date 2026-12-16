@@ -36,26 +36,27 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 
 | Map | Size (screens) | World tile x, y | Exists? | Notes |
 |-----|----------------|-----------------|---------|-------|
-| `foggy-pass` | 2x1 | 140, 0 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
+| `foggy-pass` | 2x1 | 140, 11 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
 | `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
 | `farm-fields` | 1x2 | 40, 11 | new | Dead end. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
 | `lighthouse-hill` | 2x2 | 60, 11 | new | Pip's lighthouse on the north coast, above the village. |
 | `pebble-cove` | 1x2 | 100, 11 | new | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
 | `morty-lookout` | 1x2 | 120, 11 | new | Optional dead end. Morty's old spying post. |
-| `foggy-peak` | 2x2 | 140, 11 | new | Rocky trail, bomb boulders. |
+| `foggy-peak` | 2x1 | 140, 22 | new | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Pass moved down a screen with it. |
 | `treehouse-yard` | 1x2 | 0, 33 | yes, rebuild | Prologue tutorial; ladder up to the treehouse. Was 2x1. |
 | `pinebrook-village` | 3x2 | 20, 33 | yes | The hub. |
 | `firefly-meadow` | 2x2 | 80, 33 | new | Quest 2 fireflies. |
 | `glimmer-lake` | 2x2 | 120, 33 | new | The lake. |
 | `mines-trail` | 2x2 | 160, 33 | new | **Dark** (`dark: true`). Gloomstone Mines entrance. |
 
-The whole world is 200x55 tiles (10x5 screens, about 3200x880 px).
+The whole world is 200x55 tiles (10x5 screens, about 3200x880 px). Its top row of screens
+(y 0-11) is open sea with no map.
 
 Maps that touch along an edge (world x ranges): woods over yard (0-20) and village (20-40);
 farm over village (40-60); lighthouse hill over village (60-80) and meadow (80-100); cove over
 meadow (100-120); lookout over lake (120-140); peak over lake (140-160) and mines trail
 (160-180); pass exactly over peak (140-180). Side by side: woods | farm | hill | cove | lookout
-| peak along the top row; yard | village | meadow | lake | mines trail along the bottom row.
+| pass and peak (one above the other) along the top row; yard | village | meadow | lake | mines trail along the bottom row.
 
 ## Crossings between areas
 
@@ -75,7 +76,7 @@ names stay as they are.
 | `firefly-meadow` / `east-edge` | `glimmer-lake` / `west-edge` | x 120, y 33-55 | — | — |
 | `glimmer-lake` / `east-edge` | `mines-trail` / `west-edge` | x 160, y 33-55 | **B:** `mines-trail` is dark | `has_lantern` |
 | `mines-trail` / `north-edge` | `foggy-peak` / `south-edge` | y 33, x 160-180 | **C:** bomb boulders and a Gloom fog wall | `has_bombs` and `d2_cleared` |
-| `foggy-peak` / `north-edge` | `foggy-pass` / `south-edge` | y 11, x 140-180 | **D:** `foggy-pass` is dark | `has_lantern` |
+| `foggy-peak` / `north-edge` | `foggy-pass` / `south-edge` | y 22, x 140-180 | **D:** `foggy-pass` is dark | `has_lantern` |
 | `lighthouse-hill` / `east-edge` | `pebble-cove` / `west-edge` | x 100, y 11-33 | — | — |
 | `pebble-cove` / `east-edge` | `morty-lookout` / `west-edge` | x 120, y 11-33 | — | — |
 
@@ -85,7 +86,7 @@ has its way back (the same pair the other way round), as `tests/maps.test.ts` re
 
 **No door on these touching edges** (cliffs or coast), so no gate can be skipped: woods /
 yard; farm fields / lighthouse hill; lighthouse hill / village (the hill's cliff face, as
-before); cove and lookout / lake and meadow; lookout / foggy peak; peak / lake; mines trail /
+before); cove and lookout / lake and meadow; lookout / foggy pass and foggy peak; peak / lake; mines trail /
 anything but the lake and the peak. `farm-fields`, `pebble-cove` and `morty-lookout` are dead
 ends: the only way out is back the way the boys came.
 
@@ -137,7 +138,12 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 
 - `treehouse-yard`: done. Rebuilt from 40x11 to 20x22 tiles, keeping the tutorial order
   (boulder, then creek gap, then exit). The treehouse is bottom left and the path climbs
-  north; its `east-edge` door is at rows 6-8, like the village's `west-edge`.
+  north; its `east-edge` door meets the village's `west-edge`. Coastal redraw (2026-12-15): the
+  yard keeps Tanner's boulder; the creek, its broken bridge and the `prologue_done` trigger are
+  now at the west end of the village.
+- Coastal redraw: the yard, village, woods and farm fields were repainted as one coast (brown
+  earth cliffs, beaches, sea). Doors keep their names and targets. The Thornroot Hollow door is
+  now a stone ruin in the woods (cols 36-37, row 12).
 - `pinebrook-village`:
   - done: its `north-edge` door is at map x 4-7 (a short path north, west of Grandpa's
     cabin), meeting the woods' right half;
