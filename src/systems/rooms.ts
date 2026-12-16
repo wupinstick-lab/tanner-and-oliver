@@ -873,10 +873,18 @@ export interface StartPosition {
 }
 
 /**
+ * A loose block (no `flag`) is always back in its place when the room loads, so it may cut
+ * off a spot the boys reached by moving it. Such rooms are always started from the entrance.
+ */
+function hasLooseBlock(room: Room): boolean {
+  return room.objects.blocks.some((block) => block.flag === undefined);
+}
+
+/**
  * Where the boys appear. Coming through a door: that door's target spawn. Loading a save:
- * the saved position if it's still walkable (a map edit may have put a wall there),
- * otherwise the room's default spawn. A save naming a room that no longer exists starts
- * on the start map.
+ * the saved position if it's still walkable (a map edit may have put a wall there) and
+ * the room has no loose block, otherwise the room's default spawn. A save naming a room that
+ * no longer exists starts on the start map.
  */
 export function resolveStart(
   savedRoom: string,
@@ -898,7 +906,7 @@ export function resolveStart(
   const room = getRoom(savedRoom);
   const spawn = arrivalSpawn && room.objects.spawns.find((s) => s.name === arrivalSpawn);
   if (spawn) return atSpawn(room, spawn);
-  if (isWalkable(room, savedPosition.x, savedPosition.y)) {
+  if (!hasLooseBlock(room) && isWalkable(room, savedPosition.x, savedPosition.y)) {
     return { room, x: savedPosition.x, y: savedPosition.y };
   }
   return atSpawn(room, room.defaultSpawn);
