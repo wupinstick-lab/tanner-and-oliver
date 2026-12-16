@@ -252,6 +252,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Steps 15 and 16: the ending (defeat scene, Glow Stone 1, heart container, the
     exit tunnel to the woods, Grandpa's new lines) and docs
   - [x] A full playthrough from the woods, on PC and on a phone
+  - [ ] Redo the storm cutscene with new map layout.
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
