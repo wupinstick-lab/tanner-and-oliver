@@ -13,6 +13,7 @@ import {
   clearSpotAhead,
   isWalkable,
   parseRoom,
+  resolveStart,
   type TiledMap,
 } from '../src/systems/rooms';
 import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
@@ -659,6 +660,15 @@ describe('Thornroot Hollow, room 8', () => {
     }
     // From the tip it's in the boomerang's range.
     expect(Math.hypot(orb.x - tip.x, orb.y - tip.y)).toBeLessThan(BOOMERANG_RANGE);
+  });
+
+  it('wakes the boys at the entrance, not cut off by the stump beside the chest', () => {
+    const { x, y } = chests[0]!;
+    const start = resolveStart(bridge.key, { x: x - 10, y: y + 8 }, () => bridge, bridge.key);
+    expect({ x: start.x, y: start.y }).toEqual({
+      x: bridge.defaultSpawn.x,
+      y: bridge.defaultSpawn.y,
+    });
   });
 
   it('joins room 7 to room 8 behind the small-key door', () => {

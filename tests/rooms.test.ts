@@ -499,6 +499,31 @@ describe('resolveStart', () => {
     expect(resolveStart('test-room', { x: 300, y: 20 }, getRoom, 'test-room')).toEqual(start);
   });
 
+  it('starts from the entrance in a room whose loose block is back in the way', () => {
+    const withBlock = (properties: TiledProperty[]): Room =>
+      parseRoom(
+        'test-room',
+        makeMap([
+          spawn(1, 'start', 24, 40, 'up'),
+          { id: 2, name: 'b', type: 'block', x: 32, y: 32, width: 16, height: 16, properties },
+        ]),
+      );
+    const at = { x: 60, y: 40 };
+    const loose = withBlock([]);
+    expect(resolveStart('test-room', at, () => loose, 'test-room')).toEqual({
+      room: loose,
+      x: 24,
+      y: 40,
+      facing: 'up',
+    });
+    // A solved puzzle's block stays put, so the saved spot is safe.
+    const flagged = withBlock([str('flag', 'puzzle_test_push_gate')]);
+    expect(resolveStart('test-room', at, () => flagged, 'test-room')).toEqual({
+      room: flagged,
+      ...at,
+    });
+  });
+
   it('uses the arrival spawn when coming through a door', () => {
     expect(resolveStart('test-room', { x: 30, y: 20 }, getRoom, 'test-room', 'door')).toEqual({
       room,
