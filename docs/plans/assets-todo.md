@@ -14,7 +14,6 @@ Placeholders drawn in code (`src/data/placeholderArt.ts` unless said otherwise) 
 from old sheets. Replace each with pack art (search every pack first, CLAUDE.md) or ART.md art.
 | Asset | Now | Note |
 |-------|-----|------|
-| HUD hearts (full, half, empty) | placeholder | Hard to see over red roofs |
 | Coin (HUD, chests, drops) | placeholder | |
 | Heart drop | placeholder (`drop-heart`, 8x8) | |
 | Drop shadow | placeholder | |
