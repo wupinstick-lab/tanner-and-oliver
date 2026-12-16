@@ -5,6 +5,10 @@ export const VINE_TEXTURE = 'vine';
 export const THORN_BUSH_SHEET = 'thorn-bush';
 export const THORN_BUSH_FPS = 4;
 
+/** Crossed thorny roots filling a 32x32 doorway (assets-source/objects/door-vines/pack.py). */
+export const DOOR_ROOTS_SHEET = 'door-roots';
+export const DOOR_ROOTS_FPS = 4;
+
 /**
  * How a Tiled `vine` looks (its optional `look`, `bramble` by default).
  * - `tiles`: the texture repeats on every tile, and each tile is cut on its own.
@@ -16,6 +20,7 @@ export type VineLookDef = { kind: 'tiles'; texture: string } | { kind: 'whole'; 
 export const VINE_LOOKS = {
   bramble: { kind: 'tiles', texture: VINE_TEXTURE },
   thorn_bush: { kind: 'whole', sheet: THORN_BUSH_SHEET },
+  door_roots: { kind: 'whole', sheet: DOOR_ROOTS_SHEET },
 } as const satisfies Record<string, VineLookDef>;
 
 export type VineLook = keyof typeof VINE_LOOKS;

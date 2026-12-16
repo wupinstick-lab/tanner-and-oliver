@@ -6,7 +6,7 @@ import { PUSH_FPS } from './blocks';
 import { LIFT_FPS } from './liftables';
 import { TORCH_FPS, TORCH_LIT } from './torches';
 import { LOG_FPS, LOG_TEXTURE } from './logs';
-import { THORN_BUSH_FPS, THORN_BUSH_SHEET } from './vines';
+import { DOOR_ROOTS_FPS, DOOR_ROOTS_SHEET, THORN_BUSH_FPS, THORN_BUSH_SHEET } from './vines';
 import { BOOMERANG_FPS, BOOMERANG_FRAMES, BOOMERANG_TEXTURE, THROW_FPS } from './boomerang';
 import { SPORE_FRAMES, SPORE_TEXTURE } from './spores';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
@@ -225,6 +225,14 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     animation: 'sway',
     frames: 4,
     fps: THORN_BUSH_FPS,
+    directions: FACES_VIEWER,
+  },
+  // Crossed roots over a dungeon doorway, ivy rustling (assets-source/objects/door-vines/pack.py).
+  {
+    key: DOOR_ROOTS_SHEET,
+    animation: 'sway',
+    frames: 4,
+    fps: DOOR_ROOTS_FPS,
     directions: FACES_VIEWER,
   },
   // A rolling log, one strip per way it rolls (assets-source/objects/log/paint.py).

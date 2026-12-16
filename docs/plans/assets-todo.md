@@ -26,6 +26,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Test rooms (`test-room`, `test-room-east`, `test-puzzle`, `test-push`, `test-dark`) | old `tiles-overworld`, `tiles-trees`, `tiles-cave` | Delete with the test rooms once Quest 2 moves the lantern to Pip |
 | Dialogue portraits | 16x16 face crops at 2x | ART.md wants detailed 32x32 or 48x48 portraits |
 | Boys' sword swing | real frames, but only 5-8 px of blade show | The swing looks small; redo the swing frames or add a slash effect |
+| Outdoor maps' grass, dirt paths, spaced-out trees and flat ground | old look (`tiles-exterior` ground) | Redrawn map by map with the outdoor style's tiles (ROADMAP Phase 4.7); the tiles are made |
+| Light rays (gold, white, blue, red) | new | Ranch pack `weathers/rays`, drawn by the game (Phase 4.7) |
 | Ambient flower and grass sway | new | ART.md asks for it, not made |
 
 ## Step 15: Dungeon 1, Thornroot Hollow
@@ -36,6 +38,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Boomerang icon + 8-frame spin | 16x16 | done (`item-boomerang`, `boomerang-spin`; drawn by the user) |
 | Vine wall + cut-leaf particles | 16x16 | done (`vine.png`, look B; leaves are a code pattern) |
 | Thorn bush (woods' Thornroot Hollow gap) | 32x32, 4 frames | done (`thorn-bush.png`, PixelLab) |
+| Crossed roots (the ruins' doorway on the new woods map) | 32x32, 4 frames | done (`door-roots.png`, PixelLab); used once the new woods map is in the game |
 | Stump block | 16x16 | done (`stump.png`) |
 | Liftable rock, pot, pot shards | 16x16 | done (`rock.png`, `pot.png`, `pot-broken.png`) |
 | Rolling log, 4-frame roll (horizontal and vertical) | 32x16, 16x32 | done (`log-roll`, painted) |
