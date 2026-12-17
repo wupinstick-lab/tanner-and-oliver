@@ -87,5 +87,5 @@ export function isHintId(value: string): value is HintId {
 
 /** The hint bar sits under the hearts, centred. Sizes in game pixels. */
 export const HINT_BAR = { y: 24, height: 14, padding: 4, iconGap: 3 } as const;
-/** Hints are one line of the 8px pixel font, so they must fit across the screen. */
-export const HINT_MAX_CHARS = 36;
+/** Hints are one line, so the words (and icon) must fit across the screen. */
+export const HINT_MAX_WIDTH = 300;

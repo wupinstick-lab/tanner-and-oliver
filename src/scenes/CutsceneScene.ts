@@ -18,14 +18,14 @@ import {
   SKIP_ARM_MS,
   SKIP_FADE_MS,
 } from '../data/cutscenes/effects';
-import { DIALOGUE_FONT_FAMILY, DIALOGUE_FONT_SIZE } from '../data/dialogueBox';
 import { GLOW_ALPHA, GLOW_COLORS, NIGHT_ALPHA } from '../data/lighting';
 import { MAPS } from '../data/maps';
 import { CHARACTER_SPRITES, animationKey, type CharacterSprite } from '../data/sprites';
 import { Darkness, type LightSource } from '../entities/Darkness';
 import { CutsceneRunner } from '../systems/cutscene';
 import { parseRoom, type Room, type Spawn, type TiledMap } from '../systems/rooms';
-import { UI_CREAM_CSS, UI_NAVY } from '../ui/textStyles';
+import { SharpText } from '../ui/SharpText';
+import { UI_NAVY } from '../ui/textStyles';
 import type { WorldSceneData } from './WorldScene';
 
 /** Passed to scene.start('Cutscene', ...). */
@@ -82,7 +82,7 @@ export class CutsceneScene extends Phaser.Scene {
   private fogOverlay!: Phaser.GameObjects.Rectangle;
   private flash!: Phaser.GameObjects.Rectangle;
   private curtain!: Phaser.GameObjects.Rectangle;
-  private caption!: Phaser.GameObjects.Text;
+  private caption!: SharpText;
   private elapsedMs = 0;
   private ending = false;
 
@@ -293,12 +293,7 @@ export class CutsceneScene extends Phaser.Scene {
     this.flash = screen(LIGHTNING.color, FLASH_DEPTH);
     // Starts closed: the first step fades it open. Navy, never pure black (docs/ART.md).
     this.curtain = screen(UI_NAVY, CURTAIN_DEPTH).setAlpha(1);
-    this.caption = this.add
-      .text(width / 2, height / 2, '', {
-        fontFamily: DIALOGUE_FONT_FAMILY,
-        fontSize: `${DIALOGUE_FONT_SIZE}px`,
-        color: UI_CREAM_CSS,
-      })
+    this.caption = new SharpText(this, width / 2, height / 2, '')
       .setOrigin(0.5)
       .setScrollFactor(0)
       .setDepth(CAPTION_DEPTH)
@@ -307,12 +302,7 @@ export class CutsceneScene extends Phaser.Scene {
 
   /** "Skip >>" in the top-right corner: tap it, or press Pause (Esc/Enter). */
   private createSkipButton(): void {
-    const label = this.add
-      .text(this.scale.width - SKIP_MARGIN, SKIP_MARGIN, 'Skip >>', {
-        fontFamily: DIALOGUE_FONT_FAMILY,
-        fontSize: `${DIALOGUE_FONT_SIZE}px`,
-        color: UI_CREAM_CSS,
-      })
+    const label = new SharpText(this, this.scale.width - SKIP_MARGIN, SKIP_MARGIN, 'Skip >>')
       .setOrigin(1, 0)
       .setScrollFactor(0)
       .setDepth(SKIP_DEPTH)

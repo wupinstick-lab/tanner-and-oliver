@@ -1,4 +1,3 @@
-import { DIALOGUE_FONT_SIZE } from './dialogueBox';
 import { SMALL_KEY_ICON } from './dungeons';
 import { COIN_ICON } from './chests';
 
@@ -26,7 +25,6 @@ export const HUD = {
   /** Between the hearts, the coins and the keys. */
   groupGap: 5,
   iconGap: 2,
-  fontSize: DIALOGUE_FONT_SIZE,
   /** Space between the name plate and the item box under it. */
   itemBoxGap: 2,
   itemBoxSize: 20,

@@ -356,8 +356,8 @@ they're done, and keep this section in sync with it.
   `setsFlag` at the end). Pure logic in `systems/dialogue.ts` (`DialogueRunner`: typing,
   Interact reveals the line then advances; `wrapText`) and `systems/interaction.ts`
   (`talkTarget` box in front of the leader). `src/ui/DialogueBox.ts` (run by UIScene): navy
-  box with cream border at the bottom, name tab, 32x32 portrait, bouncing "more" arrow, Public
-  Pixel font (`public/assets/fonts/`). Layout and speeds in `src/data/dialogueBox.ts`.
+  box with cream border at the bottom, name tab, 32x32 portrait, bouncing "more" arrow (font: see
+  Text below). Layout and speeds in `src/data/dialogueBox.ts`.
   Portraits are 16x16 face crops of the south idle frame at 2x (`src/data/speakers.ts`; swap
   in real art with `{ texture }`). World shows a "!" bubble over a talkable NPC the leader
   faces; Interact switches to `Dialogue` (boys and slimes freeze), the NPC turns to face the
@@ -827,6 +827,12 @@ they're done, and keep this section in sync with it.
 - HUD: hearts (11x10, painted by `assets-source/ui/hearts/paint.py`), coin and key counts in one
   row on a navy plate, the leader's name on its own plate; layout in `src/data/hud.ts`. It ends
   above the hint bar.
+- Text: every word on screen is white Jersey 15, drawn by `ui/SharpText.ts` (use it instead of
+  `this.add.text`) on `ui/TextLayer.ts`, a canvas over the game canvas in device pixels, so the
+  font's pixels are half a game pixel. It always shows over the whole game, so only use it for
+  text nothing has to cover. Sizes and the letter-width table are in `src/data/font.ts`; size
+  boxes and wrap rows with `textWidth` (`systems/textWidth.ts`). A new letter in dialogue must be
+  in the table (`dialogueData.test.ts` checks).
 - Title screen: the author's painting with the logo (`sprites/title-art.jpg`) is an `<img>` in
   `index.html` behind the game canvas, at full resolution and filling the window
   (`src/ui/titleArt.ts` hides it when a game starts; it is the loading screen too). The canvas is

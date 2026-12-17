@@ -4,20 +4,14 @@ import { createNewGameState } from '../core/GameState';
 import { Controls } from '../core/Controls';
 import { modes, saves, setState } from '../core/GameContext';
 import { TITLE_LAYOUT, TITLE_WORDS } from '../data/title';
-import { DIALOGUE_FONT_FAMILY, DIALOGUE_FONT_SIZE } from '../data/dialogueBox';
+import { TEXT_CAP_HEIGHT } from '../data/font';
 import { TitleMenu, type TitleStart } from '../systems/titleMenu';
 import { showTitleArt } from '../ui/titleArt';
-import { UI_CREAM, UI_CREAM_CSS, UI_NAVY } from '../ui/textStyles';
+import { SharpText } from '../ui/SharpText';
+import { UI_CREAM, UI_NAVY } from '../ui/textStyles';
 import type { CutsceneSceneData } from './CutsceneScene';
 
 const CURSOR = '>';
-
-const MENU_TEXT: Phaser.Types.GameObjects.Text.TextStyle = {
-  fontFamily: DIALOGUE_FONT_FAMILY,
-  fontSize: `${DIALOGUE_FONT_SIZE}px`,
-  color: UI_CREAM_CSS,
-  align: 'center',
-};
 
 export class TitleScene extends Phaser.Scene {
   private controls!: Controls;
@@ -70,12 +64,11 @@ export class TitleScene extends Phaser.Scene {
 
   private drawPrompt(): void {
     const { promptY, platePadding, blinkMs } = TITLE_LAYOUT;
-    const text = this.add
-      .text(GAME_WIDTH / 2, promptY, TITLE_WORDS.start, MENU_TEXT)
+    const text = new SharpText(this, GAME_WIDTH / 2, promptY, TITLE_WORDS.start)
       .setOrigin(0.5)
       .setDepth(1);
-    const height = DIALOGUE_FONT_SIZE + platePadding;
-    const left = GAME_WIDTH / 2 - text.width / 2 - platePadding;
+    const height = TEXT_CAP_HEIGHT + platePadding;
+    const left = Math.round(GAME_WIDTH / 2 - text.width / 2) - platePadding;
     const plate = this.addPlate(left, promptY - height / 2, text.width + platePadding * 2, height);
     this.time.addEvent({
       delay: blinkMs,
@@ -118,8 +111,8 @@ export class TitleScene extends Phaser.Scene {
     });
   }
 
-  private addMenuText(x: number, y: number, words: string): Phaser.GameObjects.Text {
-    const text = this.add.text(x, Math.round(y), words, MENU_TEXT).setOrigin(0.5);
+  private addMenuText(x: number, y: number, words: string): SharpText {
+    const text = new SharpText(this, x, Math.round(y), words).setOrigin(0.5);
     this.menuParts.push(text);
     return text;
   }
@@ -142,7 +135,7 @@ export class TitleScene extends Phaser.Scene {
       .fillRect(x, y, width, height);
   }
 
-  private tapArea(text: Phaser.GameObjects.Text): Phaser.Geom.Rectangle {
+  private tapArea(text: SharpText): Phaser.Geom.Rectangle {
     const pad = TITLE_LAYOUT.tapPadding;
     return new Phaser.Geom.Rectangle(0, -pad, text.width, text.height + pad * 2);
   }

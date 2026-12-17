@@ -1,14 +1,11 @@
 import * as Phaser from 'phaser';
 import { events } from '../core/GameContext';
 import { ITEM_GET_MS, TREASURE_BANNER } from '../data/chests';
-import {
-  DIALOGUE_BORDER,
-  DIALOGUE_CHAR_WIDTH,
-  DIALOGUE_FONT_FAMILY,
-  DIALOGUE_FONT_SIZE,
-} from '../data/dialogueBox';
+import { DIALOGUE_BORDER } from '../data/dialogueBox';
 import { treasureMessage } from '../systems/chests';
-import { UI_CREAM, UI_CREAM_CSS, UI_NAVY } from './textStyles';
+import { textWidth } from '../systems/textWidth';
+import { SharpText } from './SharpText';
+import { UI_CREAM, UI_NAVY } from './textStyles';
 
 /**
  * "You got the Shrine Key!" in a small navy-and-cream box near the top of the screen
@@ -16,19 +13,12 @@ import { UI_CREAM, UI_CREAM_CSS, UI_NAVY } from './textStyles';
  */
 export class TreasureBanner {
   private readonly box: Phaser.GameObjects.Graphics;
-  private readonly text: Phaser.GameObjects.Text;
+  private readonly text: SharpText;
   private hideTimer?: Phaser.Time.TimerEvent;
 
   constructor(private readonly scene: Phaser.Scene) {
     this.box = scene.add.graphics().setVisible(false);
-    this.text = scene.add
-      .text(0, 0, '', {
-        fontFamily: DIALOGUE_FONT_FAMILY,
-        fontSize: `${DIALOGUE_FONT_SIZE}px`,
-        color: UI_CREAM_CSS,
-      })
-      .setOrigin(0.5)
-      .setVisible(false);
+    this.text = new SharpText(scene, 0, 0, '').setOrigin(0.5).setVisible(false);
     const offs = [
       events.on('chest_opened', ({ contents }) => this.show(treasureMessage(contents))),
       events.on('treasure_got', ({ message }) => this.show(message)),
@@ -38,8 +28,7 @@ export class TreasureBanner {
 
   private show(message: string): void {
     const { y, height, paddingX } = TREASURE_BANNER;
-    // Public Pixel is fixed-width, so the box fits the text without measuring it.
-    const width = message.length * DIALOGUE_CHAR_WIDTH + paddingX * 2;
+    const width = textWidth(message) + paddingX * 2;
     const x = Math.round((this.scene.scale.width - width) / 2);
     this.box
       .clear()

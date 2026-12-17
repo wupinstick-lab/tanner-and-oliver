@@ -88,7 +88,8 @@ see Phase 4.5 and `docs/asset-catalog.md`). The packs below are fallbacks.
   enemies, flame skulls (gloom wisps), armoured knight; recolour outlines to ART.md
 - [x] Top down dungeon tileset — Buch (OpenGameArt, CC-BY 3.0) → Dungeon 3 Cloud Tower,
   recolour to gloom purple + stone ramps
-- [x] Public Pixel Font — GGBotNet (CC0) → dialogue and HUD text (8px grid)
+- [x] Public Pixel Font — GGBotNet (CC0) → dialogue and HUD text (8px grid); replaced by
+      Jersey 15 (Google Fonts, OFL) for all text on 2026-12-17
 - CC-BY packs need their authors named in the game credits (see LICENSES.md).
 - Avoid the free versions of Mystic Woods and Sprout Lands (no redistribution).
 
