@@ -1,6 +1,7 @@
 import { setFlag, type BoyId, type GameState } from '../core/GameState';
 import type { Conversation, DialogueId, DialogueLine, DialogueVariant } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
+import { textWidth } from './textWidth';
 
 /** A line ready to show: who says it, already wrapped into rows for the box. */
 export interface ResolvedLine {
@@ -10,30 +11,44 @@ export interface ResolvedLine {
 
 export interface DialogueOptions {
   charsPerSecond: number;
-  maxChars: number;
+  /** How wide a row may get, in whatever `measure` counts. */
+  maxWidth: number;
+  /** How wide a piece of text is; the game font in game pixels unless told otherwise. */
+  measure?: (text: string) => number;
 }
 
 /** What pressing Interact did. */
 export type AdvanceResult = 'revealed' | 'next' | 'finished';
 
+/** The longest start of `word` that fits in a row (at least one letter). */
+function fittingStart(word: string, maxWidth: number, measure: (text: string) => number): string {
+  let end = 1;
+  while (end < word.length && measure(word.slice(0, end + 1)) <= maxWidth) end += 1;
+  return word.slice(0, end);
+}
+
 /**
- * Greedy word wrap for a fixed-width font. Wrapping before typing means a word never
- * starts on one row and jumps to the next halfway through. Words longer than a row
- * are split.
+ * Greedy word wrap. Wrapping before typing means a word never starts on one row and jumps
+ * to the next halfway through. Words longer than a row are split.
  */
-export function wrapText(text: string, maxChars: number): string[] {
+export function wrapText(
+  text: string,
+  maxWidth: number,
+  measure: (text: string) => number = textWidth,
+): string[] {
   const rows: string[] = [];
   let row = '';
   for (const word of text.split(/\s+/).filter((w) => w.length > 0)) {
     let rest = word;
-    while (rest.length > maxChars) {
+    while (rest.length > 1 && measure(rest) > maxWidth) {
       if (row) rows.push(row);
-      rows.push(rest.slice(0, maxChars));
-      rest = rest.slice(maxChars);
+      const start = fittingStart(rest, maxWidth, measure);
+      rows.push(start);
+      rest = rest.slice(start.length);
       row = '';
     }
     if (!row) row = rest;
-    else if (row.length + 1 + rest.length <= maxChars) row += ` ${rest}`;
+    else if (measure(`${row} ${rest}`) <= maxWidth) row += ` ${rest}`;
     else {
       rows.push(row);
       row = rest;
@@ -85,7 +100,7 @@ export class DialogueRunner {
     this.charsPerMs = options.charsPerSecond / 1000;
     this.lines = conversation.lines.map((line) => {
       const { speaker, text } = resolveLine(line, activeBoy);
-      return { speaker, rows: wrapText(text, options.maxChars) };
+      return { speaker, rows: wrapText(text, options.maxWidth, options.measure) };
     });
   }
 

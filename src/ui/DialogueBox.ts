@@ -7,28 +7,22 @@ import {
   DIALOGUE_ARROW,
   DIALOGUE_BORDER,
   DIALOGUE_BOX,
-  DIALOGUE_CHAR_WIDTH,
-  DIALOGUE_FONT_FAMILY,
-  DIALOGUE_FONT_SIZE,
-  DIALOGUE_LINE_SPACING,
-  DIALOGUE_MAX_CHARS,
+  DIALOGUE_LINE_HEIGHT,
   DIALOGUE_NAME_TAB,
   DIALOGUE_PORTRAIT_FRAME,
   DIALOGUE_PORTRAIT_X,
+  DIALOGUE_TEXT_WIDTH,
   DIALOGUE_TEXT_X,
   DIALOGUE_TEXT_Y,
   TYPE_CHARS_PER_SECOND,
 } from '../data/dialogueBox';
+import { TEXT_HEIGHT } from '../data/font';
 import { PORTRAIT_SIZE, SPEAKERS, type SpeakerId } from '../data/speakers';
 import { DialogueRunner, finishConversation, resolveDialogue } from '../systems/dialogue';
+import { textWidth } from '../systems/textWidth';
 import { portraitImage } from './portraits';
-import { UI_CREAM, UI_CREAM_CSS, UI_NAVY } from './textStyles';
-
-const TEXT_STYLE: Phaser.Types.GameObjects.Text.TextStyle = {
-  fontFamily: DIALOGUE_FONT_FAMILY,
-  fontSize: `${DIALOGUE_FONT_SIZE}px`,
-  color: UI_CREAM_CSS,
-};
+import { SharpText } from './SharpText';
+import { UI_CREAM, UI_NAVY } from './textStyles';
 
 /** Portrait sits vertically centred in the box, inside a cream frame. */
 const PORTRAIT_Y = DIALOGUE_BOX.y + (DIALOGUE_BOX.height - PORTRAIT_SIZE) / 2;
@@ -43,9 +37,9 @@ export class DialogueBox {
   private readonly controls: Controls;
   private readonly root: Phaser.GameObjects.Container;
   private readonly nameTab: Phaser.GameObjects.Graphics;
-  private readonly nameText: Phaser.GameObjects.Text;
+  private readonly nameText: SharpText;
   private readonly portrait: Phaser.GameObjects.Image;
-  private readonly text: Phaser.GameObjects.Text;
+  private readonly text: SharpText;
   private readonly arrow: Phaser.GameObjects.Image;
   private runner: DialogueRunner | null = null;
   private dialogueId: DialogueId | null = null;
@@ -78,15 +72,15 @@ export class DialogueBox {
       .fillRect(DIALOGUE_PORTRAIT_X, PORTRAIT_Y, PORTRAIT_SIZE, PORTRAIT_SIZE);
     this.portrait = scene.add.image(DIALOGUE_PORTRAIT_X, PORTRAIT_Y, '__DEFAULT').setOrigin(0);
     this.nameTab = scene.add.graphics();
-    this.nameText = scene.add.text(
+    this.nameText = new SharpText(
+      scene,
       DIALOGUE_NAME_TAB.x + DIALOGUE_NAME_TAB.padding,
-      DIALOGUE_NAME_TAB.y + (DIALOGUE_NAME_TAB.height - DIALOGUE_FONT_SIZE) / 2,
+      DIALOGUE_NAME_TAB.y + Math.floor((DIALOGUE_NAME_TAB.height - TEXT_HEIGHT) / 2),
       '',
-      TEXT_STYLE,
     );
-    this.text = scene.add
-      .text(DIALOGUE_TEXT_X, DIALOGUE_TEXT_Y, '', TEXT_STYLE)
-      .setLineSpacing(DIALOGUE_LINE_SPACING);
+    this.text = new SharpText(scene, DIALOGUE_TEXT_X, DIALOGUE_TEXT_Y, '', {
+      lineHeight: DIALOGUE_LINE_HEIGHT,
+    });
     this.arrow = scene.add.image(DIALOGUE_ARROW.x, DIALOGUE_ARROW.y, 'dialogue-arrow');
     this.root = scene.add
       .container(0, 0, [
@@ -127,7 +121,7 @@ export class DialogueBox {
     const said = resolveDialogue(dialogueId, DIALOGUE_VARIANTS, (flag) => hasFlag(state, flag));
     this.runner = new DialogueRunner(DIALOGUES[said], state.activeBoy, {
       charsPerSecond: TYPE_CHARS_PER_SECOND,
-      maxChars: DIALOGUE_MAX_CHARS,
+      maxWidth: DIALOGUE_TEXT_WIDTH,
     });
     // The press that started the talk must not also skip the first line.
     this.controls.clearPresses();
@@ -180,7 +174,7 @@ export class DialogueBox {
     const name = SPEAKERS[speaker].name;
     this.nameText.setText(name);
     const { x, y, height, padding } = DIALOGUE_NAME_TAB;
-    const width = name.length * DIALOGUE_CHAR_WIDTH + padding * 2;
+    const width = textWidth(name) + padding * 2;
     this.nameTab
       .clear()
       .fillStyle(UI_CREAM, 1)

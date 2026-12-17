@@ -273,8 +273,10 @@ Enemies: at least idle/move (2–4 frames) and hurt (1–2 frames). Bosses get f
   shade `#b81830`) with a pure white `#ffffff` rim. Only the HUD hearts use these.
 - Dialogue box at the bottom: dark navy `#1c1c2b`, cream border `#e8d7b0`,
   speaker portrait on the left (32x32 or 48x48, more detailed than the sprite).
-- Font: a clean pixel font (8px or 16px), e.g. a free font from Google Fonts like
-  "Press Start 2P" (16px only) or a custom bitmap font. Text must stay readable on phones.
+- Font: Jersey 15 (Google Fonts) in white `#ffffff`, for every word on screen. It is the one
+  pixel art with finer pixels than the game's: half a game pixel each, drawn sharp on a layer
+  over the game canvas. Normal text at 1x, headings at 2x, no other sizes. Borders and frames
+  stay cream. Text must stay readable on phones.
 - Menus use the same navy and cream; small wood or stone frame details are fine.
 - The title painting (`sprites/title-art.jpg`, the author's) is the one picture that isn't pixel
   art: it shows at full resolution behind the game canvas, with the pixel-font menu over it.

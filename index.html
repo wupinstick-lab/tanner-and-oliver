@@ -13,6 +13,11 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Into the Gloom" />
     <style>
+      /* The game loads this itself too; here for #rotate, which can show before the game has. */
+      @font-face {
+        font-family: Jersey15;
+        src: url('assets/fonts/jersey-15.ttf') format('truetype');
+      }
       html,
       body {
         margin: 0;
@@ -58,8 +63,10 @@
         justify-content: center;
         gap: 28px;
         background: #1c1c2b;
-        color: #e8d7b0;
-        font: bold 22px monospace;
+        color: #ffffff;
+        font:
+          28px Jersey15,
+          monospace;
         text-align: center;
         padding: 24px;
       }
@@ -74,7 +81,7 @@
         animation: turn-sideways 2s ease-in-out infinite;
       }
       #rotate small {
-        font-size: 15px;
+        font-size: 20px;
         opacity: 0.8;
       }
       @keyframes turn-sideways {

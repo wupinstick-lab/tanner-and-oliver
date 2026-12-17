@@ -6,7 +6,7 @@ import { HEART_TEXTURES } from '../data/hud';
 import { ITEMS } from '../data/items';
 import { PICKUPS } from '../data/pickups';
 import { CHEST_SIZES } from '../data/chests';
-import { DIALOGUE_FONT_FAMILY } from '../data/dialogueBox';
+import { FONT_FAMILY, FONT_FILE } from '../data/font';
 import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
 import { CROAKWART_TONGUE } from '../data/bosses';
@@ -81,7 +81,7 @@ export class PreloadScene extends Phaser.Scene {
       ...Object.values(HEART_TEXTURES),
     ];
     for (const key of stills) this.load.image(key, `assets/sprites/${key}.png`);
-    this.load.font(DIALOGUE_FONT_FAMILY, 'assets/fonts/public-pixel.woff2', 'woff2');
+    this.load.font(FONT_FAMILY, FONT_FILE, 'truetype');
   }
 
   create(): void {

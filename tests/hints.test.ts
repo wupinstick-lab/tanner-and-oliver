@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { HINTS, HINT_MAX_CHARS, type HintId } from '../src/data/hints';
+import { HINTS, HINT_MAX_WIDTH, type HintId } from '../src/data/hints';
 import { HintQueue, keyboardHintText, touchHintText } from '../src/systems/hints';
+import { textWidth } from '../src/systems/textWidth';
+
+/** The widest touch icon with its gap. */
+const ICON_ROOM = 20;
 
 describe('HintQueue', () => {
   it('shows hints one at a time until each is done', () => {
@@ -39,9 +43,8 @@ describe('HintQueue', () => {
 describe('hint data', () => {
   it.each(Object.keys(HINTS) as HintId[])('%s fits on one line for keys and touch', (id) => {
     const def = HINTS[id];
-    expect(keyboardHintText(def).length).toBeLessThanOrEqual(HINT_MAX_CHARS);
-    // An icon takes about two characters' room.
-    expect(touchHintText(def).length + 2).toBeLessThanOrEqual(HINT_MAX_CHARS);
+    expect(textWidth(keyboardHintText(def))).toBeLessThanOrEqual(HINT_MAX_WIDTH);
+    expect(textWidth(touchHintText(def)) + ICON_ROOM).toBeLessThanOrEqual(HINT_MAX_WIDTH);
     expect('touchIcon' in def || 'touchLabel' in def).toBe(true);
   });
 });

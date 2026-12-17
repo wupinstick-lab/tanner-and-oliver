@@ -1,9 +1,9 @@
 import * as Phaser from 'phaser';
 import { HP_PER_HEART } from '../data/constants';
 import { events, getState } from '../core/GameContext';
-import { UI_CREAM, UI_CREAM_CSS, UI_NAVY } from '../ui/textStyles';
+import { SharpText } from '../ui/SharpText';
+import { UI_CREAM, UI_NAVY } from '../ui/textStyles';
 import { BOOMERANG_ITEM } from '../data/boomerang';
-import { DIALOGUE_FONT_FAMILY } from '../data/dialogueBox';
 import { HEART_TEXTURES, HUD } from '../data/hud';
 import { ITEMS } from '../data/items';
 import { hasFlag } from '../core/GameState';
@@ -16,11 +16,6 @@ import { HintBanner } from '../ui/HintBanner';
 import { dungeonOf, isMapKey } from '../data/maps';
 import { keysHeld } from '../systems/keys';
 
-const HUD_TEXT: Phaser.Types.GameObjects.Text.TextStyle = {
-  fontFamily: DIALOGUE_FONT_FAMILY,
-  fontSize: `${HUD.fontSize}px`,
-  color: UI_CREAM_CSS,
-};
 /** The item the box under the leader's name shows until bombs exist. */
 const ITEM_BOX_ITEM = BOOMERANG_ITEM;
 const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
@@ -138,7 +133,7 @@ export class UIScene extends Phaser.Scene {
       x += HUD.groupGap;
       parts.push(this.add.image(x, middle, icon).setOrigin(0, 0.5));
       x += width + HUD.iconGap;
-      const text = this.add.text(x, middle, `${count}`, HUD_TEXT).setOrigin(0, 0.5);
+      const text = new SharpText(this, x, middle, `${count}`).setOrigin(0, 0.5);
       parts.push(text);
       x += text.width;
     };
@@ -149,7 +144,7 @@ export class UIScene extends Phaser.Scene {
 
   private drawName(name: string): void {
     this.namePlate.removeAll(true);
-    const text = this.add.text(-HUD.padding, HUD.plateHeight / 2, name, HUD_TEXT).setOrigin(1, 0.5);
+    const text = new SharpText(this, -HUD.padding, HUD.plateHeight / 2, name).setOrigin(1, 0.5);
     const width = text.width + 2 * HUD.padding;
     this.namePlate.add([this.makePlate(-width, width), text]);
   }

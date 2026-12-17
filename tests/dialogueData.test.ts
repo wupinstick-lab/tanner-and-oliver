@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { DIALOGUES } from '../src/data/dialogue';
 import { FLAGS } from '../src/data/flags';
+import { LETTER_WIDTHS } from '../src/data/font';
 import { PORTRAIT_SIZE, SPEAKERS, isPortraitCrop } from '../src/data/speakers';
-import { DIALOGUE_MAX_CHARS, DIALOGUE_MAX_ROWS } from '../src/data/dialogueBox';
+import { DIALOGUE_MAX_ROWS, DIALOGUE_TEXT_WIDTH } from '../src/data/dialogueBox';
 import { resolveLine, wrapText } from '../src/systems/dialogue';
 import { parseRoomObjects, type TiledMap } from '../src/systems/rooms';
 import testRoomJson from '../public/assets/maps/test-room.tmj?raw';
@@ -18,7 +19,8 @@ describe('dialogue data', () => {
           const { speaker, text } = resolveLine(line, boy);
           expect(SPEAKERS).toHaveProperty(speaker);
           expect(text.trim().length).toBeGreaterThan(0);
-          const rows = wrapText(text, DIALOGUE_MAX_CHARS);
+          for (const letter of text) expect(LETTER_WIDTHS.has(letter), letter).toBe(true);
+          const rows = wrapText(text, DIALOGUE_TEXT_WIDTH);
           expect(rows.length, `"${text}" needs ${rows.length} rows`).toBeLessThanOrEqual(
             DIALOGUE_MAX_ROWS,
           );

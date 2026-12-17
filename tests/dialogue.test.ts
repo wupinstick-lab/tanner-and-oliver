@@ -10,7 +10,9 @@ import { createNewGameState, hasFlag } from '../src/core/GameState';
 import { DIALOGUE_VARIANTS, type Conversation } from '../src/data/dialogue';
 
 // 1000 letters a second = 1 letter per millisecond, so the numbers stay exact.
-const options = { charsPerSecond: 1000, maxChars: 12 };
+// Every letter counts as 1 wide, so row widths are letter counts.
+const letters = (text: string): number => text.length;
+const options = { charsPerSecond: 1000, maxWidth: 12, measure: letters };
 
 const convo: Conversation = {
   lines: [
@@ -22,19 +24,23 @@ const convo: Conversation = {
 
 describe('wrapText', () => {
   it('wraps on spaces without going over the row width', () => {
-    expect(wrapText('the quick brown fox jumps', 10)).toEqual(['the quick', 'brown fox', 'jumps']);
+    expect(wrapText('the quick brown fox jumps', 10, letters)).toEqual([
+      'the quick',
+      'brown fox',
+      'jumps',
+    ]);
   });
 
   it('keeps a word that exactly fills a row', () => {
-    expect(wrapText('abcde fghij', 5)).toEqual(['abcde', 'fghij']);
+    expect(wrapText('abcde fghij', 5, letters)).toEqual(['abcde', 'fghij']);
   });
 
   it('splits a word longer than a row', () => {
-    expect(wrapText('hi abcdefgh', 5)).toEqual(['hi', 'abcde', 'fgh']);
+    expect(wrapText('hi abcdefgh', 5, letters)).toEqual(['hi', 'abcde', 'fgh']);
   });
 
   it('ignores extra spaces', () => {
-    expect(wrapText('  a   b  ', 5)).toEqual(['a b']);
+    expect(wrapText('  a   b  ', 5, letters)).toEqual(['a b']);
   });
 });
 

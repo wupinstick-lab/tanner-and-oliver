@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { TitleMenu } from '../src/systems/titleMenu';
 import { TITLE_LAYOUT, TITLE_WORDS } from '../src/data/title';
 import { GAME_WIDTH } from '../src/data/constants';
-import { DIALOGUE_CHAR_WIDTH } from '../src/data/dialogueBox';
+import { textWidth } from '../src/systems/textWidth';
 
 describe('TitleMenu', () => {
   it('starts a new game at once when there is no save', () => {
@@ -54,10 +54,10 @@ describe('TitleMenu', () => {
     const { menuX, menuWidth, platePadding } = TITLE_LAYOUT;
     const room = menuWidth - platePadding * 2;
     for (const line of TITLE_WORDS.confirm.split('\n')) {
-      expect(line.length * DIALOGUE_CHAR_WIDTH).toBeLessThanOrEqual(room);
+      expect(textWidth(line)).toBeLessThanOrEqual(room);
     }
     expect(menuX + menuWidth / 2).toBeLessThan(GAME_WIDTH);
-    const promptWidth = TITLE_WORDS.start.length * DIALOGUE_CHAR_WIDTH + platePadding * 2;
+    const promptWidth = textWidth(TITLE_WORDS.start) + platePadding * 2;
     expect(promptWidth).toBeLessThan(GAME_WIDTH);
   });
 });
