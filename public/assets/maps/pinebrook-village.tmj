@@ -4586,6 +4586,73 @@
      "width": 16,
      "x": 256,
      "y": 96
+    },
+    {
+     "height": 0,
+     "id": 31,
+     "name": "east-edge",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 936.0,
+     "y": 148.0
+    },
+    {
+     "height": 48,
+     "id": 32,
+     "name": "east-edge",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "firefly-meadow"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "west-edge"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 8.0,
+     "x": 952.0,
+     "y": 120.0
+    },
+    {
+     "height": 32,
+     "id": 33,
+     "name": "fog-wall",
+     "point": false,
+     "properties": [
+      {
+       "name": "look",
+       "type": "string",
+       "value": "fog"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "d1_cleared"
+      }
+     ],
+     "rotation": 0,
+     "type": "gate",
+     "visible": true,
+     "width": 16,
+     "x": 912,
+     "y": 128
     }
    ],
    "opacity": 1,
@@ -5929,7 +5996,7 @@
   }
  ],
  "nextlayerid": 8,
- "nextobjectid": 31,
+ "nextobjectid": 34,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

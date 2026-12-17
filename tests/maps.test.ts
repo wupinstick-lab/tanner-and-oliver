@@ -24,7 +24,7 @@ import { DASH_MS, DASH_SPEED } from '../src/data/dash';
 import { CROAKWART_DEFEAT } from '../src/data/bosses';
 import { ENEMIES } from '../src/data/enemies';
 import { bossArena } from '../src/systems/croakwartBrain';
-import { landingSpot } from '../src/systems/dash';
+import { landingSpot, type Point } from '../src/systems/dash';
 import { SWORD_REACH } from '../src/data/combat';
 import { BOOMERANG_HEIGHT, BOOMERANG_HIT_SIZE, BOOMERANG_RANGE } from '../src/data/boomerang';
 
@@ -45,6 +45,32 @@ const rooms = Object.fromEntries(keys.map((k) => [k, parseRoom(k, raw[k]!)])) as
   MapKey,
   ReturnType<typeof parseRoom>
 >;
+
+/** Everywhere a boy can walk to from `start` without touching `blocked`, in quarter-tile steps. */
+function walkFrom(
+  room: Parameters<typeof isWalkable>[0],
+  start: Point,
+  blocked: readonly Rect[],
+): Point[] {
+  const step = TILE_SIZE / 4;
+  const snap = (n: number) => Math.round(n / step) * step;
+  const seen = new Map<string, Point>();
+  const todo: Point[] = [{ x: snap(start.x), y: snap(start.y) }];
+  while (todo.length > 0) {
+    const { x, y } = todo.pop()!;
+    if (seen.has(`${x},${y}`)) continue;
+    const body = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    const right = body.x + body.width - 0.01;
+    const bottom = body.y + body.height - 0.01;
+    const open = [body.x, right].every((cx) =>
+      [body.y, bottom].every((cy) => isWalkable(room, cx, cy)),
+    );
+    if (!open || blocked.some((r) => rectsOverlap(body, r))) continue;
+    seen.set(`${x},${y}`, { x, y });
+    todo.push({ x: x + step, y }, { x: x - step, y }, { x, y: y + step }, { x, y: y - step });
+  }
+  return [...seen.values()];
+}
 
 describe('map files', () => {
   it('has a .tmj file for every map in src/data/maps.ts, and no others', () => {
@@ -223,6 +249,7 @@ describe('Quest 1 maps', () => {
     expect(targets('treehouse-yard')).toContain('pinebrook-village');
     expect(targets('pinebrook-village')).toEqual([
       'farm-fields',
+      'firefly-meadow',
       'grandpa-house',
       'treehouse-yard',
       'whispering-woods',
@@ -240,29 +267,9 @@ describe('Quest 1 maps', () => {
   it('cuts the village off from the yard at the broken bridge, the only way over the creek', () => {
     const [gap] = village.objects.gaps;
     expect(village.objects.gaps).toHaveLength(1);
-    /** Everywhere a boy can walk to from the yard, in half-tile steps. */
-    const walk = (blocked: readonly Rect[]): string[] => {
-      const step = TILE_SIZE / 4;
-      const start = village.objects.spawns.find((s) => s.name === 'west-edge')!;
-      const from = [start.x, start.y].map((n) => Math.round(n / step) * step) as [number, number];
-      const seen = new Set<string>();
-      const todo = [from];
-      while (todo.length > 0) {
-        const [x, y] = todo.pop()!;
-        if (seen.has(`${x},${y}`)) continue;
-        const body = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
-        const right = body.x + body.width - 0.01;
-        const bottom = body.y + body.height - 0.01;
-        const open = [body.x, right].every((cx) =>
-          [body.y, bottom].every((cy) => isWalkable(village, cx, cy)),
-        );
-        if (!open || blocked.some((r) => rectsOverlap(body, r))) continue;
-        seen.add(`${x},${y}`);
-        todo.push([x + step, y], [x - step, y], [x, y + step], [x, y - step]);
-      }
-      return [...seen];
-    };
-    const furthest = (spots: string[]): number => Math.max(...spots.map((s) => parseInt(s, 10)));
+    const start = village.objects.spawns.find((s) => s.name === 'west-edge')!;
+    const walk = (blocked: readonly Rect[]) => walkFrom(village, start, blocked);
+    const furthest = (spots: readonly Point[]): number => Math.max(...spots.map((s) => s.x));
     expect(furthest(walk([gap!]))).toBeLessThan(gap!.x);
     expect(furthest(walk([]))).toBeGreaterThan(gap!.x + gap!.width);
     expect(gap!.width).toBeLessThan((DASH_SPEED * DASH_MS) / 1000);
@@ -362,6 +369,55 @@ describe('Quest 1 maps', () => {
     expect(covered(spot.x, spot.y)).toBe(false);
     expect(spot.y).toBeLessThan(gate.y);
     expect(isWalkable(trial, spot.x, spot.y)).toBe(true);
+  });
+});
+
+describe('Quest 2 maps', () => {
+  const village = rooms['pinebrook-village'];
+  const meadow = rooms['firefly-meadow'];
+  const hill = rooms['lighthouse-hill'];
+  const spawnOf = (room: typeof village, name: string) =>
+    room.objects.spawns.find((s) => s.name === name)!;
+  const doorOf = (room: typeof village, name: string) =>
+    room.objects.doors.find((d) => d.name === name)!;
+  const reaches = (spots: readonly Point[], area: Rect) =>
+    spots.some(({ x, y }) => rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), area));
+
+  it('shuts the village off from the meadow with fog until Dungeon 1 is cleared', () => {
+    expect(village.objects.fogWalls.map((f) => f.flag)).toEqual(['d1_cleared']);
+    const start = spawnOf(village, 'grandpa-door');
+    const door = doorOf(village, 'east-edge');
+    expect(reaches(walkFrom(village, start, village.objects.fogWalls), door)).toBe(false);
+    expect(reaches(walkFrom(village, start, []), door)).toBe(true);
+  });
+
+  it('leads through the meadow and up to Pip at the lighthouse', () => {
+    const inMeadow = walkFrom(meadow, spawnOf(meadow, 'west-edge'), meadow.objects.fogWalls);
+    expect(reaches(inMeadow, doorOf(meadow, 'north-edge'))).toBe(true);
+    const pip = hill.objects.npcs.find((n) => n.character === 'pip')!;
+    const onHill = walkFrom(hill, spawnOf(hill, 'south-edge'), hill.objects.fogWalls);
+    expect(reaches(onHill, { x: pip.x - 8, y: pip.y, width: 16, height: 16 })).toBe(true);
+  });
+
+  it('keeps the boys from the edges whose maps are not in the game yet', () => {
+    for (const [room, spawn] of [
+      [meadow, 'west-edge'],
+      [hill, 'south-edge'],
+    ] as const) {
+      const { fogWalls, inspects } = room.objects;
+      // No flag: this fog stays until the map behind it is built.
+      expect(fogWalls.map((f) => f.flag)).toEqual([undefined]);
+      const spots = walkFrom(room, spawnOf(room, spawn), fogWalls);
+      const edge = {
+        x: room.widthPx - 4,
+        y: fogWalls[0]!.y,
+        width: 4,
+        height: fogWalls[0]!.height,
+      };
+      expect(reaches(spots, edge)).toBe(false);
+      // Something to read where the path meets the fog.
+      expect(inspects.some((i) => rectsOverlap(i, fogWalls[0]!))).toBe(true);
+    }
   });
 });
 

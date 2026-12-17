@@ -133,6 +133,35 @@ export const MAPS = {
     ],
     defaultSpawn: 'south-edge',
   },
+  /** East of the village, once the fog there has lifted: where the fireflies are (Quest 2). */
+  'firefly-meadow': {
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-village-coast',
+      'tiles-slope-cliff',
+      'tiles-meadow',
+      'tiles-pines',
+    ],
+    defaultSpawn: 'west-edge',
+  },
+  /** Pip's lighthouse on the north coast, up the stairs from the meadow. */
+  'lighthouse-hill': {
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-village-coast',
+      'tiles-market',
+      // Only six tiles of the old sheet, like the village.
+      'tiles-overworld',
+      'tiles-slope-cliff',
+      'tiles-lighthouse',
+      'tiles-hill',
+    ],
+    defaultSpawn: 'south-edge',
+  },
   'heros-shrine': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   'heros-shrine-altar': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   treehouse: { tilesets: ['tiles-home'], defaultSpawn: 'start' },

@@ -1,7 +1,8 @@
 # Plan: ROADMAP step 16, Quest 2: The Firefly Lantern
 
 Firefly Meadow, Lighthouse Hill, Pip, the Lantern. **Status: approved** on
-2026-12-16, with the recommended answers in §7. Done so far: build step 1 (fog gates).
+2026-12-16, with the recommended answers in §7. Done so far: build steps 1 (fog gates)
+and 2 (the maps).
 
 Sources: `docs/STORY.md` (Quest 2, gating rules), `docs/plans/overworld.md` (doors and gates),
 `docs/ART.md`, the maps finished in Tiled outside the repo (`firefly-meadow`,
@@ -102,6 +103,12 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    `tiles-meadow` and `tiles-hill`; fireflies left out until step 3. The village gets its
    three objects by a targeted edit, because its game copy has changed since. Pip stands on
    the hill with first lines. Routes are checked by `maps.test.ts` and `world.test.ts`.
+   **Done 2026-12-16** (`assets-source/maps/import-quest2.py`). The meadow's lake fog runs down
+   the whole east edge, as the grass there is open. Pip's lines (`pip` in `quest2.ts`) are
+   only for now: the fireflies are "hiding", so nothing is asked for that can't be done yet.
+   For step 3, the firefly objects are still in the outside copy of the meadow:
+   fast 1 at x 3, y 4.5, 7x2.5 tiles; fast 2 at 21, 10.5, 9x2.5; rock 1 at 28.5, 3; rock 2 at
+   31.5, 16; high at 18.5, 11.5.
 3. **Fireflies**, all three kinds, with the HUD count. Tests: fleeing, catching by kind, the
    count, and that every firefly can be reached.
 4. **Pip and the lantern**: the quest from start to end, all lines, the lantern out of

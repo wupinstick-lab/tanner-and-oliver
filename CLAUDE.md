@@ -677,8 +677,8 @@ they're done, and keep this section in sync with it.
   area sits (separate maps joined by edge doors, on whole-screen positions in a 10x5-screen
   world), each area's map key, and the names of every door, spawn and gate between them
   (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside, dungeons
-  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not built): `lighthouse-hill`,
-  `firefly-meadow`, `glimmer-lake`, `mines-trail`, `foggy-peak`, `foggy-pass`, and the
+  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not in the game yet):
+  `glimmer-lake`, `mines-trail`, `foggy-peak`, `foggy-pass`, and the
   optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2, and the village's
   `north-edge` (map x 4-7, a short path west of Grandpa's cabin) and the woods' `south-edge`
   (map x 24-27) meet at world x 24-27 (`assets-source/maps/world-v2-doors.py`, targeted
@@ -786,16 +786,22 @@ they're done, and keep this section in sync with it.
   (the yard keeps Tanner's boulder); the farm has no slimes. Save version 5: the 4 → 5
   migration wakes saves left in these four maps at the map's default spawn. New sheets: `tiles-pines` (drawn by
   the user), `tiles-slope-cliff`, `tiles-village-coast` (beach, animated sea and waterfall),
-  `tiles-ruins`, `tiles-farm`. Finished but waiting for Quest 2 outside the repo:
-  `lighthouse-hill`, `firefly-meadow`, `pebble-cove`, and the village's `east-edge` door with
-  its fog gate.
+  `tiles-ruins`, `tiles-farm`. Finished but still outside the repo:
+  `pebble-cove`, `morty-lookout`, `glimmer-lake`, `mines-trail`, `foggy-pass`, `foggy-peak`.
 - Fog walls (Quest 2 build step 1): a Tiled `gate` with `look` `fog` is a wall of drifting Gloom
   fog. With a `flag` it's gone once the story has set it (read when the map loads; no switch or
   orb needed); with none it never opens (the map behind it isn't in the game yet). It stops the
   boys, blocks, the boomerang and thrown things. Pure logic in `systems/fogWalls.ts`, drawing in
   `entities/FogWalls.ts`, numbers in `src/data/fog.ts`. Test map: `test-fog.tmj` (no door;
   `assets-source/maps/test-fog.py`).
-- Next: Quest 2, build step 2 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Quest 2 maps (build step 2): `firefly-meadow` and `lighthouse-hill` are in the game, brought in by
+  `assets-source/maps/import-quest2.py`, behind the village's new `east-edge` (fog until
+  `d1_cleared`); edit them in `public/assets/maps` from now on. Fog walls with no flag shut their
+  east edges until `glimmer-lake` and `pebble-cove` come in (take out the `lake-fog` / `cove-fog`
+  gate and inspect then), and `lighthouse-door` is only an `inspect` on a solid tile until there is
+  an inside. Pip (`pip-nervous-idle`, `pip-talk`) stands on the hill with stand-in lines; Quest 2's
+  lines are in `src/data/dialogue/quest2.ts`. New sheets: `tiles-meadow`, `tiles-hill`.
+- Next: Quest 2, build step 3 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner
