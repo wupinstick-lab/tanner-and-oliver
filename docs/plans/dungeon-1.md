@@ -1,9 +1,9 @@
 # Plan: ROADMAP step 15, Dungeon 1: Thornroot Hollow
 
-Boomerang, King Croakwart, Glow Stone 1. **Status: approved.** Done so far: build steps 1
+Boomerang, King Croakwart, Glow Stone 1. **Status: finished**, played through on PC and on a phone. Done: build steps 1
 (enemy refactor), 2 (drops), 3 (pulling), 4 (lifting), 5 (vines), 6 (timed switches and orbs), 7 (rolling logs), 8 (small keys and doors), 9 (the boomerang) and 10 (thorn snapper and
 puffshroom), step 11 (the tiles, built early), 12 (the woods entrance and rooms 1 to 5),
-13 (rooms 6 to 8), 14 (King Croakwart and room 9) and 15 (the ending).
+13 (rooms 6 to 8), 14 (King Croakwart and room 9), 15 (the ending) and 16 (docs).
 
 Sources: `docs/STORY.md` (Dungeon 1, enemy roster, gating rules), `docs/ART.md` (Thornroot
 Hollow mood: earthy and overgrown, browns, moss green, orange-red mushrooms `#e06a3a`; bright,
@@ -568,7 +568,7 @@ step is made at the start of that step, after you've seen the drafts.
     step 15.
 15. **Ending of the dungeon:** defeat cutscene, Glow Stone, heart container, exit tunnel,
     `d1_cleared`, Grandpa's new lines. Full playthrough from the woods, on PC and on a phone.
-    **Done 2026-12-13** (the playthrough is still to do): beaten, he reels, sits down hard
+    **Done 2026-12-13** (the full playthrough on PC and phone is done too): beaten, he reels, sits down hard
     and coughs Glow Stone 1 onto the grass (it lies there as a pickup, not on a pedestal:
     no pedestal art needed), says his lines (`croakwart_defeated`, his own portrait), flops
     into the pond and sinks; then the clear gates open (`d1_cleared`) and the heart container

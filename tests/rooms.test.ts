@@ -140,6 +140,7 @@ describe('parseRoomObjects', () => {
       triggers: [],
       inspects: [],
       clearGates: [],
+      fogWalls: [],
       chickens: [],
       locks: [],
       pedestals: [],
@@ -392,6 +393,24 @@ describe('parseRoomObjects', () => {
     const room = parseRoomObjects(map, 'm');
     expect([room.gates.length, room.switches.length, room.blocks.length]).toEqual([1, 1, 1]);
     expect(() => parseRoomObjects(makeMap([gate]), 'm')).toThrow(/no switch/);
+  });
+
+  it('reads fog gates with a story flag or none, and nothing else', () => {
+    const at = { name: '', type: 'gate', x: 16, y: 16, width: 16, height: 32 };
+    const area = { x: 16, y: 16, width: 16, height: 32 };
+    const fog = str('look', 'fog');
+    const flag = str('flag', 'd1_cleared');
+    const room = parseRoomObjects(
+      makeMap([
+        { ...at, id: 1, properties: [fog, flag] },
+        { ...at, id: 2, properties: [fog] },
+      ]),
+      'm',
+    );
+    expect(room.fogWalls).toEqual([{ ...area, flag: 'd1_cleared' }, area]);
+    expect(room.gates).toEqual([]);
+    const mixed = { ...at, id: 1, properties: [fog, str('stays_open_flag', 'd1_cleared')] };
+    expect(() => parseRoomObjects(makeMap([mixed]), 'm')).toThrow(/fog gate/);
   });
 
   it('reads chests with an item or coins, small unless told otherwise', () => {

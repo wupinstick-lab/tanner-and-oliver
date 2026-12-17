@@ -30,6 +30,8 @@ import { isTileAligned, tileAtBase } from './vines';
 import { DEFAULT_VINE_LOOK, VINE_LOOKS, type VineLook } from '../data/vines';
 import { isUpDown, type LogLane } from './logs';
 import { LOG_LENGTH } from '../data/logs';
+import type { FogWallSpot } from './fogWalls';
+import { FOG_LOOK } from '../data/fog';
 import { KEY_DOOR_DIALOGUE, LOCK_LOOKS, type LockLook } from '../data/locks';
 import type { LockOpener } from './keys';
 
@@ -305,6 +307,8 @@ export interface RoomObjects {
   orbs: OrbSpot[];
   gates: GateSpot[];
   clearGates: ClearGateSpot[];
+  /** Walls of Gloom fog: gone once their flag is set, if they have one. */
+  fogWalls: FogWallSpot[];
   torches: TorchSpot[];
   torchGates: TorchGateSpot[];
   glows: GlowSpot[];
@@ -501,6 +505,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     orbs: [],
     gates: [],
     clearGates: [],
+    fogWalls: [],
     torches: [],
     torchGates: [],
     glows: [],
@@ -614,7 +619,13 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         const flag = stringProp(obj, 'flag', where, isFlagName);
         const torches = needsTorches(obj, where);
         if (flag && torches) fail(where, 'a gate opens by a flag or by needs_torches, not both');
-        if (boolProp(obj, 'clear', where)) {
+        const clear = boolProp(obj, 'clear', where);
+        if (stringProp(obj, 'look', where) === FOG_LOOK) {
+          if (clear || torches || stringProp(obj, 'stays_open_flag', where)) {
+            fail(where, 'a fog gate only takes a flag (or none: then it never opens)');
+          }
+          out.fogWalls.push({ flag, x, y, width, height });
+        } else if (clear) {
           if (!flag) fail(where, 'a clear gate needs a flag (set once its room is cleared)');
           out.clearGates.push({ flag, x, y, width, height });
         } else if (flag) {
