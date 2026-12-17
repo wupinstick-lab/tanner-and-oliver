@@ -11,6 +11,7 @@ import { PICKUPS } from '../src/data/pickups';
 import {
   MAP_LAYERS,
   clearSpotAhead,
+  clearStart,
   isWalkable,
   parseRoom,
   resolveStart,
@@ -316,6 +317,25 @@ describe('Quest 1 maps', () => {
     const at = (dx: number) => ({ x: stone!.x - dx, y: stone!.y, width: size, height: size });
     expect(canSlideTo(at(TILE_SIZE), woods, [])).toBe(true);
     expect(canSlideTo(at(2 * TILE_SIZE), woods, [])).toBe(true);
+  });
+
+  it('brings the boys out at the shrine even if the huge stone has gone back over its door', () => {
+    // One push leaves just enough room to squeeze in, and the unsolved stone then resets.
+    const [stone] = woods.objects.blocks;
+    const size = BLOCK_LOOKS.shrine_stone.tiles * TILE_SIZE;
+    const rect = { x: stone!.x, y: stone!.y, width: size, height: size };
+    const covered = (x: number, y: number) =>
+      rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), rect);
+    const exit = woods.objects.spawns.find((s) => s.name === 'shrine-door')!;
+    expect(covered(exit.x, exit.y)).toBe(true);
+    const spot = clearStart(woods, exit, true, covered);
+    expect(covered(spot.x, spot.y)).toBe(false);
+    expect(isWalkable(woods, spot.x, spot.y)).toBe(true);
+    expect(spot.x).toBe(exit.x);
+    expect(spot.y - exit.y).toBeLessThanOrEqual(2 * TILE_SIZE);
+    // A save under the stone still wakes at the room's default spawn.
+    const { x, y } = woods.defaultSpawn;
+    expect(clearStart(woods, exit, false, covered)).toMatchObject({ x, y });
   });
 
   it('only sends slimes into the woods and the shrine once the boys have the sword', () => {

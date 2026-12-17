@@ -946,6 +946,31 @@ export function clearSpotAhead(
   return { x, y };
 }
 
+/**
+ * Where the leader really stands, as blocks go back and gates shut when a room loads and may
+ * now cover his spot. Through a door he steps ahead until he's clear, so he still comes out
+ * at that door; a covered save (or a door with no room ahead) uses the default spawn.
+ */
+export function clearStart(
+  room: Pick<Room, 'collision' | 'tileSize' | 'defaultSpawn'>,
+  start: { x: number; y: number; facing?: Facing },
+  throughDoor: boolean,
+  isBlocked: (x: number, y: number) => boolean,
+): { x: number; y: number; facing: Facing } {
+  const facing = start.facing ?? 'down';
+  if (!isBlocked(start.x, start.y)) return { x: start.x, y: start.y, facing };
+  if (throughDoor) {
+    const ahead = clearSpotAhead(room, start.x, start.y, facing, isBlocked);
+    if (!isBlocked(ahead.x, ahead.y)) return { ...ahead, facing };
+  }
+  const spawn = room.defaultSpawn;
+  const spawnFacing = spawn.facing ?? 'down';
+  return {
+    ...clearSpotAhead(room, spawn.x, spawn.y, spawnFacing, isBlocked),
+    facing: spawnFacing,
+  };
+}
+
 export function spotBehind(
   room: Pick<Room, 'collision' | 'tileSize'>,
   x: number,
