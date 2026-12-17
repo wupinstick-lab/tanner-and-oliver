@@ -107,7 +107,7 @@ of height.
   grass shows through round the rock, so there are no seams. Where a terrace ends inside a
   screen, its end column runs straight down to the ground; there is no rock line up its side
   above the rim (the top just meets the grass beside it). Slate (grey) is for Lighthouse
-  Hill, the coast and Foggy Peak.
+  Hill, the coast, Foggy Pass and Foggy Peak.
 - **Shadows:** one band along the foot of each face and down beside its end, meeting in one
   corner. It is the ground there one ramp step darker (grass, dirt and dark grass alike),
   with a wavy edge and a checkered fringe (see "Making maps look 3D"). Tiled can't darken
@@ -140,7 +140,7 @@ Super Retro World packs' cliff and mountain autotiles (snapped by `build.py`).
 - **Break up big flat grass** with tufts, paths, rocks and flowers.
 
 Layers: cliff walls and shadows in `Decor`; solid walls also in `Collision`; tree crowns and
-roof edges in `Above`. Lighthouse Hill and Foggy Peak are the most vertical areas: start the
+roof edges in `Above`. Lighthouse Hill, Foggy Pass and Foggy Peak are the most vertical areas: start the
 look there.
 
 ### Painting a raised area in Tiled (the cliff kits in `tiles-outdoors`)

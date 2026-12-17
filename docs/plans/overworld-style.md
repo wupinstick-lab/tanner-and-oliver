@@ -86,7 +86,7 @@ on desktop and phone.
    the fountain and every object stay where they are; the grass, the trees round the edges,
    the forest floor and any terrace change.
 9. **New areas** (Lighthouse Hill, Firefly Meadow, Glimmer Lake and the rest) are built in
-   this style from the start; slate terraces on Lighthouse Hill, the coast and Foggy Peak
+   this style from the start; slate terraces on Lighthouse Hill, the coast, Foggy Pass and Foggy Peak
    (the slate kit needs the same grass clearing and end fix then).
 
 ## 3. Questions for the user (before the step that needs them)

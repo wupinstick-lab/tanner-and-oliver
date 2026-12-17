@@ -74,7 +74,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Rocktopus boss | new |
 | Dungeon map and compass icons (if added in D2) | new |
 
-## Step 18: Foggy Peak trail
+## Step 18: Foggy Pass and Foggy Peak
 | Asset | Status |
 |-------|--------|
 | Foggy mountain trail tiles | cliffs done (slate kit in `tiles-outdoors`); trail ground and fog to do |
@@ -84,7 +84,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 19: Dungeon 3, Morty's Cloud Tower
 | Asset | Status |
 |-------|--------|
-| The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; place it in `foggy-pass`, door in the bottom middle |
+| The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; place it in `foggy-peak`, door in the bottom middle |
 | Tower tiles (inside) | new: Buch's tileset recoloured to Gloom purple and Stone |
 | Storm puff (24x24) and its zap bolt | new |
 | Gloom Knight mid-boss | new |
