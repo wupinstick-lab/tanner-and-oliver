@@ -174,6 +174,7 @@ import type { FlagName } from '../data/flags';
 import { addSmallKey, isPickupThere, useOpener } from '../systems/keys';
 import {
   clearSpotAhead,
+  clearStart,
   doorAt,
   parseRoom,
   resolveStart,
@@ -427,12 +428,11 @@ export class WorldScene extends Phaser.Scene {
     ];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
-    // Blocks reset when a room loads, so one may now be where the game was saved.
+    // Blocks reset when a room loads, so one may now be where the boys would appear.
     const covered = (bx: number, by: number) => this.spotCovered(bx, by);
-    const buried = covered(start.x, start.y);
-    const spawn = buried ? this.room.defaultSpawn : start;
-    const facing = (buried ? this.room.defaultSpawn.facing : start.facing) ?? 'down';
-    const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, facing, covered);
+    const throughDoor = data.arriveAt !== undefined;
+    const { x, y, facing } = clearStart(this.room, start, throughDoor, covered);
+    state.position = { x, y };
     const behind = spotBehind(
       this.room,
       x,
