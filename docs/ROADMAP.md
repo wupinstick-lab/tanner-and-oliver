@@ -276,7 +276,7 @@ first, then build it in small steps."
 
 ## Phase 6 — Polish
 - [ ] 21. Title screen and pause menu. Game name is decided: "Tanner & Oliver: Into the Gloom"
-  (trilogy titles in docs/STORY.md and docs/TRILOGY.md)
+  (trilogy titles in docs/STORY.md and docs/TRILOGY.md). Title screen art is in; the pause menu is left
 - [ ] 22. Music and sound effects
 - [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md) (on hold until the asset switch is done)
 - [ ] 24. Playtest with the kids; write down everything that's confusing or too hard

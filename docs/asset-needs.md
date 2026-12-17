@@ -161,7 +161,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Dialogue box frame | code-drawn navy box | ranch / sprites-extra 153-156 (9-slice UI boxes: basic, cute, default) as a base; keep ours unless restyled |
 | Pause menu, item-select frame, HUD item box | none / code | ranch / sprites-extra 153-156 |
 | Touch button icons | placeholder | exterior / mz-characters 10 (sword, shield, potion icons) for Attack/Item; the rest: make with PixelLab |
-| Title screen art and logo | none (new) | no match - make with PixelLab |
+| Title screen art and logo | `sprites/title-art.jpg` (the author's painting) | no match - done |
 
 ## Needs with no match (make with PixelLab)
 

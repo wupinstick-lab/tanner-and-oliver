@@ -21,6 +21,7 @@ Record every third-party asset pack here before using it (see `docs/ART.md`).
 | Asset | Made with | Notes |
 |-------|-----------|-------|
 | All character sprites in `sprites/` (Tanner, Oliver, Morty Muks, Grandpa Bramble, Pip, baker, farmer, shopkeeper), Morty's magic bolts and glows, `item-sword-and-shield` and its shine, the chests (`chest-*`), `item-shrine-key`, `item-hero-sword` and `item-hero-shield` | PixelLab (generated for this project, then hand-edited) | Use is covered by PixelLab's Terms of Service: https://pixellab.ai/termsofservice. `morty-poof.png` is recoloured smoke from one of the CC0 packs above, and `morty-defeated.png` is hand-edited. |
+| The title painting (`sprites/title-art.jpg`) | Supplied by the author of this game | Includes the game logo |
 | The pine clusters (`tilesets/tiles-pines.png`) | Drawn by the author of this game | Our own art |
 | The sloping earth cliffs (`tilesets/tiles-slope-cliff.png`) and the stone ruins (`tilesets/tiles-ruins.png`) | Hand-made for this game (`assets-source/objects/slope-cliff/paint.py`, `ruins/paint.py`) | Our own art |
 | The crossed roots over the ruins' doorway (`sprites/door-roots.png`) | PixelLab Pixen, finished by hand | Covered by PixelLab's Terms of Service, as above |

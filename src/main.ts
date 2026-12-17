@@ -16,7 +16,9 @@ const fitZoom = (width: number, height: number): number =>
 const game = new Phaser.Game({
   type: Phaser.WEBGL,
   parent: 'game',
-  backgroundColor: '#1c1c2b',
+  // See-through, so the title painting behind the canvas shows (src/ui/titleArt.ts). Everywhere
+  // else the page's own navy shows wherever a room doesn't draw.
+  transparent: true,
   scale: {
     // NONE + our own zoom gives true integer scaling in device pixels (FIT would scale by fractions).
     mode: Phaser.Scale.NONE,

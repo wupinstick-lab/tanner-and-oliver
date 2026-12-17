@@ -4,18 +4,26 @@ import { createNewGameState } from '../core/GameState';
 import { Controls } from '../core/Controls';
 import { modes, saves, setState } from '../core/GameContext';
 import { TITLE_LAYOUT, TITLE_WORDS } from '../data/title';
+import { DIALOGUE_FONT_FAMILY, DIALOGUE_FONT_SIZE } from '../data/dialogueBox';
 import { TitleMenu, type TitleStart } from '../systems/titleMenu';
-import { SMALL_TEXT, TITLE_TEXT } from '../ui/textStyles';
+import { showTitleArt } from '../ui/titleArt';
+import { UI_CREAM, UI_CREAM_CSS, UI_NAVY } from '../ui/textStyles';
 import type { CutsceneSceneData } from './CutsceneScene';
 
 const CURSOR = '>';
 
+const MENU_TEXT: Phaser.Types.GameObjects.Text.TextStyle = {
+  fontFamily: DIALOGUE_FONT_FAMILY,
+  fontSize: `${DIALOGUE_FONT_SIZE}px`,
+  color: UI_CREAM_CSS,
+  align: 'center',
+};
+
 export class TitleScene extends Phaser.Scene {
   private controls!: Controls;
   private menu!: TitleMenu;
-  private prompt!: Phaser.GameObjects.Text;
-  private optionTexts: Phaser.GameObjects.Text[] = [];
-  private cursor!: Phaser.GameObjects.Text;
+  /** The menu's plate and words, rebuilt whenever they change. */
+  private menuParts: Phaser.GameObjects.GameObject[] = [];
   private started = false;
 
   constructor() {
@@ -23,25 +31,18 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
-    const cx = GAME_WIDTH / 2;
     this.started = false;
-    this.optionTexts = [];
+    this.menuParts = [];
     this.controls = new Controls(this);
     this.menu = new TitleMenu(saves.hasSave());
-    this.add.text(cx, TITLE_LAYOUT.titleY, 'Tanner & Oliver', TITLE_TEXT).setOrigin(0.5);
-    this.prompt = this.add.text(cx, TITLE_LAYOUT.promptY, '', SMALL_TEXT).setOrigin(0.5);
-    this.cursor = this.add.text(0, 0, CURSOR, SMALL_TEXT).setOrigin(1, 0.5).setVisible(false);
+    showTitleArt(true);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => showTitleArt(false));
 
     if (this.menu.hasSave) {
       this.drawMenu();
     } else {
       // Nothing to choose: the blinking prompt starts a new game.
-      this.prompt.setText(TITLE_WORDS.start);
-      this.time.addEvent({
-        delay: TITLE_LAYOUT.blinkMs,
-        loop: true,
-        callback: () => this.prompt.setVisible(!this.prompt.visible),
-      });
+      this.drawPrompt();
       this.input.once('pointerdown', () => this.pick());
     }
   }
@@ -67,30 +68,78 @@ export class TitleScene extends Phaser.Scene {
     else this.drawMenu();
   }
 
+  private drawPrompt(): void {
+    const { promptY, platePadding, blinkMs } = TITLE_LAYOUT;
+    const text = this.add
+      .text(GAME_WIDTH / 2, promptY, TITLE_WORDS.start, MENU_TEXT)
+      .setOrigin(0.5)
+      .setDepth(1);
+    const height = DIALOGUE_FONT_SIZE + platePadding;
+    const left = GAME_WIDTH / 2 - text.width / 2 - platePadding;
+    const plate = this.addPlate(left, promptY - height / 2, text.width + platePadding * 2, height);
+    this.time.addEvent({
+      delay: blinkMs,
+      loop: true,
+      callback: () => {
+        text.setVisible(!text.visible);
+        plate.setVisible(text.visible);
+      },
+    });
+  }
+
   /** Redraws the options and the cursor; the page changes when New game asks to confirm. */
   private drawMenu(): void {
     if (!this.menu.hasSave) return;
-    const cx = GAME_WIDTH / 2;
+    for (const part of this.menuParts) part.destroy();
     const { options, selected, confirming } = this.menu;
-    this.prompt.setText(confirming ? TITLE_WORDS.confirm : '').setY(TITLE_LAYOUT.confirmY);
-    for (const text of this.optionTexts) text.destroy();
-    this.optionTexts = options.map((option, i) => {
-      const y = TITLE_LAYOUT.optionsY + i * TITLE_LAYOUT.optionSpacing;
-      const text = this.add.text(cx, y, option.label, SMALL_TEXT).setOrigin(0.5);
+    const { menuX, menuTop, menuWidth, platePadding, optionSpacing } = TITLE_LAYOUT;
+    const question = confirming ? TITLE_WORDS.confirm.split('\n') : [];
+    const questionHeight = question.length * TITLE_LAYOUT.confirmLineHeight;
+    const height = platePadding * 2 + questionHeight + options.length * optionSpacing;
+    this.menuParts = [this.addPlate(menuX - menuWidth / 2, menuTop, menuWidth, height)];
+
+    question.forEach((line, i) => {
+      const y = menuTop + platePadding + (i + 0.5) * TITLE_LAYOUT.confirmLineHeight;
+      this.addMenuText(menuX, y, line);
+    });
+    options.forEach((option, i) => {
+      const y = menuTop + platePadding + questionHeight + (i + 0.5) * optionSpacing;
+      const text = this.addMenuText(menuX, y, option.label);
       // A tap picks that option straight away, as Enter does on the selected one.
       text
         .setInteractive(this.tapArea(text), Phaser.Geom.Rectangle.Contains)
         .on('pointerdown', () => this.pick(i));
-      return text;
+      if (i === selected) {
+        this.addMenuText(menuX - text.width / 2 - TITLE_LAYOUT.cursorGap, y, CURSOR).setOrigin(
+          1,
+          0.5,
+        );
+      }
     });
-    const chosen = this.optionTexts[selected];
-    this.cursor.setVisible(chosen !== undefined);
-    if (chosen) {
-      this.cursor.setPosition(
-        Math.round(chosen.x - chosen.width / 2 - TITLE_LAYOUT.cursorGap),
-        chosen.y,
-      );
-    }
+  }
+
+  private addMenuText(x: number, y: number, words: string): Phaser.GameObjects.Text {
+    const text = this.add.text(x, Math.round(y), words, MENU_TEXT).setOrigin(0.5);
+    this.menuParts.push(text);
+    return text;
+  }
+
+  /** A navy plate with a cream edge, so the words read over the painting. */
+  private addPlate(
+    x: number,
+    y: number,
+    width: number,
+    height: number,
+  ): Phaser.GameObjects.Graphics {
+    return this.add
+      .graphics()
+      .fillStyle(UI_CREAM, 1)
+      .fillRect(x - 1, y - 1, width + 2, 1)
+      .fillRect(x - 1, y + height, width + 2, 1)
+      .fillRect(x - 1, y, 1, height)
+      .fillRect(x + width, y, 1, height)
+      .fillStyle(UI_NAVY, TITLE_LAYOUT.plateAlpha)
+      .fillRect(x, y, width, height);
   }
 
   private tapArea(text: Phaser.GameObjects.Text): Phaser.Geom.Rectangle {
