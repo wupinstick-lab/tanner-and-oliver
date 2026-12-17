@@ -239,7 +239,7 @@ each part. Check the gating rules in STORY.md every time. Where each outdoor are
 the names of every door, spawn and gate between areas, are fixed in `docs/plans/overworld.md`.
 - [x] 13. Prologue: storm cutscene, treehouse, tutorial
 - [x] 14. Quest 1: runaway chicken, Shrine Key, Hero's Shrine, sword and shield
-- [ ] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (in progress; build order in docs/plans/dungeon-1.md §8)
+- [x] 15. Dungeon 1: Thornroot Hollow + boomerang + King Croakwart (build order in docs/plans/dungeon-1.md §8)
   - [x] Steps 1 to 12b: features, rooms 1 to 5, and walls with thickness (earth slab caps)
   - [x] Step 12c: restyle rooms 1 to 5 in the Dungeon pack's sample-room kit, warm brown
     (ART.md "Dungeon rooms"; plan in docs/plans/dungeon-style.md), with the chained door
@@ -253,17 +253,18 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Steps 15 and 16: the ending (defeat scene, Glow Stone 1, heart container, the
     exit tunnel to the woods, Grandpa's new lines) and docs
   - [x] A full playthrough from the woods, on PC and on a phone
-- [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (on hold until the asset switch is done)
+- [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (in progress; build order in docs/plans/quest-2.md §6)
+  - [x] Build step 1: Gloom fog walls
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
   - Take the rowboat and jetty out of the `prologue-storm` cutscene (the boat lies in
     Pebble Cove now)
-- [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus (on hold until the asset switch is done)
+- [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus
   - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
-- [ ] 18. Foggy Pass and Foggy Peak (on hold until the asset switch is done)
+- [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)
-- [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases) (on hold until the asset switch is done)
+- [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)
@@ -278,7 +279,7 @@ first, then build it in small steps."
 - [ ] 21. Title screen and pause menu. Game name is decided: "Tanner & Oliver: Into the Gloom"
   (trilogy titles in docs/STORY.md and docs/TRILOGY.md). Title screen art is in; the pause menu is left
 - [ ] 22. Music and sound effects
-- [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md) (on hold until the asset switch is done)
+- [ ] 23. Effects pass: glow, particles, hit flash, screen shake (see ART.md)
 - [ ] 24. Playtest with the kids; write down everything that's confusing or too hard
 - [ ] 25. Fix the playtest list, one item per session
 - [ ] 26. Final deploy and share the link

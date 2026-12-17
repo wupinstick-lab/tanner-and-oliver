@@ -767,7 +767,7 @@ they're done, and keep this section in sync with it.
   and fills them all; art from the Exterior pack, `assets-source/objects/heart-container/cut.py`).
   The tunnel's `north-door` leads out to the woods' `hollow-door`, one way (the only door
   `maps.test.ts` lets go without a way back). Grandpa's `grandpa_after_d1` sends the boys to
-  Pip. A full playthrough on PC and phone is still to do.
+  Pip. The full playthrough on PC and phone is done.
 - Outdoor style (ROADMAP Phase 4.7, in progress; rules in ART.md "Outdoor areas", plan
   `docs/plans/overworld-style.md`): the tiles are made, at the end of `tiles-outdoors`
   (`outdoor_style` in `build.py`): a `Woods` corner terrain set (Grass, Path, Forest floor;
@@ -789,7 +789,13 @@ they're done, and keep this section in sync with it.
   `tiles-ruins`, `tiles-farm`. Finished but waiting for Quest 2 outside the repo:
   `lighthouse-hill`, `firefly-meadow`, `pebble-cove`, and the village's `east-edge` door with
   its fog gate.
-- Next: the outdoor style and a full Dungeon 1 playthrough, then Quest 2 (ROADMAP step 16). Dungeon 1's plan is in `docs/plans/dungeon-1.md` (rooms,
+- Fog walls (Quest 2 build step 1): a Tiled `gate` with `look` `fog` is a wall of drifting Gloom
+  fog. With a `flag` it's gone once the story has set it (read when the map loads; no switch or
+  orb needed); with none it never opens (the map behind it isn't in the game yet). It stops the
+  boys, blocks, the boomerang and thrown things. Pure logic in `systems/fogWalls.ts`, drawing in
+  `entities/FogWalls.ts`, numbers in `src/data/fog.ts`. Test map: `test-fog.tmj` (no door;
+  `assets-source/maps/test-fog.py`).
+- Next: Quest 2, build step 2 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

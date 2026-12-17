@@ -98,6 +98,8 @@ import { Chicken } from '../entities/Chicken';
 import { LockedDoor } from '../entities/LockedDoor';
 import { Pedestal } from '../entities/Pedestal';
 import { ClearGates } from '../entities/ClearGates';
+import { FogWalls } from '../entities/FogWalls';
+import { fogStands } from '../systems/fogWalls';
 import { CHICKEN_CAUGHT_DIALOGUE, CHICKEN_SWALLOWED } from '../data/chicken';
 import { ITEMS, type ItemDef } from '../data/items';
 import { PushPuzzle, type Lean, type Pusher } from '../entities/PushPuzzle';
@@ -304,6 +306,7 @@ export class WorldScene extends Phaser.Scene {
   private locks: LockedDoor[] = [];
   private pedestals: Pedestal[] = [];
   private clearGates!: ClearGates;
+  private fogWalls!: FogWalls;
   /** The "!" shown over an NPC the leader can talk to. */
   private talkBubble!: Phaser.GameObjects.Image;
   /** Game frame in which the last conversation closed. */
@@ -411,6 +414,11 @@ export class WorldScene extends Phaser.Scene {
     const enemySpots = objects.enemies.filter((spot) => spotShows(spot, has));
     this.clearGates = new ClearGates(this, objects.clearGates, enemySpots.length > 0, state);
     blockers.push(...this.clearGates.solids);
+    this.fogWalls = new FogWalls(
+      this,
+      objects.fogWalls.filter((wall) => fogStands(wall, has)),
+    );
+    blockers.push(...this.fogWalls.solids);
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -496,8 +504,9 @@ export class WorldScene extends Phaser.Scene {
   }
 
   override update(_time: number, delta: number): void {
-    // Lights keep flickering and following the boys while they talk or change rooms.
+    // Lights keep flickering and fog drifting while the boys talk or change rooms.
     this.updateDarkness(delta);
+    this.fogWalls.update(delta);
     if (!modes.acceptsGameplayInput) {
       this.controls.clearPresses();
       return;
@@ -916,6 +925,7 @@ export class WorldScene extends Phaser.Scene {
     const boys = withBoys ? Object.values(this.boys) : [];
     return [
       ...doors,
+      ...this.fogWalls.walls,
       ...boys.map((boy) => boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT)),
       ...this.enemies.map((enemy) => enemy.hurtbox),
       ...npcs.map((npc) => boxAtFeet(npc.x, npc.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT)),
@@ -1155,7 +1165,10 @@ export class WorldScene extends Phaser.Scene {
     this.liftables.throwCarried(sprite, facing, ({ x, y }) => {
       const spot = { x: x - 1, y: y - 2, width: 2, height: 2 };
       return (
-        isWalkable(this.room, x, y - 1) && !this.puzzle.covers(spot) && !this.vines.covers(spot)
+        isWalkable(this.room, x, y - 1) &&
+        !this.puzzle.covers(spot) &&
+        !this.vines.covers(spot) &&
+        !this.fogWalls.covers(spot)
       );
     });
     events.emit('ability_used', { ability: 'attack' });
@@ -1552,7 +1565,7 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
-  /** Walls, blocks, gates and vines stop the boomerang; pits and flyover water don't. */
+  /** Walls, blocks, gates, vines and fog stop the boomerang; pits and flyover water don't. */
   private boomerangCanPass(at: Point): boolean {
     const ground = { x: at.x, y: at.y + BOOMERANG_HEIGHT };
     const spot = { x: ground.x - 1, y: ground.y - 1, width: 2, height: 2 };
@@ -1560,17 +1573,23 @@ export class WorldScene extends Phaser.Scene {
     return (
       (low || isWalkable(this.room, ground.x, ground.y)) &&
       !this.puzzle.covers(spot) &&
-      !this.vines.covers(spot)
+      !this.vines.covers(spot) &&
+      !this.fogWalls.covers(spot)
     );
   }
 
   /**
-   * True if a boy standing here would be inside a block, a torch or a shut clear gate, so
+   * True if a boy standing here would be inside a block, a torch, a shut clear gate or fog, so
    * nobody gets placed there (e.g. a spawn in a doorway the clear gate has shut).
    */
   private spotCovered(x: number, y: number): boolean {
     const body = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
-    return this.puzzle.covers(body) || this.torches.covers(body) || this.clearGates.covers(body);
+    return (
+      this.puzzle.covers(body) ||
+      this.torches.covers(body) ||
+      this.clearGates.covers(body) ||
+      this.fogWalls.covers(body)
+    );
   }
 
   private hurtboxOf(boy: Boy): Rect {

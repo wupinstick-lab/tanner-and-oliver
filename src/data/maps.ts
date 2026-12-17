@@ -93,6 +93,8 @@ export const MAPS = {
     defaultSpawn: 'south-door',
     dungeon: 'thornroot',
   },
+  /** Walls of Gloom fog (Quest 2 build step 1); no door leads here. */
+  'test-fog': { tilesets: ['tiles-overworld', 'tiles-trees'], defaultSpawn: 'start' },
   'test-dark': { tilesets: ['tiles-cave'], defaultSpawn: 'east-edge' },
   'grandpa-house': { tilesets: ['tiles-home'], defaultSpawn: 'entrance' },
   'pinebrook-village': {

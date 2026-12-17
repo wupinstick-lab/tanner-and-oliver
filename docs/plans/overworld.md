@@ -166,8 +166,7 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 
 ## Still to make
 
-- A `fog` look for gates (Gloom fog wall); no art yet (`gloom-fog.png` exists for the
-  cutscene and could be the start).
+- Done: the `fog` look for gates (Gloom fog wall), made of the cutscene's `gloom-fog.png`.
 - Bomb boulders: the bombs mechanic does not exist yet (Dungeon 2).
 - Tiles for the new areas: the Exterior, Nature Dungeon and other Super Retro World packs
   (palette-snapped by `build.py`, as for Pinebrook and the yard); options to be shown before
