@@ -39,13 +39,13 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 | `foggy-peak` | 2x1 | 140, 11 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
 | `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
 | `farm-fields` | 1x2 | 40, 11 | new | Dead end. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
-| `lighthouse-hill` | 2x2 | 60, 11 | new | Pip's lighthouse on the north coast, above the village. |
+| `lighthouse-hill` | 2x2 | 60, 11 | yes | Pip's lighthouse on the north coast, above the village. |
 | `pebble-cove` | 1x2 | 100, 11 | new | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
 | `morty-lookout` | 1x2 | 120, 11 | new | Optional dead end. Morty's old spying post. |
 | `foggy-pass` | 2x1 | 140, 22 | new | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Peak moved down a screen with it. The names Foggy Pass and Foggy Peak were switched on 2026-12-16 (the peak is now the top map, with the tower); the picture and `overworld-v2.md` still have the old names. |
 | `treehouse-yard` | 1x2 | 0, 33 | yes, rebuild | Prologue tutorial; ladder up to the treehouse. Was 2x1. |
 | `pinebrook-village` | 3x2 | 20, 33 | yes | The hub. |
-| `firefly-meadow` | 2x2 | 80, 33 | new | Quest 2 fireflies. |
+| `firefly-meadow` | 2x2 | 80, 33 | yes | Quest 2 fireflies. |
 | `glimmer-lake` | 2x2 | 120, 33 | new | The lake. |
 | `mines-trail` | 2x2 | 160, 33 | new | **Dark** (`dark: true`). Gloomstone Mines entrance. |
 
@@ -149,9 +149,10 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
     cabin), meeting the woods' right half;
   - done: the `north-edge-farm` door and spawn are on the old north road (map x 30-33),
     and its sign now points to the farm;
-  - a new `east-edge` door and spawn at the east end of the main road (the "Lighthouse Hill"
-    sign is already there and says the path is closed by fog), and the fog wall `gate` with
-    flag `d1_cleared`;
+  - done: the `east-edge` door and spawn at the east end of the main road, and the fog wall
+    `gate` with flag `d1_cleared` (the "Lighthouse Hill" sign changes its words once it's gone);
+  - until `glimmer-lake` and `pebble-cove` are in the game, fog walls with no flag shut the
+    meadow's and the hill's east edges, and `lighthouse-door` can only be looked at;
   - done: the chicken chase moved out to `farm-fields` (the `chicken` area, and the farm
     gate trigger and hints as one trigger over the meadow, same flag). The farmer stays by
     her empty pen and sends the boys up the north road.

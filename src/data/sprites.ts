@@ -115,6 +115,9 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   ...villagerSheets('farmer'),
   ...villagerSheets('baker'),
   ...villagerSheets('shopkeeper'),
+  // Pip stands about nervously rather than calmly.
+  { key: 'pip-nervous-idle', animation: 'nervous-idle', frames: 4, fps: IDLE_FPS },
+  { key: 'pip-talk', animation: 'talk', frames: 4, fps: TALK_FPS },
   // The farmer's runaway chicken (Quest 1) and the calm brown hens in the coop.
   { key: CHICKEN_SHEETS.idle, animation: 'idle', frames: 4, fps: CHICKEN_FPS.idle },
   { key: CHICKEN_SHEETS.walk, animation: 'walk', frames: 4, fps: CHICKEN_FPS.walk },
@@ -341,6 +344,7 @@ export const CHARACTER_SPRITES = {
   farmer: { idle: 'farmer-idle', talk: 'farmer-talk', feetY: 31 },
   baker: { idle: 'baker-idle', talk: 'baker-talk', feetY: 31 },
   shopkeeper: { idle: 'shopkeeper-idle', talk: 'shopkeeper-talk', feetY: 30 },
+  pip: { idle: 'pip-nervous-idle', talk: 'pip-talk', feetY: 31 },
   // A calm hen pecking in the coop; she only stands about.
   'chicken-brown': { idle: 'chicken-brown-idle', feetY: CHICKEN_FEET_Y },
   // Morty's huge hat fills the frame; he floats, so his "feet" are the bottom of his cape.

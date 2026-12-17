@@ -41,6 +41,7 @@ export type SpeakerId =
   | 'farmer'
   | 'baker'
   | 'shopkeeper'
+  | 'pip'
   | 'morty'
   | 'croakwart';
 
@@ -91,6 +92,10 @@ export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
   farmer: { name: 'Farmer', portrait: faceCrop('farmer-idle', 8, 2) },
   baker: { name: 'Baker', portrait: faceCrop('baker-idle', 8, 3) },
   shopkeeper: { name: 'Shopkeeper', portrait: faceCrop('shopkeeper-idle', 8, 5) },
+  pip: {
+    name: 'Pip',
+    portrait: { ...faceCrop('pip-nervous-idle', 8, 4), frame: 'nervous-idle-down-0' },
+  },
   morty: {
     name: 'Morty Muks',
     portrait: {

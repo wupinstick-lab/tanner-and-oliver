@@ -56,6 +56,13 @@ import {
   SIGN_WOODS_INSIDE,
   WOODS_HUGE_STONE,
 } from './quest1';
+import {
+  HILL_COVE_FOG,
+  LIGHTHOUSE_DOOR,
+  MEADOW_LAKE_FOG,
+  PIP,
+  SIGN_LIGHTHOUSE_HILL_OPEN,
+} from './quest2';
 import type { Conversation } from './types';
 import type { FlagName } from '../flags';
 
@@ -113,6 +120,11 @@ export const DIALOGUES = {
   shrine_altar: SHRINE_ALTAR,
   shrine_gear: SHRINE_GEAR,
   shrine_slimes: SHRINE_SLIMES,
+  sign_lighthouse_hill_open: SIGN_LIGHTHOUSE_HILL_OPEN,
+  pip: PIP,
+  lighthouse_door: LIGHTHOUSE_DOOR,
+  meadow_lake_fog: MEADOW_LAKE_FOG,
+  hill_cove_fog: HILL_COVE_FOG,
 } as const satisfies Record<string, Conversation>;
 
 export type DialogueId = keyof typeof DIALOGUES;
@@ -136,6 +148,7 @@ export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVari
     { when: 'quest1_started', use: 'grandpa_waiting' },
   ],
   farmer: [{ when: 'has_shrine_key', use: 'farmer_thanks' }],
+  sign_lighthouse_hill: [{ when: 'd1_cleared', use: 'sign_lighthouse_hill_open' }],
 };
 
 export function isDialogueId(value: string): value is DialogueId {
