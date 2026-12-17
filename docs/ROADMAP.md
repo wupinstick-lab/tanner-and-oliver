@@ -223,7 +223,7 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
   boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.
-- Step 18, Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
+- Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
 - Step 19, Dungeon 3: tower tiles for the inside (Buch's tileset recoloured; the outside is
   done, `tiles-cloud-tower`), storm puff, Gloom Knight.
@@ -260,9 +260,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     Pebble Cove now)
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus (on hold until the asset switch is done)
   - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
-- [ ] 18. Foggy Peak trail (on hold until the asset switch is done)
-  - Maps: `foggy-peak` (2x2, bomb boulders and fog wall on its south crossing) and the dark
-    `foggy-pass` (2x1, with `tower-door`)
+- [ ] 18. Foggy Pass and Foggy Peak (on hold until the asset switch is done)
+  - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
+    `foggy-peak` (2x1, with `tower-door`)
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases) (on hold until the asset switch is done)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`

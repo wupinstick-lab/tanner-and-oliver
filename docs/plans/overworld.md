@@ -36,13 +36,13 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 
 | Map | Size (screens) | World tile x, y | Exists? | Notes |
 |-----|----------------|-----------------|---------|-------|
-| `foggy-pass` | 2x1 | 140, 11 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
+| `foggy-peak` | 2x1 | 140, 11 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
 | `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
 | `farm-fields` | 1x2 | 40, 11 | new | Dead end. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
 | `lighthouse-hill` | 2x2 | 60, 11 | new | Pip's lighthouse on the north coast, above the village. |
 | `pebble-cove` | 1x2 | 100, 11 | new | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
 | `morty-lookout` | 1x2 | 120, 11 | new | Optional dead end. Morty's old spying post. |
-| `foggy-peak` | 2x1 | 140, 22 | new | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Pass moved down a screen with it. |
+| `foggy-pass` | 2x1 | 140, 22 | new | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Peak moved down a screen with it. The names Foggy Pass and Foggy Peak were switched on 2026-12-16 (the peak is now the top map, with the tower); the picture and `overworld-v2.md` still have the old names. |
 | `treehouse-yard` | 1x2 | 0, 33 | yes, rebuild | Prologue tutorial; ladder up to the treehouse. Was 2x1. |
 | `pinebrook-village` | 3x2 | 20, 33 | yes | The hub. |
 | `firefly-meadow` | 2x2 | 80, 33 | new | Quest 2 fireflies. |
@@ -54,9 +54,9 @@ The whole world is 200x55 tiles (10x5 screens, about 3200x880 px). Its top row o
 
 Maps that touch along an edge (world x ranges): woods over yard (0-20) and village (20-40);
 farm over village (40-60); lighthouse hill over village (60-80) and meadow (80-100); cove over
-meadow (100-120); lookout over lake (120-140); peak over lake (140-160) and mines trail
-(160-180); pass exactly over peak (140-180). Side by side: woods | farm | hill | cove | lookout
-| pass and peak (one above the other) along the top row; yard | village | meadow | lake | mines trail along the bottom row.
+meadow (100-120); lookout over lake (120-140); pass over lake (140-160) and mines trail
+(160-180); peak exactly over pass (140-180). Side by side: woods | farm | hill | cove | lookout
+| peak and pass (one above the other) along the top row; yard | village | meadow | lake | mines trail along the bottom row.
 
 ## Crossings between areas
 
@@ -75,8 +75,8 @@ names stay as they are.
 | `firefly-meadow` / `north-edge` | `lighthouse-hill` / `south-edge` | y 33, x 80-100 | — | — |
 | `firefly-meadow` / `east-edge` | `glimmer-lake` / `west-edge` | x 120, y 33-55 | — | — |
 | `glimmer-lake` / `east-edge` | `mines-trail` / `west-edge` | x 160, y 33-55 | **B:** `mines-trail` is dark | `has_lantern` |
-| `mines-trail` / `north-edge` | `foggy-peak` / `south-edge` | y 33, x 160-180 | **C:** bomb boulders and a Gloom fog wall | `has_bombs` and `d2_cleared` |
-| `foggy-peak` / `north-edge` | `foggy-pass` / `south-edge` | y 22, x 140-180 | **D:** `foggy-pass` is dark | `has_lantern` |
+| `mines-trail` / `north-edge` | `foggy-pass` / `south-edge` | y 33, x 160-180 | **C:** bomb boulders and a Gloom fog wall | `has_bombs` and `d2_cleared` |
+| `foggy-pass` / `north-edge` | `foggy-peak` / `south-edge` | y 22, x 140-180 | **D:** `foggy-peak` is dark | `has_lantern` |
 | `lighthouse-hill` / `east-edge` | `pebble-cove` / `west-edge` | x 100, y 11-33 | — | — |
 | `pebble-cove` / `east-edge` | `morty-lookout` / `west-edge` | x 120, y 11-33 | — | — |
 
@@ -86,8 +86,8 @@ has its way back (the same pair the other way round), as `tests/maps.test.ts` re
 
 **No door on these touching edges** (cliffs or coast), so no gate can be skipped: woods /
 yard; farm fields / lighthouse hill; lighthouse hill / village (the hill's cliff face, as
-before); cove and lookout / lake and meadow; lookout / foggy pass and foggy peak; peak / lake; mines trail /
-anything but the lake and the peak. `farm-fields`, `pebble-cove` and `morty-lookout` are dead
+before); cove and lookout / lake and meadow; lookout / foggy peak and foggy pass; pass / lake; mines trail /
+anything but the lake and the pass. `farm-fields`, `pebble-cove` and `morty-lookout` are dead
 ends: the only way out is back the way the boys came.
 
 ## Doors into buildings and dungeons
@@ -108,7 +108,7 @@ out and its arrival spawn are both `entrance`. Dungeons start in a room called
 | `lighthouse-hill` | `lighthouse-door` | `lighthouse` / `entrance` | — |
 | `pebble-cove` | `sea-cave-door` | `sea-cave` / `entrance` | optional, later: cracked wall, bombs |
 | `mines-trail` | `mines-door` | `gloomstone-gate` / `entrance` (D2) | (the trail is dark: lantern) |
-| `foggy-pass` | `tower-door` | `tower-gate` / `entrance` (D3) | (route: bombs, `d2_cleared`, lantern) |
+| `foggy-peak` | `tower-door` | `tower-gate` / `entrance` (D3) | (route: bombs, `d2_cleared`, lantern) |
 
 Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 (`hollow-door`, `mines-door`, `tower-door`).
@@ -117,7 +117,7 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 
 - **Order:** farm fields (chicken, Shrine Key) → woods and shrine → Dungeon 1 → the fog east
   of the village lifts (A) → Firefly Meadow and Lighthouse Hill (Pip, Lantern) → Glimmer Lake
-  → dark mines trail (B) → Dungeon 2 (Bombs) → Foggy Peak (C) → dark Foggy Pass (D) → Cloud
+  → dark mines trail (B) → Dungeon 2 (Bombs) → Foggy Pass (C) → dark Foggy Peak (D) → Cloud
   Tower (Dungeon 3).
 - **The farm fields need nothing:** both ways in (village `north-edge-farm`, woods
   `east-edge`) are open from the start, so Quest 1 can always be finished.
@@ -125,12 +125,12 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
   shield comes with it from the shrine pedestal. The other dungeons lie beyond `d1_cleared`.
 - **Lighthouse Hill, the cove and the lookout** can only be reached through Firefly Meadow, so
   they all need `d1_cleared`.
-- **No dark area without the Lantern:** `mines-trail` and `foggy-pass` are dark maps, so the
+- **No dark area without the Lantern:** `mines-trail` and `foggy-peak` are dark maps, so the
   game's dark-room rule turns the boys back without it.
 - **Dungeon 2 needs `d1_cleared` and `has_lantern`:** the village fog and the dark trail.
 - **Dungeon 3 needs `d2_cleared`, `has_bombs` and `has_lantern`:** the bombs are found inside
   Dungeon 2 before its boss, so the boulders alone are not enough; the fog wall on Foggy
-  Peak lifts only with `d2_cleared`. Then the dark pass needs the lantern.
+  Pass lifts only with `d2_cleared`. Then the dark peak needs the lantern.
 - **Optional areas** (cove, lookout) are solvable with the sword, shield and boomerang only,
   except one bomb secret in the cove (a reason to come back after Dungeon 2).
 

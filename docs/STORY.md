@@ -90,7 +90,7 @@ game ends with the festival and both boys arguing over who did the most saving.
 | 5 | Lighthouse Hill & Firefly Meadow (two separate maps) | No | Dungeon 1 cleared |
 | 6 | Glimmer Lake | No | Lantern (to reach the mines path) |
 | 7 | **Dungeon 2: Gloomstone Mines** | **Yes** | Lantern |
-| 8 | Foggy Peak trail, then Foggy Pass (dark) | Pass: Yes | Lantern + Bombs |
+| 8 | Foggy Pass, then Foggy Peak (dark) | Peak: Yes | Lantern + Bombs |
 | 9 | **Dungeon 3: Muks's Cloud Tower** | Some floors | Lantern + Bombs + Boomerang |
 
 The farm fields are a dead end above the village (the farmer's land, the runaway chicken
@@ -166,8 +166,8 @@ with it, a circle of light surrounds the active boy.
 - Flags: `has_bombs`, `d2_cleared`, `glowstone_2`
 
 ### Dungeon 3: Muks's Cloud Tower
-- Getting there: bomb the boulders on the Foggy Peak trail, then cross a dark foggy
-  pass (Lantern) to reach the tower.
+- Getting there: bomb the boulders on the Foggy Pass trail, then climb dark
+  Foggy Peak (Lantern) to reach the tower.
 - Theme: a wobbly wizard tower on top of a cloud. Some floors are dark.
 - Puzzles use everything: sword, shield (block magic bolts back at switches),
   boomerang, bombs, lantern, Tanner's strength and Oliver's speed.
@@ -226,8 +226,8 @@ and can drop a heart or coins. Each dungeon has one enemy that teaches its new i
 | Morty's lookout (optional) | Dusk bat, Slime, a few Gloom puffs near the telescope | — |
 | Glimmer Lake | Slime, Dusk bat | — |
 | **Gloomstone Mines (D2)** | Gloom slime, Rock beetle, Crystal bat | Rocktopus |
-| Foggy Peak trail | Gloom slime, Fog wisp, Rock beetle | — |
-| Foggy Pass (dark, below the Cloud Tower) | Gloom slime, Fog wisp | — |
+| Foggy Pass | Gloom slime, Fog wisp, Rock beetle | — |
+| Foggy Peak (dark, below the Cloud Tower) | Gloom slime, Fog wisp | — |
 | **Morty's Cloud Tower (D3)** | Gloom slime, Fog wisp, Storm puff, Crystal bat | Gloom Knight (mid-boss), Morty Muks |
 
 Item-teaching enemies: Thorn snapper (boomerang, D1), Rock beetle (bombs, D2),
