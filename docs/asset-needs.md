@@ -38,7 +38,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Glimmer Lake | not built yet (the `tiles-outdoors` water is ready to use) | exterior / godot_autotiles 1, 12; nature-dungeon / tileset_B 177-243 (round pond); dungeon / tileset_3 83-166 (wooden and plank bridges); ranch / cliff_03 (cliffs over water) |
 | Gloomstone Mines (D2): mine walls, rails, crumbling floor, crystals | old pack `tiles-cave` (test-dark) | dungeon / godot_autotiles (shared with exterior 57-62, 91-97: dungeon floors with wall tops, wall faces, 63 rubble floor); dungeon / tileset_1 216-254 (boulders), 18 (hole), 16-20 (ladders), tileset_0 30 (pit); ranch / sprites-extra 132 (rails); crystal props see below. Crumbling floor: no match - make with PixelLab |
 | Foggy Peak trail | none (new) | odyssey-exterior / C (slate cliffs, style 2); exterior / tileset_0 216-250 (grey stone cliff); nature-dungeon / tileset_B 96-183 (lilac rock walls and ledges); overworld / tileset_3 clouds and shadows for drifting fog. Fog itself: `gloom-fog.png` (made) |
-| Morty's Cloud Tower (D3) | none (plan: Buch's tileset recoloured) | dungeon / godot_autotiles 57-68, 91-103 (floors with borders, wall faces in lilac and pale stone, purple trim 64) recoloured to Gloom purple; overworld / tileset_3 16-70 (clouds). Cloud floor and wobbly tower outside: no match - make with PixelLab |
+| Morty's Cloud Tower (D3) | outside: `tiles-cloud-tower` (made, PixelLab); inside: none (plan: Buch's tileset recoloured) | dungeon / godot_autotiles 57-68, 91-103 (floors with borders, wall faces in lilac and pale stone, purple trim 64) recoloured to Gloom purple; overworld / tileset_3 16-70 (clouds). Cloud floor: no match - make with PixelLab |
 | Prologue storm (night village, lighthouse, sea) | converted to the Super Retro World tiles (`tiles-outdoors`, `tiles-exterior`) with the made tilesets | same as Pinebrook; rain overlay: ranch / sprites-extra 162 (rain), 172 (wind) |
 | Festival (ending): lanterns, banners, stalls | none (new) | market / tileset_B and C (stalls, awnings, hanging lanterns 198-199, signs); fireworks: no match - make with PixelLab or code |
 
@@ -167,7 +167,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 
 Still to make: dusk bat, rock beetle, crystal bat, storm puff and its zap bolt, Rocktopus, Gloom
 Knight; bomb (icon, lit, explosion), map and compass icons, refill icons, shopkeeper hats; cracked
-wall, crumbling floor; lighthouse interior, cloud tower outside and cloud floor, dusk-teal meadow
+wall, crumbling floor; lighthouse interior, cloud floor, dusk-teal meadow
 grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
 flower sway, hit and poof effects (or the PVFX pack).
 
