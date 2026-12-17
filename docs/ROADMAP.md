@@ -225,7 +225,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
   boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.
 - Step 18, Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
-- Step 19, Dungeon 3: tower tiles (Buch's tileset recoloured), storm puff, Gloom Knight.
+- Step 19, Dungeon 3: tower tiles for the inside (Buch's tileset recoloured; the outside is
+  done, `tiles-cloud-tower`), storm puff, Gloom Knight.
 - Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
 - Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,
   ambient flower and grass sway, additive glow sprites.

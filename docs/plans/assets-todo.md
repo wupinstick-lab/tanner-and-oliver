@@ -84,7 +84,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 19: Dungeon 3, Morty's Cloud Tower
 | Asset | Status |
 |-------|--------|
-| Tower tiles | new: Buch's tileset recoloured to Gloom purple and Stone |
+| The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; place it in `foggy-pass`, door in the bottom middle |
+| Tower tiles (inside) | new: Buch's tileset recoloured to Gloom purple and Stone |
 | Storm puff (24x24) and its zap bolt | new |
 | Gloom Knight mid-boss | new |
 | Morty Muks, bolts and glows | done |
