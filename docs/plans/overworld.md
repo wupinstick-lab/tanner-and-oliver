@@ -143,7 +143,7 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
   now at the west end of the village.
 - Coastal redraw: the yard, village, woods and farm fields were repainted as one coast (brown
   earth cliffs, beaches, sea). Doors keep their names and targets. The Thornroot Hollow door is
-  now a stone ruin in the woods (cols 36-37, row 12).
+  now an overgrown stone entrance in the woods (`tiles-buildings`; door and steps at cols 36-37).
 - `pinebrook-village`:
   - done: its `north-edge` door is at map x 4-7 (a short path north, west of Grandpa's
     cabin), meeting the woods' right half;
