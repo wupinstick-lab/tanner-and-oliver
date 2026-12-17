@@ -50,9 +50,14 @@ describe('TitleMenu', () => {
     expect(menu.confirming).toBe(false);
   });
 
-  it('fits its words across the screen', () => {
-    // The confirm line is the longest; the title screen uses an 8px font like the dialogue.
-    expect(TITLE_WORDS.confirm.length * DIALOGUE_CHAR_WIDTH).toBeLessThanOrEqual(GAME_WIDTH);
-    expect(TITLE_LAYOUT.optionsY).toBeGreaterThan(TITLE_LAYOUT.confirmY);
+  it('fits its words on their plates', () => {
+    const { menuX, menuWidth, platePadding } = TITLE_LAYOUT;
+    const room = menuWidth - platePadding * 2;
+    for (const line of TITLE_WORDS.confirm.split('\n')) {
+      expect(line.length * DIALOGUE_CHAR_WIDTH).toBeLessThanOrEqual(room);
+    }
+    expect(menuX + menuWidth / 2).toBeLessThan(GAME_WIDTH);
+    const promptWidth = TITLE_WORDS.start.length * DIALOGUE_CHAR_WIDTH + platePadding * 2;
+    expect(promptWidth).toBeLessThan(GAME_WIDTH);
   });
 });

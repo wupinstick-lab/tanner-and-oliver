@@ -815,4 +815,9 @@ they're done, and keep this section in sync with it.
 - HUD: hearts (11x10, painted by `assets-source/ui/hearts/paint.py`), coin and key counts in one
   row on a navy plate, the leader's name on its own plate; layout in `src/data/hud.ts`. It ends
   above the hint bar.
+- Title screen: the author's painting with the logo (`sprites/title-art.jpg`) is an `<img>` in
+  `index.html` behind the game canvas, at full resolution and filling the window
+  (`src/ui/titleArt.ts` hides it when a game starts; it is the loading screen too). The canvas is
+  `transparent` for this. The menu is drawn in TitleScene; layout in `src/data/title.ts`. The logo
+  alone is kept in `assets-source/title/logo.webp` (not used yet).
 - Polish list: cosmetic fixes to do later go in `docs/polish.md` (the art note above is there too).

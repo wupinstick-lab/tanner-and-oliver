@@ -102,7 +102,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Steps 21 to 23: Polish
 | Asset | Status |
 |-------|--------|
-| Title screen art and game logo | new |
+| Title screen art and game logo | done: the author's painting (`sprites/title-art.jpg`, logo included); the logo alone is in `assets-source/title/logo.webp`, not used yet |
 | Pause menu and item-select frame | new |
 | HUD item box | new |
 | Music: village, woods, dungeons, boss, ending | new (`public/assets/audio` is empty; Ninja Adventure has music) |
