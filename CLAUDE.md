@@ -671,8 +671,9 @@ they're done, and keep this section in sync with it.
   them), two brown hens. The shrine is now the author's animated one (2026-12-17): lock look
   `shrine` has `animated`, its closed and open pictures are the 9-frame loops `hero-shrine-locked`
   and `hero-shrine-open` (76x87, windows glowing; `assets-source/buildings/shrine_open.py` and
-  `shrine_sheets.py`); the old `shrine-closed`/`shrine-open` stills are no longer used.
-  Art: shrine closed/open, huge stone, switch (PixelLab, snapped by
+  `shrine_sheets.py`); the old PixelLab `shrine-closed`/`shrine-open` stills are deleted (sources
+  kept in `assets-source/objects/shrine/`).
+  Art: huge stone, switch (PixelLab, snapped by
   `assets-source/objects/shrine/clean.py`), hand-painted gate; chicken sheets packed by
   `assets-source/sheets.py`. Map drafts in `assets-source/maps/*.py`. Save version 4: the
   3 → 4 migration moves saves in a test room to the village and marks Quest 1 done (Shrine
