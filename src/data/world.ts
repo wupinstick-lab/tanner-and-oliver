@@ -50,6 +50,8 @@ export const WORLD_CROSSINGS: readonly WorldCrossing[] = [
   { from: 'pinebrook-village', door: 'north-edge', to: 'whispering-woods', spawn: 'south-edge' },
   { from: 'pinebrook-village', door: 'north-edge-farm', to: 'farm-fields', spawn: 'south-edge' },
   { from: 'whispering-woods', door: 'east-edge', to: 'farm-fields', spawn: 'west-edge' },
+  // The farm road onto the hill's farm corner, walled off from the lighthouse (no gate skipped).
+  { from: 'farm-fields', door: 'east-edge', to: 'lighthouse-hill', spawn: 'west-edge' },
   {
     from: 'pinebrook-village',
     door: 'east-edge',
