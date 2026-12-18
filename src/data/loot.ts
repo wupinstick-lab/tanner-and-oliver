@@ -1,8 +1,11 @@
 /** Things a beaten enemy or a broken pot can leave behind. */
-export type DropKind = 'heart' | 'coin';
+export type DropKind = 'heart' | 'coin' | 'bomb';
 
-/** Chance (0..1) of each drop; whatever is left over is the chance of nothing. */
-export type LootTable = Readonly<Record<DropKind, number>>;
+/**
+ * Chance (0..1) of each drop; whatever is left over is the chance of nothing. Bombs only drop
+ * once the team has them (see `rollLoot`).
+ */
+export type LootTable = Readonly<Partial<Record<DropKind, number>>>;
 
 /** Loot tables by id; enemies name theirs in src/data/enemies.ts (`loot`). */
 export const LOOT_TABLES = {
@@ -11,7 +14,7 @@ export const LOOT_TABLES = {
   puffshroom: { heart: 0.2, coin: 0.3 },
   /** King Croakwart leaves nothing lying about: his Glow Stone is the defeat scene's. */
   none: { heart: 0, coin: 0 },
-  pot: { heart: 0.15, coin: 0.25 },
+  pot: { heart: 0.15, coin: 0.25, bomb: 0.15 },
 } as const satisfies Record<string, LootTable>;
 
 export type LootId = keyof typeof LOOT_TABLES;
@@ -23,13 +26,14 @@ export interface DropDef {
   size: number;
   /** Distance from the centre down to where it touches the ground, for its shadow (px). */
   groundY: number;
-  /** Half-hearts given back (heart) or coins added (coin). */
+  /** Half-hearts given back (heart), coins added (coin) or bombs put in the bag (bomb). */
   amount: number;
 }
 
 export const DROPS = {
   heart: { icon: 'drop-heart', size: 12, groundY: 4, amount: 2 },
   coin: { icon: 'coin', size: 12, groundY: 4, amount: 1 },
+  bomb: { icon: 'drop-bomb', size: 12, groundY: 5, amount: 2 },
 } as const satisfies Record<DropKind, DropDef>;
 
 /** How long a drop lies on the ground before it vanishes. */

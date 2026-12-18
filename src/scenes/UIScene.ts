@@ -29,6 +29,8 @@ export class UIScene extends Phaser.Scene {
   /** The Item button's item (picked on the Pause screen) in a small framed box. */
   private itemBox!: Phaser.GameObjects.Container;
   private itemIcon!: Phaser.GameObjects.Image;
+  /** How many are left of an item used up a piece at a time (bombs), left of the box. */
+  private itemCount!: SharpText;
   /** The leader's name on its plate, its right edge at x 0. */
   private namePlate!: Phaser.GameObjects.Container;
   private hudVisible = true;
@@ -73,12 +75,19 @@ export class UIScene extends Phaser.Scene {
     this.itemBox.setVisible(visible && this.showsItem());
   }
 
-  /** Shows the Item button's item in the box; false when there is none (or no picture yet). */
+  /**
+   * Shows the Item button's item in the box, with how many are left if it's used up a piece
+   * at a time (greyed out when none are); false when there is none (or no picture yet).
+   */
   private showsItem(): boolean {
-    const id = equippedItem(getState());
+    const state = getState();
+    const id = equippedItem(state);
     const item: ItemDef | undefined = id === undefined ? undefined : ITEMS[id];
     if (item?.icon === undefined) return false;
     this.itemIcon.setTexture(item.icon);
+    const left = item.count ? (state.counters[item.count.counter] ?? 0) : undefined;
+    this.itemCount.setText(left === undefined ? '' : `${left}`);
+    this.itemIcon.setAlpha(left === 0 ? HUD.emptyItemAlpha : 1);
     return true;
   }
 
@@ -93,11 +102,12 @@ export class UIScene extends Phaser.Scene {
       .strokeRect(0.5, 0.5, size - 1, size - 1);
     // Its picture is set by showsItem.
     this.itemIcon = this.add.image(size / 2, size / 2, '__DEFAULT');
+    this.itemCount = new SharpText(this, -HUD.iconGap, size / 2, '').setOrigin(1, 0.5);
     return this.add
       .container(
         this.scale.width - HUD.margin - size,
         HUD.margin + HUD.plateHeight + HUD.itemBoxGap,
-        [frame, this.itemIcon],
+        [frame, this.itemIcon, this.itemCount],
       )
       .setVisible(false);
   }

@@ -150,6 +150,15 @@ export class Liftables {
     });
   }
 
+  /** A bomb blast breaks every one lying where it `reaches`, rocks too. */
+  blast(reaches: (body: Rect) => boolean): Broken[] {
+    const hit = this.lying.filter(({ spot }) => reaches(this.bodyOf(spot)));
+    return hit.map((lying) => {
+      this.removeLying(lying);
+      return this.breakAt(lying.spot.look, lying.image, lying.spot);
+    });
+  }
+
   /** Moves the throws along. One that touches a target or lands breaks. */
   update<T extends { hurtbox: Rect }>(delta: number, targets: readonly T[]): FlightResult<T> {
     const result: FlightResult<T> = { hits: [], broken: [] };

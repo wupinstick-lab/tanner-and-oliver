@@ -29,6 +29,8 @@ export const HUD = {
   /** Space between the name plate and the item box under it. */
   itemBoxGap: 2,
   itemBoxSize: 20,
+  /** The item's picture when none are left (an empty bomb bag). */
+  emptyItemAlpha: 0.35,
   coin: { icon: COIN_ICON, width: 8 },
   key: { icon: SMALL_KEY_ICON, width: 16 },
   /** Quest 2's jar count; the icon is the firefly's brightest frame. */

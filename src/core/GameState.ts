@@ -54,8 +54,13 @@ export function setFlag(state: GameState, flag: FlagName, value = true): void {
 export function addItem(state: GameState, id: ItemId): boolean {
   if (state.inventory.includes(id)) return false;
   state.inventory.push(id);
-  setFlag(state, ITEMS[id].flag);
+  const item: ItemDef = ITEMS[id];
+  setFlag(state, item.flag);
   if (isUsable(id)) state.equipped = id;
+  if (item.count) {
+    const { counter, amount } = item.count;
+    state.counters[counter] = Math.max(state.counters[counter] ?? 0, amount);
+  }
   return true;
 }
 
