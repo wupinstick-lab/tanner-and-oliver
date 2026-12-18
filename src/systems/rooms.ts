@@ -353,6 +353,8 @@ export interface RoomObjects {
   /** Walls and boulders a bomb blast breaks. */
   cracked: CrackedSpot[];
   boulders: BoulderSpot[];
+  /** Floor that cracks and falls into a pit once the leader steps on it. */
+  crumbles: Rect[];
   /** Lanes rolling logs cross again and again. */
   logs: LogLane[];
   /**
@@ -560,6 +562,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     vines: [],
     cracked: [],
     boulders: [],
+    crumbles: [],
     logs: [],
     flyovers: [],
     triggers: [],
@@ -722,6 +725,13 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         if (!isTileAligned(area, map.tilewidth))
           fail(where, 'a cracked wall must line up with the tiles');
         out.cracked.push({ ...area, flag: requiredProp(obj, 'flag', where, isFlagName) });
+        break;
+      }
+      case 'crumble': {
+        const area = rectOf(obj, where);
+        if (!isTileAligned(area, map.tilewidth))
+          fail(where, 'a crumbling floor must line up with the tiles');
+        out.crumbles.push(area);
         break;
       }
       case 'boulder':

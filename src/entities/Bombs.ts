@@ -4,7 +4,7 @@ import { SHADOW_ALPHA } from '../data/constants';
 import { BOMB_FUSE_MS, BOMB_SINK_MS, BOMB_TEXTURE, MAX_LIT_BOMBS } from '../data/bombs';
 import { CARRY_HEIGHT, THROW_ARC, THROW_DISTANCE, THROW_SPEED } from '../data/liftables';
 import { blinkOn, fuseDone } from '../systems/bombs';
-import type { SwordShape } from '../systems/combat';
+import { rectsOverlap, type Rect, type SwordShape } from '../systems/combat';
 import type { Point } from '../systems/dash';
 import { frontTarget } from '../systems/interaction';
 import { flightMs, flightPoint, landingPoint } from '../systems/lifting';
@@ -62,6 +62,20 @@ export class Bombs {
     const lying = this.lit.filter((b) => !b.carried && !b.flight);
     const size = { width: BOMB_PICTURE_SIZE, height: BOMB_PICTURE_SIZE };
     return frontTarget(x, y, facing, lying, front, () => size);
+  }
+
+  /** Base points of the ones lying on the floor (not carried or in the air). */
+  lying(): Point[] {
+    return this.lit.filter((b) => !b.carried && !b.flight).map(({ x, y }) => ({ x, y }));
+  }
+
+  /** The floor gave way: the ones lying on the area drop in and go out. */
+  sinkIn(area: Rect): void {
+    for (const bomb of this.lit) {
+      if (bomb.carried || bomb.flight) continue;
+      if (rectsOverlap(area, { x: bomb.x - 1, y: bomb.y - 1, width: 2, height: 2 }))
+        this.sink(bomb);
+    }
   }
 
   /** Where the "!" bubble goes over one. */

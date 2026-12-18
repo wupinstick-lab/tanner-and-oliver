@@ -871,7 +871,18 @@ they're done, and keep this section in sync with it.
   numbers in `src/data/bombs.ts`. Placeholder art in `placeholderArt.ts` (`bomb`, `item-bombs`,
   `drop-bomb`, `cracked-wall`, `rubble`; the boulder reuses `block-boulder`) until art step 6.
   Test map: `test-bombs.tmj` (no door; `assets-source/maps/test-bombs.py`).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 3: crumbling floor. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+  Build step 3, crumbling floor: a Tiled `crumble` rectangle (tile-aligned) is floor that
+  cracks under the leader's feet (not mid-dash), a lying bomb or a thrown pot or rock landing
+  on it, shakes for `CRUMBLE_MS` (0.15 s, so neither boy can outwalk it) and drops away into a
+  pit until the room loads again. A bomb or drop on it goes down with it. A boy whose middle is
+  over a fallen tile drops through: the leader is put back where he last stood clear of the
+  floor, unhurt, the follower behind him. Oliver dashes across it; after a dash Tanner pops
+  over when crumbling floor or a pit lies between them (only the leader breaks tiles). Pure
+  logic in `systems/crumble.ts`, drawing in `entities/CrumbleFloor.ts`, numbers in
+  `src/data/crumble.ts`; WorldScene keeps the fallen pits (`pits` = the map's gaps plus
+  those). Placeholder tiles `crumble-floor` and `crumble-floor-cracked` in `placeholderArt.ts`
+  until art step 6. Test map: `test-crumble.tmj` (no door; `assets-source/maps/test-crumble.py`).
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 4: mine carts, rails, points and levers. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

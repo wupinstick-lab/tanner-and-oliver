@@ -112,6 +112,7 @@ import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
 import { Bombs, type LitBomb } from '../entities/Bombs';
 import { Breakables } from '../entities/Breakables';
+import { CrumbleFloor } from '../entities/CrumbleFloor';
 import {
   BOMB_BOY_DAMAGE,
   BOMB_DAMAGE,
@@ -235,6 +236,8 @@ const TALK: TalkShape = {
  */
 const GROUND_DEPTH = -2;
 const DECOR_DEPTH = -1;
+/** Crumbling floor: over the pits it leaves (drawn at DECOR_DEPTH + 0.5), under the boys. */
+const CRUMBLE_DEPTH = DECOR_DEPTH + 0.6;
 const ABOVE_DEPTH = 10_000;
 /** A dark room's overlay covers everything, roofs and treetops too; glows shine over it. */
 const DARK_DEPTH = ABOVE_DEPTH + 0.5;
@@ -358,6 +361,11 @@ export class WorldScene extends Phaser.Scene {
   private liftables!: Liftables;
   private bombs!: Bombs;
   private breakables!: Breakables;
+  private crumble!: CrumbleFloor;
+  /** Pits left where crumbling floor fell; gone when the room loads again. */
+  private fallenPits: Rect[] = [];
+  /** Where the leader last stood clear of crumbling floor: back here if it drops him. */
+  private crumbleSafe: Point = { x: 0, y: 0 };
   private vines!: Vines;
   private orbs!: Orbs;
   private logs!: RollingLogs;
@@ -397,6 +405,7 @@ export class WorldScene extends Phaser.Scene {
     this.lean = undefined;
     this.pullMs = 0;
     this.liftMs = 0;
+    this.fallenPits = [];
     this.hintsAfterTalk = [];
 
     const state = getState();
@@ -441,6 +450,7 @@ export class WorldScene extends Phaser.Scene {
       state,
     );
     blockers.push(...this.breakables.solids);
+    this.crumble = new CrumbleFloor(this, objects.crumbles, this.room.tileSize, CRUMBLE_DEPTH);
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
     this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
@@ -503,6 +513,7 @@ export class WorldScene extends Phaser.Scene {
       tanner: this.createBoy('tanner', tannerAt.x, tannerAt.y, facing),
       oliver: this.createBoy('oliver', oliverAt.x, oliverAt.y, facing),
     };
+    this.crumbleSafe = { x, y };
     const gaps = objects.gaps.map((gap) => this.createGap(gap));
     for (const boy of Object.values(this.boys)) {
       this.physics.add.collider(boy.sprite, solid);
@@ -644,6 +655,7 @@ export class WorldScene extends Phaser.Scene {
     this.checkSwordHits();
     this.updateThrows(delta);
     this.updateBombs(delta);
+    this.updateCrumble(delta);
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite, this.enemies);
     this.logs.update(delta);
     this.spores.update(delta);
@@ -1032,7 +1044,7 @@ export class WorldScene extends Phaser.Scene {
     boy.dashMs = 0;
     boy.sprite.setVelocity(0, 0);
     const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
-    const landed = landingSpot(boy.sprite, body, this.room.objects.gaps);
+    const landed = landingSpot(boy.sprite, body, this.pits);
     if (!landed) {
       this.dust(boy.sprite.x, boy.sprite.y);
       boy.sprite.setPosition(boy.dashFrom.x, boy.dashFrom.y);
@@ -1043,12 +1055,77 @@ export class WorldScene extends Phaser.Scene {
     this.bringFollowerOver();
   }
 
+  /** Every pit in the room: the map's own and those left by crumbling floor. */
+  private get pits(): Rect[] {
+    return [...this.room.objects.gaps, ...this.fallenPits];
+  }
+
+  /**
+   * Crumbling floor: the leader's feet (not mid-dash) and lying bombs crack it; tiles that
+   * fall become pits, taking bombs and drops on them along; a boy left over a hole drops
+   * through.
+   */
+  private updateCrumble(delta: number): void {
+    const leader = this.leader;
+    const feet = boxAtFeet(leader.sprite.x, leader.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    if (leader.dashMs <= 0) {
+      this.crumble.press(feet);
+      if (!this.crumble.touches(feet))
+        this.crumbleSafe = { x: leader.sprite.x, y: leader.sprite.y };
+    }
+    for (const bomb of this.bombs.lying()) {
+      this.crumble.press({ x: bomb.x - 1, y: bomb.y - 1, width: 2, height: 2 });
+    }
+    for (const tile of this.crumble.update(delta)) {
+      this.openPit(tile);
+      this.bombs.sinkIn(tile);
+      // A heart or coin lying there goes down with the floor.
+      const over = (d: Drop) => rectsOverlap(tile, { x: d.x - 1, y: d.y - 1, width: 2, height: 2 });
+      for (const drop of this.drops.filter(over)) {
+        if (!this.fetching.has(drop)) this.removeDrop(drop);
+      }
+    }
+    if (leader.dashMs <= 0 && this.crumble.fallsThrough(leader.sprite, BOY_BODY_HEIGHT)) {
+      this.dropThroughFloor();
+    } else if (this.crumble.fallsThrough(this.follower.sprite, BOY_BODY_HEIGHT)) {
+      this.placeFollowerBehind();
+    }
+  }
+
+  /** A fallen tile turns into a pit: drawn, and walking stops at it as at any other. */
+  private openPit(tile: Rect): void {
+    this.fallenPits.push(tile);
+    const zone = this.createGap({ ...tile, drawn: true });
+    for (const boy of Object.values(this.boys)) {
+      this.physics.add.collider(boy.sprite, zone, undefined, () => boy.dashMs <= 0);
+    }
+    this.enemyWalls.push(zone);
+    for (const enemy of this.enemies) this.physics.add.collider(enemy.sprite, zone);
+  }
+
+  /** The floor went from under him: back where he stepped onto it, unhurt, like a dash. */
+  private dropThroughFloor(): void {
+    const leader = this.leader;
+    this.dust(leader.sprite.x, leader.sprite.y);
+    leader.sprite.setVelocity(0, 0);
+    leader.sprite.setPosition(this.crumbleSafe.x, this.crumbleSafe.y);
+    this.dust(this.crumbleSafe.x, this.crumbleSafe.y);
+    this.placeFollowerBehind();
+  }
+
   /** The other boy can't dash, so he reappears beside the leader instead of being stranded. */
   private bringFollowerOver(): void {
-    const { gaps } = this.room.objects;
+    // Crumbling floor counts too: he'd only break it and drop through.
+    const across = [...this.pits, ...this.room.objects.crumbles];
+    if (!crossesGap(this.follower.sprite, this.leader.sprite, across)) return;
+    this.placeFollowerBehind();
+  }
+
+  /** Puts the follower back behind the leader, clear of pits, with a puff at each end. */
+  private placeFollowerBehind(): void {
+    const gaps = [...this.pits, ...this.room.objects.crumbles];
     const leader = this.leader;
     const follower = this.follower;
-    if (!crossesGap(follower.sprite, leader.sprite, gaps)) return;
     const { x, y } = leader.sprite;
     const spot = spotBehind(this.room, x, y, leader.facing, FOLLOW_DISTANCE, (bx, by) =>
       gaps.some((gap) => rectsOverlap(boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), gap)),
@@ -1250,7 +1327,11 @@ export class WorldScene extends Phaser.Scene {
       const knockback = throwKnockback(facing, THROW_KNOCKBACK_SPEED);
       this.damageEnemy(target, { damage: THROW_DAMAGE, knockback });
     }
-    for (const b of broken) this.shatter(b);
+    for (const b of broken) {
+      // A pot or rock crashing down on crumbling floor breaks it, as a boy's weight does.
+      this.crumble.press({ x: b.x - 1, y: b.y - 1, width: 2, height: 2 });
+      this.shatter(b);
+    }
   }
 
   /** A broken rock or pot puffs to dust; a pot may leave a heart or a coin. */
@@ -1600,8 +1681,7 @@ export class WorldScene extends Phaser.Scene {
   /** A bomb coming down here drops into a pit or water. */
   private bombSinks({ x, y }: Point): boolean {
     const spot = { x: x - 1, y: y - 1, width: 2, height: 2 };
-    const { gaps, flyovers } = this.room.objects;
-    return [...gaps, ...flyovers].some((area) => rectsOverlap(area, spot));
+    return [...this.pits, ...this.room.objects.flyovers].some((area) => rectsOverlap(area, spot));
   }
 
   /** The lit bomb in front of Tanner, if he's the one leading. */

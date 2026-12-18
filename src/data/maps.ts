@@ -43,6 +43,7 @@ export const MAPS = {
   'test-enemies': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** Bombs, cracked walls and boulders (Dungeon 2 build step 2); no door leads here. */
   'test-bombs': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
+  'test-crumble': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   // King Croakwart before his pond is built (assets-source/maps/test-boss.py).
   'test-boss': { tilesets: THORNROOT_TILESETS, defaultSpawn: 'start' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
