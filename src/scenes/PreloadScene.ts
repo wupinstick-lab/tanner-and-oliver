@@ -54,9 +54,11 @@ export class PreloadScene extends Phaser.Scene {
       for (const key of [look.closed, look.open]) this.load.image(key, `assets/sprites/${key}.png`);
     }
     const blocks = Object.values(BLOCK_LOOKS).map((look) => look.texture);
-    const locks = Object.values(LOCK_LOOKS).flatMap((look: LockLookDef) =>
-      look.open ? [look.closed, look.open] : [look.closed],
-    );
+    // Animated looks are sheets, loaded with SPRITE_SHEETS above.
+    const locks = Object.values(LOCK_LOOKS).flatMap((look: LockLookDef) => {
+      if (look.animated) return [];
+      return look.open ? [look.closed, look.open] : [look.closed];
+    });
     const liftables = Object.values(LIFTABLE_LOOKS).flatMap((look) =>
       'broken' in look ? [look.texture, look.broken] : [look.texture],
     );

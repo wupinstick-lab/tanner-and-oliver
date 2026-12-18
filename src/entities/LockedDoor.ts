@@ -6,6 +6,7 @@ import { frontTarget } from '../systems/interaction';
 import type { SwordShape } from '../systems/combat';
 import type { LockSpot } from '../systems/rooms';
 import type { Point } from '../systems/dash';
+import { animationKey } from '../data/sprites';
 
 /**
  * A building or wall gap with a locked door (Tiled `lock`): drawn closed until its flag is
@@ -16,7 +17,7 @@ import type { Point } from '../systems/dash';
 export class LockedDoor {
   readonly solids: Phaser.GameObjects.Zone[] = [];
   private readonly look: LockLookDef;
-  private readonly image: Phaser.GameObjects.Image;
+  private readonly image: Phaser.GameObjects.Sprite;
   private readonly doorway: Phaser.GameObjects.Zone;
 
   constructor(
@@ -27,7 +28,8 @@ export class LockedDoor {
     this.look = LOCK_LOOKS[spot.look];
     const { x, y } = spot;
     const open = hasFlag(state, spot.flag);
-    this.image = scene.add.image(x, y, this.look.closed).setOrigin(0.5, 1).setDepth(y);
+    this.image = scene.add.sprite(x, y, this.look.closed).setOrigin(0.5, 1).setDepth(y);
+    if (this.look.animated) this.image.play(animationKey(this.look.closed, 'down'));
     const { bodyWidth, bodyHeight, doorwayWidth } = this.look;
     const sideWidth = (bodyWidth - doorwayWidth) / 2;
     const top = y - bodyHeight / 2;
@@ -62,9 +64,17 @@ export class LockedDoor {
   }
 
   private showOpen(): void {
-    if (this.look.open) this.image.setTexture(this.look.open);
+    if (this.look.open && this.look.animated) this.playOpen(this.look.open);
+    else if (this.look.open) this.image.setTexture(this.look.open);
     else this.image.setVisible(false);
     (this.doorway.body as Phaser.Physics.Arcade.StaticBody).enable = false;
+  }
+
+  /** Swaps to the open loop at the same point in it, so the glow carries on unbroken. */
+  private playOpen(open: string): void {
+    const { currentAnim, currentFrame } = this.image.anims;
+    const at = currentAnim && currentFrame ? currentAnim.frames.indexOf(currentFrame) : 0;
+    this.image.play({ key: animationKey(open, 'down'), startFrame: Math.max(at, 0) });
   }
 
   private addSolid(cx: number, cy: number, width: number, height: number): Phaser.GameObjects.Zone {
