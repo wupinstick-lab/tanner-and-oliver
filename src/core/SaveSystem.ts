@@ -22,6 +22,7 @@ const MIGRATIONS: Record<number, Migration> = {
   2: skipPrologue,
   3: moveIntoPinebrook,
   4: wakeAtRedrawnEntrance,
+  5: equipBoomerang,
 };
 
 /**
@@ -91,6 +92,16 @@ const REDRAWN_ROOMS: readonly unknown[] = [
 export function wakeAtRedrawnEntrance(state: Record<string, unknown>): Record<string, unknown> {
   if (!REDRAWN_ROOMS.includes(state.room)) return state;
   return { ...state, position: { x: -1, y: -1 } };
+}
+
+/**
+ * Version 5 → 6. The Item button's item became a choice (the boomerang or the bombs), saved
+ * as `equipped`. Until then it was always the boomerang, so teams that own it keep it there.
+ */
+export function equipBoomerang(state: Record<string, unknown>): Record<string, unknown> {
+  const { inventory } = state;
+  const owned = Array.isArray(inventory) && inventory.includes('boomerang');
+  return { ...state, equipped: owned ? 'boomerang' : null };
 }
 
 const QUEST_1_DONE_FLAGS = {
@@ -186,6 +197,8 @@ export function parseSave(
 function dropUnknown(state: GameState): GameState {
   const inventory: unknown = state.inventory;
   const flags: unknown = state.flags;
+  const equipped: unknown = state.equipped;
+  state.equipped = typeof equipped === 'string' && isItemId(equipped) ? equipped : null;
   state.inventory = Array.isArray(inventory)
     ? inventory.filter(
         (id): id is GameState['inventory'][number] => typeof id === 'string' && isItemId(id),

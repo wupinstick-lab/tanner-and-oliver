@@ -3,11 +3,15 @@ import {
   addHeartContainer,
   addItem,
   createNewGameState,
+  cycleEquipped,
+  equipItem,
+  equippedItem,
   hasFlag,
   listedItems,
   missingItems,
   setFlag,
   swapBoy,
+  usableItems,
 } from '../src/core/GameState';
 import { FLAGS, isFlagName } from '../src/data/flags';
 import { ITEMS } from '../src/data/items';
@@ -89,5 +93,51 @@ describe('listedItems', () => {
     state.inventory = ['sword', 'shield', 'shrine_key', 'boomerang', 'croak_key'];
     state.flags = { shrine_unlocked: true, door_thornroot_snappers_north: true };
     expect(listedItems(state)).toEqual(['sword', 'shield', 'boomerang']);
+  });
+});
+
+describe('the Item button\'s item', () => {
+  it('has none until a usable item is found', () => {
+    const state = createNewGameState();
+    addItem(state, 'sword');
+    expect(usableItems(state)).toEqual([]);
+    expect(equippedItem(state)).toBeUndefined();
+    expect(cycleEquipped(state, 1)).toBeUndefined();
+  });
+
+  it('puts a newly found usable item on the button', () => {
+    const state = createNewGameState();
+    addItem(state, 'boomerang');
+    expect(equippedItem(state)).toBe('boomerang');
+    addItem(state, 'lantern');
+    expect(equippedItem(state)).toBe('boomerang');
+    addItem(state, 'bombs');
+    expect(equippedItem(state)).toBe('bombs');
+  });
+
+  it('picks only owned usable items', () => {
+    const state = createNewGameState();
+    addItem(state, 'boomerang');
+    addItem(state, 'lantern');
+    expect(equipItem(state, 'lantern')).toBe(false);
+    expect(equipItem(state, 'bombs')).toBe(false);
+    expect(equippedItem(state)).toBe('boomerang');
+  });
+
+  it('steps through the usable items both ways, wrapping round', () => {
+    const state = createNewGameState();
+    addItem(state, 'boomerang');
+    addItem(state, 'bombs');
+    expect(cycleEquipped(state, 1)).toBe('boomerang');
+    expect(cycleEquipped(state, 1)).toBe('bombs');
+    expect(cycleEquipped(state, -1)).toBe('boomerang');
+    expect(cycleEquipped(state, -1)).toBe('bombs');
+  });
+
+  it('falls back to the first usable item when the pick is not owned', () => {
+    const state = createNewGameState();
+    state.inventory = ['boomerang'];
+    state.equipped = 'bombs';
+    expect(equippedItem(state)).toBe('boomerang');
   });
 });

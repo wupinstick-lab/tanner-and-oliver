@@ -46,6 +46,7 @@ import { events, getState, modes, saves } from '../core/GameContext';
 import {
   addHeartContainer,
   addItem,
+  equippedItem,
   hasFlag,
   missingItems,
   setFlag,
@@ -562,7 +563,7 @@ export class WorldScene extends Phaser.Scene {
     const occupied = busy || carrying;
     if (this.controls.justPressed('swap') && !occupied) this.swap();
     if (this.controls.justPressed('attack') && !occupied && this.hasSword) this.startSwing();
-    if (this.controls.justPressed('item') && !occupied) this.throwBoomerang();
+    if (this.controls.justPressed('item') && !occupied) this.useItem();
     const talkTo = occupied ? undefined : this.talkableNpc();
     const look = occupied || talkTo ? undefined : this.inspectable();
     const chest = occupied || talkTo || look ? undefined : this.openableChest();
@@ -1526,13 +1527,16 @@ export class WorldScene extends Phaser.Scene {
     });
   }
 
-  /**
-   * Item button: throws the boomerang (the only usable item until bombs) the way he holds,
-   * or faces. One at a time; he stands still for the throw.
-   */
+  /** Item button: uses the item picked for it on the Pause screen. */
+  private useItem(): void {
+    // Bombs go on the button already; setting one down comes with build step 2.
+    if (equippedItem(getState()) === BOOMERANG_ITEM) this.throwBoomerang();
+  }
+
+  /** Throws the boomerang the way he holds, or faces. One at a time; he stands still for it. */
   private throwBoomerang(): void {
     const boy = this.leader;
-    if (!hasFlag(getState(), ITEMS[BOOMERANG_ITEM].flag) || this.boomerang.flying) return;
+    if (this.boomerang.flying) return;
     const dir = throwDirection(velocityFromInput(this.controls.direction(), 1), boy.facing);
     boy.throwMs = THROW_MS;
     boy.sprite.setVelocity(0, 0);

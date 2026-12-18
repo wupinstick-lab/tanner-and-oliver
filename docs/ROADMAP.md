@@ -291,6 +291,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] A full playthrough from the end of Dungeon 1, on PC and on a phone
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus
   - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
+  - Plan: `docs/plans/dungeon-2.md` (approved 2026-12-18; build order in §8)
+  - [x] Build step 1: pick the Item button's item on the Pause screen (save version 6)
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

@@ -201,4 +201,16 @@ describe('parseSave', () => {
     expect(state?.coins).toBe(3);
     expect(state?.hp).toBe(createNewGameState().hp);
   });
+
+  it('keeps the boomerang on the Item button for version 5 saves that own it', () => {
+    const owned = { version: 5, state: { inventory: ['sword', 'boomerang'] } };
+    expect(parseSave(JSON.stringify(owned))?.equipped).toBe('boomerang');
+    const none = { version: 5, state: { inventory: ['sword'] } };
+    expect(parseSave(JSON.stringify(none))?.equipped).toBeNull();
+  });
+
+  it('drops an Item button pick this build does not know', () => {
+    const raw = JSON.stringify({ version: 6, state: { inventory: [], equipped: 'laser' } });
+    expect(parseSave(raw)?.equipped).toBeNull();
+  });
 });
