@@ -221,7 +221,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Step 15, Dungeon 1: a soft glow on a lit orb. Done: King Croakwart, his shockwave ring
   (drawn in code), the heart container (Exterior pack), the Glow Stone icon and the HUD's
   key icon.
-- Step 16, Quest 2: Firefly Meadow dusk tiles, Pip's lighthouse interior, firefly, dusk bat.
+- Step 16, Quest 2: done (meadow and hill tiles, blue dusk, firefly). Moved on: Pip's
+  lighthouse interior (step 20) and the dusk bat (step 17); a better lantern is on the polish list.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
   boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
@@ -260,10 +261,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 3: fireflies, the HUD count and the meadow's blue dusk
   - [x] Build step 4: Pip gives the jar and the lantern; the lantern leaves the test room
   - [x] Build step 5: the storm cutscene's scenery is built from the real maps (no rowboat)
-  - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
-    (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
-  - Take the rowboat and jetty out of the `prologue-storm` cutscene (the boat lies in
-    Pebble Cove now)
+  - [x] Build step 6: docs
+  - [ ] A full playthrough from the end of Dungeon 1, on PC and on a phone
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus
   - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
 - [ ] 18. Foggy Pass and Foggy Peak

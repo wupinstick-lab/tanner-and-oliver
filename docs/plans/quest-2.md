@@ -1,8 +1,9 @@
 # Plan: ROADMAP step 16, Quest 2: The Firefly Lantern
 
 Firefly Meadow, Lighthouse Hill, Pip, the Lantern. **Status: approved** on
-2026-12-16, with the recommended answers in §7. Done so far: build steps 1 (fog gates)
-and 2 (the maps), 3 (fireflies and dusk), 4 (Pip and the lantern) and 5 (the storm scenery).
+2026-12-16, with the recommended answers in §7. **Built** (2026-12-17): steps 1 (fog gates),
+2 (the maps), 3 (fireflies and dusk), 4 (Pip and the lantern), 5 (the storm scenery) and the
+docs of step 6. Left: your playthrough from the end of Dungeon 1, on PC and on a phone.
 
 Sources: `docs/STORY.md` (Quest 2, gating rules), `docs/plans/overworld.md` (doors and gates),
 `docs/ART.md`, the maps finished in Tiled outside the repo (`firefly-meadow`,
@@ -127,9 +128,14 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    village and Firefly Meadow in at their world places), so the storm shows the real village
    square and lighthouse.
 6. **Docs, then your playthrough** from the end of Dungeon 1, on PC and on a phone.
+   Docs **done 2026-12-17**; the playthrough is yours.
 
-Not in this plan: the lake, mines trail, cove and lookout; redoing the storm cutscene to
-match the new hill; deleting the test rooms. The old `tiles-overworld` sheet has to stay for
+Left for later, on purpose: Pip's cheer and hold-lantern animations (unused sheets), a better
+lantern icon with an unlit version (`docs/polish.md`), the lighthouse inside (step 20, Q2) and
+dusk bats (step 17, Q4).
+
+Not in this plan: the lake, mines trail, cove and lookout; deleting the test rooms. (The
+storm cutscene was redone after all, in step 5.) The old `tiles-overworld` sheet has to stay for
 now, since the hill uses 6 of its tiles and the village uses some too.
 
 ## 7. Questions (all decided as recommended, 2026-12-16)
