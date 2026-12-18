@@ -252,7 +252,12 @@ look A, "slate headland", picked from three mock-ups, `assets-source/maps/prolog
 It was laid out afresh to agree with STORY.md, TRILOGY.md and the 2026-12-08 world plan
 (`lighthouse-hill` at world x 92, over the village's north-east corner; the village side is
 cliff, no crossing). World plan v2 moves the hill to x 60 (over the village's right screen)
-and the rowboat to Pebble Cove, so the cutscene's jetty and boat are to come out later. Top to bottom: the open
+and the rowboat to Pebble Cove. Since Quest 2 build step 5 the storm's map is no longer drawn
+by hand: `assets-source/maps/storm/build_storm.py` copies the real farm fields, Lighthouse Hill,
+village and Firefly Meadow into it where they sit in the world (60x44, world x 40-100, y 11-55),
+merges their tilesets and places the cutscene's marks (the lamp is found from the lighthouse's
+tiles); rerun it after changing those maps. `tiles-rowboat` is no longer used by any map (kept
+for Pebble Cove). What follows describes the old hand-drawn map. Top to bottom: the open
 sea (the lighthouse beam sweeps it in the post-credits scene), the lighthouse on the high
 coast with Grandpa's old rowboat tied to a jetty in a cove, the hill's dark slate rock face
 cut by the path, Firefly Meadow, and two Pinebrook red houses on the village road. New
@@ -605,10 +610,10 @@ they're done, and keep this section in sync with it.
   steps: move, play, say, fog, flash, caption...), run by the pure `CutsceneRunner`
   (`systems/cutscene.ts`) in `scenes/CutsceneScene.ts` on a `cutscene: true` map
   (spawns are actor marks; a cutscene's `camera` spawn is where the camera starts, and a
-  `pan` step glides it to another). `prologue-storm.tmj` is 1x2 screens: Lighthouse Hill
-  (the sea along the top, the lighthouse on the high coast, the rowboat in a cove) above
-  Firefly Meadow and the village's north-east houses (lit windows); the storm opens on the village, pans up to the lighthouse and back down as
-  Morty flies off. Night is the Darkness overlay at
+  `pan` step glides it to another). `prologue-storm.tmj` is 3x4 screens built from the real
+  maps (see the asset switch notes): the storm opens on the village square (lit bakery and shop
+  windows), pans up to the lighthouse on Lighthouse Hill and, once Morty has flown off east toward
+  his Cloud Tower, back down to the village as the fog rolls in. Night is the Darkness overlay at
   `NIGHT_ALPHA`; rain, lightning (small shake) and fog are drawn in code
   (`src/data/cutscenes/effects.ts`). Pause or a tap skips. DialogueBox returns to the
   mode it came from (`returnTo`). New Tiled objects: `trigger` (rect, `flag`, optional
@@ -838,7 +843,7 @@ they're done, and keep this section in sync with it.
   leader holds it up with the "You got" banner (`dialogue_finished` carries `gave`). Grandpa
   says `grandpa_after_lantern` once the boys have it. Map edits by
   `assets-source/maps/quest2-pip-lantern.py`; `tests/quest2.test.ts` runs the quest through.
-- Next: Quest 2, build step 5 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Next: Quest 2, build step 6 (docs and the playthrough) (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

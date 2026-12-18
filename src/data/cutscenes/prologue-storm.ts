@@ -4,7 +4,7 @@ import type { CutsceneDef } from './types';
  * docs/STORY.md Prologue: one stormy night Morty Muks swoops in on a cloud, steals the
  * three Glow Stones from the lighthouse lamp, and the Gloom fog rolls into the valley.
  * It opens on the sleeping village and pans up to the lighthouse on its hill, then back
- * down as Morty flies off over the houses.
+ * down to the village as Morty flies off east, home to his Cloud Tower, and the fog rolls in.
  */
 export const PROLOGUE_STORM: CutsceneDef = {
   map: 'prologue-storm',
@@ -59,9 +59,11 @@ export const PROLOGUE_STORM: CutsceneDef = {
     { kind: 'play', actor: 'morty', sheet: 'morty-summon-gloom' },
     { kind: 'fog', ms: 3500, async: true },
     { kind: 'wait', ms: 1000 },
-    // Morty flies off over the village as the fog rolls down onto it.
-    { kind: 'pan', to: 'village', ms: 3000, async: true },
-    { kind: 'move', actor: 'morty', to: 'morty-exit', ms: 3000 },
+    // Morty flies off east over the sea, home to his Cloud Tower (Foggy Peak, docs/plans/
+    // overworld.md), then the camera goes back down to the village as the fog rolls onto it.
+    { kind: 'face', actor: 'morty', facing: 'right' },
+    { kind: 'move', actor: 'morty', to: 'morty-exit', ms: 2600 },
+    { kind: 'pan', to: 'village', ms: 3000 },
     { kind: 'wait', ms: 1200 },
     { kind: 'fade-out', ms: 1000 },
     { kind: 'caption', text: 'The next morning...', ms: 2200 },

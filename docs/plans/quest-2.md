@@ -2,7 +2,7 @@
 
 Firefly Meadow, Lighthouse Hill, Pip, the Lantern. **Status: approved** on
 2026-12-16, with the recommended answers in §7. Done so far: build steps 1 (fog gates)
-and 2 (the maps), 3 (fireflies and dusk) and 4 (Pip and the lantern).
+and 2 (the maps), 3 (fireflies and dusk), 4 (Pip and the lantern) and 5 (the storm scenery).
 
 Sources: `docs/STORY.md` (Quest 2, gating rules), `docs/plans/overworld.md` (doors and gates),
 `docs/ART.md`, the maps finished in Tiled outside the repo (`firefly-meadow`,
@@ -122,6 +122,10 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    `test-room`. **Done 2026-12-17** (`assets-source/maps/quest2-pip-lantern.py`). Pip
    doesn't play his cheer or hold-lantern animations yet; the leader holds the lantern up.
 5. **Storm cutscene**: take out the rowboat and jetty (the boat lies in Pebble Cove).
+   **Done 2026-12-17**, and more: the whole scenery now comes from the real maps
+   (`assets-source/maps/storm/build_storm.py` copies the farm fields, Lighthouse Hill, the
+   village and Firefly Meadow in at their world places), so the storm shows the real village
+   square and lighthouse.
 6. **Docs, then your playthrough** from the end of Dungeon 1, on PC and on a phone.
 
 Not in this plan: the lake, mines trail, cove and lookout; redoing the storm cutscene to
