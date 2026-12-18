@@ -57,10 +57,10 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Asset | Status |
 |-------|--------|
 | Lighthouse Hill and Firefly Meadow tiles | done (`tiles-hill`, `tiles-meadow` and the shared sheets); dusk is a blue shade drawn by the game (done) |
-| Pip's lighthouse interior | new |
+| Pip's lighthouse interior | later: made for the ending, step 20 (quest-2.md Q2) |
 | Firefly (glowing, a few frames of flying) | done (`sprites/firefly.png`, hand-painted 8x8 pulse; the glow is the game's own light) |
-| Dusk bat (16x16) | new |
-| Lantern icon | done |
+| Dusk bat (16x16) | later: comes with Glimmer Lake, step 17 (quest-2.md Q4) |
+| Lantern icon | done; a better one, with an unlit version for Pip, is on `docs/polish.md` |
 
 ## Step 17: Dungeon 2, Gloomstone Mines
 | Asset | Status |
