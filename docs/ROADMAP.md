@@ -11,6 +11,28 @@ it's done. Prompts in quotes are ready to paste into the Code tab.
 
 ---
 
+## Known bugs (fix one per session; tick when fixed and play-tested)
+Found while playing. Fix these before moving on to Dungeon 2 (step 17).
+- [ ] **Shrine Key and Croak Key stay in the inventory after use** (found in a Dungeon 1
+  playthrough, 2026-12-18). Both still show on the Pause screen's Items list after they have
+  opened their lock. Expected: each key disappears from the inventory (and the Pause list) the
+  moment it opens its lock.
+  - Shrine Key: opens the shrine `lock` in Whispering Woods (flag `shrine_unlocked`). Croak
+    Key: opens room 7's north big door in `thornroot-snappers` (flag
+    `door_thornroot_snappers_north`).
+  - Items are owned by flag (`ITEMS` in `src/data/items.ts`: `has_shrine_key`,
+    `has_croak_key`). Grandpa's and the farmer's dialogue variants read `has_shrine_key`, and
+    the 3 to 4 save migration sets it. So don't just clear those flags. Likely fix: once the
+    lock's own flag is set, stop listing the key (Pause screen and anything else that lists
+    items) and keep `has_*` set. That also cleans up old saves with no migration; check that
+    first. If a migration turns out to be needed, tell me before changing the save format.
+  - Done when: opening the shrine removes the Shrine Key from the Pause list, opening the big
+    door removes the Croak Key, a reload keeps it that way, a save from before the fix shows
+    no leftover keys, Grandpa and the farmer still say the right lines, and lint and tests
+    pass (add a test for the rule).
+
+---
+
 ## Phase 0 — Setup (one time)
 - [x] Claude Pro + Claude desktop app (Code tab)
 - [x] Git for Windows

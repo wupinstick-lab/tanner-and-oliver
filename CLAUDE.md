@@ -864,7 +864,8 @@ they're done, and keep this section in sync with it.
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (dusk
   bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), Rocktopus and
   the Gloom Knight.
-- Known bugs: none. Touch controls are tested and working on a real phone. Art note:
+- Known bugs: the Shrine Key and Croak Key stay in the inventory after they open their lock
+  (details and fix notes in ROADMAP "Known bugs"). Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
 - HUD: hearts (11x10, painted by `assets-source/ui/hearts/paint.py`), coin and key counts in one
   row on a navy plate, the leader's name on its own plate; layout in `src/data/hud.ts`. It ends
