@@ -277,14 +277,14 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Steps 15 and 16: the ending (defeat scene, Glow Stone 1, heart container, the
     exit tunnel to the woods, Grandpa's new lines) and docs
   - [x] A full playthrough from the woods, on PC and on a phone
-- [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (in progress; build order in docs/plans/quest-2.md §6)
+- [x] 16. Quest 2: Firefly Meadow, Pip, the Lantern (build order in docs/plans/quest-2.md §6)
   - [x] Build step 1: Gloom fog walls
   - [x] Build step 2: `firefly-meadow`, `lighthouse-hill` (with Pip) and the village's `east-edge`
   - [x] Build step 3: fireflies, the HUD count and the meadow's blue dusk
   - [x] Build step 4: Pip gives the jar and the lantern; the lantern leaves the test room
   - [x] Build step 5: the storm cutscene's scenery is built from the real maps (no rowboat)
   - [x] Build step 6: docs
-  - [ ] A full playthrough from the end of Dungeon 1, on PC and on a phone
+  - [x] A full playthrough from the end of Dungeon 1, on PC and on a phone
 - [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus
   - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
 - [ ] 18. Foggy Pass and Foggy Peak

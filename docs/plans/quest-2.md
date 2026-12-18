@@ -3,7 +3,8 @@
 Firefly Meadow, Lighthouse Hill, Pip, the Lantern. **Status: approved** on
 2026-12-16, with the recommended answers in §7. **Built** (2026-12-17): steps 1 (fog gates),
 2 (the maps), 3 (fireflies and dusk), 4 (Pip and the lantern), 5 (the storm scenery) and the
-docs of step 6. Left: your playthrough from the end of Dungeon 1, on PC and on a phone.
+docs of step 6. **Done** (2026-12-18): the playthrough from the end of Dungeon 1, on PC and
+on a phone.
 
 Sources: `docs/STORY.md` (Quest 2, gating rules), `docs/plans/overworld.md` (doors and gates),
 `docs/ART.md`, the maps finished in Tiled outside the repo (`firefly-meadow`,
@@ -128,7 +129,7 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    village and Firefly Meadow in at their world places), so the storm shows the real village
    square and lighthouse.
 6. **Docs, then your playthrough** from the end of Dungeon 1, on PC and on a phone.
-   Docs **done 2026-12-17**; the playthrough is yours.
+   Docs **done 2026-12-17**; playthrough **done 2026-12-18**.
 
 Left for later, on purpose: Pip's cheer and hold-lantern animations (unused sheets), a better
 lantern icon with an unlit version (`docs/polish.md`), the lighthouse inside (step 20, Q2) and
