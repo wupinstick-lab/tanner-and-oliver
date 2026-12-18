@@ -843,7 +843,7 @@ they're done, and keep this section in sync with it.
   leader holds it up with the "You got" banner (`dialogue_finished` carries `gave`). Grandpa
   says `grandpa_after_lantern` once the boys have it. Map edits by
   `assets-source/maps/quest2-pip-lantern.py`; `tests/quest2.test.ts` runs the quest through.
-- Next: your Quest 2 playthrough from the end of Dungeon 1, on PC and a phone (built and documented; ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines, bombs, Rocktopus; maps `glimmer-lake` and `mines-trail`). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner
