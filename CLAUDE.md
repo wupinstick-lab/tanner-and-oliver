@@ -790,6 +790,8 @@ they're done, and keep this section in sync with it.
   `assets-source/buildings/pack.py`, put in by `assets-source/maps/woods-thornroot-entrance.py`) gated by `door_roots`;
   Grandpa's cabin in Pinebrook is from `tiles-buildings` too (`village-bramble-cabin.py`; door at col 19, row 6),
   and so is the bakery the user placed east of it (cols 26-31, rows 1-6; its door is an `inspect`, the building solid);
+  the shop (cols 40-45, rows 1-6, its door the `shop-door` inspect) and the fishing cottage (cols 22-27,
+  rows 8-13, no door) are too, placed by the user in Tiled; both solid (`village-shop-cottage-walls.py`);
   the sheet also has the Hero's Shrine (cols 0-6, rows 25-30, double door on cols 2-3; not on a map yet);
   Oliver's broken bridge, the `creek` and `prologue-done` triggers are at the village's west end
   (the yard keeps Tanner's boulder); the farm has no slimes. Save version 5: the 4 → 5
