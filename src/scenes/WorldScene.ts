@@ -110,6 +110,19 @@ import { PushPuzzle, type Lean, type Pusher } from '../entities/PushPuzzle';
 import { Liftables, type Broken, type LyingLiftable } from '../entities/Liftables';
 import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
+import { Bombs, type LitBomb } from '../entities/Bombs';
+import { Breakables } from '../entities/Breakables';
+import {
+  BOMB_BOY_DAMAGE,
+  BOMB_DAMAGE,
+  BOMB_KNOCKBACK_SPEED,
+  BOMB_MIDDLE_HEIGHT,
+  BOMB_RADIUS,
+  BOMB_SHAKE_INTENSITY,
+  BOMB_SHAKE_MS,
+  EXPLOSION,
+} from '../data/bombs';
+import { bombCount, bombSpot, inBlast, useBomb } from '../systems/bombs';
 import { Orbs } from '../entities/Orbs';
 import { RollingLogs } from '../entities/RollingLogs';
 import { SporeClouds } from '../entities/SporeClouds';
@@ -343,6 +356,8 @@ export class WorldScene extends Phaser.Scene {
   /** Time left stepping back with a block he is pulling; input is ignored meanwhile. */
   private pullMs = 0;
   private liftables!: Liftables;
+  private bombs!: Bombs;
+  private breakables!: Breakables;
   private vines!: Vines;
   private orbs!: Orbs;
   private logs!: RollingLogs;
@@ -417,6 +432,15 @@ export class WorldScene extends Phaser.Scene {
     blockers.push(...this.liftables.solids);
     this.vines = new Vines(this, objects.vines, this.room.tileSize, state);
     blockers.push(...this.vines.solids);
+    this.bombs = new Bombs(this);
+    this.breakables = new Breakables(
+      this,
+      objects.cracked,
+      objects.boulders,
+      this.room.tileSize,
+      state,
+    );
+    blockers.push(...this.breakables.solids);
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
     this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
@@ -552,7 +576,7 @@ export class WorldScene extends Phaser.Scene {
       leader.dashMs > 0 ||
       this.pullMs > 0 ||
       this.liftMs > 0;
-    const carrying = this.liftables.carrying !== undefined;
+    const carrying = this.carrying;
     // Carrying, Attack or Interact throws; both presses are used up so neither swings next.
     if (carrying) {
       const attack = this.controls.justPressed('attack');
@@ -571,8 +595,12 @@ export class WorldScene extends Phaser.Scene {
     const lock = occupied || talkTo || look || chest || torch ? undefined : this.facedLock();
     const pedestal =
       occupied || talkTo || look || chest || torch || lock ? undefined : this.facedPedestal();
-    const liftable =
+    const bomb =
       occupied || talkTo || look || chest || torch || lock || pedestal
+        ? undefined
+        : this.bombInFront();
+    const liftable =
+      occupied || talkTo || look || chest || torch || lock || pedestal || bomb
         ? undefined
         : this.liftableInFront();
     if (this.controls.justPressed('interact')) {
@@ -597,7 +625,8 @@ export class WorldScene extends Phaser.Scene {
         this.takeFromPedestal(pedestal);
         return;
       }
-      if (liftable) this.startLift(liftable);
+      if (bomb) this.liftBomb(bomb);
+      else if (liftable) this.startLift(liftable);
     }
 
     this.tickTimers(delta);
@@ -608,11 +637,13 @@ export class WorldScene extends Phaser.Scene {
       leader.sprite.setVelocity(0, 0);
     } else this.moveLeader();
     if (this.liftMs <= 0) this.liftables.carryAt(leader.sprite);
+    this.bombs.carryAt(leader.sprite);
     this.moveFollower();
     this.updatePuzzle(delta, occupied, gripping);
     this.updateTimers(delta);
     this.checkSwordHits();
     this.updateThrows(delta);
+    this.updateBombs(delta);
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite, this.enemies);
     this.logs.update(delta);
     this.spores.update(delta);
@@ -636,6 +667,7 @@ export class WorldScene extends Phaser.Scene {
         (torch && this.torchBubbleSpot(torch)) ??
         lock?.bubbleSpot ??
         pedestal?.bubbleSpot ??
+        (bomb && this.bombs.bubbleSpot(bomb)) ??
         (liftable && this.liftables.bubbleSpot(liftable)),
     );
     if (this.checkDoors() || this.checkTriggers()) return;
@@ -856,7 +888,7 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
     const input = this.controls.direction();
-    const carrying = this.liftables.carrying !== undefined;
+    const carrying = this.carrying;
     const slow = (carrying ? CARRY_SPEED_FACTOR : 1) * this.sporeSlow(boy);
     const v = velocityFromInput(input, SPEEDS[boy.id] * slow);
     boy.sprite.setVelocity(v.x, v.y);
@@ -1161,7 +1193,9 @@ export class WorldScene extends Phaser.Scene {
   }
 
   private dropFrom(table: LootTable, { x, y }: Point): void {
-    const kind = rollLoot(table, Math.random);
+    const state = getState();
+    const team = { hasBombs: hasFlag(state, 'has_bombs'), bombsLeft: bombCount(state) };
+    const kind = rollLoot(table, Math.random, team);
     if (kind === null) return;
     this.drops.push(new Drop(this, kind, x, y - DROPS[kind].groundY));
   }
@@ -1183,19 +1217,30 @@ export class WorldScene extends Phaser.Scene {
     events.emit('ability_used', { ability: 'interact' });
   }
 
+  /** True while Tanner holds a rock, a pot or a lit bomb over his head. */
+  private get carrying(): boolean {
+    return this.liftables.carrying !== undefined || this.bombs.carrying;
+  }
+
   /** Throws what he carries ahead; it flies over pits but walls, blocks and gates stop it. */
   private throwCarried(): void {
     const { sprite, facing } = this.leader;
-    this.liftables.throwCarried(sprite, facing, ({ x, y }) => {
-      const spot = { x: x - 1, y: y - 2, width: 2, height: 2 };
-      return (
-        isWalkable(this.room, x, y - 1) &&
-        !this.puzzle.covers(spot) &&
-        !this.vines.covers(spot) &&
-        !this.fogWalls.covers(spot)
-      );
-    });
+    const canFly = (p: Point) => this.throwCanPass(p);
+    if (this.bombs.carrying) this.bombs.throwCarried(sprite, facing, canFly);
+    else this.liftables.throwCarried(sprite, facing, canFly);
     events.emit('ability_used', { ability: 'attack' });
+  }
+
+  /** A thrown thing passes over this ground point: no wall, block, gate, vine or fog there. */
+  private throwCanPass({ x, y }: Point): boolean {
+    const spot = { x: x - 1, y: y - 2, width: 2, height: 2 };
+    return (
+      isWalkable(this.room, x, y - 1) &&
+      !this.puzzle.covers(spot) &&
+      !this.vines.covers(spot) &&
+      !this.breakables.covers(spot) &&
+      !this.fogWalls.covers(spot)
+    );
   }
 
   /** Thrown things hurt whatever they hit, and break where they stop. */
@@ -1288,6 +1333,7 @@ export class WorldScene extends Phaser.Scene {
     this.liftMs = 0;
     const dropped = this.liftables.dropCarried(boy.sprite);
     if (dropped) this.shatter(dropped);
+    this.bombs.dropCarried(boy.sprite);
     boy.knockbackMs = KNOCKBACK_MS;
     const push = knockbackVelocity(from, boy.sprite, BOY_KNOCKBACK_SPEED);
     boy.sprite.setVelocity(push.x, push.y);
@@ -1529,8 +1575,94 @@ export class WorldScene extends Phaser.Scene {
 
   /** Item button: uses the item picked for it on the Pause screen. */
   private useItem(): void {
-    // Bombs go on the button already; setting one down comes with build step 2.
-    if (equippedItem(getState()) === BOOMERANG_ITEM) this.throwBoomerang();
+    const item = equippedItem(getState());
+    if (item === BOOMERANG_ITEM) this.throwBoomerang();
+    else if (item === 'bombs') this.setBomb();
+  }
+
+  /** Lights a bomb and sets it down a step ahead (or at his feet against a wall). */
+  private setBomb(): void {
+    const state = getState();
+    if (!this.bombs.canSet || !useBomb(state)) return;
+    const { sprite, facing } = this.leader;
+    this.bombs.set(bombSpot(sprite, facing, (p) => this.bombFits(p)));
+    events.emit('stats_changed', undefined);
+    events.emit('ability_used', { ability: 'item' });
+  }
+
+  /** A bomb can be set down on this ground point: open floor, no pit, water or solid thing. */
+  private bombFits(p: Point): boolean {
+    // Chests, pots, NPCs and the like are static bodies.
+    const solid = this.physics.overlapRect(p.x - 1, p.y - 2, 2, 2, false, true).length > 0;
+    return !solid && this.throwCanPass(p) && !this.bombSinks(p);
+  }
+
+  /** A bomb coming down here drops into a pit or water. */
+  private bombSinks({ x, y }: Point): boolean {
+    const spot = { x: x - 1, y: y - 1, width: 2, height: 2 };
+    const { gaps, flyovers } = this.room.objects;
+    return [...gaps, ...flyovers].some((area) => rectsOverlap(area, spot));
+  }
+
+  /** The lit bomb in front of Tanner, if he's the one leading. */
+  private bombInFront(): LitBomb | undefined {
+    const { id, sprite, facing } = this.leader;
+    if (id !== LIFT_BOY) return undefined;
+    return this.bombs.inFront(sprite.x, sprite.y, facing, TALK.front);
+  }
+
+  /** Tanner picks a lit bomb up, as he lifts a pot; its fuse keeps burning. */
+  private liftBomb(bomb: LitBomb): void {
+    const boy = this.leader;
+    boy.sprite.setVelocity(0, 0);
+    this.liftMs = LIFT_MS;
+    this.bombs.lift(bomb, boy.sprite, LIFT_MS);
+    if (boy.art.lift) boy.sprite.play(animationKey(boy.art.lift, boy.facing));
+    events.emit('ability_used', { ability: 'interact' });
+  }
+
+  /** Fuses burn; the ones that run out blow up. */
+  private updateBombs(delta: number): void {
+    for (const at of this.bombs.update(delta, (p) => this.bombSinks(p))) this.explode(at);
+  }
+
+  /**
+   * A bomb goes off: it hurts enemies and the leader near it, breaks pots, rocks, cracked
+   * walls and boulders, and sets off other bombs.
+   */
+  private explode(at: Point): void {
+    const middle = { x: at.x, y: at.y - BOMB_MIDDLE_HEIGHT };
+    const reaches = (box: Rect) => inBlast(middle, box);
+    this.bang(middle);
+    for (const enemy of [...this.enemies]) {
+      if (enemy.defeated || !reaches(enemy.hurtbox)) continue;
+      const knockback = knockbackVelocity(middle, enemy.feet, BOMB_KNOCKBACK_SPEED);
+      this.damageEnemy(enemy, { damage: BOMB_DAMAGE, knockback });
+    }
+    const leader = this.leader;
+    const safe = isInvulnerable(this.teamInvulnerability) || leader.dashMs > 0;
+    if (!safe && reaches(this.hurtboxOf(leader))) this.hurtLeader(BOMB_BOY_DAMAGE, middle);
+    for (const broken of this.liftables.blast(reaches)) this.shatter(broken);
+    const state = getState();
+    if (this.breakables.blast(middle, state).flagged) saves.save(state);
+    this.bombs.setOff((bomb) => reaches({ x: bomb.x - 1, y: bomb.y - 2, width: 2, height: 2 }));
+  }
+
+  /** The flash, sparks and shake of a bang (placeholder art until the Dungeon 2 art step). */
+  private bang(middle: Point): void {
+    this.cameras.main.shake(BOMB_SHAKE_MS, BOMB_SHAKE_INTENSITY);
+    const flash = this.add
+      .circle(middle.x, middle.y, BOMB_RADIUS, EXPLOSION.flashColor)
+      .setDepth(ABOVE_DEPTH - 1)
+      .setBlendMode(Phaser.BlendModes.ADD);
+    this.tweens.add({
+      targets: flash,
+      alpha: 0,
+      scale: 1.3,
+      duration: EXPLOSION.flashMs,
+      onComplete: () => flash.destroy(),
+    });
+    this.burst(middle.x, middle.y, EXPLOSION);
   }
 
   /** Throws the boomerang the way he holds, or faces. One at a time; he stands still for it. */
@@ -1620,6 +1752,7 @@ export class WorldScene extends Phaser.Scene {
       (low || isWalkable(this.room, ground.x, ground.y)) &&
       !this.puzzle.covers(spot) &&
       !this.vines.covers(spot) &&
+      !this.breakables.covers(spot) &&
       !this.fogWalls.covers(spot)
     );
   }
@@ -1634,6 +1767,7 @@ export class WorldScene extends Phaser.Scene {
       this.puzzle.covers(body) ||
       this.torches.covers(body) ||
       this.clearGates.covers(body) ||
+      this.breakables.covers(body) ||
       this.fogWalls.covers(body)
     );
   }
@@ -1648,7 +1782,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** A one-off burst of sparkles (a poof, a clink off a shell). */
-  private burst(x: number, y: number, spec: typeof POOF | typeof CLINK): void {
+  private burst(x: number, y: number, spec: typeof POOF | typeof CLINK | typeof EXPLOSION): void {
     const emitter = this.add.particles(x, y, 'sparkle', {
       speed: { min: spec.speedMin, max: spec.speedMax },
       lifespan: spec.lifespanMs,
@@ -1697,7 +1831,7 @@ export class WorldScene extends Phaser.Scene {
    * standing still on the carry's first frame. False when he isn't holding anything.
    */
   private animateCarry(boy: Boy, moving: boolean): boolean {
-    if (this.liftMs <= 0 && this.liftables.carrying === undefined) return false;
+    if (this.liftMs <= 0 && !this.carrying) return false;
     if (boy !== this.leader || !boy.art.carry) return false;
     if (this.liftMs > 0) return true;
     const key = animationKey(boy.art.carry, boy.facing);

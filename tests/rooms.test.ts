@@ -135,6 +135,8 @@ describe('parseRoomObjects', () => {
       crystals: [],
       liftables: [],
       vines: [],
+      cracked: [],
+      boulders: [],
       logs: [],
       flyovers: [],
       triggers: [],
@@ -979,6 +981,43 @@ describe('dark rooms, torches and glows', () => {
     expect(() => parseRoomObjects(vine({ x: 8, y: 16, width: 16, height: 16 }), 'm')).toThrow(
       /line up/,
     );
+  });
+
+  it('reads cracked walls (tile-aligned, with a flag) and boulders (flag optional)', () => {
+    const one = (obj: Partial<TiledObject>): TiledMap =>
+      makeMap([{ id: 1, name: '', x: 0, y: 0, ...obj }]);
+    const wall = one({
+      type: 'cracked',
+      x: 32,
+      y: 16,
+      width: 32,
+      height: 16,
+      properties: [str('flag', 'wall_test_bombs_alcove')],
+    });
+    expect(parseRoomObjects(wall, 'm').cracked).toEqual([
+      { x: 32, y: 16, width: 32, height: 16, flag: 'wall_test_bombs_alcove' },
+    ]);
+    const noFlag = one({ type: 'cracked', x: 32, y: 16, width: 16, height: 16 });
+    expect(() => parseRoomObjects(noFlag, 'm')).toThrow(/needs a flag/);
+    const offGrid = one({
+      type: 'cracked',
+      x: 8,
+      y: 16,
+      width: 16,
+      height: 16,
+      properties: [str('flag', 'wall_test_bombs_alcove')],
+    });
+    expect(() => parseRoomObjects(offGrid, 'm')).toThrow(/line up/);
+    const boulder = one({ type: 'boulder', x: 40, y: 48, point: true });
+    expect(parseRoomObjects(boulder, 'm').boulders).toEqual([{ x: 40, y: 48, flag: undefined }]);
+    const flagged = one({
+      type: 'boulder',
+      x: 40,
+      y: 48,
+      point: true,
+      properties: [str('flag', 'boulder_test_bombs_ledge')],
+    });
+    expect(parseRoomObjects(flagged, 'm').boulders[0]?.flag).toBe('boulder_test_bombs_ledge');
   });
 
   it('rejects an unknown glow colour or size, and a glow object without a glow', () => {

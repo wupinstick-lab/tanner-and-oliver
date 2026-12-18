@@ -7,7 +7,9 @@ import {
   DROP_LIFETIME_MS,
   DROPS,
   LOOT_TABLES,
+  type LootTable,
 } from '../src/data/loot';
+import { BOMB_START_MAX } from '../src/data/bombs';
 import { collectDrop, dropExpired, dropVisible, rollLoot } from '../src/systems/loot';
 
 describe('rollLoot', () => {
@@ -25,12 +27,28 @@ describe('rollLoot', () => {
   it('never drops something with no chance', () => {
     expect(rollLoot({ heart: 0, coin: 0 }, () => 0)).toBeNull();
   });
+
+  const pot = { heart: 0.1, coin: 0.2, bomb: 0.3 };
+
+  it('drops no bombs before the team has them', () => {
+    expect(rollLoot(pot, () => 0.35)).toBeNull();
+    expect(rollLoot(pot, () => 0.35, { hasBombs: true, bombsLeft: 4 })).toBe('bomb');
+    expect(rollLoot(pot, () => 0.65, { hasBombs: true, bombsLeft: 4 })).toBeNull();
+  });
+
+  it('always drops a bomb from a table that has them when the bag is empty', () => {
+    expect(rollLoot(pot, () => 0.99, { hasBombs: true, bombsLeft: 0 })).toBe('bomb');
+    expect(rollLoot({ heart: 0.1, coin: 0.1 }, () => 0.99, { hasBombs: true, bombsLeft: 0 })).toBe(
+      null,
+    );
+  });
 });
 
 describe('loot data', () => {
   it('keeps every table at a total chance of 1 or less', () => {
-    for (const table of Object.values(LOOT_TABLES)) {
-      expect(table.heart + table.coin).toBeLessThanOrEqual(1);
+    for (const table of Object.values<LootTable>(LOOT_TABLES)) {
+      const total = (table.heart ?? 0) + (table.coin ?? 0) + (table.bomb ?? 0);
+      expect(total).toBeLessThanOrEqual(1);
     }
   });
 
@@ -57,6 +75,15 @@ describe('collectDrop', () => {
     collectDrop(state, 'coin');
     collectDrop(state, 'coin');
     expect(state.coins).toBe(2 * DROPS.coin.amount);
+  });
+
+  it('puts bombs in the bag, never past what it holds', () => {
+    const state = createNewGameState();
+    collectDrop(state, 'bomb');
+    expect(state.counters.bombs).toBe(DROPS.bomb.amount);
+    state.counters.bombs = BOMB_START_MAX;
+    collectDrop(state, 'bomb');
+    expect(state.counters.bombs).toBe(BOMB_START_MAX);
   });
 });
 

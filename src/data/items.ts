@@ -1,5 +1,6 @@
 import type { FlagName } from './flags';
 import type { HintId } from './hints';
+import { BOMB_COUNTER, BOMB_START_MAX } from './bombs';
 
 export interface ItemDef {
   id: string;
@@ -18,6 +19,11 @@ export interface ItemDef {
   usedUpBy?: FlagName;
   /** Can be put on the Item button (picked on the Pause screen). */
   usable?: boolean;
+  /**
+   * An item used up a piece at a time (bombs): the counter in `GameState.counters` holding
+   * how many are left, filled to `amount` when the item is first found. The HUD shows it.
+   */
+  count?: { counter: string; amount: number };
 }
 
 /** Master item list from docs/STORY.md. */
@@ -78,9 +84,12 @@ export const ITEMS = {
   bombs: {
     id: 'bombs',
     name: 'Bombs',
-    description: 'Blow open cracked walls.',
+    description: 'Blow open cracked walls and boulders.',
     flag: 'has_bombs',
+    icon: 'item-bombs',
+    hint: 'bombs',
     usable: true,
+    count: { counter: BOMB_COUNTER, amount: BOMB_START_MAX },
   },
 } as const satisfies Record<string, ItemDef>;
 

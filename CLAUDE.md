@@ -849,10 +849,29 @@ they're done, and keep this section in sync with it.
   (`equippedItem`, `equipItem`, `cycleEquipped`, `usableItems`); a newly found usable item is
   picked at once. On the Pause screen left/right or a tap on an item moves a cream frame
   onto it (saved at once); a tap elsewhere resumes. The HUD's item box shows the pick (hidden
-  for an item with no icon: bombs until build step 2). The Item button does nothing with
-  bombs yet. Save version 6: the 5 → 6 migration (`equipBoomerang`) picks the boomerang for
-  teams that own it.
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 2: bombs. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+  for an item with no icon). Save version 6: the 5 → 6 migration (`equipBoomerang`) picks the
+  boomerang for teams that own it.
+  Build step 2, bombs: an item's `count` in ITEMS names its counter and how many it comes with
+  (`addItem` fills it); the HUD shows the count left of the item box and dims the icon at 0.
+  Bombs are `GameState.counters.bombs`, at most `bomb_max` (`BOMB_START_MAX`, 10). With bombs
+  picked the Item button sets a lit bomb a step ahead (at his feet against a wall; never in a
+  pit, water or a solid thing), at most `MAX_LIT_BOMBS`. It blinks faster and faster for
+  `BOMB_FUSE_MS`, then blows: a `BOMB_RADIUS` circle with a flash, sparks and a small shake. The
+  blast hurts enemies (`BOMB_DAMAGE`, knockback) and the leader (half a heart, unless dashing or
+  flickering), breaks lying pots and rocks, cracked walls and boulders, and sets off other lit
+  bombs. Tanner lifts a lit bomb (Interact, like a pot) and throws it 3 tiles; one landing over a
+  pit or water shrinks away and fizzles; one still in his hands blows over his head, and getting
+  hurt drops it. New Tiled objects: `cracked` (tile-aligned rectangle, `flag` `wall_<map>_<what>`,
+  cracked stone over a wall or doorway, gone for good once blasted) and `boulder` (point,
+  optional `flag` `boulder_<map>_<what>`; unflagged ones are back when the room loads); both
+  solid and stop the boomerang and thrown things. Drops: `bomb` (2 bombs) in the pot table, only
+  once the team has `has_bombs`, and a table with a bomb chance always gives one while the bag
+  is empty (`rollLoot` takes a `LootContext`). The `bombs` hint shows after the chest. Pure
+  logic in `systems/bombs.ts`, drawing in `entities/Bombs.ts` and `entities/Breakables.ts`,
+  numbers in `src/data/bombs.ts`. Placeholder art in `placeholderArt.ts` (`bomb`, `item-bombs`,
+  `drop-bomb`, `cracked-wall`, `rubble`; the boulder reuses `block-boulder`) until art step 6.
+  Test map: `test-bombs.tmj` (no door; `assets-source/maps/test-bombs.py`).
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 3: crumbling floor. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

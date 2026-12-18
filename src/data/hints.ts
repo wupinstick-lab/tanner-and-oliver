@@ -77,6 +77,13 @@ export const HINTS = {
     touchIcon: 'touch-icon-item',
     doneBy: 'item',
   },
+  /** Shown once the boys get the bombs (their `hint` in ITEMS). */
+  bombs: {
+    text: 'set a bomb',
+    keys: 'L',
+    touchIcon: 'touch-icon-item',
+    doneBy: 'item',
+  },
 } as const satisfies Record<string, HintDef>;
 
 export type HintId = keyof typeof HINTS;

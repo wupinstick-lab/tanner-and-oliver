@@ -67,8 +67,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 |-------|--------|
 | Mine tileset: walls, rails, crumbling floor | new (no pack matches) |
 | Mine cart and track switch | new |
-| Cracked wall and bomb-able boulder | new |
-| Bomb icon, bomb with fuse, explosion | new |
+| Cracked wall and bomb-able boulder | placeholder (cracked wall drawn in code, boulder reuses `block-boulder`) |
+| Bomb icon, bomb with fuse, explosion | placeholder (bomb drawn in code, explosion is a flash and sparks) |
 | Gloom slime sheets | made (`assets-source/slime-gloom/`) |
 | Rock beetle, crystal bat (16x16) | new |
 | Rocktopus boss | new |

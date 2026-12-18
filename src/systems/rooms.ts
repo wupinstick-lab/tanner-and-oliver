@@ -207,6 +207,24 @@ export interface VineSpot extends Rect {
   look: VineLook;
 }
 
+/**
+ * A wall a bomb blast breaks (Tiled `cracked`, tile-aligned): once it does, its flag is set
+ * and it's gone for good.
+ */
+export interface CrackedSpot extends Rect {
+  flag: FlagName;
+}
+
+/**
+ * A boulder a bomb blast breaks (Tiled `boulder`, at the middle of its base). With a flag
+ * it stays broken; without one it's back when the room loads.
+ */
+export interface BoulderSpot {
+  flag?: FlagName;
+  x: number;
+  y: number;
+}
+
 /** A pit the boys can't walk over but Oliver can dash across. */
 export interface GapSpot extends Rect {
   /** False when the map's own tiles show the gap (e.g. a creek), so no pit is drawn. */
@@ -332,6 +350,9 @@ export interface RoomObjects {
   /** Rocks and pots Tanner lifts; they come back each time the room is loaded. */
   liftables: LiftableSpot[];
   vines: VineSpot[];
+  /** Walls and boulders a bomb blast breaks. */
+  cracked: CrackedSpot[];
+  boulders: BoulderSpot[];
   /** Lanes rolling logs cross again and again. */
   logs: LogLane[];
   /**
@@ -537,6 +558,8 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     crystals: [],
     liftables: [],
     vines: [],
+    cracked: [],
+    boulders: [],
     logs: [],
     flyovers: [],
     triggers: [],
@@ -694,6 +717,16 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.vines.push({ ...area, flag: stringProp(obj, 'flag', where, isFlagName), look });
         break;
       }
+      case 'cracked': {
+        const area = rectOf(obj, where);
+        if (!isTileAligned(area, map.tilewidth))
+          fail(where, 'a cracked wall must line up with the tiles');
+        out.cracked.push({ ...area, flag: requiredProp(obj, 'flag', where, isFlagName) });
+        break;
+      }
+      case 'boulder':
+        out.boulders.push({ flag: stringProp(obj, 'flag', where, isFlagName), x, y });
+        break;
       case 'flyover':
         out.flyovers.push(rectOf(obj, where));
         break;

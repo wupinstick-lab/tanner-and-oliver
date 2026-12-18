@@ -293,6 +293,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
   - Plan: `docs/plans/dungeon-2.md` (approved 2026-12-18; build order in §8)
   - [x] Build step 1: pick the Item button's item on the Pause screen (save version 6)
+  - [x] Build step 2: bombs, cracked walls and boulders, bomb drops (`test-bombs`; art in code)
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

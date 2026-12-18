@@ -110,6 +110,30 @@ const TOUCH_ICONS: PlaceholderTexture[] = [
   pattern('touch-icon-pause', ['##.##', '##.##', '##.##', '##.##', '##.##'], UI_CREAM),
 ];
 
+const BOMB_ROWS = [
+  '......ys..',
+  '.....f....',
+  '....of....',
+  '..oooooo..',
+  '.odmmmmdo.',
+  'odmhwmmmdo',
+  'odmhmmmmdo',
+  'odmmmmmddo',
+  'oddmmmdddo',
+  '.oddddddo.',
+  '..oooooo..',
+];
+const BOMB_COLORS = {
+  o: OUTLINE,
+  d: 0x3a3a4f,
+  m: 0x5a5a72,
+  h: 0x8282a0,
+  w: 0xdcdcec,
+  f: 0x946038,
+  y: 0xf0c850,
+  s: 0xfff0a0,
+};
+
 export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   {
     key: 'tile-grass-a',
@@ -203,5 +227,33 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
     ],
     { o: OUTLINE, h: 0xfff0a0, y: 0xf0c850, d: 0xd89a32, s: 0xa8642a },
   ),
+  // Bombs (Dungeon 2): the lit bomb, its icon and a bomb drop share one picture (Stone ramp
+  // body, Wood fuse, Gold spark) until the Dungeon 2 art step.
+  ...['bomb', 'item-bombs', 'drop-bomb'].map((key) => pixels(key, BOMB_ROWS, BOMB_COLORS)),
+  // A wall a bomb can break: stone blocks with a crack running through (Stone ramp).
+  pixels(
+    'cracked-wall',
+    [
+      'hhhhhhhhhhhhhhhh',
+      'mmmmmmmdmmmmmmmm',
+      'mmmommmdmmmmmmmm',
+      'mmmmommdmmmmmmmm',
+      'mmmmmoddmmmmmmmm',
+      'ddddddoddddddddd',
+      'mmmdmmmommmdmmmm',
+      'mmmdmmmmommdmmmm',
+      'mmmdmmmmmoodmmmm',
+      'mmmdmmmmmmmommmm',
+      'ddddddddddddoddd',
+      'mmmmmmmdmmmmmomm',
+      'mmmmmmmdmmmmmmom',
+      'mmmmmmmdmmmmmmmo',
+      'mmmmmmmdmmmmmmmm',
+      'dddddddddddddddd',
+    ],
+    { o: OUTLINE, d: 0x3a3a4f, m: 0x5a5a72, h: 0x8282a0 },
+  ),
+  // White so the rubble can be tinted (RUBBLE.tints in src/data/bombs.ts).
+  pattern('rubble', ['##', '##'], 0xffffff),
   ...TOUCH_ICONS,
 ];

@@ -45,8 +45,12 @@ export class PreloadScene extends Phaser.Scene {
     }
     for (const key of MAP_TILESETS) this.load.image(key, `assets/tilesets/${key}.png`);
     for (const key of Object.keys(MAPS)) this.load.tilemapTiledJSON(key, `assets/maps/${key}.tmj`);
+    // An icon still drawn in code (src/data/placeholderArt.ts) has no file yet.
+    const drawn = new Set(PLACEHOLDER_TEXTURES.map((tex) => tex.key));
     for (const item of Object.values(ITEMS)) {
-      if ('icon' in item) this.load.image(item.icon, `assets/sprites/${item.icon}.png`);
+      if ('icon' in item && !drawn.has(item.icon)) {
+        this.load.image(item.icon, `assets/sprites/${item.icon}.png`);
+      }
     }
     for (const { icon } of Object.values(PICKUPS))
       this.load.image(icon, `assets/sprites/${icon}.png`);
