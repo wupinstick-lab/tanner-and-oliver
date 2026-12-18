@@ -259,6 +259,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 2: `firefly-meadow`, `lighthouse-hill` (with Pip) and the village's `east-edge`
   - [x] Build step 3: fireflies, the HUD count and the meadow's blue dusk
   - [x] Build step 4: Pip gives the jar and the lantern; the lantern leaves the test room
+  - [x] Build step 5: the storm cutscene's scenery is built from the real maps (no rowboat)
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
   - Take the rowboat and jetty out of the `prologue-storm` cutscene (the boat lies in
