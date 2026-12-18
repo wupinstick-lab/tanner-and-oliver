@@ -10,6 +10,7 @@ import { DOOR_ROOTS_FPS, DOOR_ROOTS_SHEET, THORN_BUSH_FPS, THORN_BUSH_SHEET } fr
 import { BOOMERANG_FPS, BOOMERANG_FRAMES, BOOMERANG_TEXTURE, THROW_FPS } from './boomerang';
 import { SPORE_FRAMES, SPORE_TEXTURE } from './spores';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
+import { SHRINE_FPS, SHRINE_FRAMES, SHRINE_SHEETS } from './locks';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
 export const SHEET_DIRECTIONS: readonly Facing[] = ['down', 'left', 'right', 'up'];
@@ -222,6 +223,16 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     once: true,
   },
   { key: TORCH_LIT, animation: 'lit', frames: 4, fps: TORCH_FPS, directions: FACES_VIEWER },
+  // The Hero's Shrine's windows glowing, locked and open (assets-source/buildings/shrine_sheets.py).
+  ...Object.values(SHRINE_SHEETS).map(
+    (key): SpriteSheetDef => ({
+      key,
+      animation: 'glow',
+      frames: SHRINE_FRAMES,
+      fps: SHRINE_FPS,
+      directions: FACES_VIEWER,
+    }),
+  ),
   // The thorn bush rustling (assets-source/objects/thorn-bush/pack.py).
   {
     key: THORN_BUSH_SHEET,

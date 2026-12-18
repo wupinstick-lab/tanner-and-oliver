@@ -25,6 +25,7 @@ Record every third-party asset pack here before using it (see `docs/ART.md`).
 | The title painting (`sprites/title-art.jpg`) | Supplied by the author of this game | Includes the game logo |
 | The pine clusters (`tilesets/tiles-pines.png`) | Drawn by the author of this game | Our own art |
 | The buildings and the Thornroot Hollow entrance (`tilesets/tiles-buildings.png`) | Supplied by the author of this game, packed by `assets-source/buildings/pack.py` | |
+| The Hero's Shrine, locked and open, with its glowing windows (`sprites/hero-shrine-locked.png`, `sprites/hero-shrine-open.png`) | Supplied by the author of this game, packed by `assets-source/buildings/shrine_sheets.py` | |
 | The sloping earth cliffs (`tilesets/tiles-slope-cliff.png`) and the stone ruins (`tilesets/tiles-ruins.png`) | Hand-made for this game (`assets-source/objects/slope-cliff/paint.py`, `ruins/paint.py`) | Our own art |
 | The crossed roots over the ruins' doorway (`sprites/door-roots.png`) | PixelLab Pixen, finished by hand | Covered by PixelLab's Terms of Service, as above |
 | The app icon (`public/icons/`: Home Screen icon, web manifest icons and favicon) | PixelLab (generated for this project), then edited by hand | Covered by PixelLab's Terms of Service, as above. The 512 px icon is the 256 px source scaled 2x (nearest-neighbour); the smaller sizes are scaled down from it. |

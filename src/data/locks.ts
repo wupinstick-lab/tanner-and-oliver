@@ -4,10 +4,11 @@ import type { DialogueId } from './dialogue';
  * How a locked door looks (Tiled `lock` object, `look`): a closed and an open picture
  * placed by the middle of their bottom edge, the solid part of the building, and the
  * doorway in the middle of it that stays shut until the door is unlocked. Pictures are in
- * public/assets/sprites (sources in assets-source/objects/shrine, .../key-door and
- * .../chain-door).
+ * public/assets/sprites (sources in assets-source/buildings, assets-source/objects/key-door
+ * and .../chain-door).
  */
 export interface LockLookDef {
+  /** A still picture, or with `animated` a looping sheet in SPRITE_SHEETS (sprites.ts). */
   closed: string;
   /** Without one the door is simply gone once open (a key door sinks into the floor). */
   open?: string;
@@ -21,7 +22,14 @@ export interface LockLookDef {
   tryHeight: number;
   /** Where the "!" floats, above the bottom edge (px). */
   bubbleHeight: number;
+  /** Closed and open are looping sheets rather than still pictures. */
+  animated?: boolean;
 }
+
+/** The Hero's Shrine's glowing windows, locked and open (assets-source/buildings/shrine_sheets.py). */
+export const SHRINE_SHEETS = { locked: 'hero-shrine-locked', open: 'hero-shrine-open' } as const;
+export const SHRINE_FRAMES = 9;
+export const SHRINE_FPS = 8;
 
 /** How far in front of a door the leader may stand and still try it (px). */
 const DOOR_TRY_DEPTH = 12;
@@ -42,16 +50,20 @@ function wallDoor(closed: string, width: number, height: number): LockLookDef {
 }
 
 export const LOCK_LOOKS = {
-  /** The Hero's Shrine in Whispering Woods (docs/STORY.md Quest 1): 64x56. */
+  /**
+   * The Hero's Shrine in Whispering Woods (docs/STORY.md Quest 1): 76x87, its steps up to
+   * the door 20 px deep and the roof's overhang left walkable behind the solid front.
+   */
   shrine: {
-    closed: 'shrine-closed',
-    open: 'shrine-open',
-    bodyWidth: 64,
-    bodyHeight: 40,
+    closed: SHRINE_SHEETS.locked,
+    open: SHRINE_SHEETS.open,
+    animated: true,
+    bodyWidth: 76,
+    bodyHeight: 48,
     doorwayWidth: 22,
     tryWidth: 22,
     tryHeight: 12,
-    bubbleHeight: 34,
+    bubbleHeight: 50,
   },
   /**
    * Thornroot Hollow's small-key doors, one per wall they sit in (docs/plans/dungeon-1.md
