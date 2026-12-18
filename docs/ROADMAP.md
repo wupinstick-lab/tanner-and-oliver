@@ -30,6 +30,10 @@ Found while playing. Fix these before moving on to Dungeon 2 (step 17).
     door removes the Croak Key, a reload keeps it that way, a save from before the fix shows
     no leftover keys, Grandpa and the farmer still say the right lines, and lint and tests
     pass (add a test for the rule).
+  - **Fixed** (2026-12-18, branch `fix/used-keys`): an item's `usedUpBy` in ITEMS names the
+    flag of the lock it opens, and `listedItems` (`src/core/GameState.ts`) leaves it off the
+    Pause list once that flag is set. `has_*` flags and the inventory are unchanged, so no
+    save migration. Checked with a test save; left: your play-test opening both locks.
 
 ---
 

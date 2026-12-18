@@ -1,6 +1,6 @@
 import { HP_PER_HEART, STARTING_HEARTS } from '../data/constants';
 import type { FlagName } from '../data/flags';
-import { ITEMS, type ItemId } from '../data/items';
+import { ITEMS, type ItemDef, type ItemId } from '../data/items';
 import { START_MAP } from '../data/maps';
 
 export type BoyId = 'tanner' | 'oliver';
@@ -55,6 +55,14 @@ export function addItem(state: GameState, id: ItemId): boolean {
 /** The items in `ids` the team doesn't own yet. */
 export function missingItems(state: GameState, ids: readonly ItemId[]): ItemId[] {
   return ids.filter((id) => !state.inventory.includes(id));
+}
+
+/** The items to list (Pause screen): everything owned except keys whose lock is open. */
+export function listedItems(state: GameState): ItemId[] {
+  return state.inventory.filter((id) => {
+    const item: ItemDef = ITEMS[id];
+    return item.usedUpBy === undefined || !hasFlag(state, item.usedUpBy);
+  });
 }
 
 /** A heart container: one more heart, and every heart filled. */

@@ -8,6 +8,7 @@ import {
 } from '../src/data/constants';
 import { MAPS, MAP_TILESETS, START_MAP, dungeonOf, type MapKey } from '../src/data/maps';
 import { PICKUPS } from '../src/data/pickups';
+import { ITEMS, type ItemDef } from '../src/data/items';
 import {
   MAP_LAYERS,
   clearSpotAhead,
@@ -918,4 +919,18 @@ describe('Thornroot Hollow, room 9', () => {
     const back = pond.objects.doors.find((d) => d.targetMap === 'thornroot-snappers')!;
     expect(back.targetSpawn).toBe(door.name);
   });
+});
+
+describe('used-up keys', () => {
+  // Test rooms can't be reached in the game, so a second lock there doesn't count.
+  const locks = keys.filter((k) => !k.startsWith('test-')).flatMap((k) => rooms[k].objects.locks);
+  const usedUp = Object.values(ITEMS as Record<string, ItemDef>).filter((i) => i.usedUpBy);
+
+  it.each(usedUp.map((i) => [i.id, i] as const))(
+    '%s is used up by the flag of the one lock it opens',
+    (id, item) => {
+      const opens = locks.filter((l) => l.opener.kind === 'item' && l.opener.item === id);
+      expect(opens.map((l) => l.flag)).toEqual([item.usedUpBy]);
+    },
+  );
 });
