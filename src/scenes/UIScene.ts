@@ -3,10 +3,9 @@ import { HP_PER_HEART } from '../data/constants';
 import { events, getState } from '../core/GameContext';
 import { SharpText } from '../ui/SharpText';
 import { UI_CREAM, UI_NAVY } from '../ui/textStyles';
-import { BOOMERANG_ITEM } from '../data/boomerang';
 import { HEART_TEXTURES, HUD } from '../data/hud';
-import { ITEMS } from '../data/items';
-import { hasFlag } from '../core/GameState';
+import { ITEMS, type ItemDef } from '../data/items';
+import { equippedItem } from '../core/GameState';
 import { TouchControls } from '../ui/TouchControls';
 import { TOUCH_PAUSE_RESERVED_WIDTH } from '../data/touch';
 import { Controls } from '../core/Controls';
@@ -18,8 +17,6 @@ import { keysHeld } from '../systems/keys';
 import { fireflyCount, showsFireflyCount } from '../systems/fireflies';
 import { FIREFLY_GOAL } from '../data/fireflies';
 
-/** The item the box under the leader's name shows until bombs exist. */
-const ITEM_BOX_ITEM = BOOMERANG_ITEM;
 const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
 
 /**
@@ -29,8 +26,9 @@ const BOY_NAMES = { tanner: 'Tanner', oliver: 'Oliver' } as const;
 export class UIScene extends Phaser.Scene {
   /** Hearts, coins and small keys in one row on a navy plate; rebuilt when they change. */
   private stats!: Phaser.GameObjects.Container;
-  /** The Item button's item (the boomerang, for now) in a small framed box. */
+  /** The Item button's item (picked on the Pause screen) in a small framed box. */
   private itemBox!: Phaser.GameObjects.Container;
+  private itemIcon!: Phaser.GameObjects.Image;
   /** The leader's name on its plate, its right edge at x 0. */
   private namePlate!: Phaser.GameObjects.Container;
   private hudVisible = true;
@@ -72,11 +70,16 @@ export class UIScene extends Phaser.Scene {
     this.hudVisible = visible;
     this.stats.setVisible(visible);
     this.namePlate.setVisible(visible);
-    this.itemBox.setVisible(visible && this.hasItem());
+    this.itemBox.setVisible(visible && this.showsItem());
   }
 
-  private hasItem(): boolean {
-    return hasFlag(getState(), ITEMS[ITEM_BOX_ITEM].flag);
+  /** Shows the Item button's item in the box; false when there is none (or no picture yet). */
+  private showsItem(): boolean {
+    const id = equippedItem(getState());
+    const item: ItemDef | undefined = id === undefined ? undefined : ITEMS[id];
+    if (item?.icon === undefined) return false;
+    this.itemIcon.setTexture(item.icon);
+    return true;
   }
 
   /** A navy box with a cream border, like the dialogue box, round the item's icon. */
@@ -88,12 +91,13 @@ export class UIScene extends Phaser.Scene {
       .fillRect(0, 0, size, size)
       .lineStyle(1, UI_CREAM, 1)
       .strokeRect(0.5, 0.5, size - 1, size - 1);
-    const icon = this.add.image(size / 2, size / 2, ITEMS[ITEM_BOX_ITEM].icon);
+    // Its picture is set by showsItem.
+    this.itemIcon = this.add.image(size / 2, size / 2, '__DEFAULT');
     return this.add
       .container(
         this.scale.width - HUD.margin - size,
         HUD.margin + HUD.plateHeight + HUD.itemBoxGap,
-        [frame, icon],
+        [frame, this.itemIcon],
       )
       .setVisible(false);
   }
@@ -116,7 +120,7 @@ export class UIScene extends Phaser.Scene {
       showsFireflyCount(state) ? fireflyCount(state) : undefined,
     );
     this.drawName(BOY_NAMES[state.activeBoy]);
-    this.itemBox.setVisible(this.hudVisible && this.hasItem());
+    this.itemBox.setVisible(this.hudVisible && this.showsItem());
   }
 
   /**

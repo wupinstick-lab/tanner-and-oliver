@@ -16,6 +16,8 @@ export interface ItemDef {
    * and isn't listed any more. Its own `flag` stays set, since dialogue reads it.
    */
   usedUpBy?: FlagName;
+  /** Can be put on the Item button (picked on the Pause screen). */
+  usable?: boolean;
 }
 
 /** Master item list from docs/STORY.md. */
@@ -49,6 +51,7 @@ export const ITEMS = {
     flag: 'has_boomerang',
     icon: 'item-boomerang',
     hint: 'item',
+    usable: true,
   },
   croak_key: {
     id: 'croak_key',
@@ -77,6 +80,7 @@ export const ITEMS = {
     name: 'Bombs',
     description: 'Blow open cracked walls.',
     flag: 'has_bombs',
+    usable: true,
   },
 } as const satisfies Record<string, ItemDef>;
 
