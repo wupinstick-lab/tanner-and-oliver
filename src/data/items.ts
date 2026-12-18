@@ -11,6 +11,11 @@ export interface ItemDef {
   icon?: string;
   /** A control hint shown once it's been held up (how to use it). */
   hint?: HintId;
+  /**
+   * For a key that opens one lock: that lock's flag. Once it's set the key has done its job
+   * and isn't listed any more. Its own `flag` stays set, since dialogue reads it.
+   */
+  usedUpBy?: FlagName;
 }
 
 /** Master item list from docs/STORY.md. */
@@ -21,6 +26,7 @@ export const ITEMS = {
     description: 'Opens the Hero’s Shrine. Slightly chicken-flavored.',
     flag: 'has_shrine_key',
     icon: 'item-shrine-key',
+    usedUpBy: 'shrine_unlocked',
   },
   sword: {
     id: 'sword',
@@ -50,6 +56,7 @@ export const ITEMS = {
     description: 'Opens the big door in Thornroot Hollow. Wears a tiny crown.',
     flag: 'has_croak_key',
     icon: 'item-croak-key',
+    usedUpBy: 'door_thornroot_snappers_north',
   },
   glow_stone_1: {
     id: 'glow_stone_1',

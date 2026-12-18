@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import { GAME_HEIGHT, GAME_WIDTH } from '../data/constants';
 import { Controls } from '../core/Controls';
 import { getState, modes } from '../core/GameContext';
+import { listedItems } from '../core/GameState';
 import { ITEMS } from '../data/items';
 import { SharpText } from '../ui/SharpText';
 import { UI_NAVY } from '../ui/textStyles';
@@ -38,7 +39,7 @@ export class PauseScene extends Phaser.Scene {
   }
 
   private showItems(): void {
-    const owned = getState().inventory;
+    const owned = listedItems(getState());
     const label = owned.length > 0 ? 'Items' : 'No items yet';
     new SharpText(this, GAME_WIDTH / 2, ITEMS_LABEL_Y, label).setOrigin(0.5);
     owned.forEach((id, i) => {
