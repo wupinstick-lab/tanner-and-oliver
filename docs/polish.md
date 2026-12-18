@@ -18,6 +18,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 - [ ] [grandpa-house] the interior looks messy: furniture is crowded along the top wall, the armchair floats in the middle and the bed overlaps the log wall. Try a tidier layout with furniture against the walls and clear floor in the middle.
 - [ ] [doors] the boys walk too far into a house or door before the room change starts. Try moving the door trigger to the doorway's edge so the change starts when they reach the door.
 - [ ] [houses] the house buildings are too small for their doors, so a door is only as tall as the boys. Try larger buildings with doors tall enough to fit the characters.
+- [ ] [crumbling floor] after Oliver dashes over a crumbling band and lands close to it, the spot behind him is on the band, so Tanner reappears overlapping him. Try `spotBehind` looking beside him too, or a little further ahead.
 - [ ] [pinebrook-village] the fountain now stands on plain grass in the south field, away from the road. Try a small cobble square round it, or a path to it from the road.
 - [ ] [pinebrook-village] the south-east field is empty since the paddock went. Try trees, flowers or a small garden there.
 - [ ] [farm-fields] the hen pen and the crop garden in the village stop at the map edge. Try carrying the fence posts and the tilled rows up into the bottom of the farm fields (move the tree there) so they run on.

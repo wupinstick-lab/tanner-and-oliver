@@ -2,7 +2,8 @@
 
 Bombs, Rocktopus, Glow Stone 2. **Status: approved** on 2026-12-18, with the recommended answers in §9.
 Done: build step 1 (the Item button's item, picked on the Pause screen; save version 6) and
-build step 2 (bombs, cracked walls and boulders, `test-bombs`; placeholder art in code).
+build step 2 (bombs, cracked walls and boulders, `test-bombs`; placeholder art in code) and
+build step 3 (crumbling floor, `test-crumble`; placeholder art in code).
 
 Sources: `docs/STORY.md` (Dungeon 2, enemy roster, gating rules), `docs/ART.md` (Gloomstone
 Mines mood: dark and sparkly, Stone ramp, crystal cyan `#5ce0e8` and violet `#a070e0` glow;
@@ -99,7 +100,8 @@ boomerang if owned). New items picked automatically when first got.
 ### 2.3 Crumbling floor (new, small)
 
 - Tiled `crumble` rectangle (tile-aligned). Each tile cracks when the leader's feet touch it
-  and falls after `CRUMBLE_MS` (about 0.35 s, a short shake first), leaving a pit: a `gap`
+  and falls after `CRUMBLE_MS` (0.15 s, a short shake first; at 0.35 s both boys could
+  simply walk across, since a boy's middle is over a tile for only about 0.2 s), leaving a pit: a `gap`
   until the room loads again. Walking across, he falls into the hole: back where he stepped
   on, unhurt (today's gap rule). A dash doesn't touch the floor, so Oliver crosses; after the
   dash Tanner reappears beside him (today's rule). Only the leader breaks tiles.

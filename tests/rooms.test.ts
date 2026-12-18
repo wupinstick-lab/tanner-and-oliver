@@ -136,6 +136,7 @@ describe('parseRoomObjects', () => {
       liftables: [],
       vines: [],
       cracked: [],
+      crumbles: [],
       boulders: [],
       logs: [],
       flyovers: [],
@@ -1018,6 +1019,17 @@ describe('dark rooms, torches and glows', () => {
       properties: [str('flag', 'boulder_test_bombs_ledge')],
     });
     expect(parseRoomObjects(flagged, 'm').boulders[0]?.flag).toBe('boulder_test_bombs_ledge');
+  });
+
+  it('reads crumbling floors, which must line up with the tiles', () => {
+    const one = (obj: Partial<TiledObject>): TiledMap =>
+      makeMap([{ id: 1, name: '', x: 0, y: 0, ...obj }]);
+    const floor = one({ type: 'crumble', x: 32, y: 16, width: 48, height: 16 });
+    expect(parseRoomObjects(floor, 'm').crumbles).toEqual([
+      { x: 32, y: 16, width: 48, height: 16 },
+    ]);
+    const offGrid = one({ type: 'crumble', x: 32, y: 20, width: 16, height: 16 });
+    expect(() => parseRoomObjects(offGrid, 'm')).toThrow(/line up/);
   });
 
   it('rejects an unknown glow colour or size, and a glow object without a glow', () => {
