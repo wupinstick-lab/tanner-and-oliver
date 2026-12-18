@@ -104,7 +104,7 @@ import { ClearGates } from '../entities/ClearGates';
 import { FogWalls } from '../entities/FogWalls';
 import { fogStands } from '../systems/fogWalls';
 import { CHICKEN_CAUGHT_DIALOGUE, CHICKEN_SWALLOWED } from '../data/chicken';
-import { ITEMS, type ItemDef } from '../data/items';
+import { ITEMS, type ItemDef, type ItemId } from '../data/items';
 import { PushPuzzle, type Lean, type Pusher } from '../entities/PushPuzzle';
 import { Liftables, type Broken, type LyingLiftable } from '../entities/Liftables';
 import { throwKnockback } from '../systems/lifting';
@@ -442,9 +442,10 @@ export class WorldScene extends Phaser.Scene {
       events.on('dialogue_speaking', ({ speaker }) => this.showSpeaking(speaker)),
       events.on('spores_released', (at) => this.spores.puff(at)),
       events.on('boss_croaked', (at) => this.croakSlimes(at)),
-      events.on('dialogue_finished', () => {
+      events.on('dialogue_finished', ({ gave }) => {
         this.talkEndedFrame = this.game.loop.frame;
-        this.showHintsAfterTalk();
+        if (gave) this.holdUpGift(gave);
+        else this.showHintsAfterTalk();
       }),
     ];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
@@ -1430,6 +1431,16 @@ export class WorldScene extends Phaser.Scene {
     this.pickups = this.pickups.filter((p) => p !== pickup);
     this.fetching.delete(pickup);
     if (def.holdUp) this.holdUpPickup(def);
+  }
+
+  /** An item someone handed over in a conversation: held up with its banner, like a chest's. */
+  private holdUpGift(id: ItemId): void {
+    if (!modes.transition('Cutscene')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    const item: ItemDef = ITEMS[id];
+    events.emit('treasure_got', { message: gotMessage(item.name) });
+    this.holdUpTreasure(item.icon, undefined, item.hint ? [item.hint] : []);
   }
 
   /** A treasure lying about: held up with its banner, like a chest's. */

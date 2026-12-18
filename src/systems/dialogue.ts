@@ -1,4 +1,5 @@
-import { setFlag, type BoyId, type GameState } from '../core/GameState';
+import { addItem, setFlag, type BoyId, type GameState } from '../core/GameState';
+import type { ItemId } from '../data/items';
 import type { Conversation, DialogueId, DialogueLine, DialogueVariant } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 import { textWidth } from './textWidth';
@@ -79,9 +80,17 @@ export function resolveDialogue(
   return variants[id]?.find((v) => hasFlag(v.when))?.use ?? id;
 }
 
-/** Sets the conversation's world flag (if any) once it has been read to the end. */
-export function finishConversation(state: GameState, conversation: Conversation): void {
+/**
+ * Sets the conversation's world flag (if any) once it has been read to the end, and hands
+ * over its item. Returns the item if the team didn't have it yet.
+ */
+export function finishConversation(
+  state: GameState,
+  conversation: Conversation,
+): ItemId | undefined {
   if (conversation.setsFlag) setFlag(state, conversation.setsFlag);
+  const item = conversation.givesItem;
+  return item && addItem(state, item) ? item : undefined;
 }
 
 /** Steps through one conversation: types each line out, then waits for Interact. */

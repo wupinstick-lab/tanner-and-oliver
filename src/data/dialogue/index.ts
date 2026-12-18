@@ -59,6 +59,11 @@ import {
 import {
   FIREFLIES_ALL,
   FIREFLY_FIRST,
+  FIREFLY_MEADOW_ARRIVE,
+  GRANDPA_AFTER_LANTERN,
+  PIP_AFTER,
+  PIP_LANTERN,
+  PIP_WAITING,
   HILL_COVE_FOG,
   LIGHTHOUSE_DOOR,
   MEADOW_LAKE_FOG,
@@ -124,6 +129,11 @@ export const DIALOGUES = {
   shrine_slimes: SHRINE_SLIMES,
   sign_lighthouse_hill_open: SIGN_LIGHTHOUSE_HILL_OPEN,
   pip: PIP,
+  pip_waiting: PIP_WAITING,
+  pip_lantern: PIP_LANTERN,
+  pip_after: PIP_AFTER,
+  grandpa_after_lantern: GRANDPA_AFTER_LANTERN,
+  firefly_meadow_arrive: FIREFLY_MEADOW_ARRIVE,
   firefly_first: FIREFLY_FIRST,
   fireflies_all: FIREFLIES_ALL,
   lighthouse_door: LIGHTHOUSE_DOOR,
@@ -146,6 +156,7 @@ export interface DialogueVariant {
  */
 export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVariant[]>> = {
   grandpa: [
+    { when: 'has_lantern', use: 'grandpa_after_lantern' },
     { when: 'd1_cleared', use: 'grandpa_after_d1' },
     { when: 'has_sword', use: 'grandpa_after_gear' },
     { when: 'has_shrine_key', use: 'grandpa_got_key' },
@@ -153,6 +164,11 @@ export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVari
   ],
   farmer: [{ when: 'has_shrine_key', use: 'farmer_thanks' }],
   sign_lighthouse_hill: [{ when: 'd1_cleared', use: 'sign_lighthouse_hill_open' }],
+  pip: [
+    { when: 'has_lantern', use: 'pip_after' },
+    { when: 'fireflies_all_caught', use: 'pip_lantern' },
+    { when: 'quest2_started', use: 'pip_waiting' },
+  ],
 };
 
 export function isDialogueId(value: string): value is DialogueId {

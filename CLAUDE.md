@@ -274,7 +274,7 @@ Old tilesets retired (Phase 4.5 done): `tiles-cliff`, `tiles-house-red`, `tiles-
 `tiles-objects`, `tiles-water-ripple-anim` and `sprites/item-sword.png` are deleted, as are the
 whole-sheet imports (see below). Three old sheets remain: `tiles-overworld` (Pinebrook's
 fountain and hen coop, and the test rooms), `tiles-trees` and `tiles-cave` (test rooms only;
-they can go with the test rooms once Quest 2 moves the lantern to Pip). LICENSES.md lists
+they can go with the test rooms, now that the lantern comes from Pip). LICENSES.md lists
 only what is shipped, with a row for the Super Retro Odyssey pack (the slate cliff).
 
 Source packs live in `assets-source/super-retro-world/` and are never committed. The packs
@@ -598,8 +598,7 @@ they're done, and keep this section in sync with it.
   `systems/torches.ts`, `entities/TorchPuzzle.ts`, `src/data/torches.ts`. Torch art
   (`torch-unlit.png`, 4-frame `torch-lit` sheet) and the lantern icon `item-lantern` are
   hand-painted in ART.md colours (`assets-source/objects/torch/paint.py`; lantern from a
-  PixelLab Pixen draft, drafts in `assets-source/items/lantern/`). Test: a `lantern` pickup
-  in `test-room` (moves to Pip in Quest 2) and `test-dark.tmj` (cave tiles) through the
+  PixelLab Pixen draft, drafts in `assets-source/items/lantern/`). Test: `test-dark.tmj` (cave tiles) through the
   test room's west edge: 3 torches, a torch gate and a coin chest behind it, a crystal.
 - Prologue (ROADMAP step 13): a new game plays the storm cutscene, then starts in the
   treehouse (`START_MAP`). Cutscenes are data in `src/data/cutscenes/` (actors, lights and
@@ -644,7 +643,7 @@ they're done, and keep this section in sync with it.
   (60x22; rebuilt with the Super Retro World tiles in Phase 4.5 step 4, see the asset switch
   section; the old `tiles-house-red` is deleted), north to `whispering-woods` (40x22) and the Hero's Shrine (`heros-shrine` trial room,
   `heros-shrine-altar`). The test rooms can no longer be reached (no doors lead to them;
-  test-room keeps the lantern until Quest 2). Story: arrival trigger, Grandpa starts the quest
+  the lantern comes only from Pip now). Story: arrival trigger, Grandpa starts the quest
   (`quest1_started`); conversations can have flag variants (`DIALOGUE_VARIANTS`,
   `resolveDialogue`: Grandpa and the farmer change their lines as the quest moves on). Farm
   gate trigger + hints (since world plan v2 one trigger over the farm fields' meadow, so it
@@ -811,7 +810,7 @@ they're done, and keep this section in sync with it.
   `d1_cleared`); edit them in `public/assets/maps` from now on. Fog walls with no flag shut their
   east edges until `glimmer-lake` and `pebble-cove` come in (take out the `lake-fog` / `cove-fog`
   gate and inspect then), and `lighthouse-door` is only an `inspect` on a solid tile until there is
-  an inside. Pip (`pip-nervous-idle`, `pip-talk`) stands on the hill with stand-in lines;
+  an inside. Pip (`pip-nervous-idle`, `pip-talk`) stands on the hill;
   the farm fields' `east-edge` road (rows 16-17) leads to the hill's `west-edge`, onto a farm corner
   (barn, crops) that cliffs and fence wall off from the rest of the hill (`farm-hill-road.py`); Quest 2's
   lines are in `src/data/dialogue/quest2.ts`. New sheets: `tiles-meadow`, `tiles-hill`.
@@ -831,7 +830,15 @@ they're done, and keep this section in sync with it.
   (`DUSK_COLOR`, `DUSK_ALPHA` in `src/data/lighting.ts`; look B, picked from
   `assets-source/objects/firefly/dusk-options.png`); fireflies and glows light it up, the
   lantern doesn't (that's for `dark` maps).
-- Next: Quest 2, build step 4 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Pip and the lantern (Quest 2 build step 4): the boys' first look at the meadow (trigger
+  `meadow-arrive` across its west end); Pip's lines change with the quest (`pip`,
+  `pip_waiting`, `pip_lantern`, `pip_after` in `DIALOGUE_VARIANTS`): he gives the jar
+  (`quest2_started`), waits, then fills the lantern and hands it over. A `Conversation` may
+  have `givesItem`: when it ends the item is added (`finishConversation` returns it) and the
+  leader holds it up with the "You got" banner (`dialogue_finished` carries `gave`). Grandpa
+  says `grandpa_after_lantern` once the boys have it. Map edits by
+  `assets-source/maps/quest2-pip-lantern.py`; `tests/quest2.test.ts` runs the quest through.
+- Next: Quest 2, build step 5 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

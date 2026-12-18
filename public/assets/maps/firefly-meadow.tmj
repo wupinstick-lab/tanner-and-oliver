@@ -3052,6 +3052,30 @@
      "width": 0,
      "x": 296.0,
      "y": 184.0
+    },
+    {
+     "height": 192,
+     "id": 25,
+     "name": "meadow-arrive",
+     "point": false,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "trigger_firefly_meadow_arrive"
+      },
+      {
+       "name": "dialogue_id",
+       "type": "string",
+       "value": "firefly_meadow_arrive"
+      }
+     ],
+     "rotation": 0,
+     "type": "trigger",
+     "visible": true,
+     "width": 16,
+     "x": 64,
+     "y": 48
     }
    ],
    "opacity": 1,
@@ -3955,7 +3979,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 25,
+ "nextobjectid": 26,
  "orientation": "orthogonal",
  "properties": [
   {

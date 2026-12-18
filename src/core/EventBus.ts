@@ -32,7 +32,8 @@ export interface GameEvents {
   };
   /** Who is talking right now (their line is typing out), or null when nobody is. */
   dialogue_speaking: { speaker: SpeakerId | null };
-  dialogue_finished: { dialogueId: DialogueId };
+  /** `gave` is an item the conversation just handed over (to be held up). */
+  dialogue_finished: { dialogueId: DialogueId; gave?: ItemId };
   /** Close the dialogue box without finishing the conversation (a skipped cutscene). */
   dialogue_cancelled: undefined;
   boy_swapped: { active: BoyId };

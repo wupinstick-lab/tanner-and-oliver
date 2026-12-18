@@ -137,11 +137,15 @@ export class DialogueBox {
     this.root.setVisible(false);
     this.setSpeaking(null);
     const state = getState();
-    finishConversation(state, runner.conversation);
+    const gave = finishConversation(state, runner.conversation);
     // A conversation that moves the story on (e.g. Grandpa starting a quest) is kept.
-    if (runner.conversation.setsFlag) saves.save(state);
+    if (runner.conversation.setsFlag || gave) {
+      saves.save(state);
+      events.emit('stats_changed', undefined);
+    }
+    if (gave) events.emit('item_collected', { id: gave });
     modes.transition(this.returnTo);
-    if (dialogueId) events.emit('dialogue_finished', { dialogueId });
+    if (dialogueId) events.emit('dialogue_finished', { dialogueId, gave });
   }
 
   /** Closes the box mid-conversation: no flag is set and nobody hears it finished. */
