@@ -11,6 +11,16 @@ export const FLAGS = [
   'has_boomerang',
   'has_croak_key',
   'd1_cleared',
+  // Quest 2: Pip has given the boys a jar and asked for five fireflies.
+  'quest2_started',
+  // Quest 2: all five fireflies are in the jar.
+  'fireflies_all_caught',
+  // Fireflies in the jar: one flag per firefly, named firefly_<map>_<what>.
+  'firefly_meadow_fast_1',
+  'firefly_meadow_fast_2',
+  'firefly_meadow_rock_1',
+  'firefly_meadow_rock_2',
+  'firefly_meadow_high',
   'glowstone_1',
   'heart_container_d1',
   'has_lantern',

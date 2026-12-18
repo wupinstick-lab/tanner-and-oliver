@@ -257,6 +257,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [ ] 16. Quest 2: Firefly Meadow, Pip, the Lantern (in progress; build order in docs/plans/quest-2.md §6)
   - [x] Build step 1: Gloom fog walls
   - [x] Build step 2: `firefly-meadow`, `lighthouse-hill` (with Pip) and the village's `east-edge`
+  - [x] Build step 3: fireflies, the HUD count and the meadow's blue dusk
   - Maps: the village's `east-edge` and fog wall gate (`d1_cleared`), `firefly-meadow`
     (2x2) and `lighthouse-hill` (2x2, with `lighthouse-door`)
   - Take the rowboat and jetty out of the `prologue-storm` cutscene (the boat lies in

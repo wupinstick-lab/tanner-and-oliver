@@ -27,6 +27,8 @@ import { bossArena } from '../src/systems/croakwartBrain';
 import { landingSpot, type Point } from '../src/systems/dash';
 import { SWORD_REACH } from '../src/data/combat';
 import { BOOMERANG_HEIGHT, BOOMERANG_HIT_SIZE, BOOMERANG_RANGE } from '../src/data/boomerang';
+import { FIREFLY_HEIGHT } from '../src/data/fireflies';
+import { FIREFLY_FLAGS, boomerangBox, underRock } from '../src/systems/fireflies';
 
 /** The real map files, exactly as the game loads them. */
 const files = import.meta.glob<string>('../public/assets/maps/*.tmj', {
@@ -422,6 +424,69 @@ describe('Quest 2 maps', () => {
       // Something to read where the path meets the fog.
       expect(inspects.some((i) => rectsOverlap(i, fogWalls[0]!))).toBe(true);
     }
+  });
+
+  describe('fireflies', () => {
+    const { fireflies, liftables } = meadow.objects;
+    const inMeadow = walkFrom(meadow, spawnOf(meadow, 'west-edge'), meadow.objects.fogWalls);
+    const ofKind = (kind: string) => fireflies.filter((f) => f.kind === kind);
+
+    it('is the only map at dusk', () => {
+      expect(keys.filter((k) => rooms[k].dusk)).toEqual(['firefly-meadow']);
+    });
+
+    it('has all five, two fast, two under rocks and one high, each with its own flag', () => {
+      expect(fireflies.map((f) => f.flag).sort()).toEqual([...FIREFLY_FLAGS].sort());
+      expect([ofKind('fast'), ofKind('rock'), ofKind('high')].map((k) => k.length)).toEqual([
+        2, 2, 1,
+      ]);
+    });
+
+    it('hides each rock one under a rock Tanner can reach, and one rock hides nothing', () => {
+      const rocks = liftables.filter((l) => l.look === 'rock');
+      for (const fly of ofKind('rock')) {
+        const rock = rocks.find((r) => underRock(fly, r));
+        expect(rock, fly.flag).toBeDefined();
+        const around = { x: rock!.x - 16, y: rock!.y - 20, width: 32, height: 28 };
+        expect(reaches(inMeadow, around), fly.flag).toBe(true);
+      }
+      expect(rocks.filter((r) => !ofKind('rock').some((f) => underRock(f, r)))).toHaveLength(1);
+    });
+
+    it("lets Oliver into each fast one's area", () => {
+      for (const fly of ofKind('fast')) expect(reaches(inMeadow, fly.area!), fly.flag).toBe(true);
+    });
+
+    it('can throw the boomerang at the high one from somewhere the boys can stand', () => {
+      const fly = ofKind('high')[0]!;
+      const box = boomerangBox(fly, FIREFLY_HEIGHT.high);
+      const clearLine = (from: Point, to: Point) => {
+        const steps = Math.ceil(Math.hypot(to.x - from.x, to.y - from.y) / 4);
+        for (let i = 0; i <= steps; i++) {
+          const x = from.x + ((to.x - from.x) * i) / steps;
+          const y = from.y + ((to.y - from.y) * i) / steps;
+          if (!isWalkable(meadow, x, y)) return false;
+        }
+        return true;
+      };
+      const throwsFrom = inMeadow.filter((spot) =>
+        [
+          { x: box.x + box.width / 2, y: spot.y },
+          { x: spot.x, y: box.y + box.height / 2 },
+        ].some(
+          (target) =>
+            Math.hypot(target.x - spot.x, target.y - spot.y) <= BOOMERANG_RANGE &&
+            rectsOverlap(box, {
+              x: target.x - 1,
+              y: target.y - BOOMERANG_HEIGHT - 1,
+              width: 2,
+              height: 2,
+            }) &&
+            clearLine(spot, target),
+        ),
+      );
+      expect(throwsFrom.length).toBeGreaterThan(0);
+    });
   });
 });
 

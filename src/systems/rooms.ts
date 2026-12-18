@@ -32,6 +32,8 @@ import { isUpDown, type LogLane } from './logs';
 import { LOG_LENGTH } from '../data/logs';
 import type { FogWallSpot } from './fogWalls';
 import { FOG_LOOK } from '../data/fog';
+import { FIREFLY_KINDS, type FireflyKind } from '../data/fireflies';
+import { isFireflyFlag } from './fireflies';
 import { KEY_DOOR_DIALOGUE, LOCK_LOOKS, type LockLook } from '../data/locks';
 import type { LockOpener } from './keys';
 
@@ -285,6 +287,19 @@ export interface TorchSpot {
   y: number;
 }
 
+/**
+ * A Quest 2 firefly. A `fast` one roams `area` (a Tiled rectangle) and starts in its middle;
+ * a `rock` one hides under the rock at its point; a `high` one hovers over its point.
+ */
+export interface FireflySpot {
+  kind: FireflyKind;
+  /** Set once it's in the jar: firefly_<map>_<what>. */
+  flag: FlagName;
+  x: number;
+  y: number;
+  area?: Rect;
+}
+
 /** A small coloured light on any object with a `glow` property (a point, or a shape's middle). */
 export interface GlowSpot {
   color: GlowColor;
@@ -328,6 +343,7 @@ export interface RoomObjects {
   inspects: InspectSpot[];
   /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
   chickens: Rect[];
+  fireflies: FireflySpot[];
   locks: LockSpot[];
   pedestals: PedestalSpot[];
 }
@@ -342,6 +358,11 @@ export interface Room {
   collision: number[][];
   /** docs/STORY.md: dark rooms need the Lantern to enter, and are lit only by it and torches. */
   dark: boolean;
+  /**
+   * Evening outdoors (Firefly Meadow): a light blue shade over the map, which fireflies and
+   * other glows light up. Unlike `dark`, it needs no lantern.
+   */
+  dusk: boolean;
   objects: RoomObjects;
   defaultSpawn: Spawn;
 }
@@ -419,6 +440,10 @@ function roundRect({ x, y, width, height }: Rect): Rect {
 }
 
 /** A rectangle object's area; points and zero-sized shapes are a mistake in the map. */
+function isFireflyKind(value: string): value is FireflyKind {
+  return (FIREFLY_KINDS as readonly string[]).includes(value);
+}
+
 function rectOf(obj: TiledObject, where: string): Rect {
   const { x, y, width = 0, height = 0 } = obj;
   if (obj.point || width <= 0 || height <= 0)
@@ -517,6 +542,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     triggers: [],
     inspects: [],
     chickens: [],
+    fireflies: [],
     locks: [],
     pedestals: [],
   };
@@ -709,6 +735,24 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       case 'chicken':
         out.chickens.push(rectOf(obj, where));
         break;
+      case 'firefly': {
+        const kind = requiredProp(obj, 'kind', where, isFireflyKind);
+        const flag = requiredProp(obj, 'flag', where, isFireflyFlag);
+        if ((kind === 'fast') === Boolean(obj.point)) {
+          fail(
+            where,
+            kind === 'fast' ? 'a fast firefly is a rectangle' : 'this firefly is a point',
+          );
+        }
+        if (kind !== 'fast') {
+          out.fireflies.push({ kind, flag, x, y });
+          break;
+        }
+        const area = rectOf(obj, where);
+        const middle = { x: area.x + area.width / 2, y: area.y + area.height / 2 };
+        out.fireflies.push({ kind, flag, ...middle, area });
+        break;
+      }
       case 'lock':
         out.locks.push({
           look: requiredProp(obj, 'look', where, isLockLook),
@@ -801,9 +845,14 @@ export function collisionGrid(map: TiledMap, mapName: string): number[][] {
 
 /** The map's `dark` property (a bool in Tiled); maps without it are lit. */
 export function isDarkMap(map: TiledMap, mapName: string): boolean {
-  const value = map.properties?.find((p) => p.name === 'dark')?.value;
+  return mapFlag(map, mapName, 'dark');
+}
+
+/** A bool map property (Map > Map Properties in Tiled); false when the map hasn't got it. */
+function mapFlag(map: TiledMap, mapName: string, name: 'dark' | 'dusk'): boolean {
+  const value = map.properties?.find((p) => p.name === name)?.value;
   if (value === undefined) return false;
-  if (typeof value !== 'boolean') fail(mapName, 'the dark property must be a bool');
+  if (typeof value !== 'boolean') fail(mapName, `the ${name} property must be a bool`);
   return value;
 }
 
@@ -834,6 +883,7 @@ export function parseRoom(key: MapKey, map: TiledMap): Room {
     heightPx: map.height * map.tileheight,
     collision: collisionGrid(map, key),
     dark: isDarkMap(map, key),
+    dusk: mapFlag(map, key, 'dusk'),
     objects,
     defaultSpawn,
   };

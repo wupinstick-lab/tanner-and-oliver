@@ -92,7 +92,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Campfire | none | exterior / mz-characters 9; nature-dungeon / mz-characters 38; ranch / sprites-extra 118-122 |
 | Crystals (D2) | `crystal.png` (made, PixelLab) | dungeon / mz-characters 19-26 and nature-dungeon / mz-characters 8-14 (8 colours, glow loops with sparkles): strong candidates for the cyan and violet mine crystals |
 | Glowing mushrooms (D1 decor) | none | fire-dungeon / tileset_C 219-221, 235-237, 251-253; dungeon / tileset_0 114-132; nature-dungeon / tileset_D 226-244; gigantic-tree / tileset_2 48-66 |
-| Firefly (Quest 2) | none (new) | ranch / sprites-extra 115 (firefly, 4 frames): use, recolour the glow to `#f8f08a` |
+| Firefly (Quest 2) | none (new) | ranch / sprites-extra 115 (firefly, 4 frames): tried, read as a ring once recoloured; hand-painted instead (`assets-source/objects/firefly/paint.py`) |
 | Glow sprites (additive, torches/crystals/fireflies) | partly made (Morty's bolt glows) | no match - make with PixelLab or code (packs bake glows into the sprites) |
 
 ## Pickups and items

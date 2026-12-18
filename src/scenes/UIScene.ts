@@ -15,6 +15,8 @@ import { TreasureBanner } from '../ui/TreasureBanner';
 import { HintBanner } from '../ui/HintBanner';
 import { dungeonOf, isMapKey } from '../data/maps';
 import { keysHeld } from '../systems/keys';
+import { fireflyCount, showsFireflyCount } from '../systems/fireflies';
+import { FIREFLY_GOAL } from '../data/fireflies';
 
 /** The item the box under the leader's name shows until bombs exist. */
 const ITEM_BOX_ITEM = BOOMERANG_ITEM;
@@ -111,13 +113,23 @@ export class UIScene extends Phaser.Scene {
       state.maxHp,
       state.coins,
       dungeon ? keysHeld(state, dungeon) : undefined,
+      showsFireflyCount(state) ? fireflyCount(state) : undefined,
     );
     this.drawName(BOY_NAMES[state.activeBoy]);
     this.itemBox.setVisible(this.hudVisible && this.hasItem());
   }
 
-  /** `keys` is undefined outside a dungeon, where they aren't shown. */
-  private drawStats(hp: number, maxHp: number, coins: number, keys: number | undefined): void {
+  /**
+   * `keys` is undefined outside a dungeon, and `fireflies` outside Quest 2's firefly hunt,
+   * where they aren't shown.
+   */
+  private drawStats(
+    hp: number,
+    maxHp: number,
+    coins: number,
+    keys: number | undefined,
+    fireflies: number | undefined,
+  ): void {
     this.stats.removeAll(true);
     const middle = HUD.plateHeight / 2;
     const parts: Phaser.GameObjects.GameObject[] = [];
@@ -129,16 +141,20 @@ export class UIScene extends Phaser.Scene {
       parts.push(this.add.image(x, middle, HEART_TEXTURES[look]).setOrigin(0, 0.5));
       x += HUD.heartSpacing;
     }
-    const addCount = ({ icon, width }: { icon: string; width: number }, count: number) => {
+    const addCount = (
+      { icon, width, frame }: { icon: string; width: number; frame?: string },
+      count: string,
+    ) => {
       x += HUD.groupGap;
-      parts.push(this.add.image(x, middle, icon).setOrigin(0, 0.5));
+      parts.push(this.add.image(x, middle, icon, frame).setOrigin(0, 0.5));
       x += width + HUD.iconGap;
-      const text = new SharpText(this, x, middle, `${count}`).setOrigin(0, 0.5);
+      const text = new SharpText(this, x, middle, count).setOrigin(0, 0.5);
       parts.push(text);
       x += text.width;
     };
-    addCount(HUD.coin, coins);
-    if (keys !== undefined) addCount(HUD.key, keys);
+    addCount(HUD.coin, `${coins}`);
+    if (keys !== undefined) addCount(HUD.key, `${keys}`);
+    if (fireflies !== undefined) addCount(HUD.firefly, `${fireflies}/${FIREFLY_GOAL}`);
     this.stats.add([this.makePlate(0, x + HUD.padding), ...parts]);
   }
 

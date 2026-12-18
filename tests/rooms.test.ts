@@ -142,9 +142,47 @@ describe('parseRoomObjects', () => {
       clearGates: [],
       fogWalls: [],
       chickens: [],
+      fireflies: [],
       locks: [],
       pedestals: [],
     });
+  });
+
+  it('reads fireflies: a fast one roams a rectangle, rock and high ones are points', () => {
+    const fly = (id: number, kind: string, flag: string, shape: Partial<TiledObject>) => ({
+      id,
+      name: 'fly',
+      type: 'firefly',
+      x: 16,
+      y: 32,
+      ...shape,
+      properties: [str('kind', kind), str('flag', flag)],
+    });
+    const objects = parseRoomObjects(
+      makeMap([
+        fly(1, 'fast', 'firefly_meadow_fast_1', { width: 32, height: 16 }),
+        fly(2, 'rock', 'firefly_meadow_rock_1', { point: true }),
+        fly(3, 'high', 'firefly_meadow_high', { point: true }),
+      ]),
+      'm',
+    );
+    expect(objects.fireflies).toEqual([
+      {
+        kind: 'fast',
+        flag: 'firefly_meadow_fast_1',
+        x: 32,
+        y: 40,
+        area: { x: 16, y: 32, width: 32, height: 16 },
+      },
+      { kind: 'rock', flag: 'firefly_meadow_rock_1', x: 16, y: 32 },
+      { kind: 'high', flag: 'firefly_meadow_high', x: 16, y: 32 },
+    ]);
+    const bad = (kind: string, flag: string, shape: Partial<TiledObject>) =>
+      parseRoomObjects(makeMap([fly(1, kind, flag, shape)]), 'm');
+    expect(() => bad('fast', 'firefly_meadow_fast_1', { point: true })).toThrow('rectangle');
+    expect(() => bad('high', 'firefly_meadow_high', { width: 16, height: 16 })).toThrow('point');
+    expect(() => bad('rock', 'd1_cleared', { point: true })).toThrow('unknown flag');
+    expect(() => bad('glowing', 'firefly_meadow_high', { point: true })).toThrow('unknown kind');
   });
 
   it('reads Quest 1 objects: chicken pens, locks, pedestals, clear gates and needs_flag', () => {
@@ -643,6 +681,15 @@ describe('dark rooms, torches and glows', () => {
     expect(parseRoom('test-room', dark).dark).toBe(true);
     const wrong = { ...lit, properties: [str('dark', 'yes')] };
     expect(() => parseRoom('test-room', wrong)).toThrow('dark property must be a bool');
+  });
+
+  it('reads the map-level dusk property, plain daylight when missing', () => {
+    const day = makeMap([spawn(1, 'start', 24, 40)]);
+    const dusk = { ...day, properties: [bool('dusk', true)] };
+    expect(parseRoom('test-room', day).dusk).toBe(false);
+    expect(parseRoom('test-room', dusk)).toMatchObject({ dusk: true, dark: false });
+    const wrong = { ...day, properties: [str('dusk', 'yes')] };
+    expect(() => parseRoom('test-room', wrong)).toThrow('dusk property must be a bool');
   });
 
   it('reads torches by name, with their flag from the map', () => {

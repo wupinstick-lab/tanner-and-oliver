@@ -2932,6 +2932,126 @@
      "width": 16,
      "x": 624,
      "y": 128
+    },
+    {
+     "height": 40.0,
+     "id": 20,
+     "name": "firefly-fast-1",
+     "point": false,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "fast"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "firefly_meadow_fast_1"
+      }
+     ],
+     "rotation": 0,
+     "type": "firefly",
+     "visible": true,
+     "width": 112,
+     "x": 48,
+     "y": 72.0
+    },
+    {
+     "height": 40.0,
+     "id": 21,
+     "name": "firefly-fast-2",
+     "point": false,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "fast"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "firefly_meadow_fast_2"
+      }
+     ],
+     "rotation": 0,
+     "type": "firefly",
+     "visible": true,
+     "width": 144,
+     "x": 336,
+     "y": 168.0
+    },
+    {
+     "height": 0,
+     "id": 22,
+     "name": "firefly-rock-1",
+     "point": true,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "firefly_meadow_rock_1"
+      }
+     ],
+     "rotation": 0,
+     "type": "firefly",
+     "visible": true,
+     "width": 0,
+     "x": 456.0,
+     "y": 48
+    },
+    {
+     "height": 0,
+     "id": 23,
+     "name": "firefly-rock-2",
+     "point": true,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "rock"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "firefly_meadow_rock_2"
+      }
+     ],
+     "rotation": 0,
+     "type": "firefly",
+     "visible": true,
+     "width": 0,
+     "x": 504.0,
+     "y": 256
+    },
+    {
+     "height": 0,
+     "id": 24,
+     "name": "firefly-high",
+     "point": true,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "high"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "firefly_meadow_high"
+      }
+     ],
+     "rotation": 0,
+     "type": "firefly",
+     "visible": true,
+     "width": 0,
+     "x": 296.0,
+     "y": 184.0
     }
    ],
    "opacity": 1,
@@ -3835,8 +3955,15 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 20,
+ "nextobjectid": 25,
  "orientation": "orthogonal",
+ "properties": [
+  {
+   "name": "dusk",
+   "type": "bool",
+   "value": true
+  }
+ ],
  "renderorder": "right-down",
  "tiledversion": "1.12.2",
  "tileheight": 16,

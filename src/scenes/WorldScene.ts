@@ -95,6 +95,9 @@ import { Drop } from '../entities/Drop';
 import { DROPS, LOOT_TABLES, type LootTable } from '../data/loot';
 import { collectDrop, rollLoot } from '../systems/loot';
 import { Chicken } from '../entities/Chicken';
+import { Fireflies, type Firefly } from '../entities/Fireflies';
+import { canCatchFireflies, putInJar } from '../systems/fireflies';
+import { FIREFLY_ALL_DIALOGUE, FIREFLY_FIRST_DIALOGUE } from '../data/fireflies';
 import { LockedDoor } from '../entities/LockedDoor';
 import { Pedestal } from '../entities/Pedestal';
 import { ClearGates } from '../entities/ClearGates';
@@ -132,7 +135,14 @@ import {
 } from '../data/liftables';
 import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
 import { Darkness, type LightSource } from '../entities/Darkness';
-import { GLOW_ALPHA, GLOW_COLORS, LANTERN_GLOW_ALPHA, LANTERN_HEIGHT } from '../data/lighting';
+import {
+  DUSK_ALPHA,
+  DUSK_COLOR,
+  GLOW_ALPHA,
+  GLOW_COLORS,
+  LANTERN_GLOW_ALPHA,
+  LANTERN_HEIGHT,
+} from '../data/lighting';
 import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
 import {
   CRYSTAL_BODY_HEIGHT,
@@ -215,6 +225,8 @@ const ABOVE_DEPTH = 10_000;
 /** A dark room's overlay covers everything, roofs and treetops too; glows shine over it. */
 const DARK_DEPTH = ABOVE_DEPTH + 0.5;
 const GLOW_DEPTH = ABOVE_DEPTH + 0.6;
+/** Fireflies glow over the dusk and the dark, so they stay bright. */
+const FIREFLY_DEPTH = GLOW_DEPTH + 0.1;
 /** Space between the top of a chest and the "!" bubble over it (px). */
 const CHEST_BUBBLE_GAP = 2;
 /** Tiled leaves empty cells as index -1 in Phaser's layer data. */
@@ -303,6 +315,7 @@ export class WorldScene extends Phaser.Scene {
   private npcs: Npc[] = [];
   private chests: Chest[] = [];
   private chickens: Chicken[] = [];
+  private fireflies!: Fireflies;
   private locks: LockedDoor[] = [];
   private pedestals: Pedestal[] = [];
   private clearGates!: ClearGates;
@@ -483,11 +496,17 @@ export class WorldScene extends Phaser.Scene {
       for (const blocker of blockers) this.physics.add.collider(chicken.sprite, blocker);
       this.chickens.push(chicken);
     }
+    const free = objects.fireflies.filter((spot) => !hasFlag(state, spot.flag));
+    this.fireflies = new Fireflies(this, free, FIREFLY_DEPTH);
     for (const spot of objects.pickups) {
       if (this.pickupThere(spot)) this.createPickup(spot);
     }
 
-    this.darkness = this.room.dark ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH) : undefined;
+    this.darkness = this.room.dark
+      ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH)
+      : this.room.dusk
+        ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, DUSK_ALPHA, DUSK_COLOR)
+        : undefined;
     this.updateDarkness(0);
 
     const { widthPx, heightPx } = this.room;
@@ -599,6 +618,8 @@ export class WorldScene extends Phaser.Scene {
     this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
     if (this.checkChickenCatch()) return;
+    this.fireflies.update(delta, this.leader.sprite);
+    if (this.checkFireflyTouch()) return;
     this.checkPickups();
     this.updateDrops(delta);
     for (const boy of Object.values(this.boys)) {
@@ -1155,6 +1176,7 @@ export class WorldScene extends Phaser.Scene {
     boy.sprite.setVelocity(0, 0);
     this.liftMs = LIFT_MS;
     this.liftables.lift(lying, boy.sprite, LIFT_MS);
+    this.fireflies.revealUnder(lying.spot);
     if (boy.art.lift) boy.sprite.play(animationKey(boy.art.lift, boy.facing));
     events.emit('ability_used', { ability: 'interact' });
   }
@@ -1544,8 +1566,17 @@ export class WorldScene extends Phaser.Scene {
     this.fetchWith(hit);
   }
 
-  /** Hearts, coins and pickups (keys) the boomerang touches ride back with it. */
+  /** Hearts, coins, pickups (keys) and high fireflies the boomerang touches ride back with it. */
   private fetchWith(hit: Rect): void {
+    if (canCatchFireflies(getState())) {
+      for (const fly of this.fireflies.hitByBoomerang(hit)) {
+        this.fireflies.carry(fly, { x: hit.x + hit.width / 2, y: hit.y + hit.height / 2 });
+        this.boomerang.fetched.push({
+          follow: (at) => this.fireflies.carry(fly, at),
+          collect: () => this.catchFirefly(fly),
+        });
+      }
+    }
     for (const drop of this.drops) {
       if (this.fetching.has(drop) || !rectsOverlap(drop.area, hit)) continue;
       this.fetching.add(drop);
@@ -1748,13 +1779,15 @@ export class WorldScene extends Phaser.Scene {
     if (!this.darkness) return;
     const state = getState();
     const lights: LightSource[] = [];
-    if (boysGiveLight(state)) {
+    // At dusk the boys can see without the lantern, so it gives no light there.
+    if (this.room.dark && boysGiveLight(state)) {
       const lantern = { color: GLOW_COLORS.firefly, alpha: LANTERN_GLOW_ALPHA };
       const at = (boy: Boy) => ({ x: boy.sprite.x, y: boy.sprite.y - LANTERN_HEIGHT });
       lights.push({ id: 'leader', kind: 'leader', ...at(this.leader), glow: lantern });
       lights.push({ id: 'follower', kind: 'follower', ...at(this.follower) });
     }
     lights.push(...this.torches.lights(state));
+    lights.push(...this.fireflies.lights());
     this.room.objects.glows.forEach((glow, i) =>
       lights.push({
         id: `glow-${i}`,
@@ -1853,6 +1886,39 @@ export class WorldScene extends Phaser.Scene {
       modes.transition('Playing');
       if (thenHints.length > 0) events.emit('hints_requested', { hints: thenHints });
     });
+  }
+
+  /**
+   * With Pip's jar, the leader catches a rock firefly by walking into it, and a dashing Oliver
+   * catches a fast one. Returns true if the catch started a conversation.
+   */
+  private checkFireflyTouch(): boolean {
+    if (!canCatchFireflies(getState())) return false;
+    const boy = this.leader;
+    const body = this.hurtboxOf(boy);
+    const fly =
+      this.fireflies.touchedBy(body, 'touch') ??
+      (boy.id === DASH_BOY && boy.dashMs > 0 ? this.fireflies.touchedBy(body, 'dash') : undefined);
+    return fly ? this.catchFirefly(fly) : false;
+  }
+
+  /**
+   * Into the jar: a puff of sparkles, its flag set and saved, the HUD count goes up. The boys
+   * say something after the first and the last. Returns true if they did.
+   */
+  private catchFirefly(fly: Firefly): boolean {
+    const state = getState();
+    this.poof(fly.sprite.x, fly.sprite.y);
+    this.fireflies.remove(fly);
+    const jar = putInJar(state, fly.spot.flag);
+    events.emit('stats_changed', undefined);
+    saves.save(state);
+    const says = jar.all ? FIREFLY_ALL_DIALOGUE : jar.first ? FIREFLY_FIRST_DIALOGUE : undefined;
+    if (!says || !modes.transition('Dialogue')) return false;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    events.emit('dialogue_started', { dialogueId: says });
+    return true;
   }
 
   /** A dashing Oliver who runs into the runaway chicken catches it. Returns true if he did. */

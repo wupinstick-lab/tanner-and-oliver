@@ -154,7 +154,8 @@ with it, a circle of light surrounds the active boy.
 - In **Firefly Meadow**, the boys catch **5 fireflies**: some fly fast (Oliver),
   some hide under rocks (Tanner lifts them), and one is up high (boomerang it down gently).
 - Pip fills the lantern: they get the **Lantern**.
-- Flags: `fireflies_caught` (count), `has_lantern`
+- Flags: one per firefly (`firefly_meadow_fast_1`...; the count is worked out from them),
+  `fireflies_all_caught`, `has_lantern`
 
 ### Dungeon 2: Gloomstone Mines
 - Theme: old mine tunnels, mine carts, crystals. **Dark**: requires the Lantern.

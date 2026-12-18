@@ -13,6 +13,12 @@ export const DARKNESS_ALPHA = 0.9;
  * evening, not a cave. docs/ART.md "Night".
  */
 export const NIGHT_ALPHA = 0.7;
+/**
+ * Dusk outdoors (a map's `dusk` property, Firefly Meadow): a light teal-blue shade, so the
+ * fireflies glow. Look B, picked from `assets-source/objects/firefly/dusk-options.png`.
+ */
+export const DUSK_COLOR = 0x1c345a;
+export const DUSK_ALPHA = 0.38;
 
 /** How many brightness steps a light has, counting "no light". More steps, smoother fade. */
 export const LIGHT_LEVELS = 8;

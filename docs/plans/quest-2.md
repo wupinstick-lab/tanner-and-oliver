@@ -2,7 +2,7 @@
 
 Firefly Meadow, Lighthouse Hill, Pip, the Lantern. **Status: approved** on
 2026-12-16, with the recommended answers in §7. Done so far: build steps 1 (fog gates)
-and 2 (the maps).
+and 2 (the maps) and 3 (fireflies and dusk).
 
 Sources: `docs/STORY.md` (Quest 2, gating rules), `docs/plans/overworld.md` (doors and gates),
 `docs/ART.md`, the maps finished in Tiled outside the repo (`firefly-meadow`,
@@ -111,6 +111,13 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    31.5, 16; high at 18.5, 11.5.
 3. **Fireflies**, all three kinds, with the HUD count. Tests: fleeing, catching by kind, the
    count, and that every firefly can be reached.
+   **Fireflies done 2026-12-17** (put in the meadow by `assets-source/maps/meadow-fireflies.py`).
+   The Ranch pack's firefly read as a ring once recoloured, so it's a hand-painted 8x8 pulsing
+   dot (`assets-source/objects/firefly/paint.py`). A rock one can be caught once it has risen
+   out from under its rock. Until step 4 gives the jar (`quest2_started`) nothing can be
+   caught. The dusk light is look B, "blue dusk" (teal blue `#1c345a` at 38%), picked from
+   `assets-source/objects/firefly/dusk-options.png`: a map with the bool property `dusk` gets
+   the dark-room overlay in that colour, and the fireflies cut small lights in it.
 4. **Pip and the lantern**: the quest from start to end, all lines, the lantern out of
    `test-room`.
 5. **Storm cutscene**: take out the rowboat and jetty (the boat lies in Pebble Cove).
