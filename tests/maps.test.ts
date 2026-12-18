@@ -209,10 +209,10 @@ describe('map files', () => {
 describe('test-room', () => {
   const room = rooms['test-room'];
 
-  it("keeps Grandpa, the 2 slimes and the lantern; the Hero's Gear is in the shrine now", () => {
+  it("keeps Grandpa and the 2 slimes; the Hero's Gear and the lantern are elsewhere now", () => {
     expect(room.objects.npcs.map((n) => n.character)).toEqual(['grandpa-bramble']);
     expect(room.objects.enemies.map((e) => e.enemyId)).toEqual(['slime', 'slime']);
-    expect(room.objects.pickups.map((p) => p.pickupId)).toEqual(['lantern']);
+    expect(room.objects.pickups).toEqual([]);
   });
 
   it('has only coins in its chests; the Shrine Key comes from the chicken', () => {
@@ -424,6 +424,29 @@ describe('Quest 2 maps', () => {
       // Something to read where the path meets the fog.
       expect(inspects.some((i) => rectsOverlap(i, fogWalls[0]!))).toBe(true);
     }
+  });
+
+  it('gives the lantern only through Pip: no chest, pickup or pedestal in any map has it', () => {
+    for (const key of keys) {
+      const { chests, pickups, pedestals } = rooms[key].objects;
+      const inChest = chests.some(
+        (c) => c.contents.kind === 'item' && c.contents.item === 'lantern',
+      );
+      const lying = [...pickups, ...pedestals].some((p) =>
+        (PICKUPS[p.pickupId].items as readonly string[]).includes('lantern'),
+      );
+      expect(inChest || lying, key).toBe(false);
+    }
+  });
+
+  it('shows the boys the meadow before Pip: its arrival line spans the way in', () => {
+    const arrive = meadow.objects.triggers.find((t) => t.flag === 'trigger_firefly_meadow_arrive')!;
+    expect(arrive.dialogueId).toBe('firefly_meadow_arrive');
+    const pastIt = walkFrom(meadow, spawnOf(meadow, 'west-edge'), [
+      ...meadow.objects.fogWalls,
+      arrive,
+    ]);
+    expect(reaches(pastIt, doorOf(meadow, 'north-edge'))).toBe(false);
   });
 
   describe('fireflies', () => {

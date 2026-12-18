@@ -98,6 +98,7 @@ export const FLAGS = [
   'trigger_heros_shrine_trial',
   'trigger_heros_shrine_slimes',
   'trigger_heros_shrine_altar',
+  'trigger_firefly_meadow_arrive',
   // Torches stay lit: one flag per torch, named torch_<map>_<torch name in Tiled>.
   'torch_test_dark_a',
   'torch_test_dark_b',

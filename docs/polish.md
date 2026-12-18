@@ -24,6 +24,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 - [ ] [thornroot-bridge] the bramble wall on the west side is the same column of bramble knots as room 1. Try the woods' animated thorn bushes (three stacked, `thorn_bush` look) or a row of rocks and pots; mock-ups in `assets-source/maps/thornroot-bridge-barrier-options.png`.
 - [ ] [thornroot-pond] the exit tunnel's doorway looks like a plain wooden door set in the hollow tree, not a way through: the dungeon kit's lit doorway shows in the archway's mouth, and the boys can walk into it. Try a dark tunnel mouth that fades to black, and roots across it (like the woods' thorn bush) instead of the old bars gate.
 - [ ] [outdoor cliffs] the outdoor style uses look C (`assets-source/maps/woods-style-options.png`), the Odyssey earth kit's 2-tile boulder face. The beach sample screenshot (`SuperRetroOdyssey_ExteriorPack_week4/package/screenshots/screenshot (3).png`) has a lower, smoother 1-tile earth bank with rounded inside corners that may suit small rises better. It is one of the Dungeon pack's sample screens (`dungeon-pack-full_version/legacy/legacy_tiles/sample/samples.png`), but the tiles weren't found in `atlas_x16.png`; finish the search (other Dungeon pack sheets, godot_autotiles) and try it.
+- [ ] [lantern] the lantern icon (`item-lantern`) is a flat yellow block when held up big for "You got the Lantern!". Make a new lantern with more shading and glass, and an unlit version for Pip before the fireflies are in.
 
 ## Done
 

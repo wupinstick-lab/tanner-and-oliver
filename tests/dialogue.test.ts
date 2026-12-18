@@ -111,6 +111,15 @@ describe('finishConversation', () => {
     finishConversation(state, { lines: convo.lines });
     expect(state.flags).toEqual({});
   });
+
+  it('hands over its item once, and says so only the first time', () => {
+    const state = createNewGameState();
+    const gift = { lines: convo.lines, givesItem: 'lantern' as const };
+    expect(finishConversation(state, gift)).toBe('lantern');
+    expect(hasFlag(state, 'has_lantern')).toBe(true);
+    expect(finishConversation(state, gift)).toBeUndefined();
+    expect(state.inventory).toEqual(['lantern']);
+  });
 });
 
 describe('resolveDialogue', () => {

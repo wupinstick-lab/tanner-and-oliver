@@ -17,14 +17,70 @@ export const SIGN_LIGHTHOUSE_HILL_OPEN: Conversation = {
   ],
 };
 
-/** Pip, outside the lighthouse. The firefly hunt itself starts in a later build step. */
+/** The boys' first look at Firefly Meadow, coming in from the village. */
+export const FIREFLY_MEADOW_ARRIVE: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: "Whoa, it's evening over here already. Look at all the fireflies!" },
+    { speaker: 'tanner', text: "We've got nothing to keep them in. Let's go and find Pip." },
+  ],
+};
+
+/** Pip, outside the lighthouse: the lantern needs fireflies, and here is a jar. */
 export const PIP: Conversation = {
   lines: [
     { speaker: 'pip', text: 'Eek! Oh. Children. I thought you were fog.' },
     { speaker: 'tanner', text: 'People say that a lot less than you would think.' },
     { speaker: 'pip', text: 'My old lantern went out. It only runs on fireflies, you see.' },
-    { speaker: 'pip', text: 'But they are all hiding from the Gloom. Give them a little time.' },
-    { speaker: 'oliver', text: 'Waiting? That is my worst event.' },
+    { speaker: 'pip', text: "Could you catch me five? Here's a jar. Mind the lid, it wobbles." },
+    { speaker: 'pip', text: 'Some are fast, some hide under rocks, and one flies far too high.' },
+    {
+      speaker: 'oliver',
+      text: "Fast ones are mine. Rocks are Tanner's. The high one is the boomerang's.",
+    },
+  ],
+  setsFlag: 'quest2_started',
+};
+
+/** Pip while the jar isn't full yet. */
+export const PIP_WAITING: Conversation = {
+  lines: [
+    { speaker: 'pip', text: 'Five fireflies, please. They like the meadow, down the stairs.' },
+    {
+      byBoy: {
+        tanner: 'Working on it. Fireflies are very bad at standing still.',
+        oliver: "Working on it! They're nearly as fast as me. Nearly.",
+      },
+    },
+  ],
+};
+
+/** Pip with all five: the lantern shines again and goes to the boys. */
+export const PIP_LANTERN: Conversation = {
+  lines: [
+    { speaker: 'pip', text: 'Five! Oh, look at them glow. In you go, little ones.' },
+    { speaker: 'pip', text: 'There! My old lantern shines again. Take it, for the dark places.' },
+  ],
+  givesItem: 'lantern',
+};
+
+/** Pip once the boys have the lantern. */
+export const PIP_AFTER: Conversation = {
+  lines: [
+    { speaker: 'pip', text: 'Carry it somewhere dark and the fireflies will light the way.' },
+    { speaker: 'pip', text: 'Ask your grandpa about the mines. He knows every path.' },
+  ],
+};
+
+/** Grandpa once the boys have the lantern: on to the mines (Dungeon 2). */
+export const GRANDPA_AFTER_LANTERN: Conversation = {
+  lines: [
+    { speaker: 'grandpa-bramble', text: "Pip's old lantern! It glows like a supper fire." },
+    {
+      speaker: 'grandpa-bramble',
+      text: 'The mines are past Glimmer Lake. Once the fog there lifts, off you go.',
+    },
+    { speaker: 'tanner', text: 'Can we bring snacks into the mines?' },
+    { speaker: 'grandpa-bramble', text: 'Always bring snacks.' },
   ],
 };
 
