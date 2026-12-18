@@ -810,7 +810,9 @@ they're done, and keep this section in sync with it.
   `d1_cleared`); edit them in `public/assets/maps` from now on. Fog walls with no flag shut their
   east edges until `glimmer-lake` and `pebble-cove` come in (take out the `lake-fog` / `cove-fog`
   gate and inspect then), and `lighthouse-door` is only an `inspect` on a solid tile until there is
-  an inside. Pip (`pip-nervous-idle`, `pip-talk`) stands on the hill with stand-in lines; Quest 2's
+  an inside. Pip (`pip-nervous-idle`, `pip-talk`) stands on the hill with stand-in lines;
+  the farm fields' `east-edge` road (rows 16-17) leads to the hill's `west-edge`, onto a farm corner
+  (barn, crops) that cliffs and fence wall off from the rest of the hill (`farm-hill-road.py`); Quest 2's
   lines are in `src/data/dialogue/quest2.ts`. New sheets: `tiles-meadow`, `tiles-hill`.
 - Next: Quest 2, build step 3 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

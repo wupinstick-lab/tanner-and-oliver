@@ -38,7 +38,7 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 |-----|----------------|-----------------|---------|-------|
 | `foggy-peak` | 2x1 | 140, 11 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
 | `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
-| `farm-fields` | 1x2 | 40, 11 | new | Dead end. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
+| `farm-fields` | 1x2 | 40, 11 | new | The farmer's land; its road runs east onto Lighthouse Hill's farm corner. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
 | `lighthouse-hill` | 2x2 | 60, 11 | yes | Pip's lighthouse on the north coast, above the village. |
 | `pebble-cove` | 1x2 | 100, 11 | new | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
 | `morty-lookout` | 1x2 | 120, 11 | new | Optional dead end. Morty's old spying post. |
@@ -71,6 +71,7 @@ names stay as they are.
 | `pinebrook-village` / `north-edge` | `whispering-woods` / `south-edge` | y 33, x 20-40 | — | (exists; must move) |
 | `pinebrook-village` / `north-edge-farm` | `farm-fields` / `south-edge` | y 33, x 40-60 | — | — |
 | `whispering-woods` / `east-edge` | `farm-fields` / `west-edge` | x 40, y 11-33 | — | — |
+| `farm-fields` / `east-edge` | `lighthouse-hill` / `west-edge` | x 60, y 11-33 (road at rows 16-17) | — | — (the hill's farm corner is walled off from the lighthouse by cliffs and fence) |
 | `pinebrook-village` / `east-edge` | `firefly-meadow` / `west-edge` | x 80, y 33-55 | **A:** Gloom fog wall on the village side | `d1_cleared` |
 | `firefly-meadow` / `north-edge` | `lighthouse-hill` / `south-edge` | y 33, x 80-100 | — | — |
 | `firefly-meadow` / `east-edge` | `glimmer-lake` / `west-edge` | x 120, y 33-55 | — | — |
@@ -85,10 +86,11 @@ edge the two maps share, and the door must lie inside it on both sides. Every cr
 has its way back (the same pair the other way round), as `tests/maps.test.ts` requires.
 
 **No door on these touching edges** (cliffs or coast), so no gate can be skipped: woods /
-yard; farm fields / lighthouse hill; lighthouse hill / village (the hill's cliff face, as
+yard; lighthouse hill / village (the hill's cliff face, as
 before); cove and lookout / lake and meadow; lookout / foggy peak and foggy pass; pass / lake; mines trail /
-anything but the lake and the pass. `farm-fields`, `pebble-cove` and `morty-lookout` are dead
-ends: the only way out is back the way the boys came.
+anything but the lake and the pass. `pebble-cove` and `morty-lookout` are dead ends: the only
+way out is back the way the boys came. The farm road (`farm-fields` / `east-edge`) only reaches
+the hill's farm corner, which cliffs and fence wall off from the rest of the hill.
 
 ## Doors into buildings and dungeons
 
@@ -124,7 +126,8 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 - **No dungeon without the Sword and Shield:** Thornroot's vine wall needs the sword, and the
   shield comes with it from the shrine pedestal. The other dungeons lie beyond `d1_cleared`.
 - **Lighthouse Hill, the cove and the lookout** can only be reached through Firefly Meadow, so
-  they all need `d1_cleared`.
+  they all need `d1_cleared`. The farm road reaches only the hill's walled-off farm corner
+  (barn and crops), not Pip, the lighthouse or the way down to the meadow.
 - **No dark area without the Lantern:** `mines-trail` and `foggy-peak` are dark maps, so the
   game's dark-room rule turns the boys back without it.
 - **Dungeon 2 needs `d1_cleared` and `has_lantern`:** the village fog and the dark trail.

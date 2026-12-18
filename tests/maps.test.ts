@@ -254,7 +254,11 @@ describe('Quest 1 maps', () => {
       'treehouse-yard',
       'whispering-woods',
     ]);
-    expect(targets('farm-fields')).toEqual(['pinebrook-village', 'whispering-woods']);
+    expect(targets('farm-fields')).toEqual([
+      'lighthouse-hill',
+      'pinebrook-village',
+      'whispering-woods',
+    ]);
     expect(targets('whispering-woods')).toEqual([
       'farm-fields',
       'heros-shrine',
