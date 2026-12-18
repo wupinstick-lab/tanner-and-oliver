@@ -1,5 +1,6 @@
 import { SMALL_KEY_ICON } from './dungeons';
 import { COIN_ICON } from './chests';
+import { FIREFLY_SHEET } from './fireflies';
 
 /** HUD hearts (11x10), painted by `assets-source/ui/hearts/paint.py`. */
 export const HEART_TEXTURES = {
@@ -9,7 +10,7 @@ export const HEART_TEXTURES = {
 } as const;
 
 /**
- * The HUD: hearts, coins and small keys in one row at the top-left, the leader's name at the
+ * The HUD: hearts, coins, small keys and (in Quest 2) fireflies in one row at the top-left, the leader's name at the
  * top-right, each on a navy plate so they show over any background. Both end above the hint
  * bar (`HINT_BAR`). Sizes in game pixels.
  */
@@ -30,4 +31,6 @@ export const HUD = {
   itemBoxSize: 20,
   coin: { icon: COIN_ICON, width: 8 },
   key: { icon: SMALL_KEY_ICON, width: 16 },
+  /** Quest 2's jar count; the icon is the firefly's brightest frame. */
+  firefly: { icon: FIREFLY_SHEET, frame: 'glow-down-1', width: 8 },
 } as const;

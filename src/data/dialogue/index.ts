@@ -57,6 +57,8 @@ import {
   WOODS_HUGE_STONE,
 } from './quest1';
 import {
+  FIREFLIES_ALL,
+  FIREFLY_FIRST,
   HILL_COVE_FOG,
   LIGHTHOUSE_DOOR,
   MEADOW_LAKE_FOG,
@@ -122,6 +124,8 @@ export const DIALOGUES = {
   shrine_slimes: SHRINE_SLIMES,
   sign_lighthouse_hill_open: SIGN_LIGHTHOUSE_HILL_OPEN,
   pip: PIP,
+  firefly_first: FIREFLY_FIRST,
+  fireflies_all: FIREFLIES_ALL,
   lighthouse_door: LIGHTHOUSE_DOOR,
   meadow_lake_fog: MEADOW_LAKE_FOG,
   hill_cove_fog: HILL_COVE_FOG,

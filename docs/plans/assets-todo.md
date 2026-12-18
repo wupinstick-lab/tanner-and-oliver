@@ -56,9 +56,9 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 16: Quest 2, Firefly Meadow, Pip, the Lantern
 | Asset | Status |
 |-------|--------|
-| Lighthouse Hill and Firefly Meadow tiles | done (`tiles-hill`, `tiles-meadow` and the shared sheets); dusk is a tint drawn by the game, to do |
+| Lighthouse Hill and Firefly Meadow tiles | done (`tiles-hill`, `tiles-meadow` and the shared sheets); dusk is a blue shade drawn by the game (done) |
 | Pip's lighthouse interior | new |
-| Firefly (glowing, a few frames of flying) | new |
+| Firefly (glowing, a few frames of flying) | done (`sprites/firefly.png`, hand-painted 8x8 pulse; the glow is the game's own light) |
 | Dusk bat (16x16) | new |
 | Lantern icon | done |
 

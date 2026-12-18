@@ -73,6 +73,8 @@ export class Darkness {
     private readonly glowDepth: number,
     /** How dark (0–1): caves are darker than a night outdoors. */
     private readonly alpha = DARKNESS_ALPHA,
+    /** Dusk is a lighter blue; night and caves the navy-purple. */
+    private readonly color = DARKNESS_COLOR,
   ) {
     const { width, height } = scene.cameras.main;
     const existing = scene.textures.get(OVERLAY_KEY);
@@ -93,7 +95,7 @@ export class Darkness {
     const top = Math.round(camera.scrollY);
     const texture = this.texture;
     texture.clear();
-    texture.fill(DARKNESS_COLOR, this.alpha);
+    texture.fill(this.color, this.alpha);
     const shown = new Set<string>();
     for (const light of lights) {
       const offset = tickFlicker(this.flickerOf(light.id), delta, FLICKER_STEP_MS, Math.random);

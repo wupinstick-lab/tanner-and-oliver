@@ -814,7 +814,23 @@ they're done, and keep this section in sync with it.
   the farm fields' `east-edge` road (rows 16-17) leads to the hill's `west-edge`, onto a farm corner
   (barn, crops) that cliffs and fence wall off from the rest of the hill (`farm-hill-road.py`); Quest 2's
   lines are in `src/data/dialogue/quest2.ts`. New sheets: `tiles-meadow`, `tiles-hill`.
-- Next: Quest 2, build step 3 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Fireflies (Quest 2 build step 3): Tiled `firefly` objects with `kind` and `flag`
+  (`firefly_<map>_<what>`, in FLAGS): `fast` (rectangle it roams; flees the leader like the
+  chicken, only a dashing Oliver catches it), `rock` (point on a liftable rock; lifting the rock
+  lets it out, and once it has risen a touch catches it) and `high` (point it hovers 26 px over;
+  the boomerang fetches it). None can be caught before `quest2_started` (Pip's jar, step 4).
+  Each catch sets its flag and saves; the count comes from the flags, and the fifth sets
+  `fireflies_all_caught`. Lines after the first and the last (`firefly_first`,
+  `fireflies_all`). The HUD shows a firefly and "3/5" from the jar until `has_lantern`. Pure
+  rules in `systems/fireflies.ts`, drawing and moving in `entities/Fireflies.ts` (they give
+  small firefly-yellow lights in dark rooms), numbers in `src/data/fireflies.ts`. Art: an 8x8
+  pulsing dot (`sprites/firefly`, `assets-source/objects/firefly/paint.py`). The five are in
+  `firefly-meadow` (`assets-source/maps/meadow-fireflies.py`). Dusk: a map with the bool
+  property `dusk` (only `firefly-meadow`) gets the Darkness overlay in a light teal blue
+  (`DUSK_COLOR`, `DUSK_ALPHA` in `src/data/lighting.ts`; look B, picked from
+  `assets-source/objects/firefly/dusk-options.png`); fireflies and glows light it up, the
+  lantern doesn't (that's for `dark` maps).
+- Next: Quest 2, build step 4 on (ROADMAP step 16; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

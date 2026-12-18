@@ -5,6 +5,7 @@ import { DASH_FPS } from './dash';
 import { PUSH_FPS } from './blocks';
 import { LIFT_FPS } from './liftables';
 import { TORCH_FPS, TORCH_LIT } from './torches';
+import { FIREFLY_FPS, FIREFLY_SHEET } from './fireflies';
 import { LOG_FPS, LOG_TEXTURE } from './logs';
 import { DOOR_ROOTS_FPS, DOOR_ROOTS_SHEET, THORN_BUSH_FPS, THORN_BUSH_SHEET } from './vines';
 import { BOOMERANG_FPS, BOOMERANG_FRAMES, BOOMERANG_TEXTURE, THROW_FPS } from './boomerang';
@@ -223,16 +224,15 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     once: true,
   },
   { key: TORCH_LIT, animation: 'lit', frames: 4, fps: TORCH_FPS, directions: FACES_VIEWER },
+  { key: FIREFLY_SHEET, animation: 'glow', frames: 4, fps: FIREFLY_FPS, directions: FACES_VIEWER },
   // The Hero's Shrine's windows glowing, locked and open (assets-source/buildings/shrine_sheets.py).
-  ...Object.values(SHRINE_SHEETS).map(
-    (key): SpriteSheetDef => ({
-      key,
-      animation: 'glow',
-      frames: SHRINE_FRAMES,
-      fps: SHRINE_FPS,
-      directions: FACES_VIEWER,
-    }),
-  ),
+  ...Object.values(SHRINE_SHEETS).map((key): SpriteSheetDef => ({
+    key,
+    animation: 'glow',
+    frames: SHRINE_FRAMES,
+    fps: SHRINE_FPS,
+    directions: FACES_VIEWER,
+  })),
   // The thorn bush rustling (assets-source/objects/thorn-bush/pack.py).
   {
     key: THORN_BUSH_SHEET,

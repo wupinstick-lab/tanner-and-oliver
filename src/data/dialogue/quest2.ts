@@ -28,6 +28,26 @@ export const PIP: Conversation = {
   ],
 };
 
+/** The first firefly goes in Pip's jar. */
+export const FIREFLY_FIRST: Conversation = {
+  lines: [
+    {
+      byBoy: {
+        tanner: 'Got one! It tickles. Hello, little guy. Four more!',
+        oliver: 'Got one! New record: one firefly. Four more to go!',
+      },
+    },
+  ],
+};
+
+/** The fifth firefly: the jar is full. */
+export const FIREFLIES_ALL: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: "That's five! The jar is glowing like a tiny sun." },
+    { speaker: 'tanner', text: "Let's take them up to Pip before they get bored." },
+  ],
+};
+
 /** The lighthouse door, before there is an inside. */
 export const LIGHTHOUSE_DOOR: Conversation = {
   lines: [
