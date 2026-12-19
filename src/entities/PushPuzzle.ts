@@ -5,6 +5,7 @@ import {
   BLOCK_FALL_MS,
   BLOCK_LOOKS,
   GATE_LOOKS,
+  PEG_SINK_MS,
   SWITCH_DOWN,
   SWITCH_UP,
   TIMED_SWITCH_DOWN,
@@ -14,6 +15,7 @@ import {
   PUSH_REACH,
   PUSH_SLIDE_MS,
   type BlockLook,
+  type GateLookDef,
 } from '../data/blocks';
 import { events } from '../core/GameContext';
 import type { FlagName } from '../data/flags';
@@ -64,6 +66,7 @@ interface Gate {
   rect: Rect;
   image: Phaser.GameObjects.TileSprite;
   blocker: Phaser.GameObjects.Zone;
+  look: GateLookDef;
 }
 
 export interface Pusher {
@@ -146,6 +149,7 @@ export class PushPuzzle {
     }
     for (const gate of gates) {
       if (!isOpenForGood(gate, (flag) => hasFlag(state, flag))) this.addGate(gate);
+      else this.addFlatPegs(gate);
     }
     this.pips = scene.add.graphics().setDepth(TIMER_PIPS.depth);
   }
@@ -295,8 +299,32 @@ export class PushPuzzle {
 
   private setOpen(gate: Gate, open: boolean): void {
     gate.open = open;
-    gate.image.setVisible(!open);
+    if (gate.look.pegs) this.swingPegs(gate.image, gate.look, !open);
+    else gate.image.setVisible(!open);
     (gate.blocker.body as Phaser.Physics.Arcade.StaticBody).enable = !open;
+  }
+
+  /**
+   * Sinks pegs flat into the floor or raises them, half sunk for a moment on the way. Flat
+   * pegs are drawn under everyone, so the boys walk over them.
+   */
+  private swingPegs(image: Phaser.GameObjects.TileSprite, look: GateLookDef, up: boolean): void {
+    const { pegs } = look;
+    if (!pegs) return;
+    const raisedDepth = image.y + image.height;
+    image.setTexture(pegs.mid).setDepth(raisedDepth);
+    this.scene.time.delayedCall(PEG_SINK_MS, () => {
+      if (!image.active) return;
+      if (up) image.setTexture(look.texture).setDepth(raisedDepth);
+      else image.setTexture(pegs.down).setDepth(SWITCH_DEPTH);
+    });
+  }
+
+  /** A pegs gate already open for good is still there, flat in the floor. */
+  private addFlatPegs({ look, x, y, width, height }: GateSpot): void {
+    const { pegs }: GateLookDef = GATE_LOOKS[look];
+    if (!pegs) return;
+    this.scene.add.tileSprite(x, y, width, height, pegs.down).setOrigin(0).setDepth(SWITCH_DEPTH);
   }
 
   /** Takes gates away for good; returns the middle of each of their tiles (for a puff). */
@@ -308,7 +336,9 @@ export class PushPuzzle {
       for (let dy = 0; dy < height; dy += size) {
         points.push({ x: x + width / 2, y: y + dy + size / 2 });
       }
-      gate.image.destroy();
+      // Pegs sink and stay in the floor; other gates are gone.
+      if (gate.look.pegs) this.swingPegs(gate.image, gate.look, false);
+      else gate.image.destroy();
       gate.blocker.destroy();
     }
     this.gates = this.gates.filter((g) => !which(g));
@@ -362,12 +392,13 @@ export class PushPuzzle {
 
   private addGate({ flag, look, staysOpenFlag, x, y, width, height }: GateSpot): void {
     const rect = { x, y, width, height };
+    const def: GateLookDef = GATE_LOOKS[look];
     const image = this.scene.add
-      .tileSprite(x, y, width, height, GATE_LOOKS[look])
+      .tileSprite(x, y, width, height, def.texture)
       .setOrigin(0)
       .setDepth(y + height);
     const blocker = this.addBlocker(rect);
-    this.gates.push({ flag, staysOpenFlag, open: false, rect, image, blocker });
+    this.gates.push({ flag, staysOpenFlag, open: false, rect, image, blocker, look: def });
   }
 
   private addBlocker({ x, y, width, height }: Rect): Phaser.GameObjects.Zone {

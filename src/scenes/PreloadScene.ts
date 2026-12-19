@@ -15,7 +15,7 @@ import { CRYSTAL_TEXTURES } from '../data/crystals';
 import { CART_TEXTURES, LEVER_TEXTURES, RAIL_PIECES } from '../data/carts';
 import {
   BLOCK_LOOKS,
-  GATE_LOOKS,
+  GATE_TEXTURES,
   ORB_OFF,
   ORB_ON,
   SWITCH_DOWN,
@@ -80,7 +80,7 @@ export class PreloadScene extends Phaser.Scene {
       TIMED_SWITCH_DOWN,
       ORB_ON,
       ORB_OFF,
-      ...Object.values(GATE_LOOKS),
+      ...GATE_TEXTURES,
       PEDESTAL.full,
       PEDESTAL.empty,
       ...blocks,
