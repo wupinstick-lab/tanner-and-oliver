@@ -295,6 +295,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 1: pick the Item button's item on the Pause screen (save version 6)
   - [x] Build step 2: bombs, cracked walls and boulders, bomb drops (`test-bombs`; art in code)
   - [x] Build step 3: crumbling floor (`test-crumble`; art in code)
+  - [x] Build step 4: mine carts, rails, points and levers (`test-carts`; art in code)
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

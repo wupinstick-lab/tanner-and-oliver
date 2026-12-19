@@ -66,7 +66,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Asset | Status |
 |-------|--------|
 | Mine tileset: walls, rails, crumbling floor | new (no pack matches); crumbling floor drawn in code for now |
-| Mine cart and track switch | new |
+| Mine cart and track switch | placeholder (cart, lever and rails drawn in code) |
 | Cracked wall and bomb-able boulder | placeholder (cracked wall drawn in code, boulder reuses `block-boulder`) |
 | Bomb icon, bomb with fuse, explosion | placeholder (bomb drawn in code, explosion is a flash and sparks) |
 | Gloom slime sheets | made (`assets-source/slime-gloom/`) |

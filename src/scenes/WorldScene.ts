@@ -113,6 +113,8 @@ import { Vines } from '../entities/Vines';
 import { Bombs, type LitBomb } from '../entities/Bombs';
 import { Breakables } from '../entities/Breakables';
 import { CrumbleFloor } from '../entities/CrumbleFloor';
+import { MineCarts, type Cart } from '../entities/MineCarts';
+import { CART_BOY_DAMAGE, CART_DAMAGE, CART_KNOCKBACK_SPEED } from '../data/carts';
 import {
   BOMB_BOY_DAMAGE,
   BOMB_DAMAGE,
@@ -214,6 +216,7 @@ import {
   type GapSpot,
   type InspectSpot,
   type OrbSpot,
+  type LeverSpot,
   type NpcSpot,
   type PickupSpot,
   type Room,
@@ -238,6 +241,8 @@ const GROUND_DEPTH = -2;
 const DECOR_DEPTH = -1;
 /** Crumbling floor: over the pits it leaves (drawn at DECOR_DEPTH + 0.5), under the boys. */
 const CRUMBLE_DEPTH = DECOR_DEPTH + 0.6;
+/** Rails drawn in code: on the floor, under pits and crumbling floor. */
+const RAIL_DEPTH = DECOR_DEPTH + 0.4;
 const ABOVE_DEPTH = 10_000;
 /** A dark room's overlay covers everything, roofs and treetops too; glows shine over it. */
 const DARK_DEPTH = ABOVE_DEPTH + 0.5;
@@ -362,6 +367,9 @@ export class WorldScene extends Phaser.Scene {
   private bombs!: Bombs;
   private breakables!: Breakables;
   private crumble!: CrumbleFloor;
+  private carts!: MineCarts;
+  /** Levers already flipped by this swing (each is flipped once a swing). */
+  private leversThisSwing = new Set<LeverSpot>();
   /** Pits left where crumbling floor fell; gone when the room loads again. */
   private fallenPits: Rect[] = [];
   /** Where the leader last stood clear of crumbling floor: back here if it drops him. */
@@ -451,6 +459,8 @@ export class WorldScene extends Phaser.Scene {
     );
     blockers.push(...this.breakables.solids);
     this.crumble = new CrumbleFloor(this, objects.crumbles, this.room.tileSize, CRUMBLE_DEPTH);
+    this.carts = new MineCarts(this, this.room, RAIL_DEPTH);
+    blockers.push(...this.carts.solids);
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
     this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
@@ -651,6 +661,7 @@ export class WorldScene extends Phaser.Scene {
     this.bombs.carryAt(leader.sprite);
     this.moveFollower();
     this.updatePuzzle(delta, occupied, gripping);
+    this.checkCartHits();
     this.updateTimers(delta);
     this.checkSwordHits();
     this.updateThrows(delta);
@@ -956,7 +967,11 @@ export class WorldScene extends Phaser.Scene {
     }
     // Pulling, he moves out of the block's way, so the boys don't count as in the way.
     const step = this.puzzle.update(delta, pusher, () => this.takenSpots(!gripping));
-    this.lean = step.lean;
+    const carts = this.carts.update(delta, pusher?.grip ? undefined : pusher, (box) =>
+      this.cartCanEnter(box),
+    );
+    for (const cart of carts.stopped) this.cartStopped(cart);
+    this.lean = step.lean ?? (carts.pushing ? 'push' : undefined);
     if (step.stepBack) this.stepBack(step.stepBack);
     if (step.fell) {
       const { at, inMs } = step.fell;
@@ -964,10 +979,55 @@ export class WorldScene extends Phaser.Scene {
     }
 
     const state = getState();
-    const { solved, opened } = this.puzzle.solve(state);
+    const { solved, opened } = this.puzzle.solve(state, this.carts.resting);
     if (!solved) return;
     for (const { x, y } of opened) this.poof(x, y);
     saves.save(state);
+  }
+
+  /**
+   * A cart may roll into this tile: floor, no pit and nothing solid (blocks, closed gates,
+   * boulders, vines, torches, fog). Other carts and levers are MineCarts' own business.
+   */
+  private cartCanEnter(box: Rect): boolean {
+    const inner = { x: box.x + 2, y: box.y + 2, width: box.width - 4, height: box.height - 4 };
+    return (
+      isWalkable(this.room, box.x + box.width / 2, box.y + box.height / 2) &&
+      !this.pits.some((pit) => rectsOverlap(pit, inner)) &&
+      !this.puzzle.covers(inner) &&
+      !this.breakables.covers(inner) &&
+      !this.vines.covers(inner) &&
+      !this.torches.covers(inner) &&
+      !this.clearGates.covers(inner) &&
+      !this.fogWalls.covers(inner)
+    );
+  }
+
+  /** A cart that comes to a stop on a timed switch knocks it on: its gates open for a while. */
+  private cartStopped(cart: Cart): void {
+    const at = this.carts.pointOf(cart);
+    const size = this.room.tileSize;
+    for (const s of this.room.objects.switches) {
+      if (s.timerMs === undefined) continue;
+      const on = at.x >= s.x && at.x < s.x + size && at.y >= s.y && at.y < s.y + size;
+      if (on) this.puzzle.openFor(s.flag, s.timerMs);
+    }
+  }
+
+  /** A rolling cart runs over enemies (each once a roll) and the leader, unless he's dashing. */
+  private checkCartHits(): void {
+    for (const { cart, box } of this.carts.rolling) {
+      const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      for (const enemy of this.enemies) {
+        if (enemy.defeated || cart.hit.has(enemy) || !rectsOverlap(box, enemy.hurtbox)) continue;
+        cart.hit.add(enemy);
+        const knockback = knockbackVelocity(middle, enemy.feet, CART_KNOCKBACK_SPEED);
+        this.damageEnemy(enemy, { damage: CART_DAMAGE, knockback });
+      }
+      const leader = this.leader;
+      if (isInvulnerable(this.teamInvulnerability) || leader.dashMs > 0) continue;
+      if (rectsOverlap(box, this.hurtboxOf(leader))) this.hurtLeader(CART_BOY_DAMAGE, middle);
+    }
   }
 
   /** Tanner steps back with the block he pulls, sliding along with it. */
@@ -1001,6 +1061,8 @@ export class WorldScene extends Phaser.Scene {
         return boxAtFeet(chest.x, chest.y, look.bodyWidth, look.bodyHeight);
       }),
       ...this.pickups.map(({ image }) => image.getBounds()),
+      ...this.carts.resting,
+      ...this.carts.rolling.map(({ box }) => box),
     ];
   }
 
@@ -1165,6 +1227,7 @@ export class WorldScene extends Phaser.Scene {
     if (!armed) return;
     boy.swingMs = SWING_MS;
     this.hitThisSwing.clear();
+    this.leversThisSwing.clear();
     boy.sprite.setVelocity(0, 0);
     boy.sprite.play(animationKey(armed.swing, boy.facing));
     events.emit('ability_used', { ability: 'attack' });
@@ -1185,6 +1248,11 @@ export class WorldScene extends Phaser.Scene {
     // A flagged vine (e.g. the woods entrance) is gone for good: save straight away.
     if (this.vines.cut(blade, state).flagged) saves.save(state);
     for (const orb of this.orbs.hitBy(blade)) this.switchOrb(orb);
+    for (const lever of this.carts.hitBy(blade)) {
+      if (this.leversThisSwing.has(lever)) continue;
+      this.leversThisSwing.add(lever);
+      this.carts.flip(lever);
+    }
   }
 
   /** A hit orb opens its gates for a while, or for good (then it stays lit and saves). */
@@ -1207,6 +1275,7 @@ export class WorldScene extends Phaser.Scene {
     const bodies = boys.map(({ x, y }) => boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT));
     this.puzzle.tickTimers(delta, boys, bodies, state);
     this.orbs.show((flag) => this.puzzle.isOn(flag, state));
+    this.carts.tickLevers(delta);
   }
 
   private hitEnemy(boy: Boy, enemy: Enemy): void {
@@ -1316,6 +1385,7 @@ export class WorldScene extends Phaser.Scene {
       !this.puzzle.covers(spot) &&
       !this.vines.covers(spot) &&
       !this.breakables.covers(spot) &&
+      !this.carts.covers(spot) &&
       !this.fogWalls.covers(spot)
     );
   }
@@ -1790,6 +1860,12 @@ export class WorldScene extends Phaser.Scene {
       this.switchOrb(orb);
       this.boomerang.turnBack();
     }
+    for (const lever of this.carts.hitBy(hit)) {
+      if (this.struck.has(lever)) continue;
+      this.struck.add(lever);
+      this.carts.flip(lever);
+      this.boomerang.turnBack();
+    }
     this.fetchWith(hit);
   }
 
@@ -1833,6 +1909,7 @@ export class WorldScene extends Phaser.Scene {
       !this.puzzle.covers(spot) &&
       !this.vines.covers(spot) &&
       !this.breakables.covers(spot) &&
+      !this.carts.covers(spot) &&
       !this.fogWalls.covers(spot)
     );
   }
@@ -1848,6 +1925,7 @@ export class WorldScene extends Phaser.Scene {
       this.torches.covers(body) ||
       this.clearGates.covers(body) ||
       this.breakables.covers(body) ||
+      this.carts.covers(body) ||
       this.fogWalls.covers(body)
     );
   }
