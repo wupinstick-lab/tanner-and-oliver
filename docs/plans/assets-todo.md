@@ -66,7 +66,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Asset | Status |
 |-------|--------|
 | Mine crystal clusters | done: twelve `crystal` looks (`sprites/crystal-*.png`, `assets-source/objects/mine-crystals/`) |
-| Mine tileset: walls, rails, crumbling floor | walls done: `tiles-gloomstone` (nine PixelLab wall sections plus the Dungeon pack kit in Stone); rails, timber and the crumbling floor still to add (crumbling floor drawn in code for now) |
+| Mine tileset: walls, rails, crumbling floor | walls done: `tiles-gloomstone` (nine PixelLab wall sections plus the Dungeon pack kit in Stone); rails done; crumbling floor done (PixelLab cracks on the kit's slab, `assets-source/objects/mine-props/cut-crumble.py`); timber still to add |
 | Mine cart and track switch | cart and rails done (Nature Dungeon cart, Ranch rails with bent corners; `assets-source/objects/mine-rails/`), lever done (Nature Dungeon cyan lever); rail bumper to make |
 | Pegs for gates inside a room (raised, half sunk, flat) | done: painted after the user's examples, mine and Thornroot colours (`assets-source/objects/peg/paint.py`; gate looks `pegs_mine`, `pegs_thornroot`) |
 | Cracked wall and bomb-able boulder | placeholder (cracked wall drawn in code, boulder reuses `block-boulder`) |

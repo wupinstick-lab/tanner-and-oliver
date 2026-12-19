@@ -893,8 +893,10 @@ they're done, and keep this section in sync with it.
   over when crumbling floor or a pit lies between them (only the leader breaks tiles). Pure
   logic in `systems/crumble.ts`, drawing in `entities/CrumbleFloor.ts`, numbers in
   `src/data/crumble.ts`; WorldScene keeps the fallen pits (`pits` = the map's gaps plus
-  those). Placeholder tiles `crumble-floor` and `crumble-floor-cracked` in `placeholderArt.ts`
-  until art step 6. Test map: `test-crumble.tmj` (no door; `assets-source/maps/test-crumble.py`).
+  those). Art (build step 6): `crumble-floor` (a crack network that joins across tiles) and
+  `crumble-floor-cracked` (broken into chunks, while it shakes), PixelLab object-tool cracks made
+  with the mine floor slabs as style, laid on the kit's mid slab by
+  `assets-source/objects/mine-props/cut-crumble.py`. Test map: `test-crumble.tmj` (no door; `assets-source/maps/test-crumble.py`).
   Build step 4, mine carts: a Tiled `rail` is a named polyline through tile middles (straight
   runs, any corners; bool `drawn` false when the map's tiles show the rails, else they're drawn
   in code). A `cart` point stands on a rail node; only Tanner pushes one (lean against it like
@@ -943,7 +945,7 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-enemies-2.py`): `test-enemies-2` (bombs and boomerang chests, two
   Gloom slimes, two beetles, both bats, a pit) and the dark `test-enemies-2-dark` (three
   crystal bats).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Still to make: timber, crumbling floor, cracked wall, rail bumper, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able wall will be the `broken` mine wall section (picked; not wired up yet). Still to make: timber, cracked wall (wiring), rail bumper, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

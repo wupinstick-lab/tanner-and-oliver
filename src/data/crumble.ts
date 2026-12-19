@@ -12,6 +12,9 @@ export const CRUMBLE_SHAKE_EVERY_MS = 40;
 /** How long a fallen tile takes to shrink away into the pit below. */
 export const CRUMBLE_DROP_MS = 220;
 
-/** Placeholder art (src/data/placeholderArt.ts) until the Dungeon 2 art step. */
+/**
+ * Whole and cracking (under a foot): PixelLab cracks on the mine floor slab
+ * (assets-source/objects/mine-props/cut-crumble.py).
+ */
 export const CRUMBLE_TEXTURE = 'crumble-floor';
 export const CRUMBLE_CRACKED_TEXTURE = 'crumble-floor-cracked';
