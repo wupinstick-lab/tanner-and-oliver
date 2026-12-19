@@ -7,6 +7,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 ## Open
 
+- [ ] [rock beetle] in its shell-broken frames the purple hole turns cyan for a frame or two (south walk, east hurt) and fills in on the north hurt. Recolour those pixels in `assets-source/rock-beetle/clean.py`.
 - [ ] [whispering-woods] the thorn bush's rim thorns are painted at fixed spots, so in some rustle frames one floats a pixel off the leaves. Move them per frame in `assets-source/objects/thorn-bush/pack.py`.
 - [ ] [treehouse-yard] three lily pads (rows 1, 14 and 20) sit half on the creek's west bank. Try nudging them one tile east in Tiled.
 - [ ] [thornroot] the gates (`gate.png` bars, the hub's orb gate and the others) are the old bars, not the dungeon kit. Try the kit's barred gate (Dungeon pack `!_srw_free_doors2` or the water dungeon bars), recoloured.
