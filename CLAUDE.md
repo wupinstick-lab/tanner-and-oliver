@@ -904,8 +904,15 @@ they're done, and keep this section in sync with it.
   leader (half a heart, unless dashing or flickering). Carts are always back in place when the
   room loads, so a room with carts always starts from its entrance (`resolveStart`). Pure
   logic in `systems/rails.ts` (`rollOn`, `pushMove`, `railProblem` checks the layout when the
-  map loads), drawing in `entities/MineCarts.ts`, numbers in `src/data/carts.ts`. Placeholder
-  art in `placeholderArt.ts` (`mine-cart`, `lever-home`, `lever-flipped`) until art step 6.
+  map loads), drawing in `entities/MineCarts.ts`, numbers in `src/data/carts.ts`. Rail and
+  cart art (build step 6): rails are drawn one 16x16 picture a tile, picked from the sides the
+  rails leave it by (`systems/railTiles.ts`: straights, ends, corners, a straight with a branch
+  curving off towards the points' trunk, two curves out of one side, a crossing; `RAIL_PIECES`),
+  so no rail tiles are painted in Tiled. The Ranch pack's rails, corners bent from its straight,
+  and the Nature Dungeon cart (end on rolling north-south, side on east-west), snapped and cut
+  by `assets-source/objects/mine-rails/cut.py` (`try.py` there shows them in a mine room). The
+  lever is the Nature Dungeon's cyan one from `!switches.png` (`cut-lever.py` there): leaning
+  left at home, right once flipped, upright for `LEVER_SWING_MS` on the way over.
   Test map: `test-carts.tmj` (no door; `assets-source/maps/test-carts.py`).
   Build step 5, enemies (`ENEMY_BRAINS` gains `charger` and `swooper`): the Gloom slime
   (`gloom_slime`) is a `hopper` with its own numbers (faster, 2 HP) and a `split`: the first
@@ -930,7 +937,7 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-enemies-2.py`): `test-enemies-2` (bombs and boomerang chests, two
   Gloom slimes, two beetles, both bats, a pit) and the dark `test-enemies-2-dark` (three
   crystal bats).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Still to make: rails, timber, crumbling floor, cracked wall, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). The rails and cart are in (see Build step 4 below). Still to make: timber, crumbling floor, cracked wall, rail bumper, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

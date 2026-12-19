@@ -1,3 +1,5 @@
+import type { RailPiece } from '../systems/railTiles';
+
 /** Mine carts, rails, points and levers (Dungeon 2, docs/plans/dungeon-2.md 2.4). */
 
 /** How fast a pushed cart rolls along its rail (px/s). */
@@ -17,13 +19,55 @@ export const LEVER_HIT_HEIGHT = 16;
 /** Pips over a timed lever sit this far above its base point (px). */
 export const LEVER_HEIGHT = 16;
 
-/** Placeholder art (src/data/placeholderArt.ts) until the Dungeon 2 art step. */
-export const CART_TEXTURE = 'mine-cart';
-export const LEVER_TEXTURES = { home: 'lever-home', flipped: 'lever-flipped' } as const;
-/** Rails drawn in code where the map has no rail tiles: steel rails on wooden ties. */
-export const RAIL_COLORS = { tie: 0x6b4a2e, rail: 0x8282a0, shine: 0xdcdcec } as const;
-/** The rails sit this far either side of the path, and ties come every this many px. */
-export const RAIL_GAUGE = 4;
-export const RAIL_TIE_EVERY = 4;
+/**
+ * The cart, the Nature Dungeon pack's (assets-source/objects/mine-rails/cut.py): seen end on
+ * while its rail runs north-south, side on while it runs east-west. It's drawn this many px
+ * above its tile's middle, so its wheels sit on the rails.
+ */
+export const CART_TEXTURES = { endOn: 'mine-cart-ns', sideOn: 'mine-cart-ew' } as const;
+export const CART_LIFT = 2;
+/**
+ * The lever, the Nature Dungeon pack's cyan one (assets-source/objects/mine-rails/
+ * cut-lever.py): leaning left at home, right once flipped, and upright for a moment between.
+ */
+export const LEVER_TEXTURES = {
+  home: 'lever-home',
+  mid: 'lever-mid',
+  flipped: 'lever-flipped',
+} as const;
+export const LEVER_SWING_MS = 80;
+
+/**
+ * Rails, drawn where the map has no rail tiles of its own: one 16x16 picture per tile, picked
+ * from the sides its rails leave by (systems/railTiles.ts). The Ranch pack's rails (straights
+ * and ends), with corners bent from its straight, by assets-source/objects/mine-rails/cut.py.
+ */
+export const RAIL_PIECES = {
+  h: 'rail-h',
+  v: 'rail-v',
+  end_w: 'rail-end-w',
+  end_e: 'rail-end-e',
+  end_n: 'rail-end-n',
+  end_s: 'rail-end-s',
+  w_s: 'rail-w-s',
+  e_s: 'rail-e-s',
+  w_n: 'rail-w-n',
+  e_n: 'rail-e-n',
+  h_w_s: 'rail-h-w-s',
+  h_e_s: 'rail-h-e-s',
+  h_w_n: 'rail-h-w-n',
+  h_e_n: 'rail-h-e-n',
+  v_w_s: 'rail-v-w-s',
+  v_e_s: 'rail-v-e-s',
+  v_w_n: 'rail-v-w-n',
+  v_e_n: 'rail-v-e-n',
+  y_n: 'rail-y-n',
+  y_e: 'rail-y-e',
+  y_s: 'rail-y-s',
+  y_w: 'rail-y-w',
+  cross: 'rail-cross',
+} as const satisfies Record<RailPiece, string>;
+
 /** The branch the points are set to is marked by a bright blade this long from the junction. */
 export const POINTS_BLADE = 10;
+export const POINTS_BLADE_COLOR = 0xdcdcec;
