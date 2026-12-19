@@ -307,7 +307,8 @@ floor sprigs and tiny ones the boys walk over. `test-crystals` (a dark room of
 `tiles-gloomstone`) shows them all. Rails and cart: the Ranch pack's rails (the Dungeon
 pack's are the same pixels) with corners bent from its straight, and the Nature Dungeon cart,
 drawn by the game from the rail objects (no rail tiles in Tiled), and the Nature Dungeon's
-cyan lever (`!switches.png`). Still to add: timber, boulders, the crumbling floor, the cracked
+cyan lever (`!switches.png`), and pegs that wall off part of a room (gate look `pegs_mine`, sinking
+into the floor to open; `assets-source/objects/peg/paint.py`). Still to add: timber, boulders, the crumbling floor, the cracked
 wall and a rail bumper.
 
 ### Objects and sprites

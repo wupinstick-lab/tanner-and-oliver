@@ -919,6 +919,11 @@
        "value": "puzzle_thornroot_bridge_gate"
       },
       {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_thornroot"
+      },
+      {
        "name": "stays_open_flag",
        "type": "string",
        "value": "chest_thornroot_bridge_croak_key"

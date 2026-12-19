@@ -2256,6 +2256,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_test_carts_plate"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_mine"
       }
      ]
     },
@@ -2275,6 +2280,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_test_carts_plate"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_mine"
       }
      ]
     },
@@ -2342,6 +2352,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_test_carts_timed"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_mine"
       }
      ]
     },

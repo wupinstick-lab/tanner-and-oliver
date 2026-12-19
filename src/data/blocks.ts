@@ -69,15 +69,36 @@ export const TIMER_PIPS = {
   depth: 9_990,
 } as const;
 
+/** A gate's picture, repeated across its rectangle; pegs also have their sinking frames. */
+export interface GateLookDef {
+  texture: string;
+  /** Pegs sink into the floor to open (through `mid`) and stay drawn there, flat (`down`). */
+  pegs?: { mid: string; down: string };
+}
+
 /**
- * What a gate looks like (Tiled `look`): its picture, repeated across the gate's rectangle.
- * `bars` is the hand-painted iron gate; `barred_door` is the pack's barred stone arch, drawn
- * over the matching open arch tiles (a 16x32 gate on them).
+ * What a gate looks like (Tiled `look`). `bars` is the hand-painted iron gate; `barred_door` is
+ * the pack's barred stone arch, drawn over the matching open arch tiles (a 16x32 gate on them).
+ * Pegs (assets-source/objects/peg/paint.py, one shape in each dungeon's colours) wall off part
+ * of a room, not a doorway.
  */
 export const GATE_LOOKS = {
-  bars: GATE_TEXTURE,
-  barred_door: 'gate-barred-door',
-} as const satisfies Record<string, string>;
+  bars: { texture: GATE_TEXTURE },
+  barred_door: { texture: 'gate-barred-door' },
+  pegs_mine: { texture: 'peg-mine-up', pegs: { mid: 'peg-mine-mid', down: 'peg-mine-down' } },
+  pegs_thornroot: {
+    texture: 'peg-thornroot-up',
+    pegs: { mid: 'peg-thornroot-mid', down: 'peg-thornroot-down' },
+  },
+} as const satisfies Record<string, GateLookDef>;
+
+/** Every gate picture, to load. */
+export const GATE_TEXTURES: string[] = Object.values(GATE_LOOKS).flatMap((def: GateLookDef) =>
+  def.pegs ? [def.texture, def.pegs.mid, def.pegs.down] : [def.texture],
+);
+
+/** How long pegs show half sunk on the way down or up (ms). */
+export const PEG_SINK_MS = 80;
 
 export type GateLook = keyof typeof GATE_LOOKS;
 export const DEFAULT_GATE_LOOK: GateLook = 'bars';

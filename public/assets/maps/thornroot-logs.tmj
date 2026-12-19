@@ -864,6 +864,11 @@
        "value": "puzzle_thornroot_logs_gate"
       },
       {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_thornroot"
+      },
+      {
        "name": "stays_open_flag",
        "type": "string",
        "value": "chest_thornroot_logs_boomerang"

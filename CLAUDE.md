@@ -672,7 +672,13 @@ they're done, and keep this section in sync with it.
   the item opens it for good. Trial room: Oliver dashes the pit, Tanner pushes a block onto
   the switch to open the gate to the altar. That gate is the pack's barred arch door (gate
   `look` `barred_door`, `GATE_LOOKS` in `src/data/blocks.ts`; `bars` is the default) drawn
-  over the open arch tiles, which sit in Decor over the wall. A Tiled `pedestal` point (`pickup_id`, optional
+  over the open arch tiles, which sit in Decor over the wall. Gates that wall off part of a
+  room (not a doorway) are pegs, look `pegs_mine` or `pegs_thornroot` (one shape in each
+  dungeon's colours, painted by `assets-source/objects/peg/paint.py` after the user's examples
+  there): raised while shut, they sink flat into the floor to open (half sunk for
+  `PEG_SINK_MS` on the way) and stay drawn there, so the boys walk over them; a timed gate's
+  pegs rise again. On the `test-carts` nook and timed gates and Thornroot's log-room chest gate
+  and bridge gate (`assets-source/maps/peg-gates.py`). Clear and torch gates are still bars. A Tiled `pedestal` point (`pickup_id`, optional
   `dialogue_id`; `entities/Pedestal.ts`, `src/data/pedestal.ts`) holds the Sword and Shield:
   Interact takes it like a chest's treasure. On the way back 3 slimes appear (`enemy` with
   `needs_flag` has_sword; triggers take `needs_flag` too) and a `gate` with bool `clear`
@@ -937,7 +943,7 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-enemies-2.py`): `test-enemies-2` (bombs and boomerang chests, two
   Gloom slimes, two beetles, both bats, a pit) and the dark `test-enemies-2-dark` (three
   crystal bats).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). The rails and cart are in (see Build step 4 below). Still to make: timber, crumbling floor, cracked wall, rail bumper, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Still to make: timber, crumbling floor, cracked wall, rail bumper, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner
