@@ -14,6 +14,7 @@ import {
   LEVER_TEXTURES,
   POINTS_BLADE,
   POINTS_BLADE_COLOR,
+  RAIL_BUMPERS,
   RAIL_PIECES,
 } from '../data/carts';
 import { isAgainst } from '../systems/blocks';
@@ -32,8 +33,14 @@ import {
   type Network,
   type RailPos,
 } from '../systems/rails';
-import { railTiles, runsAcross, type RailPiece } from '../systems/railTiles';
-import type { LeverSpot, Room } from '../systems/rooms';
+import {
+  bumperSpots,
+  railTiles,
+  runsAcross,
+  type BumperSpot,
+  type RailPiece,
+} from '../systems/railTiles';
+import { isWalkable, type LeverSpot, type Room } from '../systems/rooms';
 import { pipsLeft, type Timer } from '../systems/switchTimers';
 import type { Pusher } from './PushPuzzle';
 
@@ -82,6 +89,8 @@ export class MineCarts {
   private readonly net: Network;
   private readonly carts: Cart[] = [];
   private readonly levers: Lever[] = [];
+  /** The tiles bumpers stand on. */
+  private readonly bumpers: Rect[] = [];
   private readonly settings = new Map<string, string>();
   private readonly timers = new Map<string, Timer>();
   /** Which rail picture lies on each tile ("x,y" of its middle), for the carts' views. */
@@ -116,11 +125,12 @@ export class MineCarts {
     return this.carts.filter((c) => c.leg).map((cart) => ({ cart, box: this.boxOf(cart.image) }));
   }
 
-  /** True if a cart or a lever overlaps the area. */
+  /** True if a cart, a lever or a bumper overlaps the area. */
   covers(area: Rect): boolean {
     return (
       this.carts.some((c) => rectsOverlap(this.boxOf(c.image), area)) ||
-      this.levers.some(({ spot }) => rectsOverlap(this.leverBody(spot), area))
+      this.levers.some(({ spot }) => rectsOverlap(this.leverBody(spot), area)) ||
+      this.bumpers.some((b) => rectsOverlap(b, area))
     );
   }
 
@@ -289,10 +299,31 @@ export class MineCarts {
    */
   private layRails(depth: number): void {
     const drawn = this.room.objects.rails.filter((rail) => rail.drawn);
-    for (const { x, y, piece } of railTiles({ rails: drawn, points: this.net.points }, CART_SIZE)) {
+    const tiles = railTiles({ rails: drawn, points: this.net.points }, CART_SIZE);
+    for (const { x, y, piece } of tiles) {
       this.pieces.set(`${x},${y}`, piece);
       this.scene.add.image(x, y, RAIL_PIECES[piece]).setDepth(depth);
     }
+    const open = (p: Point): boolean => isWalkable(this.room, p.x, p.y);
+    for (const spot of bumperSpots(tiles, CART_SIZE, open)) this.addBumper(spot);
+  }
+
+  /** A bumper on the tile past a run's end: drawn standing up, solid on that tile. */
+  private addBumper({ way, x, y, area }: BumperSpot): void {
+    const look = RAIL_BUMPERS[way];
+    const image = this.scene.add
+      .image(x + look.dx, y + look.dy, look.texture)
+      .setOrigin(look.originX, look.originY);
+    image.setDepth(image.getBounds().bottom);
+    const zone = this.scene.add.zone(
+      area.x + area.width / 2,
+      area.y + area.height / 2,
+      area.width,
+      area.height,
+    );
+    this.scene.physics.add.existing(zone, true);
+    this.solids.push(zone);
+    this.bumpers.push(area);
   }
 
   /** A bright blade at each set of points, along the branch it's set to. */

@@ -927,7 +927,13 @@ they're done, and keep this section in sync with it.
   by `assets-source/objects/mine-rails/cut.py` (`try.py` there shows them in a mine room). The
   lever is the Nature Dungeon's cyan one from `!switches.png` (`cut-lever.py` there): leaning
   left at home, right once flipped, upright for `LEVER_SWING_MS` on the way over.
-  Test map: `test-carts.tmj` (no door; `assets-source/maps/test-carts.py`).
+  Test map: `test-carts.tmj` (no door; `assets-source/maps/test-carts.py`). Bumpers (build
+  step 6, look C, PixelLab): past every end of a drawn rail whose next tile is open floor with
+  no rail on it, a wooden buffer block stands on that tile, solid (`bumperSpots` in
+  `systems/railTiles.ts`; `RAIL_BUMPERS` in `src/data/carts.ts`): side-on at east and west
+  ends with its iron face to the cart, end-on at north ends (face to us) and south ends (its
+  back). A run ending against a wall gets none. Cut by
+  `assets-source/objects/mine-props/cut-props.py`.
   Build step 5, enemies (`ENEMY_BRAINS` gains `charger` and `swooper`): the Gloom slime
   (`gloom_slime`) is a `hopper` with its own numbers (faster, 2 HP) and a `split`: the first
   blow that hurts it without beating it pops it into two `gloom_slime_small` (1 HP), so
@@ -951,7 +957,7 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-enemies-2.py`): `test-enemies-2` (bombs and boomerang chests, two
   Gloom slimes, two beetles, both bats, a pit) and the dark `test-enemies-2-dark` (three
   crystal bats).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Still to make: timber, rail bumper, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Still to make: bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner
