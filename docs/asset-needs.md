@@ -90,7 +90,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Torches (unlit/lit, 4 frames) | `torch-unlit`, `torch-lit` (made) | dungeon / mz-characters 42-46 and nature-dungeon / mz-characters 33-37 (braziers in 4 flame colours + going out); keep ours unless the set is replaced as a whole |
 | Wall sconces and hanging lanterns (decor) | none | dungeon / tileset_0 23, 39, tileset_1 115-116; gigantic-tree / tileset_0 70,86; market / tileset_C 21-69 |
 | Campfire | none | exterior / mz-characters 9; nature-dungeon / mz-characters 38; ranch / sprites-extra 118-122 |
-| Crystals (D2) | `crystal.png` (made, PixelLab) | dungeon / mz-characters 19-26 and nature-dungeon / mz-characters 8-14 (8 colours, glow loops with sparkles): strong candidates for the cyan and violet mine crystals |
+| Crystals (D2) | `crystal.png` (made, PixelLab); since 2026-12-18 twelve mine cluster looks (`sprites/crystal-*.png`, PixelLab object tool in the ART.md palette, `assets-source/objects/mine-crystals/cut.py`) | dungeon / mz-characters 19-26 and nature-dungeon / mz-characters 8-14 (8 colours, glow loops with sparkles): passed over for the PixelLab clusters, which sit on rock bases in the mines' Stone |
 | Glowing mushrooms (D1 decor) | none | fire-dungeon / tileset_C 219-221, 235-237, 251-253; dungeon / tileset_0 114-132; nature-dungeon / tileset_D 226-244; gigantic-tree / tileset_2 48-66 |
 | Firefly (Quest 2) | none (new) | ranch / sprites-extra 115 (firefly, 4 frames): tried, read as a ring once recoloured; hand-painted instead (`assets-source/objects/firefly/paint.py`) |
 | Glow sprites (additive, torches/crystals/fireflies) | partly made (Morty's bolt glows) | no match - make with PixelLab or code (packs bake glows into the sprites) |

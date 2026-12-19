@@ -14,7 +14,7 @@ import { isFlagName, type FlagName } from '../data/flags';
 import { isItemId } from '../data/items';
 import { MAPS, dungeonOf, isMapKey, type MapKey } from '../data/maps';
 import { GLOW_COLORS, GLOW_SIZES, type GlowColor, type GlowSize } from '../data/lighting';
-import { CRYSTAL_GLOW_HEIGHT } from '../data/crystals';
+import { CRYSTAL_LOOKS, DEFAULT_CRYSTAL_LOOK, type CrystalLook } from '../data/crystals';
 import { parseTorchList, torchFlagName } from './torches';
 import {
   BLOCK_LOOKS,
@@ -362,7 +362,7 @@ export interface RoomObjects {
   torchGates: TorchGateSpot[];
   glows: GlowSpot[];
   /** Crystal clusters, placed by the middle of their base. Their glows are in `glows`. */
-  crystals: { x: number; y: number }[];
+  crystals: { look: CrystalLook; x: number; y: number }[];
   /** Rocks and pots Tanner lifts; they come back each time the room is loaded. */
   liftables: LiftableSpot[];
   vines: VineSpot[];
@@ -472,6 +472,7 @@ const isLiftableLook = (v: string): v is LiftableLook => Object.hasOwn(LIFTABLE_
 const isGateLook = (v: string): v is GateLook => Object.hasOwn(GATE_LOOKS, v);
 const isLockLook = (v: string): v is LockLook => Object.hasOwn(LOCK_LOOKS, v);
 const isVineLook = (v: string): v is VineLook => Object.hasOwn(VINE_LOOKS, v);
+const isCrystalLook = (v: string): v is CrystalLook => Object.hasOwn(CRYSTAL_LOOKS, v);
 
 /** The area moved to whole pixels (Tiled drags objects to fractions of one). */
 function roundRect({ x, y, width, height }: Rect): Rect {
@@ -721,11 +722,13 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         break;
       }
       case 'crystal': {
-        // Glows crystal cyan unless told otherwise, from the middle of the crystals.
-        const color = stringProp(obj, 'glow', where, isGlowColor) ?? 'crystal';
-        const size = stringProp(obj, 'glow_size', where, isGlowSize) ?? 'small';
-        out.crystals.push({ x, y });
-        out.glows.push({ color, size, x, y: y - CRYSTAL_GLOW_HEIGHT });
+        // Glows its look's colour unless told otherwise, from the middle of the crystals.
+        const look = stringProp(obj, 'look', where, isCrystalLook) ?? DEFAULT_CRYSTAL_LOOK;
+        const def = CRYSTAL_LOOKS[look];
+        const color = stringProp(obj, 'glow', where, isGlowColor) ?? def.glow;
+        const size = stringProp(obj, 'glow_size', where, isGlowSize) ?? def.glowSize;
+        out.crystals.push({ look, x, y });
+        out.glows.push({ color, size, x, y: y - def.glowHeight });
         break;
       }
       case 'liftable':

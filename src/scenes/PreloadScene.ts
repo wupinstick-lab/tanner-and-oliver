@@ -11,7 +11,7 @@ import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
 import { CROAKWART_TONGUE } from '../data/bosses';
 import { TORCH_UNLIT } from '../data/torches';
-import { CRYSTAL_TEXTURE } from '../data/crystals';
+import { CRYSTAL_TEXTURES } from '../data/crystals';
 import {
   BLOCK_LOOKS,
   GATE_LOOKS,
@@ -68,7 +68,7 @@ export class PreloadScene extends Phaser.Scene {
     );
     const stills = [
       TORCH_UNLIT,
-      CRYSTAL_TEXTURE,
+      ...CRYSTAL_TEXTURES,
       VINE_TEXTURE,
       SWITCH_UP,
       SWITCH_DOWN,

@@ -300,7 +300,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 5: enemies: Gloom slime split, rock beetle, crystal and dusk bats
     (`test-enemies-2`, `test-enemies-2-dark`)
   - [ ] Build step 6: art. Done: `tiles-gloomstone` (mine wall sections and the kit in
-    Stone). Left: crystal clusters, rails, timber, crumbling floor, cracked wall, bombs
+    Stone), crystal cluster looks (`test-crystals`). Left: rails, timber, crumbling floor,
+    cracked wall, bombs
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

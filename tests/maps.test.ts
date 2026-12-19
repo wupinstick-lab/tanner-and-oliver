@@ -518,7 +518,11 @@ describe('test-dark', () => {
   const room = rooms['test-dark'];
 
   it('is one of the two dark rooms (both test rooms), and the boys can walk to its doorway', () => {
-    expect(keys.filter((k) => rooms[k].dark).sort()).toEqual(['test-dark', 'test-enemies-2-dark']);
+    expect(keys.filter((k) => rooms[k].dark).sort()).toEqual([
+      'test-crystals',
+      'test-dark',
+      'test-enemies-2-dark',
+    ]);
     const door = room.objects.doors[0]!;
     expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
   });
@@ -532,7 +536,7 @@ describe('test-dark', () => {
     expect(chest.flag).toBe('chest_test_dark_coins');
     expect(chest.x).toBeLessThan(gate.x);
     expect(room.objects.torches.every((t) => t.x > gate.x + gate.width)).toBe(true);
-    expect(room.objects.crystals).toEqual([{ x: 280, y: 140 }]);
+    expect(room.objects.crystals).toEqual([{ look: 'crystal', x: 280, y: 140 }]);
     expect(room.objects.glows).toEqual([{ color: 'crystal', size: 'small', x: 280, y: 128 }]);
   });
 
