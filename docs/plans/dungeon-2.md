@@ -293,6 +293,20 @@ rubble floor and holes (Dungeon `tileset_1`, `godot_autotiles`). No pack match, 
 crumbling floor (hand-painted from the kit's slab, cracked in three steps), cracked wall
 (the kit's brick, cracked), rail bumper, lever and points.
 
+Made (2026-12-18): `tiles-gloomstone` (`build.py` `gloomstone()`). The mock-ups showed the
+kit's own brick in Stone looked flat, so the north wall's two brick rows are new: nine 48x32
+wall sections (three tiles by two) from PixelLab's object tool, drawn in the ART.md palette
+(plain, lightly cracked, one cyan crystal, two cyan crystals, one violet crystal, broken (the
+bomb wall's look), timber brace, iron hook, barred grate), cut to the grid and lined up by
+`assets-source/dungeon-2-walls/grid/try.py` and `pack.py`. The rest is the kit in Stone, as
+in Thornroot: floor slabs and their shadows, the walkway, side rims, south band and pit.
+Crystal clusters stand in front of the wall as `crystal` objects with a `look` (12 picked
+from PixelLab object-tool candidates, cut by `assets-source/objects/mine-crystals/cut.py`):
+big cyan, violet and mixed clusters (two each, solid), small cyan and violet ones (solid), and
+floor sprigs and tiny ones the boys walk over. `test-crystals` (a dark room of
+`tiles-gloomstone`) shows them all. Still to add: rails, timber, boulders, the crumbling floor
+and the cracked wall as tiles or sprites.
+
 ### Objects and sprites
 
 | Asset | Source |

@@ -595,8 +595,15 @@ they're done, and keep this section in sync with it.
   once they're all lit; a `chest` with `needs_torches` stays hidden until then. Any object
   with `glow` (`firefly`, `crystal`, `violet`, `gold`, `torch`; optional `glow_size`
   `small`/`medium`) gives a small coloured light; a bare `glow` object is just a light. A
-  `crystal` point (middle of the base) is a solid 24x24 crystal cluster that glows crystal
-  cyan unless its `glow` says otherwise (`src/data/crystals.ts`; art is a PixelLab Pixen
+  `crystal` point (middle of the base) is a crystal cluster with a `look` (`CRYSTAL_LOOKS`
+  in `src/data/crystals.ts`: where its base sits, its solid part if any, its glow colour and
+  size). The default look `crystal` is a solid 24x24 cluster that glows crystal cyan unless
+  its `glow` says otherwise. The mine looks (since Dungeon 2 build step 6, 32x32, cut by
+  `assets-source/objects/mine-crystals/cut.py` from PixelLab object-tool candidates): big
+  `cyan_cluster`, `violet_cluster`, `mixed_cluster` (and `_2` of each; glow `medium`), solid
+  `cyan_small`/`violet_small`, and `cyan_sprigs`, `violet_sprigs`, `cyan_tiny`, `violet_tiny`,
+  which the boys walk over (no blocker). Test map: `test-crystals.tmj` (dark, no door, the
+  first map of `tiles-gloomstone`; `assets-source/maps/test-crystals.py`). Default art is a PixelLab Pixen
   draft snapped to the Water ramp + `#5ce0e8`, Stone ramp and cool outline by
   `assets-source/objects/crystal/clean.py`; drafts and the hand-painted 16x16 alternative
   are in `assets-source/objects/crystal/`).
@@ -923,7 +930,7 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-enemies-2.py`): `test-enemies-2` (bombs and boomerang chests, two
   Gloom slimes, two beetles, both bats, a pit) and the dark `test-enemies-2-dark` (three
   crystal bats).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art (the three tile mock-ups, then `tiles-gloomstone`; bombs; the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Still to make: rails, timber, crumbling floor, cracked wall, bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

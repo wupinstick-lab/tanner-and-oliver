@@ -15,6 +15,7 @@ import {
   type TiledProperty,
 } from '../src/systems/rooms';
 import type { MapKey } from '../src/data/maps';
+import { CRYSTAL_LOOKS } from '../src/data/crystals';
 
 const str = (name: string, value: string) => ({ name, type: 'string', value });
 
@@ -792,13 +793,40 @@ describe('dark rooms, torches and glows', () => {
       'm',
     );
     expect(objects.crystals).toEqual([
-      { x: 40, y: 44 },
-      { x: 40, y: 44 },
+      { look: 'crystal', x: 40, y: 44 },
+      { look: 'crystal', x: 40, y: 44 },
     ]);
     expect(objects.glows).toEqual([
       { color: 'crystal', size: 'small', x: 40, y: 32 },
       { color: 'violet', size: 'small', x: 40, y: 32 },
     ]);
+  });
+
+  it("reads a crystal's look, which brings its own glow, and needs a known one", () => {
+    const crystal = (id: number, properties: TiledProperty[]): TiledObject => ({
+      id,
+      name: '',
+      type: 'crystal',
+      x: 40,
+      y: 44,
+      point: true,
+      properties,
+    });
+    const objects = parseRoomObjects(
+      makeMap([
+        crystal(1, [str('look', 'violet_cluster')]),
+        crystal(2, [str('look', 'cyan_tiny'), str('glow', 'violet'), str('glow_size', 'medium')]),
+      ]),
+      'm',
+    );
+    expect(objects.crystals.map((c) => c.look)).toEqual(['violet_cluster', 'cyan_tiny']);
+    expect(objects.glows).toEqual([
+      { color: 'violet', size: 'medium', x: 40, y: 44 - CRYSTAL_LOOKS.violet_cluster.glowHeight },
+      { color: 'violet', size: 'medium', x: 40, y: 44 - CRYSTAL_LOOKS.cyan_tiny.glowHeight },
+    ]);
+    expect(() => parseRoomObjects(makeMap([crystal(1, [str('look', 'ruby')])]), 'm')).toThrow(
+      /look/,
+    );
   });
 
   it('reads liftables by their look, and needs a known one', () => {

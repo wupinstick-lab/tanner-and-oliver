@@ -166,12 +166,7 @@ import {
 import { seenInLight } from '../systems/lighting';
 import { Bat } from '../entities/Bat';
 import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
-import {
-  CRYSTAL_BODY_HEIGHT,
-  CRYSTAL_BODY_WIDTH,
-  CRYSTAL_GROUND_Y,
-  CRYSTAL_TEXTURE,
-} from '../data/crystals';
+import { CRYSTAL_LOOKS, type CrystalLook } from '../data/crystals';
 import {
   ENTRY_BLOCKED_DIALOGUE,
   boysGiveLight,
@@ -441,7 +436,7 @@ export class WorldScene extends Phaser.Scene {
     const blockers = [
       ...objects.npcs.map((npc) => this.createNpc(npc)),
       ...objects.chests.map((chest) => this.createChest(chest)),
-      ...objects.crystals.map((crystal) => this.createCrystal(crystal)),
+      ...objects.crystals.flatMap((crystal) => this.createCrystal(crystal) ?? []),
     ];
     this.puzzle = new PushPuzzle(this, this.room, state);
     blockers.push(...this.puzzle.solids);
@@ -879,16 +874,20 @@ export class WorldScene extends Phaser.Scene {
     return blocker;
   }
 
-  /** A crystal cluster standing on its ground point; solid, and lit by its glow. */
-  private createCrystal({ x, y }: Point): Phaser.GameObjects.Zone {
-    const image = this.add.image(x, y, CRYSTAL_TEXTURE).setDepth(y);
-    image.setOrigin(0.5, CRYSTAL_GROUND_Y / image.height);
-    const blocker = this.add.zone(
-      x,
-      y - CRYSTAL_BODY_HEIGHT / 2,
-      CRYSTAL_BODY_WIDTH,
-      CRYSTAL_BODY_HEIGHT,
-    );
+  /**
+   * A crystal cluster standing on its ground point, lit by its glow; solid unless its look
+   * is floor sprigs (then there's no blocker).
+   */
+  private createCrystal({
+    look,
+    x,
+    y,
+  }: Point & { look: CrystalLook }): Phaser.GameObjects.Zone | undefined {
+    const def = CRYSTAL_LOOKS[look];
+    const image = this.add.image(x, y, def.texture).setDepth(y);
+    image.setOrigin(0.5, def.groundY / image.height);
+    if (!('body' in def)) return undefined;
+    const blocker = this.add.zone(x, y - def.body.height / 2, def.body.width, def.body.height);
     this.physics.add.existing(blocker, true);
     return blocker;
   }
