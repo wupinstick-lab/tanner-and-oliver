@@ -67,7 +67,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 |-------|--------|
 | Mine crystal clusters | done: twelve `crystal` looks (`sprites/crystal-*.png`, `assets-source/objects/mine-crystals/`) |
 | Mine tileset: walls, rails, crumbling floor | walls done: `tiles-gloomstone` (nine PixelLab wall sections plus the Dungeon pack kit in Stone); rails, timber and the crumbling floor still to add (crumbling floor drawn in code for now) |
-| Mine cart and track switch | placeholder (cart, lever and rails drawn in code) |
+| Mine cart and track switch | cart and rails done (Nature Dungeon cart, Ranch rails with bent corners; `assets-source/objects/mine-rails/`), lever done (Nature Dungeon cyan lever); rail bumper to make |
 | Cracked wall and bomb-able boulder | placeholder (cracked wall drawn in code, boulder reuses `block-boulder`) |
 | Bomb icon, bomb with fuse, explosion | placeholder (bomb drawn in code, explosion is a flash and sparks) |
 | Gloom slime sheets | done (`sprites/gloom-slime-*`); the small one it splits into is hand-painted (`assets-source/slime-gloom-small/`, `sprites/gloom-slime-small-*`) |

@@ -1,19 +1,20 @@
 import * as Phaser from 'phaser';
 import { PUSH_DELAY_MS, PUSH_REACH, TIMER_PIPS } from '../data/blocks';
 import {
+  CART_LIFT,
   CART_SIZE,
   CART_SPEED,
-  CART_TEXTURE,
+  CART_TEXTURES,
   LEVER_BODY_HEIGHT,
   LEVER_BODY_WIDTH,
   LEVER_HEIGHT,
   LEVER_HIT_HEIGHT,
   LEVER_HIT_WIDTH,
+  LEVER_SWING_MS,
   LEVER_TEXTURES,
   POINTS_BLADE,
-  RAIL_COLORS,
-  RAIL_GAUGE,
-  RAIL_TIE_EVERY,
+  POINTS_BLADE_COLOR,
+  RAIL_PIECES,
 } from '../data/carts';
 import { isAgainst } from '../systems/blocks';
 import { boxAtFeet, rectsOverlap, type Rect } from '../systems/combat';
@@ -31,6 +32,7 @@ import {
   type Network,
   type RailPos,
 } from '../systems/rails';
+import { railTiles, runsAcross, type RailPiece } from '../systems/railTiles';
 import type { LeverSpot, Room } from '../systems/rooms';
 import { pipsLeft, type Timer } from '../systems/switchTimers';
 import type { Pusher } from './PushPuzzle';
@@ -82,6 +84,8 @@ export class MineCarts {
   private readonly levers: Lever[] = [];
   private readonly settings = new Map<string, string>();
   private readonly timers = new Map<string, Timer>();
+  /** Which rail picture lies on each tile ("x,y" of its middle), for the carts' views. */
+  private readonly pieces = new Map<string, RailPiece>();
   private readonly railArt: Phaser.GameObjects.Graphics;
   private readonly pips: Phaser.GameObjects.Graphics;
   private leanMs = 0;
@@ -94,6 +98,7 @@ export class MineCarts {
   ) {
     const { rails, railPoints, carts, levers } = room.objects;
     this.net = { rails, points: railPoints };
+    this.layRails(railDepth);
     this.railArt = scene.add.graphics().setDepth(railDepth);
     this.drawRails();
     for (const at of carts) this.addCart(at);
@@ -186,7 +191,11 @@ export class MineCarts {
     const pos = locate(this.net, at, CART_SIZE);
     if (!pos) return;
     const box = this.boxOf(at);
-    const image = this.scene.add.image(at.x, at.y, CART_TEXTURE).setDepth(box.y + box.height);
+    const across = runsAcross(this.pieces.get(`${at.x},${at.y}`));
+    const image = this.scene.add
+      .image(at.x, at.y, across ? CART_TEXTURES.sideOn : CART_TEXTURES.endOn)
+      .setOrigin(0.5, 0.5 + CART_LIFT / CART_SIZE)
+      .setDepth(box.y + box.height);
     const blocker = this.scene.add.zone(at.x, at.y, CART_SIZE, CART_SIZE);
     this.scene.physics.add.existing(blocker, true);
     this.solids.push(blocker);
@@ -242,6 +251,8 @@ export class MineCarts {
   private startLeg(cart: Cart, move: Move): Leg {
     const leg = { from: this.pointOf(cart), to: positionOf(this.net, move.pos), ms: 0, move };
     cart.leg = leg;
+    // It turns to show its side or its end as it sets off along this tile of rail.
+    cart.image.setTexture(leg.from.y === leg.to.y ? CART_TEXTURES.sideOn : CART_TEXTURES.endOn);
     return leg;
   }
 
@@ -272,17 +283,21 @@ export class MineCarts {
     (cart.blocker.body as Phaser.Physics.Arcade.StaticBody).updateFromGameObject();
   }
 
-  /** Placeholder rails: two steel lines on wooden ties, and a bright blade at each set of points. */
+  /**
+   * A rail picture on every tile the rails cross (those the map's tiles don't already show),
+   * each picked from the sides its rails leave by.
+   */
+  private layRails(depth: number): void {
+    const drawn = this.room.objects.rails.filter((rail) => rail.drawn);
+    for (const { x, y, piece } of railTiles({ rails: drawn, points: this.net.points }, CART_SIZE)) {
+      this.pieces.set(`${x},${y}`, piece);
+      this.scene.add.image(x, y, RAIL_PIECES[piece]).setDepth(depth);
+    }
+  }
+
+  /** A bright blade at each set of points, along the branch it's set to. */
   private drawRails(): void {
     const g = this.railArt.clear();
-    for (const rail of this.room.objects.rails) {
-      if (!rail.drawn) continue;
-      let prev: Point | undefined;
-      for (const corner of rail.path) {
-        if (prev) this.drawRun(g, prev, corner);
-        prev = corner;
-      }
-    }
     for (const points of this.net.points) {
       const branch = this.net.rails.find((r) => r.name === setBranch(points, this.settings));
       if (!branch) continue;
@@ -291,36 +306,23 @@ export class MineCarts {
       const length = pathLength(branch.path);
       for (let d = 0; d <= POINTS_BLADE; d++) {
         const p = pointAt(branch.path, fromStart ? d : length - d);
-        g.fillStyle(RAIL_COLORS.shine).fillRect(p.x - 1, p.y - 1, 2, 2);
+        g.fillStyle(POINTS_BLADE_COLOR).fillRect(p.x - 1, p.y - 1, 2, 2);
       }
     }
   }
 
-  /** One straight run of rail: ties across it, then a rail either side of the middle. */
-  private drawRun(g: Phaser.GameObjects.Graphics, a: Point, b: Point): void {
-    const across = a.y === b.y;
-    const left = Math.min(a.x, b.x);
-    const top = Math.min(a.y, b.y);
-    const length = Math.abs(b.x - a.x) + Math.abs(b.y - a.y);
-    const half = RAIL_GAUGE + 2;
-    g.fillStyle(RAIL_COLORS.tie);
-    for (let d = 0; d <= length; d += RAIL_TIE_EVERY) {
-      if (across) g.fillRect(left + d - 1, top - half, 2, 2 * half);
-      else g.fillRect(left - half, top + d - 1, 2 * half, 2);
-    }
-    g.fillStyle(RAIL_COLORS.rail);
-    for (const side of [-RAIL_GAUGE - 1, RAIL_GAUGE]) {
-      if (across) g.fillRect(left - 1, top + side, length + 2, 1);
-      else g.fillRect(left + side, top - 1, 1, length + 2);
-    }
-  }
-
-  /** Redraws the points' blades and sets each lever's handle. */
+  /** Redraws the points' blades and swings each lever whose handle has to change over. */
   private showPoints(): void {
     this.drawRails();
     for (const { spot, image } of this.levers) {
       const home = !this.settings.has(spot.points);
-      image.setTexture(home ? LEVER_TEXTURES.home : LEVER_TEXTURES.flipped);
+      const target = home ? LEVER_TEXTURES.home : LEVER_TEXTURES.flipped;
+      if (image.texture.key === target) continue;
+      // Upright for a moment on the way over, so the flip reads as a swing.
+      image.setTexture(LEVER_TEXTURES.mid);
+      this.scene.time.delayedCall(LEVER_SWING_MS, () => {
+        if (image.active) image.setTexture(target);
+      });
     }
   }
 

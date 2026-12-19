@@ -304,8 +304,11 @@ Crystal clusters stand in front of the wall as `crystal` objects with a `look` (
 from PixelLab object-tool candidates, cut by `assets-source/objects/mine-crystals/cut.py`):
 big cyan, violet and mixed clusters (two each, solid), small cyan and violet ones (solid), and
 floor sprigs and tiny ones the boys walk over. `test-crystals` (a dark room of
-`tiles-gloomstone`) shows them all. Still to add: rails, timber, boulders, the crumbling floor
-and the cracked wall as tiles or sprites.
+`tiles-gloomstone`) shows them all. Rails and cart: the Ranch pack's rails (the Dungeon
+pack's are the same pixels) with corners bent from its straight, and the Nature Dungeon cart,
+drawn by the game from the rail objects (no rail tiles in Tiled), and the Nature Dungeon's
+cyan lever (`!switches.png`). Still to add: timber, boulders, the crumbling floor, the cracked
+wall and a rail bumper.
 
 ### Objects and sprites
 
