@@ -13,6 +13,7 @@ import { CROAKWART_TONGUE } from '../data/bosses';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURES } from '../data/crystals';
 import { CRUMBLE_CRACKED_TEXTURE, CRUMBLE_TEXTURE } from '../data/crumble';
+import { CRACKED_FILE_TEXTURES } from '../data/bombs';
 import { CART_TEXTURES, LEVER_TEXTURES, RAIL_PIECES } from '../data/carts';
 import {
   BLOCK_LOOKS,
@@ -73,6 +74,7 @@ export class PreloadScene extends Phaser.Scene {
       ...CRYSTAL_TEXTURES,
       CRUMBLE_TEXTURE,
       CRUMBLE_CRACKED_TEXTURE,
+      ...CRACKED_FILE_TEXTURES,
       ...Object.values(CART_TEXTURES),
       ...Object.values(LEVER_TEXTURES),
       ...Object.values(RAIL_PIECES),

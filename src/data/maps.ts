@@ -49,6 +49,7 @@ export const MAPS = {
   'test-enemies-2-dark': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** Every crystal look in a dark room of tiles-gloomstone (build step 6); no door leads here. */
   'test-crystals': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
+  'test-cracked': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
   // King Croakwart before his pond is built (assets-source/maps/test-boss.py).
   'test-boss': { tilesets: THORNROOT_TILESETS, defaultSpawn: 'start' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.

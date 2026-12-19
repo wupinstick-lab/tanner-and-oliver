@@ -1028,8 +1028,19 @@ describe('dark rooms, torches and glows', () => {
       properties: [str('flag', 'wall_test_bombs_alcove')],
     });
     expect(parseRoomObjects(wall, 'm').cracked).toEqual([
-      { x: 32, y: 16, width: 32, height: 16, flag: 'wall_test_bombs_alcove' },
+      { x: 32, y: 16, width: 32, height: 16, flag: 'wall_test_bombs_alcove', look: 'stone' },
     ]);
+    const mineWall = (width: number): TiledMap =>
+      one({
+        type: 'cracked',
+        x: 48,
+        y: 16,
+        width,
+        height: 32,
+        properties: [str('flag', 'wall_test_bombs_alcove'), str('look', 'mine_wall')],
+      });
+    expect(parseRoomObjects(mineWall(48), 'm').cracked[0]?.look).toBe('mine_wall');
+    expect(() => parseRoomObjects(mineWall(32), 'm')).toThrow(/must be 48x32/);
     const noFlag = one({ type: 'cracked', x: 32, y: 16, width: 16, height: 16 });
     expect(() => parseRoomObjects(noFlag, 'm')).toThrow(/needs a flag/);
     const offGrid = one({

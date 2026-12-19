@@ -1,7 +1,13 @@
 import * as Phaser from 'phaser';
 import { hasFlag, setFlag, type GameState } from '../core/GameState';
 import type { FlagName } from '../data/flags';
-import { BOULDER_SIZE, BOULDER_TEXTURE, CRACKED_TEXTURE, RUBBLE } from '../data/bombs';
+import {
+  BOULDER_SIZE,
+  BOULDER_TEXTURE,
+  CRACKED_LOOKS,
+  RUBBLE,
+  type CrackedLookDef,
+} from '../data/bombs';
 import { inBlast } from '../systems/bombs';
 import { boxAtFeet, rectsOverlap, type Rect } from '../systems/combat';
 import type { Point } from '../systems/dash';
@@ -40,11 +46,13 @@ export class Breakables {
   ) {
     for (const wall of cracked) {
       if (hasFlag(state, wall.flag)) continue;
-      const images = tilesOf(wall, tileSize).map((tile) =>
+      const look: CrackedLookDef = CRACKED_LOOKS[wall.look];
+      const pieces = look.kind === 'whole' ? [wall] : tilesOf(wall, tileSize);
+      const images = pieces.map((piece) =>
         scene.add
-          .image(tile.x, tile.y, CRACKED_TEXTURE)
+          .image(piece.x, piece.y, look.texture)
           .setOrigin(0, 0)
-          .setDepth(tile.y + tile.height),
+          .setDepth(piece.y + piece.height),
       );
       this.add(wall, wall.flag, images);
     }

@@ -31,6 +31,12 @@ import { railProblem, type Rail, type RailPoints } from './rails';
 import { DEFAULT_VINE_LOOK, VINE_LOOKS, type VineLook } from '../data/vines';
 import { isUpDown, type LogLane } from './logs';
 import { LOG_LENGTH } from '../data/logs';
+import {
+  CRACKED_LOOKS,
+  DEFAULT_CRACKED_LOOK,
+  type CrackedLook,
+  type CrackedLookDef,
+} from '../data/bombs';
 import type { FogWallSpot } from './fogWalls';
 import { FOG_LOOK } from '../data/fog';
 import { FIREFLY_KINDS, type FireflyKind } from '../data/fireflies';
@@ -229,6 +235,7 @@ export interface VineSpot extends Rect {
  */
 export interface CrackedSpot extends Rect {
   flag: FlagName;
+  look: CrackedLook;
 }
 
 /**
@@ -472,6 +479,7 @@ const isLiftableLook = (v: string): v is LiftableLook => Object.hasOwn(LIFTABLE_
 const isGateLook = (v: string): v is GateLook => Object.hasOwn(GATE_LOOKS, v);
 const isLockLook = (v: string): v is LockLook => Object.hasOwn(LOCK_LOOKS, v);
 const isVineLook = (v: string): v is VineLook => Object.hasOwn(VINE_LOOKS, v);
+const isCrackedLook = (v: string): v is CrackedLook => Object.hasOwn(CRACKED_LOOKS, v);
 const isCrystalLook = (v: string): v is CrystalLook => Object.hasOwn(CRYSTAL_LOOKS, v);
 
 /** The area moved to whole pixels (Tiled drags objects to fractions of one). */
@@ -752,7 +760,12 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         const area = rectOf(obj, where);
         if (!isTileAligned(area, map.tilewidth))
           fail(where, 'a cracked wall must line up with the tiles');
-        out.cracked.push({ ...area, flag: requiredProp(obj, 'flag', where, isFlagName) });
+        const look = stringProp(obj, 'look', where, isCrackedLook) ?? DEFAULT_CRACKED_LOOK;
+        const def: CrackedLookDef = CRACKED_LOOKS[look];
+        if (def.kind === 'whole' && (area.width !== def.width || area.height !== def.height)) {
+          fail(where, `a ${look} cracked wall must be ${def.width}x${def.height}`);
+        }
+        out.cracked.push({ ...area, flag: requiredProp(obj, 'flag', where, isFlagName), look });
         break;
       }
       case 'rail': {
