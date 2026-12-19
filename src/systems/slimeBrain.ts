@@ -32,3 +32,14 @@ export function hopVelocity(
   const angle = random() * Math.PI * 2;
   return { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed };
 }
+
+/**
+ * Where the small slimes land when one splits: `count` of them spread evenly left and right
+ * of where it stood, `spread` px apart.
+ */
+export function splitSpots(at: { x: number; y: number }, count: number, spread: number) {
+  return Array.from({ length: count }, (_, i) => ({
+    x: at.x + (i - (count - 1) / 2) * spread,
+    y: at.y,
+  }));
+}

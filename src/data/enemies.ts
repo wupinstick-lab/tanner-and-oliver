@@ -1,11 +1,19 @@
 import type { LootId } from './loot';
 import { KING_CROAKWART } from './bosses';
+import type { GlowColor } from './lighting';
 
 /**
  * How an enemy behaves; each brain has its own entity class (src/entities/enemyFactory.ts)
  * and its own extra numbers in its def.
  */
-export const ENEMY_BRAINS = ['hopper', 'snapper', 'waddler', 'croakwart'] as const;
+export const ENEMY_BRAINS = [
+  'hopper',
+  'snapper',
+  'waddler',
+  'croakwart',
+  'charger',
+  'swooper',
+] as const;
 export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 
 /** What every kind of enemy has, whatever its brain. */
@@ -40,7 +48,15 @@ export interface HopperDef extends EnemyBaseDef {
   /** Starts chasing the leader inside chaseRadius; gives up beyond giveUpRadius (px). */
   chaseRadius: number;
   giveUpRadius: number;
+  /**
+   * The Gloom slime: the first blow that hurts it without beating it splits it into `count`
+   * of the `into` enemy, `spread` px apart.
+   */
+  split?: { into: SplitInto; count: number; spread: number };
 }
+
+/** What a slime may split into (an enemy that doesn't split again). */
+export type SplitInto = 'gloom_slime_small';
 
 /**
  * A shelled enemy (the thorn snapper): plods after the leader and snaps at him up close. Its
@@ -106,8 +122,108 @@ export interface CroakwartEnemyDef extends EnemyBaseDef {
   frameSize: number;
 }
 
+/**
+ * A charging enemy (the rock beetle): wanders, and once the leader stands in line with it
+ * scrapes its feet and charges straight until it hits something. A wall bonk leaves it dizzy;
+ * only then, or once a bomb has broken its shell, do blows land.
+ */
+export interface ChargerDef extends EnemyBaseDef {
+  brain: 'charger';
+  sheets: EnemyBaseDef['sheets'] & {
+    scrape: string;
+    hurt: string;
+    dizzy: string;
+    brokenIdle: string;
+    brokenMove: string;
+    brokenScrape: string;
+    brokenHurt: string;
+    brokenDizzy: string;
+  };
+  walkSpeed: number;
+  walkMs: number;
+  restMs: number;
+  /** In line: within this many px of its row or column, and this far along it. */
+  lineTolerance: number;
+  chargeRange: number;
+  scrapeMs: number;
+  chargeSpeed: number;
+  /** A charge gives up after this long even if nothing stops it. */
+  chargeMaxMs: number;
+  /** Sight is checked along the line to the leader every this many px. */
+  sightStep: number;
+  dizzyMs: number;
+}
+
+/**
+ * A swooping flyer (the bats): asleep until a boy comes near, then swoops at the leader in a
+ * wavy line, flies off and comes again. Walls stop it but it flies over pits. The boomerang
+ * knocks it to the ground for a while.
+ */
+export interface SwooperDef extends EnemyBaseDef {
+  brain: 'swooper';
+  sheets: EnemyBaseDef['sheets'] & { wake: string; hurt: string };
+  wakeRadius: number;
+  wakeMs: number;
+  /** How high it flies (px) and how much it bobs, every bobPeriodMs. */
+  flyHeight: number;
+  bobPx: number;
+  bobPeriodMs: number;
+  swoopSpeed: number;
+  /** The swoop's side-to-side sway: how wide (px) and how often. */
+  waveAmplitude: number;
+  wavePeriodMs: number;
+  /** How far past the leader a swoop carries it (px). */
+  overshoot: number;
+  awaySpeed: number;
+  awayMs: number;
+  /** A small coloured light it gives in dark rooms (the crystal bat). */
+  glow?: GlowColor;
+}
+
 /** Everything that makes one kind of enemy; adding an enemy should only need a new entry. */
-export type EnemyDef = HopperDef | SnapperDef | WaddlerDef | CroakwartEnemyDef;
+export type EnemyDef =
+  HopperDef | SnapperDef | WaddlerDef | CroakwartEnemyDef | ChargerDef | SwooperDef;
+
+const GLOOM_SLIME_BASE = {
+  brain: 'hopper',
+  feetY: 25,
+  contactDamage: 1,
+  hurtMs: 300,
+  chaseRadius: 72,
+  giveUpRadius: 120,
+} as const;
+
+const BAT_BASE = {
+  brain: 'swooper',
+  loot: 'bat',
+  feetY: 26,
+  maxHp: 1,
+  contactDamage: 1,
+  body: { width: 8, height: 4 },
+  hurtbox: { width: 14, height: 10 },
+  hurtMs: 200,
+  wakeRadius: 56,
+  wakeMs: 500,
+  flyHeight: 10,
+  bobPx: 2,
+  bobPeriodMs: 700,
+  swoopSpeed: 85,
+  waveAmplitude: 6,
+  wavePeriodMs: 420,
+  overshoot: 32,
+  awaySpeed: 55,
+  awayMs: 900,
+} as const;
+
+/** One bat sheet set per look: `<look>-bat-<animation>` (assets-source/pack-d2-enemies.py). */
+function batSheets(look: string) {
+  return {
+    idle: `${look}-bat-sleep`,
+    move: `${look}-bat-fly`,
+    wake: `${look}-bat-wake`,
+    hurt: `${look}-bat-hurt`,
+  };
+}
 
 export const ENEMIES = {
   slime: {
@@ -203,6 +319,70 @@ export const ENEMIES = {
     hurtbox: { width: 44, height: 40 },
     hurtMs: KING_CROAKWART.flinchMs,
   },
+  gloom_slime: {
+    ...GLOOM_SLIME_BASE,
+    id: 'gloom_slime',
+    loot: 'gloom_slime',
+    sheets: { idle: 'gloom-slime-idle', move: 'gloom-slime-move', hurt: 'gloom-slime-hurt' },
+    maxHp: 2,
+    body: { width: 10, height: 5 },
+    hurtbox: { width: 14, height: 12 },
+    hopSpeed: 60,
+    hopMs: 380,
+    restMs: 500,
+    split: { into: 'gloom_slime_small', count: 2, spread: 12 },
+  },
+  gloom_slime_small: {
+    ...GLOOM_SLIME_BASE,
+    id: 'gloom_slime_small',
+    loot: 'gloom_slime_small',
+    sheets: {
+      idle: 'gloom-slime-small-idle',
+      move: 'gloom-slime-small-move',
+      hurt: 'gloom-slime-small-hurt',
+    },
+    maxHp: 1,
+    body: { width: 8, height: 4 },
+    hurtbox: { width: 10, height: 8 },
+    hopSpeed: 70,
+    hopMs: 300,
+    restMs: 450,
+  },
+  rock_beetle: {
+    id: 'rock_beetle',
+    brain: 'charger',
+    loot: 'rock_beetle',
+    sheets: {
+      idle: 'rock-beetle-idle',
+      move: 'rock-beetle-walk',
+      scrape: 'rock-beetle-scrape',
+      hurt: 'rock-beetle-hurt',
+      dizzy: 'rock-beetle-dizzy',
+      brokenIdle: 'rock-beetle-broken-idle',
+      brokenMove: 'rock-beetle-broken-walk',
+      brokenScrape: 'rock-beetle-broken-scrape',
+      brokenHurt: 'rock-beetle-broken-hurt',
+      brokenDizzy: 'rock-beetle-broken-dizzy',
+    },
+    feetY: 26,
+    maxHp: 3,
+    contactDamage: 1,
+    body: { width: 14, height: 6 },
+    hurtbox: { width: 18, height: 14 },
+    hurtMs: 300,
+    walkSpeed: 22,
+    walkMs: 900,
+    restMs: 700,
+    lineTolerance: 6,
+    chargeRange: 112,
+    scrapeMs: 500,
+    chargeSpeed: 130,
+    chargeMaxMs: 2000,
+    sightStep: 8,
+    dizzyMs: 2200,
+  },
+  crystal_bat: { ...BAT_BASE, id: 'crystal_bat', sheets: batSheets('crystal'), glow: 'crystal' },
+  dusk_bat: { ...BAT_BASE, id: 'dusk_bat', sheets: batSheets('dusk') },
 } as const satisfies Record<string, EnemyDef>;
 
 export type EnemyId = keyof typeof ENEMIES;

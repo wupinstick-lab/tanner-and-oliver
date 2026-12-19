@@ -85,7 +85,8 @@ import {
   type CharacterId,
   type CharacterSprite,
 } from '../data/sprites';
-import { ENEMIES, type EnemyDef } from '../data/enemies';
+import { ENEMIES, type EnemyDef, type HopperDef } from '../data/enemies';
+import { splitSpots } from '../systems/slimeBrain';
 import { CROAK_SLIME_DROP, CROAK_SLIME_SPREAD, CROAKWART_DEFEAT } from '../data/bosses';
 import { KingCroakwart } from '../entities/KingCroakwart';
 import { PICKUPS, type PickupDef, type PickupId } from '../data/pickups';
@@ -153,13 +154,17 @@ import {
 import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
 import { Darkness, type LightSource } from '../entities/Darkness';
 import {
+  BAT_SEEN_FADE_PX,
   DUSK_ALPHA,
   DUSK_COLOR,
   GLOW_ALPHA,
   GLOW_COLORS,
   LANTERN_GLOW_ALPHA,
   LANTERN_HEIGHT,
+  LIGHT_KINDS,
 } from '../data/lighting';
+import { seenInLight } from '../systems/lighting';
+import { Bat } from '../entities/Bat';
 import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
 import {
   CRYSTAL_BODY_HEIGHT,
@@ -331,6 +336,8 @@ export class WorldScene extends Phaser.Scene {
   private enemies: Enemy[] = [];
   /** What enemies bump into: the walls, blockers and gaps (kept for slimes a boss croaks up). */
   private enemyWalls: Phaser.Types.Physics.Arcade.ArcadeColliderType[] = [];
+  /** Pits stop walking enemies; flying ones (bats) pass over. */
+  private enemyPits: Phaser.Types.Physics.Arcade.ArcadeColliderType[] = [];
   private pickups: Pickup[] = [];
   /** Hearts and coins left by beaten enemies. */
   private drops: Drop[] = [];
@@ -534,7 +541,8 @@ export class WorldScene extends Phaser.Scene {
       }
     }
 
-    this.enemyWalls = [solid, ...blockers, ...gaps];
+    this.enemyWalls = [solid, ...blockers];
+    this.enemyPits = [...gaps];
     for (const spot of enemySpots) this.addEnemy(ENEMIES[spot.enemyId], spot.x, spot.y);
     const calm = missingItems(state, [CHICKEN_SWALLOWED]).length === 0;
     for (const area of objects.chickens) {
@@ -1161,8 +1169,10 @@ export class WorldScene extends Phaser.Scene {
     for (const boy of Object.values(this.boys)) {
       this.physics.add.collider(boy.sprite, zone, undefined, () => boy.dashMs <= 0);
     }
-    this.enemyWalls.push(zone);
-    for (const enemy of this.enemies) this.physics.add.collider(enemy.sprite, zone);
+    this.enemyPits.push(zone);
+    for (const enemy of this.enemies) {
+      if (!enemy.flies) this.physics.add.collider(enemy.sprite, zone);
+    }
   }
 
   /** The floor went from under him: back where he stepped onto it, unhurt, like a dash. */
@@ -1299,7 +1309,9 @@ export class WorldScene extends Phaser.Scene {
 
   private addEnemy(def: EnemyDef, x: number, y: number): Enemy {
     const enemy = createEnemy(this, def, x, y);
-    for (const wall of this.enemyWalls) this.physics.add.collider(enemy.sprite, wall);
+    const walls = enemy.flies ? this.enemyWalls : [...this.enemyWalls, ...this.enemyPits];
+    for (const wall of walls) this.physics.add.collider(enemy.sprite, wall);
+    enemy.setGround?.((x, y) => isWalkable(this.room, x, y));
     this.enemies.push(enemy);
     return enemy;
   }
@@ -1319,6 +1331,10 @@ export class WorldScene extends Phaser.Scene {
   private damageEnemy(enemy: Enemy, source: HitSource): HitOutcome | undefined {
     if (!this.enemies.includes(enemy)) return undefined;
     const outcome = enemy.takeHit(source);
+    if (outcome === 'hurt' && enemy.def.brain === 'hopper' && enemy.def.split) {
+      this.splitSlime(enemy, enemy.def.split);
+      return outcome;
+    }
     if (outcome !== 'defeated') return outcome;
     if (enemy instanceof KingCroakwart) {
       this.beatBoss(enemy);
@@ -1331,6 +1347,21 @@ export class WorldScene extends Phaser.Scene {
     events.emit('enemy_died', { enemyId: enemy.def.id });
     if (this.enemies.length === 0) this.openClearGates();
     return outcome;
+  }
+
+  /**
+   * A Gloom slime hurt but not beaten pops into small slimes either side of where it stood
+   * (only on open floor; none is lost if there's no room, it just doesn't appear).
+   */
+  private splitSlime(enemy: Enemy, split: NonNullable<HopperDef['split']>): void {
+    const at = enemy.feet;
+    this.poof(at.x, at.y - enemy.def.hurtbox.height / 2);
+    enemy.destroy();
+    this.enemies = this.enemies.filter((e) => e !== enemy);
+    for (const spot of splitSpots(at, split.count, split.spread)) {
+      const free = isWalkable(this.room, spot.x, spot.y);
+      this.addEnemy(ENEMIES[split.into], free ? spot.x : at.x, free ? spot.y : at.y);
+    }
   }
 
   /** A beaten enemy may leave a heart or a coin where it stood. */
@@ -1787,7 +1818,7 @@ export class WorldScene extends Phaser.Scene {
     for (const enemy of [...this.enemies]) {
       if (enemy.defeated || !reaches(enemy.hurtbox)) continue;
       const knockback = knockbackVelocity(middle, enemy.feet, BOMB_KNOCKBACK_SPEED);
-      this.damageEnemy(enemy, { damage: BOMB_DAMAGE, knockback });
+      this.damageEnemy(enemy, { damage: BOMB_DAMAGE, knockback, blast: true });
     }
     const leader = this.leader;
     const safe = isInvulnerable(this.teamInvulnerability) || leader.dashMs > 0;
@@ -2095,6 +2126,7 @@ export class WorldScene extends Phaser.Scene {
     }
     lights.push(...this.torches.lights(state));
     lights.push(...this.fireflies.lights());
+    lights.push(...this.glowingBats(lights));
     this.room.objects.glows.forEach((glow, i) =>
       lights.push({
         id: `glow-${i}`,
@@ -2105,6 +2137,40 @@ export class WorldScene extends Phaser.Scene {
       }),
     );
     this.darkness.update(delta, lights);
+  }
+
+  /**
+   * Crystal bats in the dark show only where the boys' light reaches, fading out beyond it,
+   * with a small glow from their gems that doesn't light the floor.
+   */
+  private glowingBats(lights: readonly LightSource[]): LightSource[] {
+    const boyLights = lights.filter((l) => l.kind === 'leader' || l.kind === 'follower');
+    const glows: LightSource[] = [];
+    for (const [i, enemy] of this.enemies.entries()) {
+      if (!(enemy instanceof Bat) || !enemy.def.glow) continue;
+      const { x, y, width, height } = enemy.hurtbox;
+      const middle = { x: x + width / 2, y: y + height / 2 };
+      const seen = Math.max(
+        0,
+        ...boyLights.map((l) =>
+          seenInLight(
+            Math.hypot(l.x - middle.x, l.y - middle.y),
+            LIGHT_KINDS[l.kind].radius,
+            BAT_SEEN_FADE_PX,
+          ),
+        ),
+      );
+      enemy.setSeen(seen);
+      if (seen <= 0) continue;
+      glows.push({
+        id: `bat-${i}`,
+        kind: 'glow-small',
+        ...middle,
+        glow: { color: GLOW_COLORS[enemy.def.glow], alpha: GLOW_ALPHA * seen },
+        glowOnly: true,
+      });
+    }
+    return glows;
   }
 
   /** The NPC with something to say that the leader is facing up close, if any. */

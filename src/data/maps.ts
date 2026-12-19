@@ -45,6 +45,8 @@ export const MAPS = {
   'test-bombs': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   'test-crumble': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   'test-carts': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
+  'test-enemies-2': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
+  'test-enemies-2-dark': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   // King Croakwart before his pond is built (assets-source/maps/test-boss.py).
   'test-boss': { tilesets: THORNROOT_TILESETS, defaultSpawn: 'start' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.

@@ -68,9 +68,9 @@ Save everything under `assets-source/<character>/<animation>/` as PNG.
 | Gloom slime (recolour) | 16x16 | [x] | — | [x] |
 | Thorn snapper | 16x16 | [x] | — | [x] |
 | Puffshroom | 16x16 | [x] | — | [x] |
-| Dusk bat | 16x16 | [ ] | — | [ ] |
-| Rock beetle | 16x16 | [ ] | — | [ ] |
-| Crystal bat | 16x16 | [ ] | — | [ ] |
+| Dusk bat | 16x16 | [x] | — | [x] |
+| Rock beetle | 16x16 | [x] | — | [x] |
+| Crystal bat | 16x16 | [x] | — | [x] |
 | Fog wisp | 16x16 | [ ] | — | [ ] |
 | Storm puff | 24x24 | [ ] | — | [ ] |
 | Bosses (King Croakwart, Rocktopus, Gloom Knight) | 32–96 | [ ] | — | [ ] |
@@ -250,8 +250,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Step 16, Quest 2: done (meadow and hill tiles, blue dusk, firefly). Moved on: Pip's
   lighthouse interior (step 20); a better lantern is on the polish list.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
-  boulder, bombs and explosion, Rocktopus. Done (not in the game yet): rock beetle (and its
-  broken shell), crystal and dusk bats, small Gloom slime.
+  boulder, bombs and explosion, Rocktopus. Done and in the game: rock beetle (and its broken
+  shell), crystal and dusk bats, Gloom slime and the small one.
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
 - Step 19, Dungeon 3: tower tiles for the inside (Buch's tileset recoloured; the outside is
@@ -297,6 +297,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 2: bombs, cracked walls and boulders, bomb drops (`test-bombs`; art in code)
   - [x] Build step 3: crumbling floor (`test-crumble`; art in code)
   - [x] Build step 4: mine carts, rails, points and levers (`test-carts`; art in code)
+  - [x] Build step 5: enemies: Gloom slime split, rock beetle, crystal and dusk bats
+    (`test-enemies-2`, `test-enemies-2-dark`)
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

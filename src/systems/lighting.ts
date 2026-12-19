@@ -99,3 +99,11 @@ export function flickerOffsets(maxPx = FLICKER_PX): number[] {
   for (let px = -maxPx; px <= maxPx; px++) out.push(px);
   return out;
 }
+
+/**
+ * How much of something in a dark room shows (0..1) at `distance` px from the nearest light
+ * of `radius`: whole inside it, fading out over `fadePx` beyond it (the crystal bat).
+ */
+export function seenInLight(distance: number, radius: number, fadePx: number): number {
+  return Math.min(1, Math.max(0, (radius + fadePx - distance) / fadePx));
+}

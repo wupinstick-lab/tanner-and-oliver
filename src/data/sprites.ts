@@ -40,6 +40,8 @@ const SLIME_MOVE_FPS = 10;
 const SLIME_HURT_FPS = 8;
 const SNAPPER_FPS = { idle: 5, walk: 8, snap: 14, hide: 12, flipped: 6, flipBack: 8 } as const;
 const PUFFSHROOM_FPS = { idle: 5, walk: 8, hurt: 14, puff: 14 } as const;
+const BEETLE_FPS = { idle: 1, walk: 12, scrape: 12, hurt: 14, dizzy: 8 } as const;
+const BAT_FPS = { fly: 10, wake: 10, sleep: 1, hurt: 12 } as const;
 const CROAKWART_FPS = {
   idle: 5,
   crouch: 10,
@@ -199,6 +201,59 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     directions: FACES_VIEWER,
     once,
   })),
+  // Dungeon 2 (assets-source/pack-d2-enemies.py): the Gloom slime and the small one it splits
+  // into, the rock beetle (four ways but dizzy; again with its shell broken) and the bats.
+  ...['gloom-slime', 'gloom-slime-small'].flatMap((who) =>
+    (
+      [
+        ['idle', 4, SLIME_IDLE_FPS, false],
+        ['move', 4, SLIME_MOVE_FPS, false],
+        ['hurt', 2, SLIME_HURT_FPS, true],
+      ] as const
+    ).map(([animation, frames, fps, once]) => ({
+      key: `${who}-${animation}`,
+      animation,
+      frames,
+      fps,
+      directions: FACES_VIEWER,
+      once,
+    })),
+  ),
+  ...['rock-beetle', 'rock-beetle-broken'].flatMap((who) =>
+    (
+      [
+        ['idle', 1, BEETLE_FPS.idle, false, undefined],
+        ['walk', 6, BEETLE_FPS.walk, false, undefined],
+        ['scrape', 4, BEETLE_FPS.scrape, false, undefined],
+        ['hurt', 4, BEETLE_FPS.hurt, true, undefined],
+        ['dizzy', 6, BEETLE_FPS.dizzy, false, FACES_VIEWER],
+      ] as const
+    ).map(([animation, frames, fps, once, directions]) => ({
+      key: `${who}-${animation}`,
+      animation,
+      frames,
+      fps,
+      once,
+      ...(directions ? { directions } : {}),
+    })),
+  ),
+  ...['crystal-bat', 'dusk-bat'].flatMap((who) =>
+    (
+      [
+        ['fly', 4, BAT_FPS.fly, false],
+        ['wake', 5, BAT_FPS.wake, true],
+        ['sleep', 1, BAT_FPS.sleep, false],
+        ['hurt', 4, BAT_FPS.hurt, true],
+      ] as const
+    ).map(([animation, frames, fps, once]) => ({
+      key: `${who}-${animation}`,
+      animation,
+      frames,
+      fps,
+      directions: FACES_VIEWER,
+      once,
+    })),
+  ),
   {
     key: SPORE_TEXTURE,
     animation: 'cloud',

@@ -55,6 +55,9 @@ export const FLICKER_STEP_MS = 140;
 /** Where the lantern light sits on a boy: about chest height above his feet (px). */
 export const LANTERN_HEIGHT = 10;
 
+/** A crystal bat fades out over this many px beyond the edge of the boys' light. */
+export const BAT_SEEN_FADE_PX = 16;
+
 /**
  * Glow colours for the Tiled `glow` property (docs/ART.md). Glows are soft additive light,
  * tinted with the colour, on top of the hole they cut in the darkness.
