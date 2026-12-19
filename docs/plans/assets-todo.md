@@ -59,7 +59,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Lighthouse Hill and Firefly Meadow tiles | done (`tiles-hill`, `tiles-meadow` and the shared sheets); dusk is a blue shade drawn by the game (done) |
 | Pip's lighthouse interior | later: made for the ending, step 20 (quest-2.md Q2) |
 | Firefly (glowing, a few frames of flying) | done (`sprites/firefly.png`, hand-painted 8x8 pulse; the glow is the game's own light) |
-| Dusk bat (16x16) | later: comes with Glimmer Lake, step 17 (quest-2.md Q4) |
+| Dusk bat (16x16) | made with the crystal bat, step 17 (`assets-source/bat/dusk-*`); not in the game yet |
 | Lantern icon | done; a better one, with an unlit version for Pip, is on `docs/polish.md` |
 
 ## Step 17: Dungeon 2, Gloomstone Mines
@@ -69,8 +69,9 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Mine cart and track switch | placeholder (cart, lever and rails drawn in code) |
 | Cracked wall and bomb-able boulder | placeholder (cracked wall drawn in code, boulder reuses `block-boulder`) |
 | Bomb icon, bomb with fuse, explosion | placeholder (bomb drawn in code, explosion is a flash and sparks) |
-| Gloom slime sheets | made (`assets-source/slime-gloom/`) |
-| Rock beetle, crystal bat (16x16) | new |
+| Gloom slime sheets | made (`assets-source/slime-gloom/`); the small one it splits into is hand-painted (`assets-source/slime-gloom-small/`) |
+| Rock beetle | made (`assets-source/rock-beetle/`): walk, scrape, hurt (4 ways), dizzy, and the same again with its shell broken (`broken-*`); not in the game yet |
+| Crystal bat | made (`assets-source/bat/`): fly, fold (wake = fold reversed, sleep = its last frame), hurt; the dusk bat is a recolour; not in the game yet |
 | Rocktopus boss | new |
 | Dungeon map and compass icons (if added in D2) | new |
 

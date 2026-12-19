@@ -918,9 +918,14 @@ they're done, and keep this section in sync with it.
   `boomerang-spin.png` (128x16, 8 frames turning clockwise, made only by mirroring and quarter
   turns, with an atlas JSON; `BOOMERANG_FRAMES`, 24 fps) and a comparison board. No glow. The old PixelLab wood boomerang and `clean.py` are kept beside it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
-  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (dusk
-  bat, rock beetle, crystal bat, fog wisp, storm puff; pack picks or PixelLab), Rocktopus and
-  the Gloom Knight.
+  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (fog
+  wisp, storm puff; pack picks or PixelLab), Rocktopus and the Gloom Knight. Dungeon 2's
+  enemies are drawn (not in the game yet; PixelLab Custom characters, in ART.md colours):
+  the rock beetle (`assets-source/rock-beetle/`: walk, scrape, hurt in four directions (west
+  = east mirrored), dizzy, and a shell-broken state with its own set, `broken-*`; `clean.py`),
+  the crystal bat (`assets-source/bat/`: fly, fold, wake = fold reversed, sleep, hurt, south
+  only; `clean.py` also writes the brown dusk bat, `dusk-*`) and the small Gloom slime
+  (hand-painted by `assets-source/slime-gloom-small/paint.py`).
 - Known bugs: none open. Used keys: an item's `usedUpBy` (ITEMS) is the flag of the lock it
   opens; once set, `listedItems` leaves the key off the Pause list (it stays owned, `has_*`
   kept). Waiting for your play-test (ROADMAP "Known bugs"). Touch controls are tested and working on a real phone. Art note:

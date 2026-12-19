@@ -122,9 +122,9 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Gloom slime (purple) | made (recolour) | keep ours |
 | Thorn snapper | made (PixelLab) | keep ours |
 | Puffshroom | made (`assets-source/puffshroom/`) | arpg / mz-characters 17 (mushroom creatures, front only) as an alternative |
-| Dusk bat | none (new) | no bat in the packs: no match - make with PixelLab |
-| Rock beetle | none (new) | no match - make with PixelLab |
-| Crystal bat | none (new) | no match - make with PixelLab |
+| Dusk bat | made (recolour of the crystal bat) | no bat in the packs: no match |
+| Rock beetle | made (PixelLab, `assets-source/rock-beetle/`) | no match |
+| Crystal bat | made (PixelLab, `assets-source/bat/`) | no match |
 | Fog wisp | none (new) | dungeon / mz-characters 59 (orange flame ghost) recoloured to Gloom purple; mz-characters 56-58 (ghosts) |
 | Storm puff (24x24) and zap bolt | none (new) | no match - make with PixelLab (overworld / tileset_3 clouds for shape reference only) |
 | King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
@@ -165,7 +165,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 
 ## Needs with no match (make with PixelLab)
 
-Still to make: dusk bat, rock beetle, crystal bat, storm puff and its zap bolt, Rocktopus, Gloom
+Still to make: storm puff and its zap bolt, Rocktopus, Gloom
 Knight; bomb (icon, lit, explosion), map and compass icons, refill icons, shopkeeper hats; cracked
 wall, crumbling floor; lighthouse interior, cloud floor, dusk-teal meadow
 grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient

@@ -248,9 +248,10 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
   (drawn in code), the heart container (Exterior pack), the Glow Stone icon and the HUD's
   key icon.
 - Step 16, Quest 2: done (meadow and hill tiles, blue dusk, firefly). Moved on: Pip's
-  lighthouse interior (step 20) and the dusk bat (step 17); a better lantern is on the polish list.
+  lighthouse interior (step 20); a better lantern is on the polish list.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
-  boulder, bombs and explosion, rock beetle, crystal bat, Rocktopus.
+  boulder, bombs and explosion, Rocktopus. Done (not in the game yet): rock beetle (and its
+  broken shell), crystal and dusk bats, small Gloom slime.
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
 - Step 19, Dungeon 3: tower tiles for the inside (Buch's tileset recoloured; the outside is
