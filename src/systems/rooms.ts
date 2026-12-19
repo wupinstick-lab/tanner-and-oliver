@@ -27,6 +27,7 @@ import {
 import { isHintId, type HintId } from '../data/hints';
 import { LIFTABLE_LOOKS, type LiftableLook } from '../data/liftables';
 import { isTileAligned, tileAtBase } from './vines';
+import { railProblem, type Rail, type RailPoints } from './rails';
 import { DEFAULT_VINE_LOOK, VINE_LOOKS, type VineLook } from '../data/vines';
 import { isUpDown, type LogLane } from './logs';
 import { LOG_LENGTH } from '../data/logs';
@@ -55,6 +56,8 @@ export interface TiledObject {
   width?: number;
   height?: number;
   point?: boolean;
+  /** A polyline's points, relative to the object's x and y (rails). */
+  polyline?: { x: number; y: number }[];
   properties?: TiledProperty[];
 }
 
@@ -176,6 +179,19 @@ export interface SwitchSpot {
  * A glow-bulb orb on a pedestal (placed by the middle of its base), switched on by a hit.
  * Without `timerMs` it sets its flag for good; with it, its gates open for that long.
  */
+/** A rail (a mine cart's path). `drawn` false when the map's own tiles show the rails. */
+export interface RailSpot extends Rail {
+  drawn: boolean;
+}
+
+/** A lever by the rails: a hit flips its points, back again after `timerMs` if it has one. */
+export interface LeverSpot {
+  points: string;
+  timerMs?: number;
+  x: number;
+  y: number;
+}
+
 export interface OrbSpot {
   flag: FlagName;
   timerMs?: number;
@@ -355,6 +371,11 @@ export interface RoomObjects {
   boulders: BoulderSpot[];
   /** Floor that cracks and falls into a pit once the leader steps on it. */
   crumbles: Rect[];
+  /** Mine carts (their tile middles, on a rail), the rails, the points and the levers. */
+  carts: { x: number; y: number }[];
+  rails: RailSpot[];
+  railPoints: RailPoints[];
+  levers: LeverSpot[];
   /** Lanes rolling logs cross again and again. */
   logs: LogLane[];
   /**
@@ -563,6 +584,10 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     cracked: [],
     boulders: [],
     crumbles: [],
+    carts: [],
+    rails: [],
+    railPoints: [],
+    levers: [],
     logs: [],
     flyovers: [],
     triggers: [],
@@ -727,6 +752,36 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.cracked.push({ ...area, flag: requiredProp(obj, 'flag', where, isFlagName) });
         break;
       }
+      case 'rail': {
+        if (!obj.polyline) fail(where, 'a rail must be a polyline');
+        out.rails.push({
+          name: obj.name,
+          path: obj.polyline.map((p) => ({
+            x: Math.round(obj.x + p.x),
+            y: Math.round(obj.y + p.y),
+          })),
+          drawn: boolProp(obj, 'drawn', where) ?? true,
+        });
+        break;
+      }
+      case 'cart':
+        out.carts.push({ x, y });
+        break;
+      case 'points': {
+        const rails = requiredProp(obj, 'rails', where)
+          .split(',')
+          .map((r) => r.trim());
+        out.railPoints.push({ name: obj.name, x, y, rails, set: requiredProp(obj, 'set', where) });
+        break;
+      }
+      case 'lever':
+        out.levers.push({
+          points: requiredProp(obj, 'points', where),
+          timerMs: countProp(obj, 'timer_ms', where),
+          x,
+          y,
+        });
+        break;
       case 'crumble': {
         const area = rectOf(obj, where);
         if (!isTileAligned(area, map.tilewidth))
@@ -870,6 +925,9 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   const flags = out.chests.map((c) => c.flag);
   const shared = flags.find((f, i) => flags.indexOf(f) !== i);
   if (shared) fail(mapName, `two chests use the flag "${shared}"`);
+  const network = { rails: out.rails, points: out.railPoints };
+  const railTrouble = railProblem(network, out.carts, out.levers, map.tilewidth);
+  if (railTrouble) fail(mapName, railTrouble);
   return out;
 }
 
@@ -981,7 +1039,9 @@ export interface StartPosition {
  * off a spot the boys reached by moving it. Such rooms are always started from the entrance.
  */
 function hasLooseBlock(room: Room): boolean {
-  return room.objects.blocks.some((block) => block.flag === undefined);
+  const { blocks, carts } = room.objects;
+  // Carts are back on their rails too.
+  return carts.length > 0 || blocks.some((block) => block.flag === undefined);
 }
 
 /**

@@ -137,6 +137,10 @@ describe('parseRoomObjects', () => {
       vines: [],
       cracked: [],
       crumbles: [],
+      carts: [],
+      rails: [],
+      railPoints: [],
+      levers: [],
       boulders: [],
       logs: [],
       flyovers: [],
@@ -1019,6 +1023,62 @@ describe('dark rooms, torches and glows', () => {
       properties: [str('flag', 'boulder_test_bombs_ledge')],
     });
     expect(parseRoomObjects(flagged, 'm').boulders[0]?.flag).toBe('boulder_test_bombs_ledge');
+  });
+
+  it('reads rails, points, carts and levers, and checks how they fit', () => {
+    const rail = (id: number, name: string, x: number, y: number, points: number[][]) => ({
+      id,
+      name,
+      type: 'rail',
+      x,
+      y,
+      polyline: points.map(([px = 0, py = 0]) => ({ x: px, y: py })),
+    });
+    const objects = [
+      rail(1, 'a', 40, 104, [
+        [0, 0],
+        [112, 0],
+      ]),
+      rail(2, 'b', 152, 104, [
+        [0, 0],
+        [0, -48],
+      ]),
+      { id: 3, name: '', type: 'cart', x: 72, y: 104, point: true },
+      {
+        id: 4,
+        name: 'junction',
+        type: 'points',
+        x: 152,
+        y: 104,
+        point: true,
+        properties: [str('rails', 'a, b'), str('set', 'b')],
+      },
+      {
+        id: 5,
+        name: '',
+        type: 'lever',
+        x: 136,
+        y: 80,
+        point: true,
+        properties: [str('points', 'junction')],
+      },
+    ];
+    const parsed = parseRoomObjects(makeMap(objects), 'm');
+    expect(parsed.rails[1]).toEqual({
+      name: 'b',
+      path: [
+        { x: 152, y: 104 },
+        { x: 152, y: 56 },
+      ],
+      drawn: true,
+    });
+    expect(parsed.carts).toEqual([{ x: 72, y: 104 }]);
+    expect(parsed.railPoints[0]?.rails).toEqual(['a', 'b']);
+    expect(parsed.levers).toEqual([{ points: 'junction', timerMs: undefined, x: 136, y: 80 }]);
+    const offRail = objects.map((o) => (o.id === 3 ? { ...o, x: 80 } : o));
+    expect(() => parseRoomObjects(makeMap(offRail), 'm')).toThrow(/cart must stand on a rail/);
+    const noLine = [{ id: 1, name: 'a', type: 'rail', x: 40, y: 104 }];
+    expect(() => parseRoomObjects(makeMap(noLine), 'm')).toThrow(/polyline/);
   });
 
   it('reads crumbling floors, which must line up with the tiles', () => {

@@ -3,7 +3,8 @@
 Bombs, Rocktopus, Glow Stone 2. **Status: approved** on 2026-12-18, with the recommended answers in §9.
 Done: build step 1 (the Item button's item, picked on the Pause screen; save version 6) and
 build step 2 (bombs, cracked walls and boulders, `test-bombs`; placeholder art in code) and
-build step 3 (crumbling floor, `test-crumble`; placeholder art in code).
+build step 3 (crumbling floor, `test-crumble`; placeholder art in code) and build step 4
+(mine carts, rails, points and levers, `test-carts`; placeholder art in code).
 
 Sources: `docs/STORY.md` (Dungeon 2, enemy roster, gating rules), `docs/ART.md` (Gloomstone
 Mines mood: dark and sparkly, Stone ramp, crystal cyan `#5ce0e8` and violet `#a070e0` glow;
@@ -117,13 +118,17 @@ boomerang if owned). New items picked automatically when first got.
   along the rail at `CART_SPEED` until the rail ends (a bumper) or something solid is in the
   way (a boulder, a gate, a block). It stops on its plate: a `switch` under a cart counts as
   covered, like a block. A rolling cart knocks back and hurts enemies (and the boys: half a
-  heart). Carts are back in place when the room loads, unless their puzzle's flag is set.
-- `points` point where rails branch: `rails` "a,b,c" (names of the rail objects it can join)
-  and `set` (the one it starts on). A `lever` point (`points` = which one it flips, optional
+  heart). Carts are back in place when the room loads (as built: always; a switch a cart
+  solved keeps its flag, so its gates stay open anyway).
+- `points` point where rails branch: `rails` "a,b,c" (names of the rail objects it can join,
+  the trunk first) and `set` (the branch it starts on). As built: from the trunk a cart takes
+  the set branch, from the set branch it takes the trunk, and on any other branch it stops at
+  the junction (from there it can be pushed along the trunk or the set branch). A `lever` point (`points` = which one it flips, optional
   `timer_ms`) is hit with the sword or the boomerang; with a timer the points spring back
   after `timer_ms` (pips over the lever, like timed switches).
-- A switch at the end of a rail with `bumper: true` is pressed for as long as the cart sits
-  on it (timed gates use `timer_ms` as today).
+- As built, there's no `bumper` property: a cart coming to a stop on a timed switch knocks it
+  on once (its gates open for `timer_ms`, room 5's puzzle); a cart standing on an untimed
+  switch holds it like a block.
 - No riding carts in this plan (Q4).
 - Files: `systems/rails.ts` (pure: path along the rails, points, where the cart stops),
   `entities/MineCarts.ts`, `src/data/carts.ts`.

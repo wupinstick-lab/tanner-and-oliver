@@ -882,7 +882,25 @@ they're done, and keep this section in sync with it.
   `src/data/crumble.ts`; WorldScene keeps the fallen pits (`pits` = the map's gaps plus
   those). Placeholder tiles `crumble-floor` and `crumble-floor-cracked` in `placeholderArt.ts`
   until art step 6. Test map: `test-crumble.tmj` (no door; `assets-source/maps/test-crumble.py`).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 4: mine carts, rails, points and levers. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+  Build step 4, mine carts: a Tiled `rail` is a named polyline through tile middles (straight
+  runs, any corners; bool `drawn` false when the map's tiles show the rails, else they're drawn
+  in code). A `cart` point stands on a rail node; only Tanner pushes one (lean against it like
+  a block), and it rolls a tile at a time at `CART_SPEED` until a rail ends, the points are
+  against it, or the next tile isn't free (walls, pits, blocks, closed gates, boulders, vines,
+  torches, fog, other carts, levers). `points` (point at a junction where its rails end; `rails`
+  "trunk,branch,...", `set` the starting branch): from the trunk a cart takes the set branch,
+  from the set branch the trunk, on another branch it stops at the junction. A `lever` (point,
+  middle of its base; `points`, optional `timer_ms`) is flipped by a sword hit or the
+  boomerang to the next branch; a timed one throws them back after `timer_ms` (pips over it).
+  A cart standing on an untimed switch holds it like a block; one stopping on a timed switch
+  knocks it on once. A rolling cart runs over enemies (`CART_DAMAGE`, once each a roll) and the
+  leader (half a heart, unless dashing or flickering). Carts are always back in place when the
+  room loads, so a room with carts always starts from its entrance (`resolveStart`). Pure
+  logic in `systems/rails.ts` (`rollOn`, `pushMove`, `railProblem` checks the layout when the
+  map loads), drawing in `entities/MineCarts.ts`, numbers in `src/data/carts.ts`. Placeholder
+  art in `placeholderArt.ts` (`mine-cart`, `lever-home`, `lever-flipped`) until art step 6.
+  Test map: `test-carts.tmj` (no door; `assets-source/maps/test-carts.py`).
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 5: enemies (Gloom slime split, rock beetle, crystal and dusk bats). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

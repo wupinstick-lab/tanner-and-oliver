@@ -206,11 +206,12 @@ export class PushPuzzle {
   /**
    * Sets the flag of any puzzle that has just been solved. Returns whether one was, and
    * where its gates were (a puzzle may have no gate, like a boulder pushed out of the way).
+   * `weights` are other things resting on the floor that press switches (mine carts).
    */
-  solve(state: GameState): { solved: boolean; opened: Point[] } {
+  solve(state: GameState, weights: readonly Rect[] = []): { solved: boolean; opened: Point[] } {
     const opened: Point[] = [];
     let solved = false;
-    const still = this.blocks.filter((b) => !b.sliding).map((b) => b.rect);
+    const still = [...this.blocks.filter((b) => !b.sliding).map((b) => b.rect), ...weights];
     // Blocks only press untimed switches.
     const switches = this.room.objects.switches.filter((s) => s.timerMs === undefined);
     for (const flag of new Set(switches.map((s) => s.flag))) {
