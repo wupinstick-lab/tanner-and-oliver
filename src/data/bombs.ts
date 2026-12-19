@@ -51,6 +51,24 @@ export const BOMB_SINK_MS = 300;
 
 /** Cracked walls and boulders a blast breaks (Tiled `cracked` and `boulder`). */
 export const CRACKED_TEXTURE = 'cracked-wall';
+/**
+ * How a cracked wall looks (its `look`): one picture on every tile of its area, or one picture
+ * over the whole area, which must then be that size. The map draws what lies behind it (an
+ * opening, an alcove), so the blast shows that.
+ */
+export type CrackedLookDef =
+  | { kind: 'tiles'; texture: string }
+  | { kind: 'whole'; texture: string; width: number; height: number };
+export const CRACKED_LOOKS = {
+  stone: { kind: 'tiles', texture: CRACKED_TEXTURE },
+  // The `broken` mine wall section (assets-source/objects/mine-props/cut-cracked-wall.py), set
+  // into a Gloomstone Mines north wall in place of a section.
+  mine_wall: { kind: 'whole', texture: 'cracked-mine-wall', width: 48, height: 32 },
+} as const satisfies Record<string, CrackedLookDef>;
+export type CrackedLook = keyof typeof CRACKED_LOOKS;
+export const DEFAULT_CRACKED_LOOK: CrackedLook = 'stone';
+/** Every cracked-wall picture loaded from a file (`stone` is drawn in code). */
+export const CRACKED_FILE_TEXTURES: string[] = [CRACKED_LOOKS.mine_wall.texture];
 export const BOULDER_TEXTURE = 'block-boulder';
 export const BOULDER_SIZE = 16;
 /** Rubble flying where one breaks (Stone ramp). */

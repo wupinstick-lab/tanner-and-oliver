@@ -64,7 +64,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Earth cliffs with true slopes, and the sea at their foot (coastal map redraw) | `tiles-slope-cliff`, hand-made by `assets-source/objects/slope-cliff/paint.py` | no pack has sloping cliffs |
 | Beach, cliffs on sand, waterfall, wooden stairs, bakery and slate house (coastal map redraw) | `tiles-village-coast` (`assets-source/objects/village-coast/build.py`) | exterior / godot_autotiles 1, 6, 10, `free_anim_autotile_7`, tileset_3 houses; nature-dungeon / tileset_B stairs |
 | Red barn for the farm fields (coastal map redraw) | the Exterior pack's log cabin with its roof moved to Roof red, `assets-source/objects/barn/paint.py` | no barn in any pack; ranch / building_01 has only houses |
-| Cracked wall and bomb-able boulder | `block-boulder.png` (made) for the boulder | cracked wall: no match - make with PixelLab; boulders: nature-dungeon / tileset_D 134-183 |
+| Cracked wall and bomb-able boulder | `block-boulder.png` (made) for the boulder; `cracked-mine-wall.png` (2026-12-19, the `broken` PixelLab mine wall section from `tiles-gloomstone`) | cracked wall: no pack match - made with PixelLab; boulders: nature-dungeon / tileset_D 134-183 |
 
 ## Chests, switches, puzzle objects
 
@@ -166,8 +166,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 ## Needs with no match (make with PixelLab)
 
 Still to make: storm puff and its zap bolt, Rocktopus, Gloom
-Knight; bomb (icon, lit, explosion), map and compass icons, refill icons, shopkeeper hats; cracked
-wall (wiring); lighthouse interior, cloud floor, dusk-teal meadow
+Knight; bomb (icon, lit, explosion), map and compass icons, refill icons, shopkeeper hats; lighthouse interior, cloud floor, dusk-teal meadow
 grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
 flower sway, hit and poof effects (or the PVFX pack).
 

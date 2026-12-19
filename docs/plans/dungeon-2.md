@@ -92,7 +92,9 @@ boomerang if owned). New items picked automatically when first got.
   Counters are already saved, so no new field for the count.
 - New Tiled objects:
   - `cracked` (tile-aligned rectangle, `flag` `wall_<map>_<what>`, optional `look`): a wall
-    or doorway that a blast opens for good. Usually covers a doorway, like a lock.
+    or doorway that a blast opens for good. Usually covers a doorway, like a lock. Look
+    `mine_wall`: the `broken` mine wall section (48x32, 3x2 tiles) in place of a north wall
+    section, with the opening drawn behind it in the map (`test-cracked`).
   - `boulder` (point, optional `flag` `boulder_<map>_<what>`): a solid rock a blast breaks.
     With a flag it stays gone; without one it's back when the room loads.
 - Drops: `bomb` added to the loot tables, only once the team has `has_bombs`.
@@ -309,7 +311,8 @@ pack's are the same pixels) with corners bent from its straight, and the Nature 
 drawn by the game from the rail objects (no rail tiles in Tiled), and the Nature Dungeon's
 cyan lever (`!switches.png`), and pegs that wall off part of a room (gate look `pegs_mine`, sinking
 into the floor to open; `assets-source/objects/peg/paint.py`). The crumbling floor is in (PixelLab cracks on the mine slab, `cut-crumble.py`). Still to add:
-timber, boulders, the cracked wall (the `broken` wall section, picked) and a rail bumper.
+timber, boulders and a rail bumper. The cracked wall is in: the `broken` wall section as cracked
+look `mine_wall` (`cut-cracked-wall.py`, `test-cracked`).
 
 ### Objects and sprites
 
