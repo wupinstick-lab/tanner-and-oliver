@@ -123,7 +123,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Thorn snapper | made (PixelLab) | keep ours |
 | Puffshroom | made (`assets-source/puffshroom/`) | arpg / mz-characters 17 (mushroom creatures, front only) as an alternative |
 | Dusk bat | made (recolour of the crystal bat) | no bat in the packs: no match |
-| Rock beetle | made (PixelLab, `assets-source/rock-beetle/`) | no match |
+| Rock beetle | in the game (PixelLab, `assets-source/rock-beetle/`) | no match |
 | Crystal bat | made (PixelLab, `assets-source/bat/`) | no match |
 | Fog wisp | none (new) | dungeon / mz-characters 59 (orange flame ghost) recoloured to Gloom purple; mz-characters 56-58 (ghosts) |
 | Storm puff (24x24) and zap bolt | none (new) | no match - make with PixelLab (overworld / tileset_3 clouds for shape reference only) |

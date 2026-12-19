@@ -12,6 +12,10 @@ export const LOOT_TABLES = {
   slime: { heart: 0.2, coin: 0.3 },
   thorn_snapper: { heart: 0.3, coin: 0.4 },
   puffshroom: { heart: 0.2, coin: 0.3 },
+  gloom_slime: { heart: 0.15, coin: 0.3 },
+  gloom_slime_small: { heart: 0.1, coin: 0.2 },
+  rock_beetle: { heart: 0.25, coin: 0.35, bomb: 0.2 },
+  bat: { heart: 0.15, coin: 0.3 },
   /** King Croakwart leaves nothing lying about: his Glow Stone is the defeat scene's. */
   none: { heart: 0, coin: 0 },
   pot: { heart: 0.15, coin: 0.25, bomb: 0.15 },

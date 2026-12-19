@@ -8,6 +8,8 @@ export interface HitSource {
   damage: number;
   /** Velocity the enemy is pushed away with. */
   knockback: Point;
+  /** A bomb's blast (it gets through a rock beetle's shell, and breaks it). */
+  blast?: boolean;
 }
 
 /** Something an enemy reaches the leader with beyond its body (a boss's tongue, a shockwave). */
@@ -35,6 +37,10 @@ export interface Enemy {
   /** False while it can't hurt anyone (e.g. stunned after a hit). */
   readonly canHurt: boolean;
   readonly defeated: boolean;
+  /** Flies over pits (bats); walls still stop it. */
+  readonly flies?: boolean;
+  /** Is given the room's walkable test, for enemies that need to see past walls. */
+  setGround?(walkable: (x: number, y: number) => boolean): void;
   /** `others` is every enemy in the room (King Croakwart counts the slimes about). */
   update(deltaMs: number, target: Point, others?: readonly Enemy[]): void;
   takeHit(source: HitSource): HitOutcome;

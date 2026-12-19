@@ -4,7 +4,9 @@ Bombs, Rocktopus, Glow Stone 2. **Status: approved** on 2026-12-18, with the rec
 Done: build step 1 (the Item button's item, picked on the Pause screen; save version 6) and
 build step 2 (bombs, cracked walls and boulders, `test-bombs`; placeholder art in code) and
 build step 3 (crumbling floor, `test-crumble`; placeholder art in code) and build step 4
-(mine carts, rails, points and levers, `test-carts`; placeholder art in code).
+(mine carts, rails, points and levers, `test-carts`; placeholder art in code) and build step 5
+(Gloom slime split, rock beetle, crystal and dusk bats, `test-enemies-2` and the dark
+`test-enemies-2-dark`).
 
 Sources: `docs/STORY.md` (Dungeon 2, enemy roster, gating rules), `docs/ART.md` (Gloomstone
 Mines mood: dark and sparkly, Stone ramp, crystal cyan `#5ce0e8` and violet `#a070e0` glow;

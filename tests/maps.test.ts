@@ -517,8 +517,8 @@ describe('Quest 2 maps', () => {
 describe('test-dark', () => {
   const room = rooms['test-dark'];
 
-  it('is the only dark room, and the boys can walk to its doorway', () => {
-    expect(keys.filter((k) => rooms[k].dark)).toEqual(['test-dark']);
+  it('is one of the two dark rooms (both test rooms), and the boys can walk to its doorway', () => {
+    expect(keys.filter((k) => rooms[k].dark).sort()).toEqual(['test-dark', 'test-enemies-2-dark']);
     const door = room.objects.doors[0]!;
     expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
   });

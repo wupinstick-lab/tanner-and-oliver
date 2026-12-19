@@ -900,7 +900,30 @@ they're done, and keep this section in sync with it.
   map loads), drawing in `entities/MineCarts.ts`, numbers in `src/data/carts.ts`. Placeholder
   art in `placeholderArt.ts` (`mine-cart`, `lever-home`, `lever-flipped`) until art step 6.
   Test map: `test-carts.tmj` (no door; `assets-source/maps/test-carts.py`).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 5: enemies (Gloom slime split, rock beetle, crystal and dusk bats). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+  Build step 5, enemies (`ENEMY_BRAINS` gains `charger` and `swooper`): the Gloom slime
+  (`gloom_slime`) is a `hopper` with its own numbers (faster, 2 HP) and a `split`: the first
+  blow that hurts it without beating it pops it into two `gloom_slime_small` (1 HP), so
+  Tanner's 2-damage hit beats it whole (`splitSpots` in `systems/slimeBrain.ts`, WorldScene
+  `splitSlime`). The rock beetle (`rock_beetle`, `entities/RockBeetle.ts`,
+  `systems/beetleBrain.ts`, 3 HP) wanders; when the leader is in its row or column, within
+  `chargeRange` and with no wall tile between (`lineUp`, `clearLine`; Enemy `setGround` gives
+  it the room's walkable test), it scrapes and charges straight until the physics body is
+  blocked or touching on that side, then is dizzy for `dizzyMs`. Blows clink off its shell
+  (`blocked`) unless it's dizzy; a bomb's blast (`HitSource.blast`) always lands and breaks
+  the shell for good (it switches to the `rock-beetle-broken-*` sheets), after which any blow
+  lands. The boomerang stuns it. The bats (`crystal_bat`, `dusk_bat`, `entities/Bat.ts`,
+  `systems/batBrain.ts`, 1 HP) sleep until the leader comes within `wakeRadius`, then swoop at
+  him in a wavy line, fly off and come again; they fly a little off the ground, over pits
+  (Enemy `flies`: WorldScene keeps pits apart from walls for enemy colliders). The boomerang
+  knocks one to the ground, harmless, for the stun; any blow beats it. In a dark room a
+  crystal bat shows only in the boys' light, fading out `BAT_SEEN_FADE_PX` beyond it
+  (`seenInLight` in `systems/lighting.ts`), with a small cyan glow that lights no floor
+  (`LightSource.glowOnly`); the dusk bat is always seen. Loot tables `gloom_slime`,
+  `gloom_slime_small`, `rock_beetle` (may drop bombs) and `bat`. Test maps (no door;
+  `assets-source/maps/test-enemies-2.py`): `test-enemies-2` (bombs and boomerang chests, two
+  Gloom slimes, two beetles, both bats, a pit) and the dark `test-enemies-2-dark` (three
+  crystal bats).
+- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art (the three tile mock-ups, then `tiles-gloomstone`; bombs; the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner
@@ -920,7 +943,8 @@ they're done, and keep this section in sync with it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (fog
   wisp, storm puff; pack picks or PixelLab), Rocktopus and the Gloom Knight. Dungeon 2's
-  enemies are drawn (not in the game yet; PixelLab Custom characters, in ART.md colours):
+  enemies are drawn and in the game since build step 5 (PixelLab Custom characters, in ART.md
+  colours; sheets packed by `assets-source/pack-d2-enemies.py`):
   the rock beetle (`assets-source/rock-beetle/`: walk, scrape, hurt in four directions (west
   = east mirrored), dizzy, and a shell-broken state with its own set, `broken-*`; `clean.py`),
   the crystal bat (`assets-source/bat/`: fly, fold, wake = fold reversed, sleep, hurt, south

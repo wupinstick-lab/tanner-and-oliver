@@ -30,6 +30,8 @@ export interface LightSource {
   y: number;
   /** A coloured additive glow on top of the light (docs/ART.md "Glow"). */
   glow?: { color: number; alpha: number };
+  /** Only the glow, no hole in the dark (a crystal bat's gem shouldn't show the floor). */
+  glowOnly?: boolean;
 }
 
 /**
@@ -102,7 +104,7 @@ export class Darkness {
       const key = lightTextureKey(light.kind, offset);
       const x = Math.round(light.x);
       const y = Math.round(light.y);
-      texture.erase(key, x - left, y - top, 1, 0xffffff);
+      if (!light.glowOnly) texture.erase(key, x - left, y - top, 1, 0xffffff);
       if (light.glow) {
         shown.add(light.id);
         this.glowOf(light.id)

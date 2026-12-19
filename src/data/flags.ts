@@ -45,6 +45,8 @@ export const FLAGS = [
   'chest_test_bombs_coins',
   'chest_test_crumble_coins',
   'chest_test_carts_coins',
+  'chest_test_enemies_2_bombs',
+  'chest_test_enemies_2_boomerang',
   'puzzle_test_carts_plate',
   'puzzle_test_carts_timed',
   // Walls and boulders bombs broke for good: wall_<map>_<what>, boulder_<map>_<what>.
