@@ -290,8 +290,8 @@ Pieces from the packs (from `docs/asset-needs.md`): rails (Ranch `sprites-extra`
 mine carts (Dungeon `mz-characters` 47-51, four ways), crystals with glow loops (Dungeon
 `mz-characters` 19-26, Nature Dungeon 8-14), boulders (Nature Dungeon `tileset_D` 134-183),
 rubble floor and holes (Dungeon `tileset_1`, `godot_autotiles`). No pack match, so made:
-crumbling floor (hand-painted from the kit's slab, cracked in three steps), cracked wall
-(the kit's brick, cracked), rail bumper, lever and points.
+crumbling floor (PixelLab cracks on the kit's slab, whole and cracking), cracked wall
+(the `broken` PixelLab mine wall section in `tiles-gloomstone`), rail bumper, lever and points.
 
 Made (2026-12-18): `tiles-gloomstone` (`build.py` `gloomstone()`). The mock-ups showed the
 kit's own brick in Stone looked flat, so the north wall's two brick rows are new: nine 48x32
@@ -308,8 +308,8 @@ floor sprigs and tiny ones the boys walk over. `test-crystals` (a dark room of
 pack's are the same pixels) with corners bent from its straight, and the Nature Dungeon cart,
 drawn by the game from the rail objects (no rail tiles in Tiled), and the Nature Dungeon's
 cyan lever (`!switches.png`), and pegs that wall off part of a room (gate look `pegs_mine`, sinking
-into the floor to open; `assets-source/objects/peg/paint.py`). Still to add: timber, boulders, the crumbling floor, the cracked
-wall and a rail bumper.
+into the floor to open; `assets-source/objects/peg/paint.py`). The crumbling floor is in (PixelLab cracks on the mine slab, `cut-crumble.py`). Still to add:
+timber, boulders, the cracked wall (the `broken` wall section, picked) and a rail bumper.
 
 ### Objects and sprites
 
