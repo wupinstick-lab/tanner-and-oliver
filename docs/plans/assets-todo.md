@@ -65,7 +65,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 17: Dungeon 2, Gloomstone Mines
 | Asset | Status |
 |-------|--------|
-| Mine tileset: walls, rails, crumbling floor | new (no pack matches); crumbling floor drawn in code for now |
+| Mine tileset: walls, rails, crumbling floor | walls done: `tiles-gloomstone` (nine PixelLab wall sections plus the Dungeon pack kit in Stone); rails, timber and the crumbling floor still to add (crumbling floor drawn in code for now) |
 | Mine cart and track switch | placeholder (cart, lever and rails drawn in code) |
 | Cracked wall and bomb-able boulder | placeholder (cracked wall drawn in code, boulder reuses `block-boulder`) |
 | Bomb icon, bomb with fuse, explosion | placeholder (bomb drawn in code, explosion is a flash and sparks) |
