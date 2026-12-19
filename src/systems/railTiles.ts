@@ -1,3 +1,4 @@
+import type { Rect } from './combat';
 import type { Point } from './dash';
 import { pathLength, pointAt, type Network, type Rail } from './rails';
 
@@ -117,4 +118,42 @@ export function railTiles(net: Network, tile: number): RailTile[] {
 /** Whether a cart standing on this tile shows its side (rails running east-west). */
 export function runsAcross(piece: RailPiece | undefined): boolean {
   return piece === undefined || !(piece === 'v' || piece === 'end_n' || piece === 'end_s');
+}
+
+/** A bumper at the end of a run: which way the run ends, its last tile's middle, and the
+ * tile past the end it stands on. */
+export interface BumperSpot {
+  way: Side;
+  x: number;
+  y: number;
+  area: Rect;
+}
+
+const STEP: Record<Side, Point> = {
+  n: { x: 0, y: -1 },
+  e: { x: 1, y: 0 },
+  s: { x: 0, y: 1 },
+  w: { x: -1, y: 0 },
+};
+
+/**
+ * Where bumpers go: past every end of a run whose next tile is open floor (`isOpen`, given
+ * that tile's middle) with no rail on it. A run ending against a wall needs none.
+ */
+export function bumperSpots(
+  tiles: readonly RailTile[],
+  tile: number,
+  isOpen: (p: Point) => boolean,
+): BumperSpot[] {
+  const out: BumperSpot[] = [];
+  const railed = new Set(tiles.map(key));
+  for (const { x, y, piece } of tiles) {
+    if (!piece.startsWith('end_')) continue;
+    const way = piece.slice(4) as Side;
+    const past = { x: x + STEP[way].x * tile, y: y + STEP[way].y * tile };
+    if (!isOpen(past) || railed.has(key(past))) continue;
+    const area = { x: past.x - tile / 2, y: past.y - tile / 2, width: tile, height: tile };
+    out.push({ way, x, y, area });
+  }
+  return out;
 }

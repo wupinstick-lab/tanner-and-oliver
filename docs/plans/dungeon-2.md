@@ -310,8 +310,9 @@ floor sprigs and tiny ones the boys walk over. `test-crystals` (a dark room of
 pack's are the same pixels) with corners bent from its straight, and the Nature Dungeon cart,
 drawn by the game from the rail objects (no rail tiles in Tiled), and the Nature Dungeon's
 cyan lever (`!switches.png`), and pegs that wall off part of a room (gate look `pegs_mine`, sinking
-into the floor to open; `assets-source/objects/peg/paint.py`). The crumbling floor is in (PixelLab cracks on the mine slab, `cut-crumble.py`). Still to add:
-timber, boulders and a rail bumper. The cracked wall is in: the `broken` wall section as cracked
+into the floor to open; `assets-source/objects/peg/paint.py`). The crumbling floor is in (PixelLab cracks on the mine slab, `cut-crumble.py`). Timber (PixelLab `mine timber` tiles in
+`tiles-gloomstone`) and rail bumpers (PixelLab, drawn by the game past every rail end with open
+floor beyond) are in. Still to add: boulders. The cracked wall is in: the `broken` wall section as cracked
 look `mine_wall` (`cut-cracked-wall.py`, `test-cracked`).
 
 ### Objects and sprites

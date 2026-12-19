@@ -38,6 +38,20 @@ export const LEVER_TEXTURES = {
 export const LEVER_SWING_MS = 80;
 
 /**
+ * The bumper past each end of a drawn run (look C, PixelLab, assets-source/objects/mine-props/
+ * cut-props.py), by the way the run ends: side-on at east and west ends with its iron face to
+ * the cart, end-on at north ends (face to us) and south ends (its back). It stands on the tile
+ * past the end (solid), its face where the rail stops: pinned by `origin` at `dx`, `dy` from
+ * the run's last tile's middle.
+ */
+export const RAIL_BUMPERS = {
+  e: { texture: 'rail-bumper-e', originX: 0, originY: 1, dx: 4, dy: 9 },
+  w: { texture: 'rail-bumper-w', originX: 1, originY: 1, dx: -4, dy: 9 },
+  n: { texture: 'rail-bumper-n', originX: 0.5, originY: 1, dx: 0, dy: 0 },
+  s: { texture: 'rail-bumper-s', originX: 0.5, originY: 0, dx: 0, dy: 0 },
+} as const;
+
+/**
  * Rails, drawn where the map has no rail tiles of its own: one 16x16 picture per tile, picked
  * from the sides its rails leave by (systems/railTiles.ts). The Ranch pack's rails (straights
  * and ends), with corners bent from its straight, by assets-source/objects/mine-rails/cut.py.

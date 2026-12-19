@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { RAIL_PIECES } from '../src/data/carts';
-import { pieceFor, railTiles, runsAcross, type Side } from '../src/systems/railTiles';
+import { bumperSpots, pieceFor, railTiles, runsAcross, type Side } from '../src/systems/railTiles';
 import type { Network } from '../src/systems/rails';
 
 const T = 16;
@@ -64,5 +64,41 @@ describe('rail pieces', () => {
     expect(runsAcross('w_s')).toBe(true);
     expect(runsAcross('v')).toBe(false);
     expect(runsAcross('end_n')).toBe(false);
+  });
+});
+
+describe('rail bumpers', () => {
+  const run = (from: [number, number], to: [number, number]): Network => ({
+    rails: [{ name: 'a', path: [at(...from), at(...to)] }],
+    points: [],
+  });
+  const open = () => true;
+
+  it('stands one past each end of a run, on the tile beyond, facing back along it', () => {
+    const spots = bumperSpots(railTiles(run([2, 3], [6, 3]), T), T, open);
+    expect(spots.map((s) => [s.way, s.area.x / T, s.area.y / T]).sort()).toEqual([
+      ['e', 7, 3],
+      ['w', 1, 3],
+    ]);
+    const down = bumperSpots(railTiles(run([4, 2], [4, 5]), T), T, open);
+    expect(down.map((s) => [s.way, s.area.y / T]).sort()).toEqual([
+      ['n', 1],
+      ['s', 6],
+    ]);
+  });
+
+  it('leaves out an end that runs into a wall or onto another rail', () => {
+    const wallEast = (p: { x: number; y: number }) => p.x < 7 * T;
+    const spots = bumperSpots(railTiles(run([2, 3], [6, 3]), T), T, wallEast);
+    expect(spots.map((s) => s.way)).toEqual(['w']);
+    const twoRuns: Network = {
+      rails: [
+        { name: 'a', path: [at(2, 3), at(4, 3)] },
+        { name: 'b', path: [at(5, 3), at(7, 3)] },
+      ],
+      points: [],
+    };
+    const ways = bumperSpots(railTiles(twoRuns, T), T, open).map((s) => s.way);
+    expect(ways.sort()).toEqual(['e', 'w']);
   });
 });
