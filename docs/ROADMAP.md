@@ -305,6 +305,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     bombs. Crumbling floor done (PixelLab, on the mine slab); cracked wall done (the `broken`
     wall section, cracked look `mine_wall`, `test-cracked`); timber and rail bumpers done
     (PixelLab; timber tiles in `tiles-gloomstone`, bumpers drawn past each rail end)
+  - [x] Build step 7: getting there: `glimmer-lake` and the dark `mines-trail` imported
+    (`import-d2-trail.py`), the meadow's fog out, the trail's boulders and north fog, dusk bats
+    at the lake. `mines-door` comes with room 1 (step 8)
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

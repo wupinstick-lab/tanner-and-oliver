@@ -154,8 +154,11 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
     and its sign now points to the farm;
   - done: the `east-edge` door and spawn at the east end of the main road, and the fog wall
     `gate` with flag `d1_cleared` (the "Lighthouse Hill" sign changes its words once it's gone);
-  - until `glimmer-lake` and `pebble-cove` are in the game, fog walls with no flag shut the
-    meadow's and the hill's east edges, and `lighthouse-door` can only be looked at;
+  - done (Dungeon 2 build step 7): `glimmer-lake` and `mines-trail` are in the game and the
+    meadow's east-edge fog is gone. Until `pebble-cove` is in, a fog wall with no flag shuts
+    the hill's east edge, and `lighthouse-door` can only be looked at. Until `foggy-pass` is
+    in, the trail's north fog has no flag and its `north-edge` door is left out; `mines-door`
+    comes in with `gloomstone-gate` (Dungeon 2 build step 8);
   - done: the chicken chase moved out to `farm-fields` (the `chicken` area, and the farm
     gate trigger and hints as one trigger over the meadow, same flag). The farmer stays by
     her empty pen and sends the boys up the north road.

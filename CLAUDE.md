@@ -700,7 +700,7 @@ they're done, and keep this section in sync with it.
   world), each area's map key, and the names of every door, spawn and gate between them
   (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside, dungeons
   start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not in the game yet):
-  `glimmer-lake`, `mines-trail`, `foggy-peak`, `foggy-pass`, and the
+  `foggy-peak`, `foggy-pass`, and the
   optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2, and the village's
   `north-edge` (map x 4-7, a short path west of Grandpa's cabin) and the woods' `south-edge`
   (map x 24-27) meet at world x 24-27 (`assets-source/maps/world-v2-doors.py`, targeted
@@ -816,7 +816,7 @@ they're done, and keep this section in sync with it.
   migration wakes saves left in these four maps at the map's default spawn. New sheets: `tiles-pines` (drawn by
   the user), `tiles-slope-cliff`, `tiles-village-coast` (beach, animated sea and waterfall),
   `tiles-ruins`, `tiles-farm`. Finished but still outside the repo:
-  `pebble-cove`, `morty-lookout`, `glimmer-lake`, `mines-trail`, `foggy-pass`, `foggy-peak`.
+  `pebble-cove`, `morty-lookout`, `foggy-pass`, `foggy-peak`.
 - Fog walls (Quest 2 build step 1): a Tiled `gate` with `look` `fog` is a wall of drifting Gloom
   fog. With a `flag` it's gone once the story has set it (read when the map loads; no switch or
   orb needed); with none it never opens (the map behind it isn't in the game yet). It stops the
@@ -825,9 +825,9 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-fog.py`).
 - Quest 2 maps (build step 2): `firefly-meadow` and `lighthouse-hill` are in the game, brought in by
   `assets-source/maps/import-quest2.py`, behind the village's new `east-edge` (fog until
-  `d1_cleared`); edit them in `public/assets/maps` from now on. Fog walls with no flag shut their
-  east edges until `glimmer-lake` and `pebble-cove` come in (take out the `lake-fog` / `cove-fog`
-  gate and inspect then), and `lighthouse-door` is only an `inspect` on a solid tile until there is
+  `d1_cleared`); edit them in `public/assets/maps` from now on. A fog wall with no flag shuts the
+  hill's east edge until `pebble-cove` comes in (take out the `cove-fog` gate and inspect then; the
+  meadow's `lake-fog` went with Dungeon 2 build step 7), and `lighthouse-door` is only an `inspect` on a solid tile until there is
   an inside. Pip (`pip-nervous-idle`, `pip-talk`) stands on the hill;
   the farm fields' `east-edge` road (rows 16-17) leads to the hill's `west-edge`, onto a farm corner
   (barn, crops) that cliffs and fence wall off from the rest of the hill (`farm-hill-road.py`); Quest 2's
@@ -957,7 +957,15 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-enemies-2.py`): `test-enemies-2` (bombs and boomerang chests, two
   Gloom slimes, two beetles, both bats, a pit) and the dark `test-enemies-2-dark` (three
   crystal bats).
-- Next: ROADMAP step 17, Dungeon 2 (Gloomstone Mines; maps `glimmer-lake` and `mines-trail`), build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Still to make: bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Dungeon 2 build step 7, getting there: `glimmer-lake` and the dark `mines-trail` are in the
+  game (`assets-source/maps/import-d2-trail.py`; edit them in `public/assets/maps` from now on;
+  new sheets `tiles-lake`, `tiles-trail`). Firefly Meadow's `east-edge` leads to the lake (its
+  fog is gone). The trail's stairs north are blocked by three `boulder`s (flags
+  `boulder_mines_trail_1..3`) and a fog wall with no flag (an inspect, `trail_pass_fog`) until
+  `foggy-pass` comes in (step 18: give the fog the flag `d2_cleared` and put the `north-edge`
+  door in). `mines-door` is left out until room 1, `gloomstone-gate` (step 8). Two dusk bats on
+  the lake's east shore.
+- Next: ROADMAP step 17, Dungeon 2, build step 8: rooms 1 to 5. Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Still to make: bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner
