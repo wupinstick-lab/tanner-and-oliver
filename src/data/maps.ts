@@ -157,6 +157,24 @@ export const MAPS = {
     ],
     defaultSpawn: 'west-edge',
   },
+  /** East of the meadow: the lake, on the way to the mines (Dungeon 2). */
+  'glimmer-lake': {
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-village-coast',
+      'tiles-slope-cliff',
+      'tiles-lake',
+      'tiles-pines',
+    ],
+    defaultSpawn: 'west-edge',
+  },
+  /** The dark trail to the Gloomstone Mines; the pass north stays fogged until Foggy Pass is in. */
+  'mines-trail': {
+    tilesets: ['tiles-exterior', 'tiles-outdoors', 'tiles-pines', 'tiles-trail'],
+    defaultSpawn: 'west-edge',
+  },
   /** Pip's lighthouse on the north coast, up the stairs from the meadow. */
   'lighthouse-hill': {
     tilesets: [

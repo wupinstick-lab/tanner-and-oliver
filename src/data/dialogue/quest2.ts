@@ -116,8 +116,8 @@ export const LIGHTHOUSE_DOOR: Conversation = {
   ],
 };
 
-/** The fog over the way to Glimmer Lake. */
-export const MEADOW_LAKE_FOG: Conversation = {
+/** The fog over the way up from the mines trail to Foggy Pass. */
+export const TRAIL_PASS_FOG: Conversation = {
   lines: [
     {
       byBoy: {

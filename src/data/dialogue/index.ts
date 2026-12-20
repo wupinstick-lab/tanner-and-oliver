@@ -66,7 +66,7 @@ import {
   PIP_WAITING,
   HILL_COVE_FOG,
   LIGHTHOUSE_DOOR,
-  MEADOW_LAKE_FOG,
+  TRAIL_PASS_FOG,
   PIP,
   SIGN_LIGHTHOUSE_HILL_OPEN,
 } from './quest2';
@@ -137,7 +137,7 @@ export const DIALOGUES = {
   firefly_first: FIREFLY_FIRST,
   fireflies_all: FIREFLIES_ALL,
   lighthouse_door: LIGHTHOUSE_DOOR,
-  meadow_lake_fog: MEADOW_LAKE_FOG,
+  trail_pass_fog: TRAIL_PASS_FOG,
   hill_cove_fog: HILL_COVE_FOG,
 } as const satisfies Record<string, Conversation>;
 

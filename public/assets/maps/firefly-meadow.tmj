@@ -2896,44 +2896,6 @@
      "y": 256
     },
     {
-     "height": 272,
-     "id": 18,
-     "name": "lake-fog",
-     "point": false,
-     "properties": [
-      {
-       "name": "look",
-       "type": "string",
-       "value": "fog"
-      }
-     ],
-     "rotation": 0,
-     "type": "gate",
-     "visible": true,
-     "width": 16,
-     "x": 624,
-     "y": 0
-    },
-    {
-     "height": 32,
-     "id": 19,
-     "name": "lake-fog",
-     "point": false,
-     "properties": [
-      {
-       "name": "dialogue_id",
-       "type": "string",
-       "value": "meadow_lake_fog"
-      }
-     ],
-     "rotation": 0,
-     "type": "inspect",
-     "visible": true,
-     "width": 16,
-     "x": 624,
-     "y": 128
-    },
-    {
      "height": 40.0,
      "id": 20,
      "name": "firefly-fast-1",
@@ -3076,6 +3038,49 @@
      "width": 16,
      "x": 64,
      "y": 48
+    },
+    {
+     "height": 0,
+     "id": 26,
+     "name": "east-edge",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "left"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 616.0,
+     "y": 148.0
+    },
+    {
+     "height": 48,
+     "id": 27,
+     "name": "east-edge",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "glimmer-lake"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "west-edge"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 8.0,
+     "x": 632.0,
+     "y": 120.0
     }
    ],
    "opacity": 1,
@@ -3979,7 +3984,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 26,
+ "nextobjectid": 28,
  "orientation": "orthogonal",
  "properties": [
   {

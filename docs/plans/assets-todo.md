@@ -74,6 +74,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Gloom slime sheets | done (`sprites/gloom-slime-*`); the small one it splits into is hand-painted (`assets-source/slime-gloom-small/`, `sprites/gloom-slime-small-*`) |
 | Rock beetle | made (`assets-source/rock-beetle/`): walk, scrape, hurt (4 ways), dizzy, and the same again with its shell broken; in the game (`sprites/rock-beetle-*`) |
 | Crystal bat | made (`assets-source/bat/`): fly, fold (wake = fold reversed, sleep = its last frame), hurt; the dusk bat is a recolour; in the game (`sprites/crystal-bat-*`) |
+| Glimmer Lake and mines trail tiles | done (the user's `tiles-lake`, `tiles-trail` and the shared sheets) |
 | Rocktopus boss | new |
 | Dungeon map and compass icons (if added in D2) | new |
 

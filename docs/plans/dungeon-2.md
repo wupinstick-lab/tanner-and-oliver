@@ -226,6 +226,11 @@ and rock sprites. Test map: `test-boss-2.tmj` (no door).
   no flag (never opens) and the door object stays out; the boulders go in now (with flags) so
   the bombs can be tried outside.
 - Dusk bats at the lake (Q7).
+- Done (build step 7, `assets-source/maps/import-d2-trail.py`): both maps imported, the
+  meadow's fog out and its `east-edge` in, three flagged boulders on the foot of the trail's
+  stairs north (one bomb breaks all three), the north fog with no flag and an inspect
+  (`trail_pass_fog`, the meadow's old fog line), two dusk bats on the lake's east shore.
+  `mines-door` (door and spawn) is left out until `gloomstone-gate` is built (step 8).
 
 ---
 
@@ -342,7 +347,7 @@ one branch and PR.
 4. Mine carts, rails, points and levers. `test-carts`.
 5. Enemies: Gloom slime split, rock beetle, crystal and dusk bats. `test-enemies-2`.
 6. Art: the three tile mock-ups (Q5), then `tiles-gloomstone`; bombs and the enemy sprites.
-7. Getting there: import `glimmer-lake` and `mines-trail`, the meadow's fog out, the trail's
+7. (Done) Getting there: import `glimmer-lake` and `mines-trail`, the meadow's fog out, the trail's
    boulders and north fog, dusk bats.
 8. Rooms 1 to 5 (to the bombs).
 9. Rooms 6 to 10 (to the Tentacle Key).

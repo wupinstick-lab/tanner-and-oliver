@@ -407,10 +407,7 @@ describe('Quest 2 maps', () => {
   });
 
   it('keeps the boys from the edges whose maps are not in the game yet', () => {
-    for (const [room, spawn] of [
-      [meadow, 'west-edge'],
-      [hill, 'south-edge'],
-    ] as const) {
+    for (const [room, spawn] of [[hill, 'south-edge']] as const) {
       const { fogWalls, inspects } = room.objects;
       // No flag: this fog stays until the map behind it is built.
       expect(fogWalls.map((f) => f.flag)).toEqual([undefined]);
@@ -514,11 +511,69 @@ describe('Quest 2 maps', () => {
   });
 });
 
+describe('the way to the Gloomstone Mines', () => {
+  const meadow = rooms['firefly-meadow'];
+  const lake = rooms['glimmer-lake'];
+  const trail = rooms['mines-trail'];
+  const spawnOf = (room: typeof lake, name: string) =>
+    room.objects.spawns.find((s) => s.name === name)!;
+  const doorOf = (room: typeof lake, name: string) =>
+    room.objects.doors.find((d) => d.name === name)!;
+  const reaches = (spots: readonly Point[], area: Rect) =>
+    spots.some(({ x, y }) => rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), area));
+  const boulderBoxes = trail.objects.boulders.map(({ x, y }) => ({
+    x: x - TILE_SIZE / 2,
+    y: y - TILE_SIZE,
+    width: TILE_SIZE,
+    height: TILE_SIZE,
+  }));
+
+  it('leads from the meadow over the lake to the dark trail', () => {
+    expect(meadow.objects.fogWalls).toEqual([]);
+    const meadowSpots = walkFrom(meadow, spawnOf(meadow, 'west-edge'), []);
+    expect(reaches(meadowSpots, doorOf(meadow, 'east-edge'))).toBe(true);
+    const lakeSpots = walkFrom(lake, spawnOf(lake, 'west-edge'), []);
+    expect(reaches(lakeSpots, doorOf(lake, 'east-edge'))).toBe(true);
+    expect(trail.dark).toBe(true);
+  });
+
+  it('has dusk bats at the lake', () => {
+    const bats = lake.objects.enemies.filter((e) => e.enemyId === 'dusk_bat');
+    expect(bats).toHaveLength(2);
+  });
+
+  it('shuts the pass north behind flagged boulders and a fog wall that never opens yet', () => {
+    expect(trail.objects.doors.map((d) => d.name)).toEqual(['west-edge']);
+    expect(trail.objects.boulders.map((b) => b.flag)).toEqual([
+      'boulder_mines_trail_1',
+      'boulder_mines_trail_2',
+      'boulder_mines_trail_3',
+    ]);
+    const fog = trail.objects.fogWalls;
+    expect(fog.map((f) => f.flag)).toEqual([undefined]);
+    const start = spawnOf(trail, 'west-edge');
+    const stairs = {
+      x: fog[0]!.x,
+      y: fog[0]!.y + TILE_SIZE,
+      width: fog[0]!.width,
+      height: TILE_SIZE,
+    };
+    // The boulders stand on the foot of the stairs until a bomb breaks them...
+    expect(reaches(walkFrom(trail, start, [...fog, ...boulderBoxes]), stairs)).toBe(false);
+    // ...and then the fog still stops the boys, with something to read.
+    const top = { x: fog[0]!.x, y: 0, width: fog[0]!.width, height: 4 };
+    expect(reaches(walkFrom(trail, start, fog), stairs)).toBe(true);
+    expect(reaches(walkFrom(trail, start, fog), top)).toBe(false);
+    expect(trail.objects.inspects.some((i) => rectsOverlap(i, fog[0]!))).toBe(true);
+  });
+});
+
 describe('test-dark', () => {
   const room = rooms['test-dark'];
 
-  it('is one of the two dark rooms (both test rooms), and the boys can walk to its doorway', () => {
+  it('is one of the dark rooms, and the boys can walk to its doorway', () => {
     expect(keys.filter((k) => rooms[k].dark).sort()).toEqual([
+      'mines-trail',
       'test-crystals',
       'test-dark',
       'test-enemies-2-dark',
