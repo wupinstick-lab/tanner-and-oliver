@@ -87,11 +87,10 @@ import {
 } from '../data/sprites';
 import { ENEMIES, type EnemyDef, type HopperDef } from '../data/enemies';
 import { splitSpots } from '../systems/slimeBrain';
-import { CROAK_SLIME_DROP, CROAK_SLIME_SPREAD, CROAKWART_DEFEAT } from '../data/bosses';
-import { KingCroakwart } from '../entities/KingCroakwart';
+import { CROAK_SLIME_DROP, CROAK_SLIME_SPREAD, type BossDefeat } from '../data/bosses';
 import { Rocktopus } from '../entities/Rocktopus';
 import { PICKUPS, type PickupDef, type PickupId } from '../data/pickups';
-import type { Enemy, HitOutcome, HitSource } from '../entities/Enemy';
+import { isBoss, type Boss, type Enemy, type HitOutcome, type HitSource } from '../entities/Enemy';
 import type { GameEvents } from '../core/EventBus';
 import { createEnemy } from '../entities/enemyFactory';
 import { Drop } from '../entities/Drop';
@@ -1349,7 +1348,7 @@ export class WorldScene extends Phaser.Scene {
       return outcome;
     }
     if (outcome !== 'defeated') return outcome;
-    if (enemy instanceof KingCroakwart) {
+    if (isBoss(enemy)) {
       this.beatBoss(enemy);
       return outcome;
     }
@@ -1695,11 +1694,11 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /**
-   * King Croakwart is beaten (dungeon-1.md §4.4): his slimes poof, he sits down hard and
-   * coughs up the Glow Stone, says his bit, flops into the pond, and the way out opens with
-   * the heart container.
+   * A boss is beaten (King Croakwart, dungeon-1.md §4.4; Rocktopus, dungeon-2.md §4.4): what
+   * it called up poofs, it sits down hard and coughs up its Glow Stone, says its bit, flops
+   * into its water, and the way out opens with the heart container.
    */
-  private beatBoss(boss: KingCroakwart): void {
+  private beatBoss(boss: Boss): void {
     this.enemies = this.enemies.filter((e) => e !== boss);
     events.emit('enemy_died', { enemyId: boss.def.id });
     modes.transition('Cutscene');
@@ -1710,22 +1709,22 @@ export class WorldScene extends Phaser.Scene {
       slime.destroy();
     }
     this.enemies = [];
-    const stone = this.room.objects.pickups.find((p) => p.pickupId === CROAKWART_DEFEAT.coughs);
+    const stone = this.room.objects.pickups.find((p) => p.pickupId === boss.defeat.coughs);
     boss.sulk((mouth) => {
       const said = () => this.bossSays(boss, stone);
-      if (stone) this.throwOut(stone, mouth, said);
+      if (stone) this.throwOut(stone, mouth, boss.defeat, said);
       else said();
     });
   }
 
-  /** His lines, then he flops into the pond and the room opens up. */
-  private bossSays(boss: KingCroakwart, coughed: PickupSpot | undefined): void {
-    const dialogueId: DialogueId = 'croakwart_defeated';
+  /** Its lines, then it flops into its water and the room opens up. */
+  private bossSays(boss: Boss, coughed: PickupSpot | undefined): void {
+    const { dialogueId, flopMs, sinkMs } = boss.defeat;
     const off = events.on('dialogue_finished', (done) => {
       if (done.dialogueId !== dialogueId) return;
       off();
       boss.flop((at) => this.poof(at.x, at.y));
-      this.time.delayedCall(CROAKWART_DEFEAT.flopMs + CROAKWART_DEFEAT.sinkMs, () => {
+      this.time.delayedCall(flopMs + sinkMs, () => {
         boss.destroy();
         this.openClearGates();
         for (const spot of this.room.objects.pickups) {
@@ -1742,8 +1741,12 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** A coughed-up pickup arcs from `from` onto its spot, then lies there to be taken. */
-  private throwOut(spot: PickupSpot, from: Point, landed: () => void): void {
-    const { stoneFlightMs, stoneArc } = CROAKWART_DEFEAT;
+  private throwOut(
+    spot: PickupSpot,
+    from: Point,
+    { stoneFlightMs, stoneArc }: BossDefeat,
+    landed: () => void,
+  ): void {
     const flying = this.add
       .image(from.x, from.y, PICKUPS[spot.pickupId].icon)
       .setDepth(ABOVE_DEPTH - 1);

@@ -56,3 +56,52 @@ export const GLOOMSTONE_BIG_DOOR_LOCKED: Conversation = {
     },
   ],
 };
+
+/** Room 11: Rocktopus wakes up in his crystal pool (dungeon-2.md §4.4). */
+export const GLOOMSTONE_CAVE: Conversation = {
+  lines: [
+    { speaker: 'rocktopus', text: "Who's there? Go away. I'm SLEEPING." },
+    { speaker: 'tanner', text: "That's a giant octopus. Made of ROCKS." },
+    { speaker: 'oliver', text: 'Something is glowing inside him. That must be the Glow Stone!' },
+    { speaker: 'rocktopus', text: "My night light! It's MINE. Shoo!" },
+    { speaker: 'oliver', text: 'His rock plates look loose. A bomb might knock them off.' },
+    { speaker: 'tanner', text: "Finally! Something I'm ALLOWED to blow up." },
+  ],
+};
+
+/** Room 11: Rocktopus is beaten and coughs up Glow Stone 2. */
+export const ROCKTOPUS_DEFEATED: Conversation = {
+  lines: [
+    { speaker: 'rocktopus', text: 'Blub... FINE. Take your glowy rock.' },
+    { speaker: 'rocktopus', text: "I only wanted a night light. It's really dark down here." },
+    { speaker: 'tanner', text: 'We know. We had to get a lantern full of fireflies.' },
+    { speaker: 'oliver', text: 'Two Glow Stones! Only one more to go.' },
+  ],
+};
+
+/** Grandpa once the mines are cleared: on to Foggy Pass and Morty's tower (docs/STORY.md). */
+export const GRANDPA_AFTER_D2: Conversation = {
+  lines: [
+    {
+      speaker: 'grandpa-bramble',
+      text: 'Two Glow Stones! And a rock octopus? In my day the mines only had grumpy moles.',
+    },
+    {
+      speaker: 'grandpa-bramble',
+      text: "Morty Muks lives in his Cloud Tower, up past Foggy Pass. That's the last stone.",
+    },
+    {
+      speaker: 'grandpa-bramble',
+      text: 'The pass is full of fog and boulders. Good thing you have bombs now.',
+    },
+    { speaker: 'oliver', text: 'One more stone and the lighthouse shines again!' },
+  ],
+};
+
+/** Pip once the mines are cleared. */
+export const PIP_AFTER_D2: Conversation = {
+  lines: [
+    { speaker: 'pip', text: 'Two Glow Stones! The lamp will shine again once the third is home.' },
+    { speaker: 'pip', text: "Morty's tower is past Foggy Pass. Mind the fog, it's thick as soup." },
+  ],
+};

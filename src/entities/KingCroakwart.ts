@@ -15,7 +15,7 @@ import {
   type CroakwartEvent,
 } from '../systems/croakwartBrain';
 import type { Point } from '../systems/dash';
-import type { Enemy, EnemyReach, HitOutcome, HitSource } from './Enemy';
+import type { Boss, Enemy, EnemyReach, HitOutcome, HitSource } from './Enemy';
 
 /** He only faces the viewer. */
 const FACING = 'down';
@@ -37,8 +37,9 @@ interface Ring {
  * tongue and the landing rings hurt the leader through `reach`; his croaks ask WorldScene
  * for slimes (`boss_croaked`).
  */
-export class KingCroakwart implements Enemy {
+export class KingCroakwart implements Boss {
   readonly sprite: Phaser.Physics.Arcade.Sprite;
+  readonly defeat = CROAKWART_DEFEAT;
   private readonly brain: CroakwartBrain;
   private readonly shadow: Phaser.GameObjects.Image;
   private readonly landing: Phaser.GameObjects.Image;

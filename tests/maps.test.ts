@@ -22,7 +22,7 @@ import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
 import { canPull, canSlideTo, fallsInto, pulledTo, pushedTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS } from '../src/data/blocks';
 import { DASH_MS, DASH_SPEED } from '../src/data/dash';
-import { CROAKWART_DEFEAT } from '../src/data/bosses';
+import { CROAKWART_DEFEAT, ROCKTOPUS, ROCKTOPUS_DEFEAT } from '../src/data/bosses';
 import { ENEMIES } from '../src/data/enemies';
 import { bossArena } from '../src/systems/croakwartBrain';
 import { landingSpot, type Point } from '../src/systems/dash';
@@ -192,7 +192,7 @@ describe('map files', () => {
 
   it('gives every door a way back', () => {
     // The pond's exit tunnel is a one-way way out of Thornroot Hollow (dungeon-1.md §5).
-    const oneWay = new Set(['thornroot-pond north-door']);
+    const oneWay = new Set(['thornroot-pond north-door', 'gloomstone-cave north-door']);
     for (const key of keys) {
       for (const door of rooms[key].objects.doors) {
         if (oneWay.has(`${key} ${door.name}`)) continue;
@@ -585,6 +585,7 @@ describe('test-dark', () => {
     expect(keys.filter((k) => rooms[k].dark).sort()).toEqual([
       'gloomstone-beetles',
       'gloomstone-carts',
+      'gloomstone-cave',
       'gloomstone-crumble',
       'gloomstone-depot',
       'gloomstone-gallery',
@@ -1257,6 +1258,75 @@ describe('Thornroot Hollow, room 9', () => {
       true,
     );
     const back = pond.objects.doors.find((d) => d.targetMap === 'thornroot-snappers')!;
+    expect(back.targetSpawn).toBe(door.name);
+  });
+});
+
+describe('Gloomstone Mines, room 11', () => {
+  const cave = rooms['gloomstone-cave'];
+  const boss = cave.objects.enemies.find((e) => e.enemyId === 'rocktopus')!;
+  const { slam, shore } = ROCKTOPUS;
+
+  it('has Rocktopus in his pool, where nobody walks, with open shore in front of it', () => {
+    expect(boss).toBeDefined();
+    expect(isWalkable(cave, boss.x, boss.y - 1)).toBe(false);
+    const beached = { x: boss.x + shore.x, y: boss.y + shore.y };
+    const { width } = ENEMIES.rocktopus.body;
+    for (const x of [beached.x - width / 2, beached.x, beached.x + width / 2 - 1]) {
+      expect(isWalkable(cave, x, beached.y - 1), `${x}`).toBe(true);
+    }
+  });
+
+  it('brings his tentacles up out of open floor, room enough for each slam', () => {
+    const holes = cave.objects.tentacleHoles;
+    expect(holes.length).toBeGreaterThanOrEqual(slam.holes);
+    for (const { x, y } of holes) {
+      expect(isWalkable(cave, x, y), `${x},${y}`).toBe(true);
+      expect(isWalkable(cave, x - slam.length / 2, y), `${x},${y}`).toBe(true);
+      expect(isWalkable(cave, x + slam.length / 2 - 1, y), `${x},${y}`).toBe(true);
+    }
+  });
+
+  it('has pots by the walls, so the bombs never run out', () => {
+    expect(cave.objects.liftables.filter((l) => l.look === 'pot').length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('shuts the mine tunnel and the way back until the dungeon is cleared', () => {
+    const gates = cave.objects.clearGates.filter((g) => g.flag === 'd2_cleared');
+    expect(gates).toHaveLength(2);
+    for (const target of ['gloomstone-beetles', 'mines-trail'] as const) {
+      const door = cave.objects.doors.find((d) => d.targetMap === target)!;
+      expect(
+        gates.some((g) => g.x <= door.x && g.x + g.width >= door.x + door.width),
+        target,
+      ).toBe(true);
+    }
+  });
+
+  it('is gone once beaten, and leaves his rewards', () => {
+    expect(boss.untilFlag).toBe('d2_cleared');
+    const rewards = cave.objects.pickups.filter((p) => p.needsFlag === 'd2_cleared');
+    expect(rewards.map((p) => p.pickupId).sort()).toEqual(['glow-stone-2', 'heart-container']);
+    expect(rewards.find((p) => p.pickupId === 'heart-container')?.flag).toBe('heart_container_d2');
+    for (const { x, y } of rewards) expect(isWalkable(cave, x, y)).toBe(true);
+    expect(rewards.some((p) => p.pickupId === ROCKTOPUS_DEFEAT.coughs)).toBe(true);
+  });
+
+  it('lets the boys out through the tunnel to the mines trail', () => {
+    const exit = cave.objects.doors.find((d) => d.targetMap === 'mines-trail')!;
+    expect(exit.targetSpawn).toBe('mines-door');
+    expect(rooms['mines-trail'].objects.spawns.some((s) => s.name === 'mines-door')).toBe(true);
+  });
+
+  it('joins room 7 to the cave behind the big door, and back', () => {
+    const beetles = rooms['gloomstone-beetles'];
+    const door = beetles.objects.doors.find((d) => d.targetMap === 'gloomstone-cave')!;
+    const lock = beetles.objects.locks.find((l) => l.flag === 'door_gloomstone_beetles_north')!;
+    expect(lock.opener).toEqual({ kind: 'item', item: 'tentacle_key' });
+    expect(rectsOverlap(door, { x: lock.x - 24, y: lock.y - 32, width: 48, height: 32 })).toBe(
+      true,
+    );
+    const back = cave.objects.doors.find((d) => d.targetMap === 'gloomstone-beetles')!;
     expect(back.targetSpawn).toBe(door.name);
   });
 });

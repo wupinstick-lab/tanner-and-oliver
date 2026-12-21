@@ -377,9 +377,17 @@ one branch and PR.
     plates grow again. Thrown rocks break into pebbles, every third leaving a bomb; the sweep
     is the flat slam frame sliding along a row, starting on the side away from the leader;
     ink shrinks the lantern circle for 4 s. A thrown bomb coming down on him doesn't sink in
-    the pool. He has no lines yet and is beaten like any enemy (poof); his ending is step 11.
-11. Room 11 and the ending (Glow Stone 2, heart container, tunnel out, Grandpa's and Pip's
-    lines).
+    the pool. His ending is step 11.
+11. (Done) Room 11 and the ending (Glow Stone 2, heart container, tunnel out, Grandpa's and
+    Pip's lines), drafted by `assets-source/maps/gloomstone-cave.py`, which also put the door
+    under room 7's big door. As built: the pool is the kit's pit under the north wall, four
+    tentacle holes in front of it, pots in the four corners; the tunnel out is a three-tile
+    alcove in the north wall (east of the pool) to the trail's `mines-door`, one way; it and
+    the way back are clear gates with the flag `d2_cleared`. Beaten, he sits dizzy, slumps
+    (his `defeated` frames), coughs up Glow Stone 2 (the cyan crystal, from `crystals.py 2`),
+    says `rocktopus_defeated`, slides back into his pool and sinks: King Croakwart's ending,
+    shared through the `Boss` shape (`entities/Enemy.ts`, `BossDefeat` in `bosses.ts`).
+    Arrival lines `gloomstone_cave` are his intro; Grandpa and Pip point to Foggy Pass.
 12. Docs (CLAUDE.md, ROADMAP, assets-todo), then a playthrough from the lantern on PC and a
     phone.
 

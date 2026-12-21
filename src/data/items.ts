@@ -99,6 +99,13 @@ export const ITEMS = {
     icon: 'item-tentacle-key',
     usedUpBy: 'door_gloomstone_beetles_north',
   },
+  glow_stone_2: {
+    id: 'glow_stone_2',
+    name: 'Glow Stone',
+    description: 'The second of the three. Rocktopus was using it as a night light.',
+    flag: 'glowstone_2',
+    icon: 'item-glow-stone-2',
+  },
 } as const satisfies Record<string, ItemDef>;
 
 export type ItemId = keyof typeof ITEMS;

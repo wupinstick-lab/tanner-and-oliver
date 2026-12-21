@@ -1,7 +1,7 @@
 import * as Phaser from 'phaser';
 import { SHADOW_ALPHA } from '../data/constants';
 import { HIT_FLASH_MS } from '../data/combat';
-import { KING_CROAKWART, ROCKTOPUS, ROCKTOPUS_TEXTURES } from '../data/bosses';
+import { KING_CROAKWART, ROCKTOPUS, ROCKTOPUS_DEFEAT, ROCKTOPUS_TEXTURES } from '../data/bosses';
 import type { RocktopusEnemyDef } from '../data/enemies';
 import { animationKey } from '../data/sprites';
 import { events } from '../core/GameContext';
@@ -16,7 +16,7 @@ import {
   type Tentacle,
 } from '../systems/rocktopusBrain';
 import type { Point } from '../systems/dash';
-import type { Enemy, EnemyReach, HitOutcome, HitSource } from './Enemy';
+import type { Boss, EnemyReach, HitOutcome, HitSource } from './Enemy';
 
 /** He only faces the viewer. */
 const FACING = 'down';
@@ -41,8 +41,9 @@ const STARS_ABOVE = 44;
  * (Tiled `tentacle_hole` points, given to `setHoles`). Slams, sweeps and landing rocks hurt
  * the leader through `reach`; a blast reaches his plates through `blastAt`.
  */
-export class Rocktopus implements Enemy {
+export class Rocktopus implements Boss {
   readonly sprite: Phaser.Physics.Arcade.Sprite;
+  readonly defeat = ROCKTOPUS_DEFEAT;
   private brain: RocktopusBrain;
   private readonly shadow: Phaser.GameObjects.Image;
   private readonly plates: Phaser.GameObjects.Image[];
@@ -150,6 +151,60 @@ export class Rocktopus implements Enemy {
     for (const event of this.brain.update(0, { leader: this.leader })) this.react(event);
   }
 
+  /** Beaten on the shore: his tentacles and rocks go, he sits dizzy, then slumps and coughs. */
+  sulk(coughed: (mouth: Point) => void): void {
+    this.clearParts();
+    this.drawBar();
+    this.sprite.clearTint();
+    this.stars.setVisible(false);
+    this.play('dizzy');
+    this.scene.time.delayedCall(this.defeat.dizzyMs, () => {
+      this.play('defeated');
+      this.sprite.once(Phaser.Animations.Events.ANIMATION_COMPLETE, () => {
+        const { x, y } = this.brain.feet;
+        coughed({ x: x + this.defeat.mouth.x, y: y + this.defeat.mouth.y });
+      });
+    });
+  }
+
+  /** He slides back from the shore into his pool and sinks out of sight, sulking. */
+  flop(splashed: (at: Point) => void): void {
+    const from = { ...this.brain.feet };
+    const to = this.brain.pool;
+    this.scene.tweens.addCounter({
+      from: 0,
+      to: 1,
+      duration: this.defeat.flopMs,
+      onUpdate: (tween) => {
+        const t = tween.getValue() ?? 0;
+        const x = Math.round(from.x + (to.x - from.x) * t);
+        const y = Math.round(from.y + (to.y - from.y) * t);
+        this.sprite.setPosition(x, y).setDepth(y);
+        this.shadow.setPosition(x, y - 1).setDepth(y - 1);
+      },
+      onComplete: () => {
+        this.shadow.setVisible(false);
+        splashed(to);
+        this.sink(to.y);
+      },
+    });
+  }
+
+  /** Down through the water line: the rows under it are cut off as he goes. */
+  private sink(waterY: number): void {
+    const { feetY, frameWidth } = this.def;
+    this.scene.tweens.addCounter({
+      from: 0,
+      to: feetY,
+      duration: this.defeat.sinkMs,
+      onUpdate: (tween) => {
+        const sunk = Math.round(tween.getValue() ?? 0);
+        this.sprite.setY(waterY + sunk).setCrop(0, 0, frameWidth, feetY - sunk);
+      },
+      onComplete: () => this.sprite.setVisible(false),
+    });
+  }
+
   /** The boomerang just bounces off him. */
   stun(): void {}
 
@@ -179,15 +234,24 @@ export class Rocktopus implements Enemy {
   }
 
   destroy(): void {
+    this.clearParts();
     this.sprite.destroy();
     this.shadow.destroy();
     for (const plate of this.plates) plate.destroy();
     this.stars.destroy();
     this.effects.destroy();
     this.bar.destroy();
+  }
+
+  /** Tentacles, flying rocks and ink, and the sweep: all gone. */
+  private clearParts(): void {
     for (const part of this.parts.values()) part.destroy();
+    this.parts.clear();
     for (const pic of this.shotPics.values()) pic.destroy();
+    this.shotPics.clear();
     this.sweeper?.destroy();
+    this.sweeper = undefined;
+    this.effects.clear();
   }
 
   private newBrain(feet: Point, holes: readonly Point[]): RocktopusBrain {
@@ -219,7 +283,6 @@ export class Rocktopus implements Enemy {
         this.play('idle');
         return;
       case 'defeated':
-        this.play('defeated');
         this.drawBar();
         return;
       default:

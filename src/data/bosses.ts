@@ -1,4 +1,21 @@
+import type { DialogueId } from './dialogue';
 import type { PickupId } from './pickups';
+
+/** How a beaten boss goes (WorldScene `beatBoss`, the `Boss` shape in entities/Enemy.ts). */
+export interface BossDefeat {
+  /** The pickup it coughs up; it lands on its `pickup` spot in the room. */
+  coughs: PickupId;
+  /** What it says once the stone has landed. */
+  dialogueId: DialogueId;
+  /** Sitting dizzy before the sulk. */
+  dizzyMs: number;
+  stoneFlightMs: number;
+  /** How high the stone flies at the top of its arc (px). */
+  stoneArc: number;
+  flopMs: number;
+  /** How long it takes to sink out of sight once it's in the water. */
+  sinkMs: number;
+}
 
 /**
  * Boss numbers. King Croakwart, Dungeon 1's boss (docs/plans/dungeon-1.md §4.4): the rules
@@ -82,8 +99,8 @@ export const CROAKWART_TONGUE = ['croakwart-tongue-segment', 'croakwart-tongue-t
  * behind him and sinks out of sight.
  */
 export const CROAKWART_DEFEAT = {
-  /** The pickup he coughs up; it lands on its `pickup` spot in the room. */
-  coughs: 'glow-stone-1' satisfies PickupId,
+  coughs: 'glow-stone-1',
+  dialogueId: 'croakwart_defeated',
   dizzyMs: 900,
   stoneFlightMs: 550,
   /** How high the stone flies at the top of its arc (px). */
@@ -92,7 +109,6 @@ export const CROAKWART_DEFEAT = {
   flopTo: { x: 0, y: -48 },
   flopMs: 600,
   flopHeight: 24,
-  /** How long he takes to sink out of sight once he's in the water. */
   sinkMs: 500,
 } as const;
 
@@ -218,6 +234,23 @@ export interface RocktopusDef {
 }
 
 /** His still pictures (assets-source/rocktopus/pack.py and effects/paint.py). */
+/**
+ * Rocktopus beaten (dungeon-2.md §4.4): dizzy on the shore, he slumps and coughs up Glow
+ * Stone 2, then slides back into his pool and sinks.
+ */
+export const ROCKTOPUS_DEFEAT = {
+  coughs: 'glow-stone-2',
+  dialogueId: 'rocktopus_defeated',
+  dizzyMs: 900,
+  stoneFlightMs: 550,
+  stoneArc: 24,
+  /** Sliding back from the shore into the pool. */
+  flopMs: 700,
+  sinkMs: 600,
+  /** His mouth, from his feet (px): where the stone comes out. */
+  mouth: { x: 0, y: -14 },
+} as const;
+
 export const ROCKTOPUS_TEXTURES = {
   /** One per plate, drawn over the body (80x64 like his body frames). */
   plates: ['rocktopus-plate-1', 'rocktopus-plate-2', 'rocktopus-plate-3'],
