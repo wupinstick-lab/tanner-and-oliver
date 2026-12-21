@@ -39,9 +39,9 @@
     87,
     88,
     89,
-    87,
-    88,
-    89,
+    8,
+    8,
+    8,
     53,
     54,
     55,
@@ -59,9 +59,9 @@
     103,
     104,
     105,
-    103,
-    104,
-    105,
+    1,
+    1,
+    1,
     69,
     70,
     71,
@@ -505,9 +505,9 @@
     53,
     53,
     53,
-    53,
-    53,
-    53,
+    0,
+    0,
+    0,
     53,
     53,
     53,
@@ -525,9 +525,9 @@
     53,
     53,
     53,
-    53,
-    53,
-    53,
+    0,
+    0,
+    0,
     53,
     53,
     53,
@@ -795,6 +795,73 @@
     },
     {
      "id": 5,
+     "type": "cracked",
+     "name": "storeroom",
+     "x": 224,
+     "y": 16,
+     "width": 48,
+     "height": 32,
+     "point": false,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "wall_gloomstone_gate_storeroom"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "mine_wall"
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "type": "door",
+     "name": "storeroom-door",
+     "x": 224,
+     "y": 16,
+     "width": 48,
+     "height": 8,
+     "point": false,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "gloomstone-storeroom"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-door"
+      }
+     ]
+    },
+    {
+     "id": 7,
+     "type": "spawn",
+     "name": "storeroom-door",
+     "x": 248.0,
+     "y": 60,
+     "width": 0,
+     "height": 0,
+     "point": true,
+     "rotation": 0,
+     "visible": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ]
+    },
+    {
+     "id": 8,
      "type": "gate",
      "name": "north",
      "x": 144,
@@ -813,7 +880,7 @@
      ]
     },
     {
-     "id": 6,
+     "id": 9,
      "type": "torch",
      "name": "left",
      "x": 120,
@@ -826,7 +893,7 @@
      "properties": []
     },
     {
-     "id": 7,
+     "id": 10,
      "type": "torch",
      "name": "right",
      "x": 200,
@@ -839,7 +906,7 @@
      "properties": []
     },
     {
-     "id": 8,
+     "id": 11,
      "type": "enemy",
      "name": "",
      "x": 88,
@@ -858,7 +925,7 @@
      ]
     },
     {
-     "id": 9,
+     "id": 12,
      "type": "enemy",
      "name": "",
      "x": 232,
@@ -877,7 +944,7 @@
      ]
     },
     {
-     "id": 10,
+     "id": 13,
      "type": "crystal",
      "name": "cyan_cluster",
      "x": 40,
@@ -896,7 +963,7 @@
      ]
     },
     {
-     "id": 11,
+     "id": 14,
      "type": "crystal",
      "name": "violet_cluster_2",
      "x": 280,
@@ -915,7 +982,7 @@
      ]
     },
     {
-     "id": 12,
+     "id": 15,
      "type": "crystal",
      "name": "cyan_sprigs",
      "x": 72,
@@ -934,7 +1001,7 @@
      ]
     },
     {
-     "id": 13,
+     "id": 16,
      "type": "crystal",
      "name": "violet_tiny",
      "x": 264,
@@ -953,7 +1020,7 @@
      ]
     },
     {
-     "id": 14,
+     "id": 17,
      "type": "trigger",
      "name": "arrive",
      "x": 96,
@@ -1218,7 +1285,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 15,
+ "nextobjectid": 18,
  "orientation": "orthogonal",
  "properties": [
   {

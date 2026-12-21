@@ -91,6 +91,14 @@ export const ITEMS = {
     usable: true,
     count: { counter: BOMB_COUNTER, amount: BOMB_START_MAX },
   },
+  tentacle_key: {
+    id: 'tentacle_key',
+    name: 'Tentacle Key',
+    description: 'Opens the big door in the Gloomstone Mines. It wiggles a bit.',
+    flag: 'has_tentacle_key',
+    icon: 'item-tentacle-key',
+    usedUpBy: 'door_gloomstone_beetles_north',
+  },
 } as const satisfies Record<string, ItemDef>;
 
 export type ItemId = keyof typeof ITEMS;
