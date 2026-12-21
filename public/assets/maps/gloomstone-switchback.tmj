@@ -1007,7 +1007,7 @@
       {
        "name": "timer_ms",
        "type": "int",
-       "value": 3000
+       "value": 6000
       }
      ]
     },

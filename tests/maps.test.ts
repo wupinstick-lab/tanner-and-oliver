@@ -27,7 +27,16 @@ import { ENEMIES } from '../src/data/enemies';
 import { bossArena } from '../src/systems/croakwartBrain';
 import { landingSpot, type Point } from '../src/systems/dash';
 import { SWORD_REACH } from '../src/data/combat';
-import { BOOMERANG_HEIGHT, BOOMERANG_HIT_SIZE, BOOMERANG_RANGE } from '../src/data/boomerang';
+import {
+  BOOMERANG_HEIGHT,
+  BOOMERANG_HIT_SIZE,
+  BOOMERANG_RANGE,
+  BOOMERANG_RETURN_SPEED,
+  BOOMERANG_SPEED,
+  THROW_MS,
+} from '../src/data/boomerang';
+import { CART_SPEED } from '../src/data/carts';
+import { OLIVER_SPEED } from '../src/data/constants';
 import { FIREFLY_HEIGHT } from '../src/data/fireflies';
 import { FIREFLY_FLAGS, boomerangBox, underRock } from '../src/systems/fireflies';
 
@@ -819,6 +828,39 @@ describe('Gloomstone Mines, rooms 6 to 10', () => {
     const crossing = gaps.find((g) => g.height === 7 * T)!;
     expect(crossing.width).toBeLessThan(dash);
   });
+
+  // Touch controls are slower than keys, so every timed window is at least twice the
+  // fastest run through it (issue #137); standing about still lets it run out.
+  const SLACK = 2;
+  const seconds = (px: number, speed: number) => (px / speed) * 1000;
+
+  it("holds the switchback's points over long enough to throw, turn and push", () => {
+    const room = rooms['gloomstone-switchback'];
+    const lever = room.objects.levers[0]!;
+    const cart = room.objects.carts[0]!;
+    const points = room.objects.railPoints[0]!;
+    const up = cart.y - (lever.y - T / 2);
+    const fastest =
+      THROW_MS +
+      seconds(up, BOOMERANG_SPEED) +
+      seconds(up, BOOMERANG_RETURN_SPEED) +
+      seconds(points.x - cart.x, CART_SPEED);
+    expect(lever.timerMs!).toBeGreaterThanOrEqual(SLACK * fastest);
+  });
+
+  it.each(['gloomstone-depot', 'gloomstone-shaft'] as const)(
+    "keeps %s's timed pegs down long enough for Oliver to run to them",
+    (key) => {
+      const room = rooms[key];
+      const plate = room.objects.switches.find((s) => s.timerMs !== undefined)!;
+      const cart = room.objects.carts[0]!;
+      const pegs = room.objects.gates.find((g) => g.flag === plate.flag)!;
+      // From where Tanner pushes (a tile behind the cart) to the crumbling floor before the
+      // pegs, as the crow flies: the real path is longer.
+      const run = Math.hypot(pegs.x - (cart.x - T), pegs.y - cart.y);
+      expect(plate.timerMs!).toBeGreaterThanOrEqual(SLACK * seconds(run, OLIVER_SPEED));
+    },
+  );
 
   it('keeps the Tentacle Key behind a bombed boulder, the cart, pegs and crumbling floor', () => {
     const shaft = rooms['gloomstone-shaft'];

@@ -806,7 +806,7 @@
       {
        "name": "timer_ms",
        "type": "int",
-       "value": 3500
+       "value": 5000
       }
      ]
     },
