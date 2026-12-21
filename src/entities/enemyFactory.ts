@@ -5,6 +5,7 @@ import { KingCroakwart } from './KingCroakwart';
 import { Bat } from './Bat';
 import { Puffshroom } from './Puffshroom';
 import { RockBeetle } from './RockBeetle';
+import { Rocktopus } from './Rocktopus';
 import { Slime } from './Slime';
 import { ThornSnapper } from './ThornSnapper';
 
@@ -26,5 +27,7 @@ export function createEnemy(scene: Phaser.Scene, def: EnemyDef, x: number, y: nu
       return new RockBeetle(scene, def, x, y);
     case 'swooper':
       return new Bat(scene, def, x, y);
+    case 'rocktopus':
+      return new Rocktopus(scene, def, x, y);
   }
 }

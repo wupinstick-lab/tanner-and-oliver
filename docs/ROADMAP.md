@@ -250,8 +250,9 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Step 16, Quest 2: done (meadow and hill tiles, blue dusk, firefly). Moved on: Pip's
   lighthouse interior (step 20); a better lantern is on the polish list.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
-  boulder, bombs and explosion, Rocktopus. Done and in the game: rock beetle (and its broken
-  shell), crystal and dusk bats, Gloom slime and the small one.
+  boulder, bombs and explosion. Done and in the game: rock beetle (and its broken
+  shell), crystal and dusk bats, Gloom slime and the small one, Rocktopus (PixelLab Custom
+  characters, `assets-source/rocktopus/`: body, three rock plates, tentacle, pebble and ink).
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
 - Step 19, Dungeon 3: tower tiles for the inside (Buch's tileset recoloured; the outside is

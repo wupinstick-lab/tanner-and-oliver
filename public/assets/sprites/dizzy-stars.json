@@ -1,0 +1,93 @@
+{
+ "frames": {
+  "spin-down-0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 8
+   }
+  },
+  "spin-down-1": {
+   "frame": {
+    "x": 28,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 8
+   }
+  },
+  "spin-down-2": {
+   "frame": {
+    "x": 56,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 8
+   }
+  },
+  "spin-down-3": {
+   "frame": {
+    "x": 84,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 8
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 8
+   }
+  }
+ },
+ "meta": {
+  "image": "dizzy-stars.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 112,
+   "h": 8
+  },
+  "scale": "1"
+ }
+}

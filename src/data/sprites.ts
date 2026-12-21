@@ -335,6 +335,25 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     directions: FACES_VIEWER,
     once,
   })),
+  // Rocktopus: 80x64 body frames, 68x68 tentacle frames (assets-source/rocktopus/pack.py).
+  ...(
+    [
+      ['rocktopus-idle', 'idle', 1, 1, false],
+      ['rocktopus-hurt', 'hurt', 4, 16, true],
+      ['rocktopus-dizzy', 'dizzy', 2, 3, false],
+      ['rocktopus-defeated', 'defeated', 8, 8, true],
+      ['rocktopus-tentacle-wiggle', 'wiggle', 6, 8, false],
+      ['rocktopus-tentacle-slam', 'slam', 6, 20, true],
+      ['dizzy-stars', 'spin', 4, 8, false],
+    ] as const
+  ).map(([key, animation, frames, fps, once]) => ({
+    key,
+    animation,
+    frames,
+    fps,
+    directions: FACES_VIEWER,
+    once,
+  })),
   // Morty Muks (the Prologue's storm cutscene for now; his boss fight later).
   { key: 'morty-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
   { key: 'morty-float', animation: 'float', frames: 6, fps: WALK_FPS },

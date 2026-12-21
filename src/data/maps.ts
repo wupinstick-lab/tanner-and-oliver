@@ -52,6 +52,8 @@ export const MAPS = {
   'test-cracked': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
   // King Croakwart before his pond is built (assets-source/maps/test-boss.py).
   'test-boss': { tilesets: THORNROOT_TILESETS, defaultSpawn: 'start' },
+  // Rocktopus before room 11 is built (assets-source/maps/test-boss-2.py).
+  'test-boss-2': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
   // Gloomstone Mines (Dungeon 2), drafted by assets-source/maps/gloomstone-srw.py.
   'gloomstone-gate': {
     tilesets: ['tiles-gloomstone'],

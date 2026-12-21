@@ -89,6 +89,7 @@ import { ENEMIES, type EnemyDef, type HopperDef } from '../data/enemies';
 import { splitSpots } from '../systems/slimeBrain';
 import { CROAK_SLIME_DROP, CROAK_SLIME_SPREAD, CROAKWART_DEFEAT } from '../data/bosses';
 import { KingCroakwart } from '../entities/KingCroakwart';
+import { Rocktopus } from '../entities/Rocktopus';
 import { PICKUPS, type PickupDef, type PickupId } from '../data/pickups';
 import type { Enemy, HitOutcome, HitSource } from '../entities/Enemy';
 import type { GameEvents } from '../core/EventBus';
@@ -387,6 +388,8 @@ export class WorldScene extends Phaser.Scene {
   private fetching = new Set<object>();
   /** Time left raising a rock or pot over his head; input is ignored meanwhile. */
   private liftMs = 0;
+  /** Rocktopus's ink is on the leader: the lantern light is small for this long. */
+  private inkedMs = 0;
   /** Control hints a trigger shows once its conversation is over. */
   private hintsAfterTalk: HintId[] = [];
   /**
@@ -415,6 +418,7 @@ export class WorldScene extends Phaser.Scene {
     this.lean = undefined;
     this.pullMs = 0;
     this.liftMs = 0;
+    this.inkedMs = 0;
     this.fallenPits = [];
     this.hintsAfterTalk = [];
 
@@ -489,6 +493,8 @@ export class WorldScene extends Phaser.Scene {
       events.on('dialogue_speaking', ({ speaker }) => this.showSpeaking(speaker)),
       events.on('spores_released', (at) => this.spores.puff(at)),
       events.on('boss_croaked', (at) => this.croakSlimes(at)),
+      events.on('boss_rock_landed', (at) => this.rockLanded(at)),
+      events.on('boss_inked', ({ ms }) => (this.inkedMs = ms)),
       events.on('dialogue_finished', ({ gave }) => {
         this.talkEndedFrame = this.game.loop.frame;
         if (gave) this.holdUpGift(gave);
@@ -1311,6 +1317,7 @@ export class WorldScene extends Phaser.Scene {
     const walls = enemy.flies ? this.enemyWalls : [...this.enemyWalls, ...this.enemyPits];
     for (const wall of walls) this.physics.add.collider(enemy.sprite, wall);
     enemy.setGround?.((x, y) => isWalkable(this.room, x, y));
+    if (enemy instanceof Rocktopus) enemy.setHoles(this.room.objects.tentacleHoles);
     this.enemies.push(enemy);
     return enemy;
   }
@@ -1323,6 +1330,13 @@ export class WorldScene extends Phaser.Scene {
       if (!isWalkable(this.room, spot.x, spot.y)) continue;
       this.addEnemy(ENEMIES.slime, spot.x, spot.y);
       this.poof(spot.x, spot.y - CROAK_SLIME_DROP);
+    }
+  }
+
+  /** One of Rocktopus's rocks broke: a rock with a bomb in it leaves the bomb (a drop). */
+  private rockLanded({ x, y, bomb }: GameEvents['boss_rock_landed']): void {
+    if (bomb && isWalkable(this.room, x, y)) {
+      this.drops.push(new Drop(this, 'bomb', x, y - DROPS.bomb.groundY));
     }
   }
 
@@ -1781,6 +1795,7 @@ export class WorldScene extends Phaser.Scene {
   /** A bomb coming down here drops into a pit or water. */
   private bombSinks({ x, y }: Point): boolean {
     const spot = { x: x - 1, y: y - 1, width: 2, height: 2 };
+    if (this.enemies.some((e) => !e.defeated && e.catchesThrow?.({ x, y }))) return false;
     return [...this.pits, ...this.room.objects.flyovers].some((area) => rectsOverlap(area, spot));
   }
 
@@ -1815,7 +1830,12 @@ export class WorldScene extends Phaser.Scene {
     const reaches = (box: Rect) => inBlast(middle, box);
     this.bang(middle);
     for (const enemy of [...this.enemies]) {
-      if (enemy.defeated || !reaches(enemy.hurtbox)) continue;
+      if (enemy.defeated) continue;
+      if (enemy.blastAt) {
+        enemy.blastAt(reaches);
+        continue;
+      }
+      if (!reaches(enemy.hurtbox)) continue;
       const knockback = knockbackVelocity(middle, enemy.feet, BOMB_KNOCKBACK_SPEED);
       this.damageEnemy(enemy, { damage: BOMB_DAMAGE, knockback, blast: true });
     }
@@ -2113,6 +2133,7 @@ export class WorldScene extends Phaser.Scene {
 
   /** Every light in a dark room: the lantern around the boys, lit torches and glows. */
   private updateDarkness(delta: number): void {
+    this.inkedMs = Math.max(0, this.inkedMs - delta);
     if (!this.darkness) return;
     const state = getState();
     const lights: LightSource[] = [];
@@ -2120,7 +2141,8 @@ export class WorldScene extends Phaser.Scene {
     if (this.room.dark && boysGiveLight(state)) {
       const lantern = { color: GLOW_COLORS.firefly, alpha: LANTERN_GLOW_ALPHA };
       const at = (boy: Boy) => ({ x: boy.sprite.x, y: boy.sprite.y - LANTERN_HEIGHT });
-      lights.push({ id: 'leader', kind: 'leader', ...at(this.leader), glow: lantern });
+      const kind = this.inkedMs > 0 ? 'inked' : 'leader';
+      lights.push({ id: 'leader', kind, ...at(this.leader), glow: lantern });
       lights.push({ id: 'follower', kind: 'follower', ...at(this.follower) });
     }
     lights.push(...this.torches.lights(state));

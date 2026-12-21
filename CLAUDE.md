@@ -996,7 +996,23 @@ they're done, and keep this section in sync with it.
   Timers lengthened for touch play (issue #137): the switchback's lever holds the points for
   6 s, the shaft's plate drops its pegs for 5.5 s; `maps.test.ts` keeps each window at least
   twice the fastest run through it.
-- Next: ROADMAP step 17, Dungeon 2, build step 10: Rocktopus (brain, art, `test-boss-2`).
+- Rocktopus (Dungeon 2 build step 10): a boss in a crystal pool (`ENEMY_BRAINS` `rocktopus`,
+  `entities/Rocktopus.ts`, pure brain `systems/rocktopusBrain.ts`, numbers `ROCKTOPUS` in
+  `src/data/bosses.ts`). 12 HP; phases slam, rocks (from 8 HP: thrown rocks that break into
+  pebbles, every third leaving a bomb, and a tentacle sweep along a row that a dash gets
+  through) and ink (from 4 HP: faster; ink on the leader shrinks the lantern light to the
+  `inked` light kind for `darkMs`). Tentacles come up from Tiled `tentacle_hole` points (the
+  two nearest the leader). He can't be hurt by touch or sword until beached: a bomb landing
+  on him or blowing beside a rising or standing tentacle knocks off one of three rock plates
+  (Enemy `blastAt`, which WorldScene's explode calls instead of damage; `catchesThrow` keeps a
+  bomb thrown onto him from sinking in the pool). With all three off he flops onto the shore,
+  dizzy, and blows land; then he slides back and they grow again. Events `boss_rock_landed`
+  (a bomb drop) and `boss_inked`. Art: PixelLab Custom characters, look B "sleepy grump with
+  the crystal crown" (`assets-source/rocktopus/`: `plates.py`, `frames.py`, `pack.py`,
+  `effects/paint.py`, the tentacle in `tentacle/`); rise, sink and sweep are drawn in code.
+  Test map: `test-boss-2.tmj` (no door; `assets-source/maps/test-boss-2.py`, from the
+  Gloomstone room kit). For now he's beaten like any enemy; his ending is build step 11.
+- Next: ROADMAP step 17, Dungeon 2, build step 11: room 11 (`gloomstone-cave`) and the ending.
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Still to make: bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
@@ -1016,7 +1032,7 @@ they're done, and keep this section in sync with it.
   turns, with an atlas JSON; `BOOMERANG_FRAMES`, 24 fps) and a comparison board. No glow. The old PixelLab wood boomerang and `clean.py` are kept beside it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
   needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (fog
-  wisp, storm puff; pack picks or PixelLab), Rocktopus and the Gloom Knight. Dungeon 2's
+  wisp, storm puff; pack picks or PixelLab), the Gloom Knight. Dungeon 2's
   enemies are drawn and in the game since build step 5 (PixelLab Custom characters, in ART.md
   colours; sheets packed by `assets-source/pack-d2-enemies.py`):
   the rock beetle (`assets-source/rock-beetle/`: walk, scrape, hurt in four directions (west

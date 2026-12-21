@@ -368,7 +368,16 @@ one branch and PR.
    room 10's cart stands in the mouth of a lane behind timber frames, like room 5, with the
    boulder on the tile Tanner pushes from. Room 7's big door has no door behind it until
    room 11. The Tentacle Key icon is hand-painted; the doors reuse Thornroot's green gems.
-10. Rocktopus: brain, art, `test-boss-2`.
+10. (Done) Rocktopus: brain, art, `test-boss-2`. As built: 12 HP, the rock phase at 8 and the
+    ink phase at 4. Tentacles come up from Tiled `tentacle_hole` points (the two nearest the
+    leader); each hole opens wider before one comes, then it rises, wiggles, slams flat across
+    its hole and sinks. A bomb landing on him or blowing beside a rising or standing tentacle
+    knocks off a plate (only the rock cap; the face never changes). With all three off he flops
+    to the shore, dizzy (stars drawn in code), and sword hits land; then he slides back and the
+    plates grow again. Thrown rocks break into pebbles, every third leaving a bomb; the sweep
+    is the flat slam frame sliding along a row, starting on the side away from the leader;
+    ink shrinks the lantern circle for 4 s. A thrown bomb coming down on him doesn't sink in
+    the pool. He has no lines yet and is beaten like any enemy (poof); his ending is step 11.
 11. Room 11 and the ending (Glow Stone 2, heart container, tunnel out, Grandpa's and Pip's
     lines).
 12. Docs (CLAUDE.md, ROADMAP, assets-todo), then a playthrough from the lantern on PC and a
