@@ -54,6 +54,7 @@ export const FLAGS = [
   // Walls and boulders bombs broke for good: wall_<map>_<what>, boulder_<map>_<what>.
   'wall_test_bombs_alcove',
   'wall_test_cracked_alcove',
+  'wall_gloomstone_junction_north',
   'boulder_test_bombs_ledge',
   'boulder_mines_trail_1',
   'boulder_mines_trail_2',
@@ -73,6 +74,12 @@ export const FLAGS = [
   'chest_thornroot_grotto_key',
   'chest_thornroot_logs_boomerang',
   'chest_thornroot_bridge_croak_key',
+  'chest_gloomstone_junction_coins',
+  'chest_gloomstone_crumble_key',
+  'chest_gloomstone_depot_bombs',
+  'puzzle_gloomstone_carts_plate',
+  'puzzle_gloomstone_depot_gate',
+  'door_gloomstone_carts_south',
   'chest_test_boss_boomerang',
   'door_thornroot_stumps_south',
   'door_thornroot_snappers_north',
@@ -109,6 +116,8 @@ export const FLAGS = [
   'trigger_thornroot_snappers_arrive',
   'trigger_thornroot_island_arrive',
   'trigger_thornroot_bridge_arrive',
+  'trigger_gloomstone_gate_arrive',
+  'trigger_gloomstone_crumble_arrive',
   'trigger_thornroot_pond_arrive',
   'trigger_pinebrook_farm',
   'trigger_whispering_woods_stone',
@@ -120,6 +129,8 @@ export const FLAGS = [
   'torch_test_dark_a',
   'torch_test_dark_b',
   'torch_test_dark_c',
+  'torch_gloomstone_gate_left',
+  'torch_gloomstone_gate_right',
 ] as const;
 
 export type FlagName = (typeof FLAGS)[number];

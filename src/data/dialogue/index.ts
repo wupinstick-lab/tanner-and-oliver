@@ -12,6 +12,7 @@ import {
   THORNROOT_ISLAND,
   THORNROOT_SNAPPERS,
 } from './dungeon1';
+import { GLOOMSTONE_CRUMBLE, GLOOMSTONE_GATE, GLOOMSTONE_JUNCTION_SIGN } from './dungeon2';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
   PROLOGUE_MORNING,
@@ -117,6 +118,9 @@ export const DIALOGUES = {
   thornroot_island: THORNROOT_ISLAND,
   thornroot_bridge: THORNROOT_BRIDGE,
   thornroot_pond: THORNROOT_POND,
+  gloomstone_gate: GLOOMSTONE_GATE,
+  gloomstone_junction_sign: GLOOMSTONE_JUNCTION_SIGN,
+  gloomstone_crumble: GLOOMSTONE_CRUMBLE,
   croakwart_defeated: CROAKWART_DEFEATED,
   grandpa_after_d1: GRANDPA_AFTER_D1,
   sign_woods_inside: SIGN_WOODS_INSIDE,

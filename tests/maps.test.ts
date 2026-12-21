@@ -543,7 +543,7 @@ describe('the way to the Gloomstone Mines', () => {
   });
 
   it('shuts the pass north behind flagged boulders and a fog wall that never opens yet', () => {
-    expect(trail.objects.doors.map((d) => d.name)).toEqual(['west-edge']);
+    expect(trail.objects.doors.map((d) => d.name).sort()).toEqual(['mines-door', 'west-edge']);
     expect(trail.objects.boulders.map((b) => b.flag)).toEqual([
       'boulder_mines_trail_1',
       'boulder_mines_trail_2',
@@ -573,6 +573,11 @@ describe('test-dark', () => {
 
   it('is one of the dark rooms, and the boys can walk to its doorway', () => {
     expect(keys.filter((k) => rooms[k].dark).sort()).toEqual([
+      'gloomstone-carts',
+      'gloomstone-crumble',
+      'gloomstone-depot',
+      'gloomstone-gate',
+      'gloomstone-junction',
       'mines-trail',
       'test-crystals',
       'test-dark',
@@ -602,6 +607,84 @@ describe('test-dark', () => {
       const inGate = row * TILE_SIZE >= gate.y && row * TILE_SIZE < gate.y + gate.height;
       expect(room.collision[row]![column] !== 0 || inGate, `row ${row}`).toBe(true);
     }
+  });
+});
+
+describe('Gloomstone Mines, rooms 1 to 5', () => {
+  const dash = (DASH_SPEED * DASH_MS) / 1000;
+  const spawnOf = (key: MapKey, name: string) =>
+    rooms[key].objects.spawns.find((s) => s.name === name)!;
+  const tileAt = (p: { x: number; y: number }): Rect => ({
+    x: Math.floor(p.x / TILE_SIZE) * TILE_SIZE,
+    y: Math.floor(p.y / TILE_SIZE) * TILE_SIZE,
+    width: TILE_SIZE,
+    height: TILE_SIZE,
+  });
+  const reaches = (spots: readonly Point[], area: Rect) =>
+    spots.some(({ x, y }) => rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), area));
+  const chestBox = (c: { x: number; y: number }) => ({
+    x: c.x - TILE_SIZE,
+    y: c.y - 2 * TILE_SIZE,
+    width: 2 * TILE_SIZE,
+    height: 2 * TILE_SIZE,
+  });
+
+  it('opens the way north from the entrance hall once both torches are lit', () => {
+    const hall = rooms['gloomstone-gate'];
+    expect(hall.objects.torchGates.map((g) => g.torches)).toEqual([
+      ['torch_gloomstone_gate_left', 'torch_gloomstone_gate_right'],
+    ]);
+  });
+
+  it("rolls the cart yard's cart along its rail onto the plate that opens the key door's gate", () => {
+    const yard = rooms['gloomstone-carts'];
+    const rail = yard.objects.rails[0]!;
+    // One tile in from the rail's end, so Tanner can push it from the rail.
+    expect(yard.objects.carts).toEqual([{ x: rail.path[0]!.x - TILE_SIZE, y: rail.path[0]!.y }]);
+    const plate = yard.objects.switches[0]!;
+    expect(tileAt(rail.path[rail.path.length - 1]!)).toEqual(tileAt(plate));
+    expect(yard.objects.gates.map((g) => g.flag)).toEqual([plate.flag]);
+    expect(yard.objects.locks[0]!.opener).toEqual({ kind: 'small_key' });
+  });
+
+  it('puts Small Key 1 past the crumbling ledge, which only a dash crosses', () => {
+    const room = rooms['gloomstone-crumble'];
+    const start = spawnOf('gloomstone-crumble', 'west-door');
+    const chest = room.objects.chests[0]!;
+    expect(chest.contents).toEqual({ kind: 'small_key' });
+    const box = tileAt({ x: chest.x, y: chest.y - 1 });
+    const near = { x: box.x - 4, y: box.y - 4, width: box.width + 8, height: box.height + 8 };
+    const { gaps, crumbles } = room.objects;
+    expect(reaches(walkFrom(room, start, [...gaps, ...crumbles]), near)).toBe(false);
+    expect(reaches(walkFrom(room, start, gaps), near)).toBe(true);
+    for (const c of crumbles) expect(c.width).toBeLessThan(dash);
+  });
+
+  it("keeps the depot's timed plate out of reach on foot: the cart fills the lane's mouth", () => {
+    const depot = rooms['gloomstone-depot'];
+    const rail = depot.objects.rails[0]!;
+    const cart = tileAt(depot.objects.carts[0]!);
+    const plate = depot.objects.switches[0]!;
+    expect(plate.timerMs).toBeGreaterThan(0);
+    expect(tileAt(rail.path[rail.path.length - 1]!)).toEqual(tileAt(plate));
+    const start = spawnOf('gloomstone-depot', 'north-door');
+    expect(reaches(walkFrom(depot, start, [cart]), tileAt(plate))).toBe(false);
+  });
+
+  it('keeps the bombs behind pegs and crumbling floor a dash crosses, open for good once taken', () => {
+    const depot = rooms['gloomstone-depot'];
+    const chest = depot.objects.chests[0]!;
+    expect(chest.contents).toEqual({ kind: 'item', item: 'bombs' });
+    const pegs = depot.objects.gates[0]!;
+    expect(pegs.flag).toBe(depot.objects.switches[0]!.flag);
+    expect(pegs.staysOpenFlag).toBe(chest.flag);
+    const start = spawnOf('gloomstone-depot', 'north-door');
+    const cart = tileAt(depot.objects.carts[0]!);
+    const { crumbles } = depot.objects;
+    expect(reaches(walkFrom(depot, start, [cart, pegs]), chestBox(chest))).toBe(false);
+    expect(reaches(walkFrom(depot, start, [cart]), chestBox(chest))).toBe(true);
+    const crossing = Math.max(...crumbles.map((c) => c.width)) + pegs.width;
+    expect(crossing).toBeLessThan(dash);
   });
 });
 

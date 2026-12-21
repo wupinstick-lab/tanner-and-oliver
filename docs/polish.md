@@ -7,6 +7,8 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 ## Open
 
+- [ ] [gloomstone-carts] the key door is Thornroot's green-gem `chain_door_s`; cut a mine one with a cyan gem (`assets-source/objects/chain-door/cut.py`).
+- [ ] [gloomstone-depot] the timber frames along the cart lane are one piece repeated; mix in posts, logs and crates in Tiled.
 - [ ] [mines-trail] the chest on the ledge north of the path (map x 21, y 2) is a Decor tile, not a `chest` object, so it can't be opened. Make it a real chest or swap it for a crate.
 - [ ] [rock beetle] in its shell-broken frames the purple hole turns cyan for a frame or two (south walk, east hurt) and fills in on the north hurt. Recolour those pixels in `assets-source/rock-beetle/clean.py`.
 - [ ] [whispering-woods] the thorn bush's rim thorns are painted at fixed spots, so in some rustle frames one floats a pixel off the leaves. Move them per frame in `assets-source/objects/thorn-bush/pack.py`.
