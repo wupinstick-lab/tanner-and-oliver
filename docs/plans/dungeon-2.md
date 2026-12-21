@@ -349,7 +349,15 @@ one branch and PR.
 6. Art: the three tile mock-ups (Q5), then `tiles-gloomstone`; bombs and the enemy sprites.
 7. (Done) Getting there: import `glimmer-lake` and `mines-trail`, the meadow's fog out, the trail's
    boulders and north fog, dusk bats.
-8. Rooms 1 to 5 (to the bombs).
+8. (Done) Rooms 1 to 5 (to the bombs). Drafted by `assets-source/maps/gloomstone-srw.py`,
+   which also put the trail's `mines-door` in. As built: room 3's cart rolls west and down
+   onto the plate by the key door; room 5's cart lane runs along the north wall behind a row
+   of timber frames, and the cart fills its mouth, so only the cart reaches the timed plate,
+   and the pegs round the bombs chest have two tiles of crumbling floor in front (Oliver's
+   dash). Each rail starts a tile behind its cart, so no bumper stands where Tanner pushes
+   from. Room 1's cracked east wall waits for room 6, and room 2's cracked north wall has an
+   alcove behind it and no door until room 7 (both step 9). The key door reuses Thornroot's
+   green-gem `chain_door_s`.
 9. Rooms 6 to 10 (to the Tentacle Key).
 10. Rocktopus: brain, art, `test-boss-2`.
 11. Room 11 and the ending (Glow Stone 2, heart container, tunnel out, Grandpa's and Pip's

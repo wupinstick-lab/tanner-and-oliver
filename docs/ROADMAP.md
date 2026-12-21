@@ -308,6 +308,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 7: getting there: `glimmer-lake` and the dark `mines-trail` imported
     (`import-d2-trail.py`), the meadow's fog out, the trail's boulders and north fog, dusk bats
     at the lake. `mines-door` comes with room 1 (step 8)
+  - [x] Build step 8: rooms 1 to 5 (`gloomstone-gate`, `-junction`, `-carts`, `-crumble`,
+    `-depot`; drafted by `gloomstone-srw.py`), to the bombs
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

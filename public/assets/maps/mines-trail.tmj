@@ -2935,6 +2935,49 @@
      "width": 48,
      "x": 64,
      "y": 16
+    },
+    {
+     "height": 0,
+     "id": 17,
+     "name": "mines-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 304,
+     "y": 227.0
+    },
+    {
+     "height": 8.0,
+     "id": 18,
+     "name": "mines-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "gloomstone-gate"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "entrance"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 32,
+     "x": 288,
+     "y": 192
     }
    ],
    "opacity": 1,
@@ -3838,7 +3881,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 17,
+ "nextobjectid": 19,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -52,6 +52,32 @@ export const MAPS = {
   'test-cracked': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
   // King Croakwart before his pond is built (assets-source/maps/test-boss.py).
   'test-boss': { tilesets: THORNROOT_TILESETS, defaultSpawn: 'start' },
+  // Gloomstone Mines (Dungeon 2), drafted by assets-source/maps/gloomstone-srw.py.
+  'gloomstone-gate': {
+    tilesets: ['tiles-gloomstone'],
+    defaultSpawn: 'entrance',
+    dungeon: 'gloomstone',
+  },
+  'gloomstone-junction': {
+    tilesets: ['tiles-gloomstone'],
+    defaultSpawn: 'south-door',
+    dungeon: 'gloomstone',
+  },
+  'gloomstone-carts': {
+    tilesets: ['tiles-gloomstone'],
+    defaultSpawn: 'east-door',
+    dungeon: 'gloomstone',
+  },
+  'gloomstone-crumble': {
+    tilesets: ['tiles-gloomstone'],
+    defaultSpawn: 'west-door',
+    dungeon: 'gloomstone',
+  },
+  'gloomstone-depot': {
+    tilesets: ['tiles-gloomstone'],
+    defaultSpawn: 'north-door',
+    dungeon: 'gloomstone',
+  },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
   'thornroot-gate': {
     tilesets: THORNROOT_TILESETS,
