@@ -1011,8 +1011,22 @@ they're done, and keep this section in sync with it.
   the crystal crown" (`assets-source/rocktopus/`: `plates.py`, `frames.py`, `pack.py`,
   `effects/paint.py`, the tentacle in `tentacle/`); rise, sink and sweep are drawn in code.
   Test map: `test-boss-2.tmj` (no door; `assets-source/maps/test-boss-2.py`, from the
-  Gloomstone room kit). For now he's beaten like any enemy; his ending is build step 11.
-- Next: ROADMAP step 17, Dungeon 2, build step 11: room 11 (`gloomstone-cave`) and the ending.
+  Gloomstone room kit).
+- Gloomstone Mines room 11 and the ending (Dungeon 2 build step 11): `gloomstone-cave`
+  (`assets-source/maps/gloomstone-cave.py`, which also put the door under room 7's big door):
+  Rocktopus in his pool (the kit's pit), four `tentacle_hole`s, pots in the corners, and clear
+  gates (`d2_cleared`) on the way back and on the mine tunnel out, a north-wall alcove to the
+  trail's `mines-door` (one way, like Thornroot's tunnel). A beaten boss's scene is shared:
+  WorldScene `beatBoss` takes any `Boss` (`entities/Enemy.ts`: `defeat`, `sulk`, `flop`;
+  `BossDefeat` in `src/data/bosses.ts`: what it coughs up, its lines, timings). Rocktopus sits
+  dizzy, slumps, coughs up Glow Stone 2 (item `glow_stone_2`, flag `glowstone_2`; the cyan
+  crystal and icon from `assets-source/objects/glow-stones/crystals.py 2`), says
+  `rocktopus_defeated`, slides back and sinks; then the gates open and the heart container
+  (`heart_container_d2`) appears. Speaker `rocktopus` (a 32x32 crop of his face). Arrival lines
+  `gloomstone_cave`; Grandpa (`grandpa_after_d2`) and Pip (`pip_after_d2`) send the boys to
+  Foggy Pass. `maps.test.ts` checks the cave.
+- Next: ROADMAP step 17, Dungeon 2, build step 12: docs, then a playthrough from the lantern
+  on PC and a phone.
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Still to make: bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic

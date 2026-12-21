@@ -185,7 +185,8 @@ export class RocktopusBrain {
   flinchMs = 0;
   private timer: number;
   private actionMs: number;
-  private readonly pool: Point;
+  /** Where he sits in his pool (his feet). */
+  readonly pool: Point;
   private moveIndex = 0;
   private rocksThrown = 0;
   private cyclePhase: RocktopusPhase;

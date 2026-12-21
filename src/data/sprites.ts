@@ -269,9 +269,17 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     directions: FACES_VIEWER,
     once: true,
   },
-  // Glow Stone 1 lying on the ground (assets-source/objects/glow-stones/crystals.py).
+  // Glow Stones 1 and 2 lying on the ground (assets-source/objects/glow-stones/crystals.py).
   {
     key: 'glow-stone-1-glow',
+    animation: 'glow',
+    frames: 9,
+    fps: GLOW_STONE_GLOW_FPS,
+    directions: FACES_VIEWER,
+    once: true,
+  },
+  {
+    key: 'glow-stone-2-glow',
     animation: 'glow',
     frames: 9,
     fps: GLOW_STONE_GLOW_FPS,

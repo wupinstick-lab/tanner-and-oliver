@@ -43,7 +43,8 @@ export type SpeakerId =
   | 'shopkeeper'
   | 'pip'
   | 'morty'
-  | 'croakwart';
+  | 'croakwart'
+  | 'rocktopus';
 
 /** A 16x16 face cut from a character's south idle frame, shown at 2x. */
 function faceCrop(sheet: string, x: number, y: number): PortraitCrop {
@@ -116,6 +117,19 @@ export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
       frame: 'idle-down-0',
       x: 13,
       y: 2,
+      width: 32,
+      height: 32,
+      scale: 1,
+    },
+  },
+  // 80x64 frames: his grumpy face under the dome (the rock plates are drawn over it apart).
+  rocktopus: {
+    name: 'Rocktopus',
+    portrait: {
+      sheet: 'rocktopus-idle',
+      frame: 'idle-down-0',
+      x: 24,
+      y: 16,
       width: 32,
       height: 32,
       scale: 1,

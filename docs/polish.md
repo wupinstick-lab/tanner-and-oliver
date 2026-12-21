@@ -7,6 +7,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 ## Open
 
+- [ ] [gloomstone-cave, test-boss-2] Rocktopus's pool is the kit's dark pit; paint it as crystal water (the plan's crystal pool), and make the mine tunnel out look like a tunnel, not a plain alcove.
 - [ ] [gloomstone-carts, gloomstone-beetles] the key doors and the big door are Thornroot's green-gem `chain_door_s`, `chain_door_e` and `chain_door_big`; cut mine ones with a cyan gem (`assets-source/objects/chain-door/cut.py`).
 - [ ] [gloomstone-storeroom] the crates and barrels are dropped in by the script; arrange them in Tiled so it looks like a storeroom.
 - [ ] [gloomstone-depot] the timber frames along the cart lane are one piece repeated; mix in posts, logs and crates in Tiled.

@@ -1117,6 +1117,49 @@
        "value": "gloomstone_beetles"
       }
      ]
+    },
+    {
+     "height": 8.0,
+     "id": 20,
+     "name": "north-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "gloomstone-cave"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-door"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 48,
+     "x": 144,
+     "y": 16
+    },
+    {
+     "height": 0,
+     "id": 21,
+     "name": "north-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 168.0,
+     "y": 60.0
     }
    ],
    "opacity": 1,
@@ -1360,7 +1403,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 20,
+ "nextobjectid": 22,
  "orientation": "orthogonal",
  "properties": [
   {

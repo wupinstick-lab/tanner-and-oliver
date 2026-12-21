@@ -15,9 +15,13 @@ import {
 import {
   GLOOMSTONE_BEETLES,
   GLOOMSTONE_BIG_DOOR_LOCKED,
+  GLOOMSTONE_CAVE,
   GLOOMSTONE_CRUMBLE,
   GLOOMSTONE_GATE,
   GLOOMSTONE_JUNCTION_SIGN,
+  GRANDPA_AFTER_D2,
+  PIP_AFTER_D2,
+  ROCKTOPUS_DEFEATED,
 } from './dungeon2';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
@@ -129,6 +133,10 @@ export const DIALOGUES = {
   gloomstone_crumble: GLOOMSTONE_CRUMBLE,
   gloomstone_beetles: GLOOMSTONE_BEETLES,
   gloomstone_big_door_locked: GLOOMSTONE_BIG_DOOR_LOCKED,
+  gloomstone_cave: GLOOMSTONE_CAVE,
+  rocktopus_defeated: ROCKTOPUS_DEFEATED,
+  grandpa_after_d2: GRANDPA_AFTER_D2,
+  pip_after_d2: PIP_AFTER_D2,
   croakwart_defeated: CROAKWART_DEFEATED,
   grandpa_after_d1: GRANDPA_AFTER_D1,
   sign_woods_inside: SIGN_WOODS_INSIDE,
@@ -168,6 +176,7 @@ export interface DialogueVariant {
  */
 export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVariant[]>> = {
   grandpa: [
+    { when: 'd2_cleared', use: 'grandpa_after_d2' },
     { when: 'has_lantern', use: 'grandpa_after_lantern' },
     { when: 'd1_cleared', use: 'grandpa_after_d1' },
     { when: 'has_sword', use: 'grandpa_after_gear' },
@@ -177,6 +186,7 @@ export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVari
   farmer: [{ when: 'has_shrine_key', use: 'farmer_thanks' }],
   sign_lighthouse_hill: [{ when: 'd1_cleared', use: 'sign_lighthouse_hill_open' }],
   pip: [
+    { when: 'd2_cleared', use: 'pip_after_d2' },
     { when: 'has_lantern', use: 'pip_after' },
     { when: 'fireflies_all_caught', use: 'pip_lantern' },
     { when: 'quest2_started', use: 'pip_waiting' },

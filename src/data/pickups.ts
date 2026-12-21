@@ -83,6 +83,16 @@ export const PICKUPS = {
     shine: { sheet: 'glow-stone-1-glow', everyMs: 2000 },
     holdUp: true,
   },
+  /** Glow Stone 2: Rocktopus coughs it up (docs/STORY.md Dungeon 2), in mine cyan. */
+  'glow-stone-2': {
+    name: 'Glow Stone',
+    items: ['glow_stone_2'],
+    icon: 'glow-stone-2',
+    size: 16,
+    groundY: 15,
+    shine: { sheet: 'glow-stone-2-glow', everyMs: 2000 },
+    holdUp: true,
+  },
   /** A boss's reward: one more heart (the Exterior pack's heart container icon). */
   'heart-container': {
     name: 'Heart Container',

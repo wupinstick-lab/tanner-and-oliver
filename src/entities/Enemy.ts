@@ -1,4 +1,5 @@
 import type * as Phaser from 'phaser';
+import type { BossDefeat } from '../data/bosses';
 import type { EnemyDef } from '../data/enemies';
 import type { Rect } from '../systems/combat';
 import type { Point } from '../systems/dash';
@@ -61,4 +62,20 @@ export interface Enemy {
   /** Stops moving on the spot (pausing, talking, room changes). */
   stop(): void;
   destroy(): void;
+}
+
+/**
+ * A boss beaten in a scene of its own (WorldScene `beatBoss`): it sulks and coughs up what it
+ * swallowed, says its bit, then flops back into its water and sinks out of sight.
+ */
+export interface Boss extends Enemy {
+  readonly defeat: BossDefeat;
+  /** Sits down hard; `coughed` is told where its mouth is once it's ready to cough. */
+  sulk(coughed: (mouth: Point) => void): void;
+  /** Back into its water; `splashed` is told where it went under, then it sinks out of sight. */
+  flop(splashed: (at: Point) => void): void;
+}
+
+export function isBoss(enemy: Enemy): enemy is Boss {
+  return 'sulk' in enemy && 'flop' in enemy;
 }

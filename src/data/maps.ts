@@ -105,6 +105,11 @@ export const MAPS = {
     defaultSpawn: 'west-door',
     dungeon: 'gloomstone',
   },
+  'gloomstone-cave': {
+    tilesets: ['tiles-gloomstone'],
+    defaultSpawn: 'south-door',
+    dungeon: 'gloomstone',
+  },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
   'thornroot-gate': {
     tilesets: THORNROOT_TILESETS,
