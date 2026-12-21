@@ -12,7 +12,13 @@ import {
   THORNROOT_ISLAND,
   THORNROOT_SNAPPERS,
 } from './dungeon1';
-import { GLOOMSTONE_CRUMBLE, GLOOMSTONE_GATE, GLOOMSTONE_JUNCTION_SIGN } from './dungeon2';
+import {
+  GLOOMSTONE_BEETLES,
+  GLOOMSTONE_BIG_DOOR_LOCKED,
+  GLOOMSTONE_CRUMBLE,
+  GLOOMSTONE_GATE,
+  GLOOMSTONE_JUNCTION_SIGN,
+} from './dungeon2';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
   PROLOGUE_MORNING,
@@ -121,6 +127,8 @@ export const DIALOGUES = {
   gloomstone_gate: GLOOMSTONE_GATE,
   gloomstone_junction_sign: GLOOMSTONE_JUNCTION_SIGN,
   gloomstone_crumble: GLOOMSTONE_CRUMBLE,
+  gloomstone_beetles: GLOOMSTONE_BEETLES,
+  gloomstone_big_door_locked: GLOOMSTONE_BIG_DOOR_LOCKED,
   croakwart_defeated: CROAKWART_DEFEATED,
   grandpa_after_d1: GRANDPA_AFTER_D1,
   sign_woods_inside: SIGN_WOODS_INSIDE,

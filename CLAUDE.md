@@ -977,8 +977,24 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/gloomstone-srw.py` (which also put the trail's `mines-door` in). A rail
   starts a tile behind its cart, so no bumper stands where Tanner pushes from. Lines in
   `src/data/dialogue/dungeon2.ts`. Edit the rooms in Tiled from now on.
-- Next: ROADMAP step 17, Dungeon 2, build step 9: rooms 6 to 10 (room 1's cracked east wall to
-  room 6 and room 2's north door to room 7 come with them). Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Still to make: bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
+- Gloomstone Mines rooms 6 to 10 (Dungeon 2 build step 9, same script): `-storeroom` (optional,
+  through a cracked wall in room 1's north wall; crates, pots, a big chest of 30 coins),
+  `-beetles` (up through room 2's cracked wall; three rock beetles behind a clear gate, two
+  flagged boulders in the west door, the small-key door east and the big door north, opened
+  with the Tentacle Key, no door behind it until room 11), `-gallery` (four torches open
+  Small Key 2's alcove: one behind a cracked wall, one on a ledge down a one-tile path whose
+  boulder (a `block`, look `boulder`) Tanner pushes west into the corner; the pit is five
+  tiles across elsewhere), `-switchback` (Oliver dashes a pit to the cart; the points start on
+  a dead end, and their timed lever stands on an island, so Tanner throws the boomerang
+  straight up from where he pushes, then pushes before they spring back; the right branch
+  ends on the plate that opens the east door) and `-shaft` (a flagged boulder on the tile
+  Tanner pushes the cart from; the cart's lane runs behind timber frames to a timed plate
+  that drops the pegs round the Tentacle Key's big chest, behind crumbling floor). Item
+  `tentacle_key` (`has_tentacle_key`, used up by `door_gloomstone_beetles_north`), icon
+  hand-painted by `assets-source/items/tentacle-key/paint.py`. Doors through a cracked wall are
+  a three-tile alcove cut into the north wall, the door strip along its top.
+- Next: ROADMAP step 17, Dungeon 2, build step 10: Rocktopus (brain, art, `test-boss-2`).
+  Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Still to make: bombs (the enemy sprites are done). Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
   "bark hollow", picked from `assets-source/maps/thornroot-srw-options.png`; `build.py`: Gigantic
   Tree bark walls and leafy roof ring, Dungeon pack earth floor and moss, and a `Pit` corner

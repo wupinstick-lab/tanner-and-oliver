@@ -75,6 +75,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Rock beetle | made (`assets-source/rock-beetle/`): walk, scrape, hurt (4 ways), dizzy, and the same again with its shell broken; in the game (`sprites/rock-beetle-*`) |
 | Crystal bat | made (`assets-source/bat/`): fly, fold (wake = fold reversed, sleep = its last frame), hurt; the dusk bat is a recolour; in the game (`sprites/crystal-bat-*`) |
 | Glimmer Lake and mines trail tiles | done (the user's `tiles-lake`, `tiles-trail` and the shared sheets) |
+| Tentacle Key icon | done (`item-tentacle-key`, hand-painted by `assets-source/items/tentacle-key/paint.py`: a gold octopus head with a cyan gem for the bow) |
+| Mine key doors and big door (cyan gem) | to do: rooms 3 and 7 reuse Thornroot's green-gem `chain_door_s`, `chain_door_e` and `chain_door_big` |
 | Rocktopus boss | new |
 | Dungeon map and compass icons (if added in D2) | new |
 

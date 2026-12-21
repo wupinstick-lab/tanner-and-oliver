@@ -358,7 +358,16 @@ one branch and PR.
    from. Room 1's cracked east wall waits for room 6, and room 2's cracked north wall has an
    alcove behind it and no door until room 7 (both step 9). The key door reuses Thornroot's
    green-gem `chain_door_s`.
-9. Rooms 6 to 10 (to the Tentacle Key).
+9. (Done) Rooms 6 to 10 (to the Tentacle Key), drafted by the same script, which also cut
+   the doors through rooms 1 and 2's cracked walls. As built: room 6's cracked wall is in room
+   1's north wall, not its east wall (the only cracked-wall picture is a north-wall section);
+   room 8's ledge torch is reached down a one-tile path along the pit's west side, and Tanner
+   pushes the boulder in it west into the corner; room 9's timed lever stands on an island in
+   the pit, so the boomerang, thrown straight up from the tile Tanner pushes from, is the way
+   to flip it, and Oliver's dash over a pit is what gets the boys to the cart (no lever race);
+   room 10's cart stands in the mouth of a lane behind timber frames, like room 5, with the
+   boulder on the tile Tanner pushes from. Room 7's big door has no door behind it until
+   room 11. The Tentacle Key icon is hand-painted; the doors reuse Thornroot's green gems.
 10. Rocktopus: brain, art, `test-boss-2`.
 11. Room 11 and the ending (Glow Stone 2, heart container, tunnel out, Grandpa's and Pip's
     lines).

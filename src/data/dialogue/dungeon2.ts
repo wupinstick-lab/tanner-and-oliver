@@ -35,3 +35,24 @@ export const GLOOMSTONE_CRUMBLE: Conversation = {
     { speaker: 'tanner', text: 'Show-off.' },
   ],
 };
+
+/** Room 7: the beetle den, up through the junction's wall. */
+export const GLOOMSTONE_BEETLES: Conversation = {
+  lines: [
+    { speaker: 'tanner', text: 'Those rocks have legs. Rocks should NOT have legs.' },
+    { speaker: 'oliver', text: "They're beetles! Big, grumpy, rocky beetles." },
+    { speaker: 'tanner', text: "My sword's going to bounce right off those shells." },
+    { speaker: 'oliver', text: "Then let's try something that goes boom." },
+  ],
+};
+
+/** Room 7: the big door to Rocktopus's cave, tried without the Tentacle Key. */
+export const GLOOMSTONE_BIG_DOOR_LOCKED: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Another big door with chains all over it.' },
+    {
+      speaker: 'tanner',
+      text: "There's a keyhole shaped like an octopus. Who makes an octopus key?",
+    },
+  ],
+};
