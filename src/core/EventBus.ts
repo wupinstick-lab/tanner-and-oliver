@@ -17,6 +17,10 @@ export interface GameEvents {
   enemy_died: { enemyId: string };
   /** King Croakwart croaked: this many slimes should hop out beside him. */
   boss_croaked: { x: number; y: number; count: number };
+  /** One of Rocktopus's rocks broke here; `bomb` if it had a bomb in it. */
+  boss_rock_landed: { x: number; y: number; bomb: boolean };
+  /** Rocktopus's ink splatted on the leader: the lantern light shrinks for `ms`. */
+  boss_inked: { ms: number };
   /** A hit puffshroom puffed a spore cloud out at its feet. */
   spores_released: { x: number; y: number };
   /** The lantern lit a torch (its world flag is now set). */

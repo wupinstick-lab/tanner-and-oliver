@@ -145,6 +145,7 @@ describe('parseRoomObjects', () => {
       boulders: [],
       logs: [],
       flyovers: [],
+      tentacleHoles: [],
       triggers: [],
       inspects: [],
       clearGates: [],

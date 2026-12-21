@@ -128,7 +128,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Fog wisp | none (new) | dungeon / mz-characters 59 (orange flame ghost) recoloured to Gloom purple; mz-characters 56-58 (ghosts) |
 | Storm puff (24x24) and zap bolt | none (new) | no match - make with PixelLab (overworld / tileset_3 clouds for shape reference only) |
 | King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
-| Rocktopus | none (new) | no match - make with PixelLab |
+| Rocktopus | none (new) | no match - made with PixelLab (`sprites/rocktopus-*`) |
 | Gloom Knight | none (new) | fire-dungeon / tileset_C 216-250 (horned knight statue) as a reference only; no match - make with PixelLab |
 | Morty Muks | made | keep ours |
 | Training dummy (sword tutorial, optional) | none | hero / mz-characters 4-9 |
@@ -165,7 +165,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 
 ## Needs with no match (make with PixelLab)
 
-Still to make: storm puff and its zap bolt, Rocktopus, Gloom
+Still to make: storm puff and its zap bolt, Gloom
 Knight; bomb (icon, lit, explosion), map and compass icons, refill icons, shopkeeper hats; lighthouse interior, cloud floor, dusk-teal meadow
 grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
 flower sway, hit and poof effects (or the PVFX pack).

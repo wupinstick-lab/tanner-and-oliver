@@ -51,6 +51,13 @@ export interface Enemy {
   stun(ms: number): void;
   /** Whether anything it has out beyond its hurtbox is touching this body (bosses). */
   reach?(body: Rect): EnemyReach | undefined;
+  /**
+   * A bomb went off (`reaches` tells what its blast covers). An enemy with this takes blasts
+   * its own way (Rocktopus's plates) instead of as a hit.
+   */
+  blastAt?(reaches: (box: Rect) => boolean): void;
+  /** True if a thrown bomb coming down here lands on it (so it doesn't sink into water). */
+  catchesThrow?(point: Point): boolean;
   /** Stops moving on the spot (pausing, talking, room changes). */
   stop(): void;
   destroy(): void;

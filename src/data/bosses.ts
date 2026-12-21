@@ -138,3 +138,123 @@ export const KING_CROAKWART: CroakwartDef = {
     outline: 0x6a3c2a,
   },
 };
+
+/**
+ * Rocktopus, Dungeon 2's boss (docs/plans/dungeon-2.md §4.4): the rules are in
+ * src/systems/rocktopusBrain.ts. Times in ms, distances in px, damage in half-hearts.
+ */
+export interface RocktopusDef {
+  /** 6 Tanner hits or 12 Oliver hits, over three dizzy spells or more. */
+  maxHp: number;
+  /** He starts throwing rocks and sweeping at this many hit points, and squirts ink at the next. */
+  rocksAtHp: number;
+  inkAtHp: number;
+  /** Rock plates on his head; a bomb's blast knocks one off. */
+  plates: number;
+  /** A pause between moves. */
+  sitMs: number;
+  /** Two tentacles come up out of the floor holes nearest the leader and slam down at him. */
+  slam: {
+    holes: number;
+    /** The floor cracks over the hole before anything comes up. */
+    warnMs: number;
+    riseMs: number;
+    /** It stands up straight, swaying: a bomb beside it now knocks off a plate. */
+    upMs: number;
+    /** It falls flat toward the leader's side... */
+    fallMs: number;
+    /** ...and lies there a moment. */
+    flatMs: number;
+    sinkMs: number;
+    /** Lying flat across its hole it is this long and this thick. */
+    length: number;
+    width: number;
+    /** Standing up, this much of the floor round the hole is in its way. */
+    upWidth: number;
+    damage: number;
+  };
+  /** A rock thrown in an arc at where the leader stood; it breaks into pebbles where it lands. */
+  rock: {
+    /** He pauses this long after a throw, while it's in the air. */
+    throwMs: number;
+    flightMs: number;
+    arc: number;
+    /** Landing this close to the leader's feet hurts. */
+    radius: number;
+    damage: number;
+    /** Every this-many-th rock has a bomb in it (dropped where it breaks). */
+    bombEvery: number;
+  };
+  /** One tentacle sweeps flat along the floor across the room, along the leader's row. */
+  sweep: {
+    warnMs: number;
+    /** px per second. */
+    speed: number;
+    length: number;
+    width: number;
+    damage: number;
+  };
+  /** An ink drop squirted at the leader: on him, the lantern light shrinks (LIGHT_KINDS.inked). */
+  ink: {
+    /** He pauses this long after a squirt. */
+    throwMs: number;
+    flightMs: number;
+    arc: number;
+    radius: number;
+    /** How long the light stays small. */
+    darkMs: number;
+  };
+  /** A landing rock or ink drop counts for this long (one hit, however fast the frame). */
+  impactMs: number;
+  /** All plates off: he flops onto the shore, dizzy, then slides back and they grow back. */
+  flopMs: number;
+  /** Where he flops to, from his feet in the pool. */
+  shore: { x: number; y: number };
+  dizzyMs: number;
+  flinchMs: number;
+  backMs: number;
+  /** Grumpy (the ink phase): every move and pause takes this share of the time. */
+  grumpySpeed: number;
+}
+
+/** His still pictures (assets-source/rocktopus/pack.py and effects/paint.py). */
+export const ROCKTOPUS_TEXTURES = {
+  /** One per plate, drawn over the body (80x64 like his body frames). */
+  plates: ['rocktopus-plate-1', 'rocktopus-plate-2', 'rocktopus-plate-3'],
+  pebble: 'rocktopus-pebble',
+  inkBlob: 'rocktopus-ink-blob',
+  inkSplat: 'rocktopus-ink-splat',
+  /** The thrown rock is the liftable rock. */
+  rock: 'rock',
+} as const;
+
+export const ROCKTOPUS: RocktopusDef = {
+  maxHp: 12,
+  rocksAtHp: 8,
+  inkAtHp: 4,
+  plates: 3,
+  sitMs: 900,
+  slam: {
+    holes: 2,
+    warnMs: 700,
+    riseMs: 350,
+    upMs: 600,
+    fallMs: 200,
+    flatMs: 500,
+    sinkMs: 350,
+    length: 48,
+    width: 14,
+    upWidth: 14,
+    damage: 1,
+  },
+  rock: { throwMs: 500, flightMs: 800, arc: 32, radius: 10, damage: 1, bombEvery: 3 },
+  sweep: { warnMs: 800, speed: 130, length: 44, width: 12, damage: 1 },
+  ink: { throwMs: 500, flightMs: 650, arc: 24, radius: 12, darkMs: 4000 },
+  impactMs: 120,
+  flopMs: 600,
+  shore: { x: 0, y: 56 },
+  dizzyMs: 4500,
+  flinchMs: 250,
+  backMs: 700,
+  grumpySpeed: 0.75,
+};

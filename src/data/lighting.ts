@@ -40,6 +40,8 @@ export const LIGHT_KINDS = {
   leader: { radius: 44, strength: 1 },
   /** Some of the lantern's light reaches the boy behind. */
   follower: { radius: 24, strength: 0.7 },
+  /** The lantern while Rocktopus's ink is on the leader. */
+  inked: { radius: 22, strength: 0.9 },
   torch: { radius: 36, strength: 0.95 },
   'glow-small': { radius: 10, strength: 0.6 },
   'glow-medium': { radius: 18, strength: 0.75 },

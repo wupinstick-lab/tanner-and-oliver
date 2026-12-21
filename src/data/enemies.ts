@@ -1,5 +1,5 @@
 import type { LootId } from './loot';
-import { KING_CROAKWART } from './bosses';
+import { KING_CROAKWART, ROCKTOPUS } from './bosses';
 import type { GlowColor } from './lighting';
 
 /**
@@ -13,6 +13,7 @@ export const ENEMY_BRAINS = [
   'croakwart',
   'charger',
   'swooper',
+  'rocktopus',
 ] as const;
 export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 
@@ -180,9 +181,35 @@ export interface SwooperDef extends EnemyBaseDef {
   glow?: GlowColor;
 }
 
+/**
+ * Rocktopus, Dungeon 2's boss: his fight's numbers are in src/data/bosses.ts and its rules in
+ * src/systems/rocktopusBrain.ts. His body frames are 80x64, his tentacles' 68x68.
+ */
+export interface RocktopusEnemyDef extends EnemyBaseDef {
+  brain: 'rocktopus';
+  sheets: EnemyBaseDef['sheets'] & {
+    hurt: string;
+    dizzy: string;
+    defeated: string;
+    tentacleWiggle: string;
+    tentacleSlam: string;
+    stars: string;
+  };
+  frameWidth: number;
+  frameHeight: number;
+  /** Where a tentacle's frame sits on its hole: the hole's spot in the 68x68 frame. */
+  tentacleOrigin: { x: number; y: number; size: number };
+}
+
 /** Everything that makes one kind of enemy; adding an enemy should only need a new entry. */
 export type EnemyDef =
-  HopperDef | SnapperDef | WaddlerDef | CroakwartEnemyDef | ChargerDef | SwooperDef;
+  | HopperDef
+  | SnapperDef
+  | WaddlerDef
+  | CroakwartEnemyDef
+  | ChargerDef
+  | SwooperDef
+  | RocktopusEnemyDef;
 
 const GLOOM_SLIME_BASE = {
   brain: 'hopper',
@@ -383,6 +410,30 @@ export const ENEMIES = {
   },
   crystal_bat: { ...BAT_BASE, id: 'crystal_bat', sheets: batSheets('crystal'), glow: 'crystal' },
   dusk_bat: { ...BAT_BASE, id: 'dusk_bat', sheets: batSheets('dusk') },
+  rocktopus: {
+    id: 'rocktopus',
+    brain: 'rocktopus',
+    loot: 'none',
+    sheets: {
+      idle: 'rocktopus-idle',
+      move: 'rocktopus-idle',
+      hurt: 'rocktopus-hurt',
+      dizzy: 'rocktopus-dizzy',
+      defeated: 'rocktopus-defeated',
+      tentacleWiggle: 'rocktopus-tentacle-wiggle',
+      tentacleSlam: 'rocktopus-tentacle-slam',
+      stars: 'dizzy-stars',
+    },
+    frameWidth: 80,
+    frameHeight: 64,
+    feetY: 57,
+    tentacleOrigin: { x: 33, y: 56, size: 68 },
+    maxHp: ROCKTOPUS.maxHp,
+    contactDamage: 1,
+    body: { width: 44, height: 12 },
+    hurtbox: { width: 48, height: 44 },
+    hurtMs: ROCKTOPUS.flinchMs,
+  },
 } as const satisfies Record<string, EnemyDef>;
 
 export type EnemyId = keyof typeof ENEMIES;

@@ -9,7 +9,7 @@ import { CHEST_SIZES } from '../data/chests';
 import { FONT_FAMILY, FONT_FILE } from '../data/font';
 import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
-import { CROAKWART_TONGUE } from '../data/bosses';
+import { CROAKWART_TONGUE, ROCKTOPUS_TEXTURES } from '../data/bosses';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURES } from '../data/crystals';
 import { CRUMBLE_CRACKED_TEXTURE, CRUMBLE_TEXTURE } from '../data/crumble';
@@ -94,6 +94,10 @@ export class PreloadScene extends Phaser.Scene {
       ...liftables,
       ...CUTSCENE_TEXTURES,
       ...CROAKWART_TONGUE,
+      ...ROCKTOPUS_TEXTURES.plates,
+      ROCKTOPUS_TEXTURES.pebble,
+      ROCKTOPUS_TEXTURES.inkBlob,
+      ROCKTOPUS_TEXTURES.inkSplat,
       ...Object.values(HEART_TEXTURES),
     ];
     for (const key of stills) this.load.image(key, `assets/sprites/${key}.png`);

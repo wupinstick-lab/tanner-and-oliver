@@ -1,5 +1,6 @@
 import type { Facing } from '../components/movement';
 import type { Rect } from './combat';
+import type { Point } from './dash';
 import { CHARACTER_SPRITES, type CharacterId } from '../data/sprites';
 import { DIALOGUES, type DialogueId } from '../data/dialogue';
 import { ENEMIES, type EnemyId } from '../data/enemies';
@@ -390,6 +391,8 @@ export interface RoomObjects {
    * wall would turn it back.
    */
   flyovers: Rect[];
+  /** Floor holes a boss's tentacles come up through (Rocktopus), by their middle. */
+  tentacleHoles: Point[];
   triggers: TriggerSpot[];
   inspects: InspectSpot[];
   /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
@@ -599,6 +602,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     levers: [],
     logs: [],
     flyovers: [],
+    tentacleHoles: [],
     triggers: [],
     inspects: [],
     chickens: [],
@@ -810,6 +814,10 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         break;
       case 'flyover':
         out.flyovers.push(rectOf(obj, where));
+        break;
+      case 'tentacle_hole':
+        if (!obj.point) fail(where, 'a tentacle hole is a point');
+        out.tentacleHoles.push({ x, y });
         break;
       case 'log': {
         const lane = rectOf(obj, where);

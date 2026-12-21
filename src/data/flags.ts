@@ -94,6 +94,7 @@ export const FLAGS = [
   'door_gloomstone_beetles_east',
   'door_gloomstone_beetles_north',
   'chest_test_boss_boomerang',
+  'chest_test_boss_2_bombs',
   'door_thornroot_stumps_south',
   'door_thornroot_snappers_north',
   'door_thornroot_snappers_east',

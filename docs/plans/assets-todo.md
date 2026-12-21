@@ -77,7 +77,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Glimmer Lake and mines trail tiles | done (the user's `tiles-lake`, `tiles-trail` and the shared sheets) |
 | Tentacle Key icon | done (`item-tentacle-key`, hand-painted by `assets-source/items/tentacle-key/paint.py`: a gold octopus head with a cyan gem for the bow) |
 | Mine key doors and big door (cyan gem) | to do: rooms 3 and 7 reuse Thornroot's green-gem `chain_door_s`, `chain_door_e` and `chain_door_big` |
-| Rocktopus boss | new |
+| Rocktopus boss | made (`assets-source/rocktopus/`, look B "sleepy grump with the crystal crown"): bare body, three rock plates over it, hurt, dizzy (two frames, stars in code), defeated, thick curled tentacle (wiggle, slam), pebble, ink blob and splat; in the game (`sprites/rocktopus-*`, `dizzy-stars`) |
 | Dungeon map and compass icons (if added in D2) | new |
 
 ## Step 18: Foggy Pass and Foggy Peak

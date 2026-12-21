@@ -123,7 +123,8 @@ describe('map files', () => {
       const things = [
         ...spawns,
         ...npcs,
-        ...enemies,
+        // Rocktopus sits in his pool, where nobody walks.
+        ...enemies.filter((e) => ENEMIES[e.enemyId].brain !== 'rocktopus'),
         ...pickups,
         ...chests,
         ...torches,
@@ -593,6 +594,7 @@ describe('test-dark', () => {
       'gloomstone-storeroom',
       'gloomstone-switchback',
       'mines-trail',
+      'test-boss-2',
       'test-crystals',
       'test-dark',
       'test-enemies-2-dark',
