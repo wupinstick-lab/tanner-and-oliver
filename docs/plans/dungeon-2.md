@@ -1,13 +1,13 @@
 # Plan: ROADMAP step 17, Dungeon 2: Gloomstone Mines
 
-Bombs, Rocktopus, Glow Stone 2. **Status: approved** on 2026-12-18, with the recommended answers in §9.
+Bombs, Rocktopus, Glow Stone 2. **Status: finished** on 2026-12-21 (approved 2026-12-18, with the recommended answers in §9).
 Done: build step 1 (the Item button's item, picked on the Pause screen; save version 6) and
 build step 2 (bombs, cracked walls and boulders, `test-bombs`; placeholder art in code) and
 build step 3 (crumbling floor, `test-crumble`; placeholder art in code) and build step 4
 (mine carts, rails, points and levers, `test-carts`; placeholder art in code) and build step 5
 (Gloom slime split, rock beetle, crystal and dusk bats, `test-enemies-2` and the dark
 `test-enemies-2-dark`) and steps 7 to 11 (Glimmer Lake and the trail, rooms 1 to 11,
-Rocktopus and the ending). Step 6 (art) is done, bombs included. Left: the playthrough (step 12).
+Rocktopus and the ending). Step 6 (art) is done, bombs included, and step 12 (played through on PC, 2026-12-21).
 
 Sources: `docs/STORY.md` (Dungeon 2, enemy roster, gating rules), `docs/ART.md` (Gloomstone
 Mines mood: dark and sparkly, Stone ramp, crystal cyan `#5ce0e8` and violet `#a070e0` glow;
