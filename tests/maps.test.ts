@@ -1291,6 +1291,19 @@ describe('Gloomstone Mines, room 11', () => {
     expect(cave.objects.liftables.filter((l) => l.look === 'pot').length).toBeGreaterThanOrEqual(2);
   });
 
+  it('has bomb pickups that come back, on open floor away from the tentacle holes', () => {
+    const bombs = cave.objects.pickups.filter((p) => 'bombs' in PICKUPS[p.pickupId]);
+    expect(bombs.length).toBeGreaterThanOrEqual(2);
+    for (const { x, y, respawnMs, flag } of bombs) {
+      expect(respawnMs, `${x},${y}`).toBeGreaterThan(0);
+      expect(flag).toBeUndefined();
+      expect(isWalkable(cave, x, y), `${x},${y}`).toBe(true);
+      for (const hole of cave.objects.tentacleHoles) {
+        expect(Math.hypot(hole.x - x, hole.y - y), `${x},${y}`).toBeGreaterThan(slam.length / 2);
+      }
+    }
+  });
+
   it('shuts the mine tunnel and the way back until the dungeon is cleared', () => {
     const gates = cave.objects.clearGates.filter((g) => g.flag === 'd2_cleared');
     expect(gates).toHaveLength(2);

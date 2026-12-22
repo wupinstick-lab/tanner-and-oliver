@@ -71,6 +71,18 @@ export function bombFrame(ageMs: number): string {
   return `${blinkOn(ageMs) ? 'flash' : 'lit'}-${spark}`;
 }
 
+/**
+ * What the Item button does with bombs picked. Tanner pulls a lit one out and holds it over
+ * his head; pressed again it's thrown the way he's walking, or set down ahead if he's standing
+ * still. Oliver can't lift, so he sets one down straight away.
+ */
+export type BombPress = 'set' | 'lift' | 'throw' | 'putDown';
+
+export function bombPress(canLift: boolean, carryingBomb: boolean, moving: boolean): BombPress {
+  if (carryingBomb) return moving ? 'throw' : 'putDown';
+  return canLift ? 'lift' : 'set';
+}
+
 /** True when any part of the box is within `radius` of the blast's middle. */
 export function inBlast(middle: Point, box: Rect, radius = BOMB_RADIUS): boolean {
   const nearX = Math.max(box.x, Math.min(middle.x, box.x + box.width));

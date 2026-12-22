@@ -340,3 +340,8 @@ first, then build it in small steps."
 - [ ] 24. Playtest with the kids; write down everything that's confusing or too hard
 - [ ] 25. Fix the playtest list, one item per session
 - [ ] 26. Final deploy and share the link
+
+Later ideas (not scheduled yet):
+- Big Bomb Bag: an optional, hidden item quest after Dungeon 2 whose reward holds 20 bombs
+  instead of 10 (row in STORY.md's items table). The bag size is already its own counter,
+  `bomb_max` (`BOMB_MAX_COUNTER` in `src/data/bombs.ts`), so the reward only raises it.

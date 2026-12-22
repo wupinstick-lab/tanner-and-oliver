@@ -37,6 +37,12 @@ export interface PickupDef {
   heartContainer?: true;
   /** A treasure: the leader holds it up with "You got ...!", like a chest's. */
   holdUp?: true;
+  /**
+   * A handful of bombs (`items` is empty), never past the bag's size; left lying while the
+   * bag is full. Only there once the team has bombs. Placed with no flag; with `respawn_ms`
+   * it comes back that long after it's taken.
+   */
+  bombs?: number;
 }
 
 /** How long one shine takes to play: 4 frames. */
@@ -102,6 +108,15 @@ export const PICKUPS = {
     groundY: 7,
     heartContainer: true,
     holdUp: true,
+  },
+  /** Five bombs (the bomb icon with a 5 on it, assets-source/items/bomb/pickup5.py). */
+  'bombs-5': {
+    name: 'Bombs',
+    items: [],
+    icon: 'pickup-bombs-5',
+    size: 16,
+    groundY: 8,
+    bombs: 5,
   },
 } as const satisfies Record<string, PickupDef>;
 

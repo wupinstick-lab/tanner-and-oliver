@@ -52,12 +52,14 @@ export class Bombs {
   }
 
   /** Lights one and sets it down at `at` (its base point). */
-  set(at: Point): void {
+  set(at: Point): LitBomb {
     const image = this.scene.add
       .image(at.x, at.y, BOMB_TEXTURE, bombFrame(0))
       .setOrigin(0.5, 1)
       .setDepth(at.y);
-    this.lit.push({ image, x: at.x, y: at.y, ageMs: 0, carried: false });
+    const bomb: LitBomb = { image, x: at.x, y: at.y, ageMs: 0, carried: false };
+    this.lit.push(bomb);
+    return bomb;
   }
 
   /** The nearest lying bomb in front of a boy standing at (x, y), if any. */
@@ -125,13 +127,13 @@ export class Bombs {
     };
   }
 
-  /** He lets go (getting hurt): the carried one drops, still lit, at his feet. */
-  dropCarried(feet: Point): void {
+  /** He lets go: the carried one goes down, still lit, at `at` (his feet when he's hurt). */
+  dropCarried(at: Point): void {
     for (const bomb of this.lit) {
       if (!bomb.carried) continue;
       this.scene.tweens.killTweensOf(bomb.image);
       bomb.carried = false;
-      this.placeAt(bomb, feet);
+      this.placeAt(bomb, at);
     }
   }
 

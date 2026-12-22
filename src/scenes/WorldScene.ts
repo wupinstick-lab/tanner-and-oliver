@@ -125,7 +125,15 @@ import {
   BOMB_SHAKE_MS,
   EXPLOSION,
 } from '../data/bombs';
-import { bombCount, bombSpot, inBlast, useBomb } from '../systems/bombs';
+import {
+  addBombs,
+  bombCount,
+  bombMax,
+  bombPress,
+  bombSpot,
+  inBlast,
+  useBomb,
+} from '../systems/bombs';
 import { Orbs } from '../entities/Orbs';
 import { RollingLogs } from '../entities/RollingLogs';
 import { SporeClouds } from '../entities/SporeClouds';
@@ -295,6 +303,8 @@ interface Pickup {
   id: PickupId;
   /** Set once it's taken (a small key lying in the room). */
   flag?: FlagName;
+  /** Where it lies, so one with `respawnMs` can come back. */
+  spot: PickupSpot;
   image: Phaser.GameObjects.Sprite;
   shadow: Phaser.GameObjects.Image;
   /** Plays the shine now and then; stopped when the pickup is taken. */
@@ -610,6 +620,8 @@ export class WorldScene extends Phaser.Scene {
       const attack = this.controls.justPressed('attack');
       const interact = this.controls.justPressed('interact');
       if ((attack || interact) && !busy) this.throwCarried();
+      // A bomb he pulled out with the Item button goes the same way: thrown or set down.
+      else if (this.bombs.carrying && this.controls.justPressed('item') && !busy) this.useBombs();
     }
     if (this.controls.justPressed('dash') && !busy && !carrying) this.startDash();
     const occupied = busy || carrying;
@@ -825,17 +837,18 @@ export class WorldScene extends Phaser.Scene {
   /** Whether a pickup spot is in the room now: not taken yet, and its `needs_flag` set. */
   private pickupThere(spot: PickupSpot): boolean {
     const state = getState();
-    const { items } = PICKUPS[spot.pickupId];
-    return (
-      isPickupThere(state, items, spot.flag) && spotShows(spot, (flag) => hasFlag(state, flag))
-    );
+    const def: PickupDef = PICKUPS[spot.pickupId];
+    const shows = spotShows(spot, (flag) => hasFlag(state, flag));
+    if (def.bombs) return shows && hasFlag(state, 'has_bombs');
+    return isPickupThere(state, def.items, spot.flag) && shows;
   }
 
   /**
    * Something lying on the ground, drawn at its centre with a shadow where it touches the
    * ground. Y-sorted by that ground point, and shines now and then if it has a shine.
    */
-  private createPickup({ pickupId: id, flag, x, y }: PickupSpot): void {
+  private createPickup(spot: PickupSpot): void {
+    const { pickupId: id, flag, x, y } = spot;
     const def = PICKUPS[id];
     const groundY = y + def.groundY;
     const shadow = this.add
@@ -843,7 +856,7 @@ export class WorldScene extends Phaser.Scene {
       .setAlpha(SHADOW_ALPHA)
       .setDepth(groundY - 0.5);
     const image = this.add.sprite(x, y, def.icon).setDepth(groundY);
-    const pickup: Pickup = { id, flag, image, shadow };
+    const pickup: Pickup = { id, flag, spot, image, shadow };
     if ('shine' in def) {
       const shineKey = animationKey(def.shine.sheet, 'down');
       // After a shine, show the still picture again until the next one.
@@ -1652,14 +1665,20 @@ export class WorldScene extends Phaser.Scene {
 
   private takePickup(pickup: Pickup): void {
     const { x, y } = pickup.image;
-    const { items } = PICKUPS[pickup.id];
+    const def: PickupDef = PICKUPS[pickup.id];
+    const { items } = def;
     const state = getState();
+    // A full bag leaves bombs lying for later.
+    if (def.bombs && bombCount(state) >= bombMax(state)) {
+      this.fetching.delete(pickup);
+      return;
+    }
+    if (def.bombs) addBombs(state, def.bombs);
     for (const item of missingItems(state, items)) {
       addItem(state, item);
       events.emit('item_collected', { id: item });
     }
     if (pickup.flag) setFlag(state, pickup.flag);
-    const def: PickupDef = PICKUPS[pickup.id];
     if (def.smallKey && this.dungeon) addSmallKey(state, this.dungeon);
     if (def.heartContainer) addHeartContainer(state);
     events.emit('stats_changed', undefined);
@@ -1670,6 +1689,12 @@ export class WorldScene extends Phaser.Scene {
     pickup.shadow.destroy();
     this.pickups = this.pickups.filter((p) => p !== pickup);
     this.fetching.delete(pickup);
+    const { respawnMs } = pickup.spot;
+    if (respawnMs !== undefined) {
+      this.time.delayedCall(respawnMs, () => {
+        if (this.pickupThere(pickup.spot)) this.createPickup(pickup.spot);
+      });
+    }
     if (def.holdUp) this.holdUpPickup(def);
   }
 
@@ -1774,7 +1799,36 @@ export class WorldScene extends Phaser.Scene {
   private useItem(): void {
     const item = equippedItem(getState());
     if (item === BOOMERANG_ITEM) this.throwBoomerang();
-    else if (item === 'bombs') this.setBomb();
+    else if (item === 'bombs') this.useBombs();
+  }
+
+  /** Item button with bombs: Tanner pulls one out, then throws it or sets it down. */
+  private useBombs(): void {
+    const { up, down, left, right } = this.controls.direction();
+    const press = bombPress(
+      this.leader.id === LIFT_BOY,
+      this.bombs.carrying,
+      up || down || left || right,
+    );
+    if (press === 'throw') this.throwCarried();
+    else if (press === 'putDown') this.putDownBomb();
+    else if (press === 'lift') this.pullOutBomb();
+    else this.setBomb();
+  }
+
+  /** Tanner lights one and lifts it straight onto his head. */
+  private pullOutBomb(): void {
+    const state = getState();
+    if (!this.bombs.canSet || !useBomb(state)) return;
+    this.liftBomb(this.bombs.set(this.leader.sprite), 'item');
+    events.emit('stats_changed', undefined);
+  }
+
+  /** Standing still, he sets the one he holds down a step ahead (at his feet by a wall). */
+  private putDownBomb(): void {
+    const { sprite, facing } = this.leader;
+    this.bombs.dropCarried(bombSpot(sprite, facing, (p) => this.bombFits(p)));
+    events.emit('ability_used', { ability: 'item' });
   }
 
   /** Lights a bomb and sets it down a step ahead (or at his feet against a wall). */
@@ -1809,13 +1863,13 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** Tanner picks a lit bomb up, as he lifts a pot; its fuse keeps burning. */
-  private liftBomb(bomb: LitBomb): void {
+  private liftBomb(bomb: LitBomb, ability: 'interact' | 'item' = 'interact'): void {
     const boy = this.leader;
     boy.sprite.setVelocity(0, 0);
     this.liftMs = LIFT_MS;
     this.bombs.lift(bomb, boy.sprite, LIFT_MS);
     if (boy.art.lift) boy.sprite.play(animationKey(boy.art.lift, boy.facing));
-    events.emit('ability_used', { ability: 'interact' });
+    events.emit('ability_used', { ability });
   }
 
   /** Fuses burn; the ones that run out blow up. */

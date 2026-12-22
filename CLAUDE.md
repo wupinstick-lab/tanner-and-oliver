@@ -867,12 +867,15 @@ they're done, and keep this section in sync with it.
   Build step 2, bombs: an item's `count` in ITEMS names its counter and how many it comes with
   (`addItem` fills it); the HUD shows the count left of the item box and dims the icon at 0.
   Bombs are `GameState.counters.bombs`, at most `bomb_max` (`BOMB_START_MAX`, 10). With bombs
-  picked the Item button sets a lit bomb a step ahead (at his feet against a wall; never in a
-  pit, water or a solid thing), at most `MAX_LIT_BOMBS`. It blinks faster and faster for
+  picked the Item button (`bombPress` in `systems/bombs.ts`): with Oliver leading it sets a lit
+  bomb a step ahead (at his feet against a wall; never in a pit, water or a solid thing); with
+  Tanner leading it lights one in his hands and lifts it onto his head, and pressed again throws
+  it while a direction is held, or sets it down ahead standing still. At most `MAX_LIT_BOMBS`. It blinks faster and faster for
   `BOMB_FUSE_MS`, then blows: a `BOMB_RADIUS` circle with a flash, sparks and a small shake. The
   blast hurts enemies (`BOMB_DAMAGE`, knockback) and the leader (half a heart, unless dashing or
   flickering), breaks lying pots and rocks, cracked walls and boulders, and sets off other lit
-  bombs. Tanner lifts a lit bomb (Interact, like a pot) and throws it 3 tiles; one landing over a
+  bombs. Tanner also lifts a lying lit bomb (Interact, like a pot); Attack or Interact throws a
+  carried one 3 tiles; one landing over a
   pit or water shrinks away and fizzles; one still in his hands blows over his head, and getting
   hurt drops it. New Tiled objects: `cracked` (tile-aligned rectangle, `flag` `wall_<map>_<what>`,
   cracked stone over a wall or doorway, gone for good once blasted) and `boulder` (point,
@@ -1019,7 +1022,11 @@ they're done, and keep this section in sync with it.
   Gloomstone room kit).
 - Gloomstone Mines room 11 and the ending (Dungeon 2 build step 11): `gloomstone-cave`
   (`assets-source/maps/gloomstone-cave.py`, which also put the door under room 7's big door):
-  Rocktopus in his pool (the kit's pit), four `tentacle_hole`s, pots in the corners, and clear
+  Rocktopus in his pool (the kit's pit), four `tentacle_hole`s, pots in the corners, a 5-bomb
+  pickup by each side wall (`bombs-5`: a `PickupDef` with `bombs`, only there once the team has
+  bombs, left lying while the bag is full; a pickup's `respawn_ms` brings it back that long
+  after it's taken; `assets-source/maps/cave-bombs.py`, picture by
+  `assets-source/items/bomb/pickup5.py`), and clear
   gates (`d2_cleared`) on the way back and on the mine tunnel out, a north-wall alcove to the
   trail's `mines-door` (one way, like Thornroot's tunnel). A beaten boss's scene is shared:
   WorldScene `beatBoss` takes any `Boss` (`entities/Enemy.ts`: `defeat`, `sulk`, `flop`;
