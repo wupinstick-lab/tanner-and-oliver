@@ -3,14 +3,14 @@ import type { Facing } from '../components/movement';
 import { SHADOW_ALPHA } from '../data/constants';
 import { BOMB_FUSE_MS, BOMB_SINK_MS, BOMB_TEXTURE, MAX_LIT_BOMBS } from '../data/bombs';
 import { CARRY_HEIGHT, THROW_ARC, THROW_DISTANCE, THROW_SPEED } from '../data/liftables';
-import { blinkOn, fuseDone } from '../systems/bombs';
+import { bombFrame, fuseDone } from '../systems/bombs';
 import { rectsOverlap, type Rect, type SwordShape } from '../systems/combat';
 import type { Point } from '../systems/dash';
 import { frontTarget } from '../systems/interaction';
 import { flightMs, flightPoint, landingPoint } from '../systems/lifting';
 
 /** The picture is about this big, standing on its base point (for facing checks). */
-const BOMB_PICTURE_SIZE = 12;
+const BOMB_PICTURE_SIZE = 14;
 
 interface Flight {
   from: Point;
@@ -53,7 +53,10 @@ export class Bombs {
 
   /** Lights one and sets it down at `at` (its base point). */
   set(at: Point): void {
-    const image = this.scene.add.image(at.x, at.y, BOMB_TEXTURE).setOrigin(0.5, 1).setDepth(at.y);
+    const image = this.scene.add
+      .image(at.x, at.y, BOMB_TEXTURE, bombFrame(0))
+      .setOrigin(0.5, 1)
+      .setDepth(at.y);
     this.lit.push({ image, x: at.x, y: at.y, ageMs: 0, carried: false });
   }
 
@@ -154,9 +157,7 @@ export class Bombs {
         blasts.push({ x: bomb.x, y: bomb.y });
         continue;
       }
-      // Blinking white: slowly at first, then faster as the fuse burns down.
-      if (blinkOn(bomb.ageMs)) bomb.image.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
-      else bomb.image.clearTint();
+      bomb.image.setFrame(bombFrame(bomb.ageMs));
     }
     return blasts;
   }
@@ -195,7 +196,7 @@ export class Bombs {
   /** It drops out of sight and goes out. */
   private sink(bomb: LitBomb): void {
     this.lit = this.lit.filter((b) => b !== bomb);
-    bomb.image.clearTint();
+    bomb.image.setFrame(bombFrame(0));
     this.scene.tweens.add({
       targets: bomb.image,
       scale: 0,

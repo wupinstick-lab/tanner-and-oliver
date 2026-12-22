@@ -13,7 +13,7 @@ import { CROAKWART_TONGUE, ROCKTOPUS_TEXTURES } from '../data/bosses';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURES } from '../data/crystals';
 import { CRUMBLE_CRACKED_TEXTURE, CRUMBLE_TEXTURE } from '../data/crumble';
-import { CRACKED_FILE_TEXTURES } from '../data/bombs';
+import { BOMB_TEXTURE, CRACKED_FILE_TEXTURES, EXPLOSION } from '../data/bombs';
 import { CART_TEXTURES, LEVER_TEXTURES, RAIL_BUMPERS, RAIL_PIECES } from '../data/carts';
 import {
   BLOCK_LOOKS,
@@ -45,6 +45,10 @@ export class PreloadScene extends Phaser.Scene {
         `assets/sprites/${sheet.key}.png`,
         `assets/sprites/${sheet.key}.json`,
       );
+    }
+    // Atlases whose frames the game picks itself (no animations made for them).
+    for (const key of [BOMB_TEXTURE, EXPLOSION.texture]) {
+      this.load.atlas(key, `assets/sprites/${key}.png`, `assets/sprites/${key}.json`);
     }
     for (const key of MAP_TILESETS) this.load.image(key, `assets/tilesets/${key}.png`);
     for (const key of Object.keys(MAPS)) this.load.tilemapTiledJSON(key, `assets/maps/${key}.tmj`);

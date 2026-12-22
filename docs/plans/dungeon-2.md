@@ -6,7 +6,8 @@ build step 2 (bombs, cracked walls and boulders, `test-bombs`; placeholder art i
 build step 3 (crumbling floor, `test-crumble`; placeholder art in code) and build step 4
 (mine carts, rails, points and levers, `test-carts`; placeholder art in code) and build step 5
 (Gloom slime split, rock beetle, crystal and dusk bats, `test-enemies-2` and the dark
-`test-enemies-2-dark`).
+`test-enemies-2-dark`) and steps 7 to 11 (Glimmer Lake and the trail, rooms 1 to 11,
+Rocktopus and the ending). Step 6 (art) is done, bombs included. Left: the playthrough (step 12).
 
 Sources: `docs/STORY.md` (Dungeon 2, enemy roster, gating rules), `docs/ART.md` (Gloomstone
 Mines mood: dark and sparkly, Stone ramp, crystal cyan `#5ce0e8` and violet `#a070e0` glow;
@@ -342,7 +343,7 @@ one branch and PR.
 
 1. Item choice on the Pause screen, HUD item box with a count (Q1), save version 6.
 2. Bombs: lit bomb, blast, cracked walls and boulders, throwing a lit bomb, bomb drops.
-   `test-bombs`. Placeholder bomb art in code until step 6.
+   `test-bombs`. (Bomb art came in step 6.)
 3. Crumbling floor. `test-crumble`.
 4. Mine carts, rails, points and levers. `test-carts`.
 5. Enemies: Gloom slime split, rock beetle, crystal and dusk bats. `test-enemies-2`.
@@ -388,8 +389,26 @@ one branch and PR.
     says `rocktopus_defeated`, slides back into his pool and sinks: King Croakwart's ending,
     shared through the `Boss` shape (`entities/Enemy.ts`, `BossDefeat` in `bosses.ts`).
     Arrival lines `gloomstone_cave` are his intro; Grandpa and Pip point to Foggy Pass.
-12. Docs (CLAUDE.md, ROADMAP, assets-todo), then a playthrough from the lantern on PC and a
-    phone.
+12. Docs (CLAUDE.md, ROADMAP, assets-todo: done), then a playthrough from the lantern on PC
+    and a phone. Checklist, in play order:
+    - Firefly Meadow's east edge to Glimmer Lake (dusk bats), on to the dark trail and in at
+      `mines-door`.
+    - Room 1: light both torches; the Gloom slimes split. Room 2: the sign; bombs later.
+    - Room 3: push the cart onto the plate (Tanner). Room 4: dash the crumbling ledge (Oliver)
+      for Small Key 1; crystal bats show only in the lantern light. Room 3's key door.
+    - Room 5: the cart onto the timed plate, then through the pegs before they rise: Bombs
+      (the `bombs` hint; the Item button and the Pause screen pick).
+    - Back to room 1 (storeroom, 30 coins) and room 2 (bomb the wall up to room 7).
+    - Room 7: beetles (sword clinks, bombs crack them), the clear gate, bomb the west boulders.
+    - Room 8: four torches (one behind a cracked wall, one down the boulder path) for Small
+      Key 2. Room 7's key door east.
+    - Room 9: dash to the cart, flip the points (boomerang from where Tanner pushes), push.
+    - Room 10: bomb the boulder, the cart onto the timed plate, over the crumbling floor:
+      the Tentacle Key. Back to room 7's big door.
+    - Room 11: Rocktopus (all three phases, the ink dimming the lantern, rocks leaving bombs),
+      his ending, Glow Stone 2, the heart container, the tunnel out to the trail.
+    - Grandpa and Pip's new lines. A save and reload partway through and in the cave.
+    - On a phone: the timed puzzles (rooms 5, 9, 10) and the boss with touch controls.
 
 ---
 

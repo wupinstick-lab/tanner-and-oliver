@@ -70,7 +70,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Mine cart and track switch | cart and rails done (Nature Dungeon cart, Ranch rails with bent corners; `assets-source/objects/mine-rails/`), lever done (Nature Dungeon cyan lever); rail bumpers done (PixelLab, four ways, `assets-source/objects/mine-props/cut-props.py`) |
 | Pegs for gates inside a room (raised, half sunk, flat) | done: painted after the user's examples, mine and Thornroot colours (`assets-source/objects/peg/paint.py`; gate looks `pegs_mine`, `pegs_thornroot`) |
 | Cracked wall and bomb-able boulder | mine cracked wall done (the `broken` PixelLab wall section, cracked look `mine_wall`); the default `stone` cracked wall is still drawn in code (only `test-bombs` uses it), boulder reuses `block-boulder` |
-| Bomb icon, bomb with fuse, explosion | placeholder (bomb drawn in code, explosion is a flash and sparks) |
+| Bomb icon, bomb with fuse, explosion | done (PixelLab draft repainted; `item-bombs`, `bomb-lit`, `bomb-explosion`; `assets-source/items/bomb/`) |
 | Gloom slime sheets | done (`sprites/gloom-slime-*`); the small one it splits into is hand-painted (`assets-source/slime-gloom-small/`, `sprites/gloom-slime-small-*`) |
 | Rock beetle | made (`assets-source/rock-beetle/`): walk, scrape, hurt (4 ways), dizzy, and the same again with its shell broken; in the game (`sprites/rock-beetle-*`) |
 | Crystal bat | made (`assets-source/bat/`): fly, fold (wake = fold reversed, sleep = its last frame), hurt; the dusk bat is a recolour; in the game (`sprites/crystal-bat-*`) |
