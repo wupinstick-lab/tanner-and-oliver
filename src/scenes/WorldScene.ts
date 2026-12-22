@@ -121,7 +121,6 @@ import {
   BOMB_DAMAGE,
   BOMB_KNOCKBACK_SPEED,
   BOMB_MIDDLE_HEIGHT,
-  BOMB_RADIUS,
   BOMB_SHAKE_INTENSITY,
   BOMB_SHAKE_MS,
   EXPLOSION,
@@ -1851,21 +1850,22 @@ export class WorldScene extends Phaser.Scene {
     this.bombs.setOff((bomb) => reaches({ x: bomb.x - 1, y: bomb.y - 2, width: 2, height: 2 }));
   }
 
-  /** The flash, sparks and shake of a bang (placeholder art until the Dungeon 2 art step). */
+  /** The fireball and smoke of a bang, and a small shake. */
   private bang(middle: Point): void {
     this.cameras.main.shake(BOMB_SHAKE_MS, BOMB_SHAKE_INTENSITY);
-    const flash = this.add
-      .circle(middle.x, middle.y, BOMB_RADIUS, EXPLOSION.flashColor)
-      .setDepth(ABOVE_DEPTH - 1)
-      .setBlendMode(Phaser.BlendModes.ADD);
-    this.tweens.add({
-      targets: flash,
-      alpha: 0,
-      scale: 1.3,
-      duration: EXPLOSION.flashMs,
-      onComplete: () => flash.destroy(),
+    const blast = this.add
+      .image(middle.x, middle.y, EXPLOSION.texture, 'explode-0')
+      .setDepth(ABOVE_DEPTH - 1);
+    let frame = 0;
+    this.time.addEvent({
+      delay: EXPLOSION.frameMs,
+      repeat: EXPLOSION.frames - 1,
+      callback: () => {
+        frame += 1;
+        if (frame < EXPLOSION.frames) blast.setFrame(`explode-${frame}`);
+        else blast.destroy();
+      },
     });
-    this.burst(middle.x, middle.y, EXPLOSION);
   }
 
   /** Throws the boomerang the way he holds, or faces. One at a time; he stands still for it. */
@@ -1993,7 +1993,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** A one-off burst of sparkles (a poof, a clink off a shell). */
-  private burst(x: number, y: number, spec: typeof POOF | typeof CLINK | typeof EXPLOSION): void {
+  private burst(x: number, y: number, spec: typeof POOF | typeof CLINK): void {
     const emitter = this.add.particles(x, y, 'sparkle', {
       speed: { min: spec.speedMin, max: spec.speedMax },
       lifespan: spec.lifespanMs,

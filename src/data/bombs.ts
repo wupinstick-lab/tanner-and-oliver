@@ -1,8 +1,8 @@
 /**
  * Bombs (docs/plans/dungeon-2.md 2.2): set down with the Item button, they blink for a
  * moment and blow up, breaking cracked walls, boulders, pots and rocks and hurting whatever
- * stands too close. Tanner can lift a lit one and throw it. The pictures are code
- * placeholders (src/data/placeholderArt.ts) until the Dungeon 2 art step.
+ * stands too close. Tanner can lift a lit one and throw it. Art: assets-source/items/bomb/
+ * (paint.py for the icon, lit.py for the lit bomb, explosion.py for the bang).
  */
 
 /** The team's bombs are a counter, so the save needs no new field. */
@@ -11,9 +11,12 @@ export const BOMB_COUNTER = 'bombs';
 export const BOMB_MAX_COUNTER = 'bomb_max';
 export const BOMB_START_MAX = 10;
 
-export const BOMB_TEXTURE = 'bomb';
-/** The picture's base point is its bottom middle; the blast starts this far above it. */
-export const BOMB_MIDDLE_HEIGHT = 5;
+/** The lit bomb: frames `lit-0..3` (the fuse spark) and `flash-0..3` (the same, flashing hot). */
+export const BOMB_TEXTURE = 'bomb-lit';
+export const BOMB_SPARK_FRAMES = 4;
+export const BOMB_SPARK_FPS = 12;
+/** The picture's base point is its bottom middle; the ball's middle is this far above it. */
+export const BOMB_MIDDLE_HEIGHT = 6;
 /** It's set down this far ahead of his feet (about a tile), or at his feet against a wall. */
 export const BOMB_SET_DISTANCE = 12;
 /** How many may be lit at once. */
@@ -21,7 +24,7 @@ export const MAX_LIT_BOMBS = 2;
 
 /** From being set down to the bang. */
 export const BOMB_FUSE_MS = 2000;
-/** It blinks white, slowly at first and faster as the fuse runs out. */
+/** It flashes hot, slowly at first and faster as the fuse runs out. */
 export const BOMB_BLINK_SLOW_MS = 260;
 export const BOMB_BLINK_FAST_MS = 50;
 
@@ -35,15 +38,11 @@ export const BOMB_BOY_DAMAGE = 1;
 export const BOMB_SHAKE_MS = 160;
 export const BOMB_SHAKE_INTENSITY = 0.012;
 
-/** The bang: a quick flash of light and a burst of sparks (ART.md: fire colours). */
+/** The bang: a flash, a puffy fireball, then smoke puffs drifting off (frames `explode-0..7`). */
 export const EXPLOSION = {
-  flashMs: 180,
-  flashColor: 0xfff0a0,
-  count: 22,
-  speedMin: 40,
-  speedMax: 120,
-  lifespanMs: 420,
-  tints: [0xe06a3a, 0xf0c850, 0xfff0a0, 0xdcdcec],
+  texture: 'bomb-explosion',
+  frames: 8,
+  frameMs: 60,
 } as const;
 
 /** One that lands over a pit or water drops in and fizzles out. */

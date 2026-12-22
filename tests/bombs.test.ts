@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { addItem, createNewGameState } from '../src/core/GameState';
-import { BOMB_FUSE_MS, BOMB_RADIUS, BOMB_SET_DISTANCE, BOMB_START_MAX } from '../src/data/bombs';
+import {
+  BOMB_FUSE_MS,
+  BOMB_RADIUS,
+  BOMB_SET_DISTANCE,
+  BOMB_SPARK_FPS,
+  BOMB_SPARK_FRAMES,
+  BOMB_START_MAX,
+} from '../src/data/bombs';
 import {
   addBombs,
   blinkOn,
   bombCount,
+  bombFrame,
   bombMax,
   bombSpot,
   fuseDone,
@@ -58,6 +66,21 @@ describe('the fuse', () => {
     };
     const quarter = BOMB_FUSE_MS / 4;
     expect(flips(3 * quarter, BOMB_FUSE_MS)).toBeGreaterThan(flips(0, quarter));
+  });
+
+  it('shows the flash frames while it flashes, the plain ones otherwise', () => {
+    for (let t = 0; t < BOMB_FUSE_MS; t += 7) {
+      expect(bombFrame(t).startsWith(blinkOn(t) ? 'flash-' : 'lit-')).toBe(true);
+    }
+  });
+
+  it('flickers the spark through every frame of the sheet', () => {
+    const step = 1000 / BOMB_SPARK_FPS;
+    const sparks = new Set<string>();
+    for (let i = 0; i < BOMB_SPARK_FRAMES * 2; i++) {
+      sparks.add(bombFrame(i * step + 1).replace(/^\w+-/, ''));
+    }
+    expect([...sparks].sort()).toEqual(['0', '1', '2', '3']);
   });
 });
 

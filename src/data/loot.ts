@@ -37,7 +37,7 @@ export interface DropDef {
 export const DROPS = {
   heart: { icon: 'drop-heart', size: 12, groundY: 4, amount: 2 },
   coin: { icon: 'coin', size: 12, groundY: 4, amount: 1 },
-  bomb: { icon: 'drop-bomb', size: 12, groundY: 5, amount: 2 },
+  bomb: { icon: 'item-bombs', size: 12, groundY: 8, amount: 2 },
 } as const satisfies Record<DropKind, DropDef>;
 
 /** How long a drop lies on the ground before it vanishes. */

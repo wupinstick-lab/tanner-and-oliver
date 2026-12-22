@@ -108,7 +108,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Sword, shield, Hero's Gear | made (PixelLab) | keep ours |
 | Boomerang icon + 8-frame spin | `item-boomerang.png`, `boomerang-spin.png` (+ .json atlas), the user's own frames snapped by `assets-source/items/boomerang/mine/preview.py` | no match - drawn by the user (was PixelLab) |
 | Lantern icon | made | keep ours |
-| Bomb icon, lit bomb, explosion | none (new) | no match - make with PixelLab (explosion: PVFX pack or code) |
+| Bomb icon, lit bomb, explosion | `item-bombs.png`, `bomb-lit` and `bomb-explosion` atlases (2026-12-18, in the game 2026-12-21) | no match - made with PixelLab (icon draft repainted; lit frames and explosion hand-painted, `assets-source/items/bomb/`) |
 | Glow Stones | dungeon / mz-characters crystals (grey, recoloured per dungeon: green, cyan, violet, with its glow loop) and dungeon / legacy atlas gem 11 (the small ones), by `assets-source/objects/glow-stones/crystals.py` | done. Surveyed 2026-12-13 (`assets-source/objects/glow-stones/pack-candidates/`, `survey.png` and `options.png` snapped to Gold): exterior / mz-characters icons2 gems (= ranch gem icons, same art), dungeon / legacy atlas gems and orbs 11-15, 59-63, dungeon / mz-characters crystals (gold one has a 9-frame glow loop with sparkles), nature-dungeon / crystals (same), market / tileset_B 205-207 + 221-223 (crystals on stands). Best: the gold dungeon crystal, if the stones should shimmer |
 | Potions (shop) | none | market / tileset_B 184-189; interior / tileset_C 52-167; exterior / mz-characters 10 |
 | Dungeon map and compass icons | none (new) | no match - make with PixelLab |
@@ -166,7 +166,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 ## Needs with no match (make with PixelLab)
 
 Still to make: storm puff and its zap bolt, Gloom
-Knight; bomb (icon, lit, explosion), map and compass icons, refill icons, shopkeeper hats; lighthouse interior, cloud floor, dusk-teal meadow
+Knight; map and compass icons, refill icons, shopkeeper hats; lighthouse interior, cloud floor, dusk-teal meadow
 grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
 flower sway, hit and poof effects (or the PVFX pack).
 

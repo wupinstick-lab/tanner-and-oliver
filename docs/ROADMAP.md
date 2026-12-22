@@ -250,7 +250,7 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Step 16, Quest 2: done (meadow and hill tiles, blue dusk, firefly). Moved on: Pip's
   lighthouse interior (step 20); a better lantern is on the polish list.
 - Step 17, Dungeon 2: mine tiles (no pack match), mine cart, cracked wall and bombable
-  boulder, bombs and explosion. Done and in the game: rock beetle (and its broken
+  boulder, bombs and explosion. Done and in the game: bombs (icon, lit bomb, explosion), rock beetle (and its broken
   shell), crystal and dusk bats, Gloom slime and the small one, Rocktopus (PixelLab Custom
   characters, `assets-source/rocktopus/`: body, three rock plates, tentacle, pebble and ink).
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
@@ -300,10 +300,10 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 4: mine carts, rails, points and levers (`test-carts`; art in code)
   - [x] Build step 5: enemies: Gloom slime split, rock beetle, crystal and dusk bats
     (`test-enemies-2`, `test-enemies-2-dark`)
-  - [ ] Build step 6: art. Done: `tiles-gloomstone` (mine wall sections and the kit in
+  - [x] Build step 6: art. Done: `tiles-gloomstone` (mine wall sections and the kit in
     Stone), crystal cluster looks (`test-crystals`), rails, cart and lever (pack art), pegs for
-    gates inside a room (painted; mines and Thornroot colours). Left:
-    bombs. Crumbling floor done (PixelLab, on the mine slab); cracked wall done (the `broken`
+    gates inside a room (painted; mines and Thornroot colours), bombs (icon, lit
+    bomb and explosion, PixelLab draft repainted). Crumbling floor done (PixelLab, on the mine slab); cracked wall done (the `broken`
     wall section, cracked look `mine_wall`, `test-cracked`); timber and rail bumpers done
     (PixelLab; timber tiles in `tiles-gloomstone`, bumpers drawn past each rail end)
   - [x] Build step 7: getting there: `glimmer-lake` and the dark `mines-trail` imported
@@ -313,6 +313,11 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     `-depot`; drafted by `gloomstone-srw.py`), to the bombs
   - [x] Build step 9: rooms 6 to 10 (`gloomstone-storeroom`, `-beetles`, `-gallery`,
     `-switchback`, `-shaft`), to the Tentacle Key
+  - [x] Build step 10: Rocktopus (brain, PixelLab art, `test-boss-2`)
+  - [x] Build step 11: room 11 (`gloomstone-cave`), the shared boss ending, Glow Stone 2, the
+    heart container, the tunnel out, Grandpa's and Pip's lines
+  - [ ] Build step 12: docs (done), then a full playthrough from the lantern, on PC and on a
+    phone (checklist in `docs/plans/dungeon-2.md` §8)
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)

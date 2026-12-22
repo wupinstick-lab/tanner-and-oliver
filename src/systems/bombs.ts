@@ -5,6 +5,8 @@ import {
   BOMB_BLINK_SLOW_MS,
   BOMB_COUNTER,
   BOMB_FUSE_MS,
+  BOMB_SPARK_FPS,
+  BOMB_SPARK_FRAMES,
   BOMB_MAX_COUNTER,
   BOMB_RADIUS,
   BOMB_SET_DISTANCE,
@@ -61,6 +63,12 @@ export function blinkOn(ageMs: number): boolean {
   }
   // The first stretch is plain, the next one flashed, and so on.
   return !on;
+}
+
+/** The lit bomb's frame: the fuse spark flickers all along, the ball flashes on `blinkOn`. */
+export function bombFrame(ageMs: number): string {
+  const spark = Math.floor((ageMs * BOMB_SPARK_FPS) / 1000) % BOMB_SPARK_FRAMES;
+  return `${blinkOn(ageMs) ? 'flash' : 'lit'}-${spark}`;
 }
 
 /** True when any part of the box is within `radius` of the blast's middle. */
