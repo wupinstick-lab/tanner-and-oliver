@@ -1158,6 +1158,54 @@
        "value": "gloomstone_cave"
       }
      ]
+    },
+    {
+     "height": 0,
+     "id": 24,
+     "name": "bombs west",
+     "point": true,
+     "properties": [
+      {
+       "name": "pickup_id",
+       "type": "string",
+       "value": "bombs-5"
+      },
+      {
+       "name": "respawn_ms",
+       "type": "int",
+       "value": 10000
+      }
+     ],
+     "rotation": 0,
+     "type": "pickup",
+     "visible": true,
+     "width": 0,
+     "x": 24.0,
+     "y": 120.0
+    },
+    {
+     "height": 0,
+     "id": 25,
+     "name": "bombs east",
+     "point": true,
+     "properties": [
+      {
+       "name": "pickup_id",
+       "type": "string",
+       "value": "bombs-5"
+      },
+      {
+       "name": "respawn_ms",
+       "type": "int",
+       "value": 10000
+      }
+     ],
+     "rotation": 0,
+     "type": "pickup",
+     "visible": true,
+     "width": 0,
+     "x": 296.0,
+     "y": 120.0
     }
    ],
    "opacity": 1,
@@ -1401,7 +1449,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 24,
+ "nextobjectid": 26,
  "orientation": "orthogonal",
  "properties": [
   {

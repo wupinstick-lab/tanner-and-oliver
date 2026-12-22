@@ -79,7 +79,7 @@ export const HINTS = {
   },
   /** Shown once the boys get the bombs (their `hint` in ITEMS). */
   bombs: {
-    text: 'set a bomb',
+    text: 'bomb, again to throw',
     keys: 'L',
     touchIcon: 'touch-icon-item',
     doneBy: 'item',

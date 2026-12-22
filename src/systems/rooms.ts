@@ -139,6 +139,8 @@ export interface PickupSpot {
   flag?: FlagName;
   /** Only there once this flag is set (a boss's reward, once he's beaten). */
   needsFlag?: FlagName;
+  /** Comes back this long after it's taken, while the boys are still in the room. */
+  respawnMs?: number;
   x: number;
   y: number;
 }
@@ -901,7 +903,18 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           fail(where, `a ${pickupId} lying about needs a flag, so it is only picked up once`);
         }
         const needsFlag = stringProp(obj, 'needs_flag', where, isFlagName);
-        out.pickups.push({ pickupId, flag, needsFlag, x, y });
+        const respawnMs = countProp(obj, 'respawn_ms', where);
+        if (respawnMs !== undefined && flag) {
+          fail(where, 'a pickup with a flag is taken for good, so it cannot have respawn_ms');
+        }
+        out.pickups.push({
+          pickupId,
+          flag,
+          needsFlag,
+          ...(respawnMs !== undefined && { respawnMs }),
+          x,
+          y,
+        });
         break;
       }
       case 'chest':

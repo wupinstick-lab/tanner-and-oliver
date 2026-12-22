@@ -932,6 +932,26 @@ describe('dark rooms, torches and glows', () => {
     expect(usesSmallKeys(objects)).toBe(true);
   });
 
+  it('reads a pickup that comes back, and refuses one that also has a flag', () => {
+    const at = { x: 32, y: 48, point: true };
+    const one = (properties: TiledProperty[]) =>
+      makeMap([{ id: 1, name: '', type: 'pickup', ...at, properties }]);
+    const bombs = [str('pickup_id', 'bombs-5'), int('respawn_ms', 10000)];
+    expect(parseRoomObjects(one(bombs), 'm').pickups).toEqual([
+      {
+        pickupId: 'bombs-5',
+        flag: undefined,
+        needsFlag: undefined,
+        respawnMs: 10000,
+        x: 32,
+        y: 48,
+      },
+    ]);
+    expect(() =>
+      parseRoomObjects(one([...bombs, str('flag', 'pickup_test_keys_key')]), 'm'),
+    ).toThrow(/respawn_ms/);
+  });
+
   it('rejects a lying-about key without a flag, and a lock with an item and a key', () => {
     const at = { x: 32, y: 48, point: true };
     const one = (type: string, properties: TiledProperty[]) =>

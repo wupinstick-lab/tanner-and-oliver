@@ -13,6 +13,7 @@ import {
   blinkOn,
   bombCount,
   bombFrame,
+  bombPress,
   bombMax,
   bombSpot,
   fuseDone,
@@ -110,5 +111,18 @@ describe('setting a bomb down', () => {
 
   it('goes at his feet against a wall', () => {
     expect(bombSpot(feet, 'left', () => false)).toEqual(feet);
+  });
+});
+
+describe('the Item button with bombs', () => {
+  it('has Tanner pull one out, and Oliver set one down', () => {
+    expect(bombPress(true, false, false)).toBe('lift');
+    expect(bombPress(true, false, true)).toBe('lift');
+    expect(bombPress(false, false, true)).toBe('set');
+  });
+
+  it('throws the one held while walking, and sets it down standing still', () => {
+    expect(bombPress(true, true, true)).toBe('throw');
+    expect(bombPress(true, true, false)).toBe('putDown');
   });
 });

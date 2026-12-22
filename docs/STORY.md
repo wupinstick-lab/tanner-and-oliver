@@ -192,6 +192,7 @@ with it, a circle of light surrounds the active boy.
 | Boomerang | Dungeon 1 | Far switches, stun, fetch | `has_boomerang` |
 | Lantern | Pip, after fireflies | Enter dark areas, light torches (works from the inventory; never held or equipped) | `has_lantern` |
 | Bombs | Dungeon 2 | Cracked walls, boulders | `has_bombs` |
+| Big Bomb Bag (idea, not placed yet) | An optional, hidden item quest after Dungeon 2 (where and what: to decide) | Holds 20 bombs instead of 10 (raises `bomb_max`) | `has_big_bomb_bag` (to add) |
 | Glow Stones (3) | Dungeon bosses | Story progress | `glowstone_1..3` |
 
 ## Enemies by area
