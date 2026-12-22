@@ -12,6 +12,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 - [ ] [gloomstone-storeroom] the crates and barrels are dropped in by the script; arrange them in Tiled so it looks like a storeroom.
 - [ ] [gloomstone-depot] the timber frames along the cart lane are one piece repeated; mix in posts, logs and crates in Tiled.
 - [ ] [gloomstone-gate, gloomstone-beetles, gloomstone-cave] the `violet_tiny` crystal (`CRYSTAL_LOOKS`, `assets-source/objects/mine-crystals/cut.py`) sits on a dark square and reads as a purple bomb-able floor tile; recut it with no backing so it looks like a small crystal on the floor, or swap it for `violet_sprigs`.
+- [ ] [lighthouse-hill] by the path near the lighthouse, the lower-left corner of a stone wall and a wooden post stick out over the dirt path; pull them back so the wall ends at the path's grass edge.
 - [ ] [mines-trail] the chest on the ledge north of the path (map x 21, y 2) is a Decor tile, not a `chest` object, so it can't be opened. Make it a real chest or swap it for a crate.
 - [ ] [rock beetle] in its shell-broken frames the purple hole turns cyan for a frame or two (south walk, east hurt) and fills in on the north hurt. Recolour those pixels in `assets-source/rock-beetle/clean.py`.
 - [ ] [whispering-woods] the thorn bush's rim thorns are painted at fixed spots, so in some rustle frames one floats a pixel off the leaves. Move them per frame in `assets-source/objects/thorn-bush/pack.py`.

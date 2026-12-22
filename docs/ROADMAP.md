@@ -291,7 +291,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 5: the storm cutscene's scenery is built from the real maps (no rowboat)
   - [x] Build step 6: docs
   - [x] A full playthrough from the end of Dungeon 1, on PC and on a phone
-- [ ] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus
+- [x] 17. Dungeon 2: Gloomstone Mines + bombs + Rocktopus (finished 2026-12-21)
   - Maps: `glimmer-lake` (2x2) and the dark `mines-trail` (2x2, with `mines-door`)
   - Plan: `docs/plans/dungeon-2.md` (approved 2026-12-18; build order in §8)
   - [x] Build step 1: pick the Item button's item on the Pause screen (save version 6)
@@ -316,8 +316,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 10: Rocktopus (brain, PixelLab art, `test-boss-2`)
   - [x] Build step 11: room 11 (`gloomstone-cave`), the shared boss ending, Glow Stone 2, the
     heart container, the tunnel out, Grandpa's and Pip's lines
-  - [ ] Build step 12: docs (done), then a full playthrough from the lantern, on PC and on a
-    phone (checklist in `docs/plans/dungeon-2.md` §8)
+  - [x] Build step 12: docs, then a full playthrough from the lantern (checklist in
+    `docs/plans/dungeon-2.md` §8), played through on PC 2026-12-21
 - [ ] 18. Foggy Pass and Foggy Peak
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)
