@@ -48,6 +48,8 @@ export function rectsOverlap(a: Rect, b: Rect): boolean {
 export interface Hittable {
   hurtbox: Rect;
   canHurt: boolean;
+  /** Blows go straight through it for now (a fog wisp out of the lantern light). */
+  passesThrough?: boolean;
 }
 
 /** The first enemy touching the leader's hurtbox that is able to hurt him, if any. */
@@ -61,7 +63,9 @@ export function bladeTargets<T extends Hittable>(
   blade: Rect,
   alreadyHit: ReadonlySet<T>,
 ): T[] {
-  return enemies.filter((enemy) => !alreadyHit.has(enemy) && rectsOverlap(blade, enemy.hurtbox));
+  return enemies.filter(
+    (enemy) => !alreadyHit.has(enemy) && !enemy.passesThrough && rectsOverlap(blade, enemy.hurtbox),
+  );
 }
 
 /**

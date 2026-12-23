@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 18, Foggy Pass and Foggy Peak
 
 The climb from the mines trail to Morty's Cloud Tower. **Status: approved** on
-2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps, 2026-12-22).
+2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps) and step 2 (the fog wisp), 2026-12-22.
 
 Sources: `docs/STORY.md` (Dungeon 3 "Getting there", the enemy roster, gating rules),
 `docs/plans/overworld.md` (crossings C and D, `tower-door`), `docs/ART.md`, the two maps
@@ -117,6 +117,12 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    leader straight back through the door.
 2. **Fog wisp**: brain, entity and `test-wisp`. Tests cover the fade cycle, "only hit in the
    light", stun, touch, and the blast. Placeholder art at first (a tinted soft blob).
+   **Done 2026-12-22**: brain `drifter` (`systems/wispBrain.ts`, `entities/FogWisp.ts`,
+   `fog_wisp` in ENEMIES, loot `fog_wisp`). Enemies may have `passesThrough` (the sword, thrown
+   things, carts and the boomerang skip it) and `setLit` (WorldScene tells it each frame whether
+   the boys' lantern circles are on it, in any map, so the pass's mist only has to draw them).
+   The placeholder is a little Gloom ghost in `placeholderArt.ts` (`fog-wisp`). Test map
+   `test-wisp.tmj` (dark, no door; `assets-source/maps/test-wisp.py`).
 3. **Mist on the pass**: the overlay, the drifting fog and the lantern circle. You pick from a
    picture first.
 4. **Art**. Search the packs first and write the picks in `docs/asset-needs.md`: the

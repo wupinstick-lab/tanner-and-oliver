@@ -1044,7 +1044,15 @@ they're done, and keep this section in sync with it.
   `d2_cleared` lifts its fog (the boulders still need bombs); an `inspect` may take
   `until_flag`, so the trail's fog line goes with it. The peak's `tower-door` is an inspect
   (`tower_door`) until Dungeon 3's `tower-gate` exists; its spawn is kept. Gloom slimes on
-  both, arrival lines in `src/data/dialogue/foggy.ts`. Next: build step 2, the fog wisp.
+  both, arrival lines in `src/data/dialogue/foggy.ts`. Build step 2, the fog wisp (`drifter`
+  brain, `fog_wisp`; `systems/wispBrain.ts`, `entities/FogWisp.ts`): fades in and out
+  (`shownMs`, `fadeMs`, `fadedMs`; faded it can't hurt or be hurt) and drifts after the leader
+  over pits. An Enemy may have `passesThrough` (sword, thrown things, carts and the boomerang
+  skip it) and `setLit`: WorldScene tells it each frame whether the boys' lantern circles
+  (`lanternCircles`, any map, once the team has the lantern) are on it; only then do blows
+  land. A blast lands whenever it's shown. In the dark it gives a faint violet glow
+  (`glowingWisps`). Placeholder art `fog-wisp` in `placeholderArt.ts`. Test map `test-wisp`
+  (dark, no door). Next: build step 3, the mist on the pass.
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

@@ -40,6 +40,13 @@ export interface Enemy {
   readonly defeated: boolean;
   /** Flies over pits (bats); walls still stop it. */
   readonly flies?: boolean;
+  /**
+   * Blows, thrown things, carts and the boomerang go straight through it (a fog wisp that is
+   * faded, or out of the boys' lantern light). A bomb's blast still reaches it (`takeHit`).
+   */
+  readonly passesThrough?: boolean;
+  /** Told each frame whether the boys' lantern light is on it (the fog wisp). */
+  setLit?(lit: boolean): void;
   /** Is given the room's walkable test, for enemies that need to see past walls. */
   setGround?(walkable: (x: number, y: number) => boolean): void;
   /** `others` is every enemy in the room (King Croakwart counts the slimes about). */

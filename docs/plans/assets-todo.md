@@ -86,7 +86,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Asset | Status |
 |-------|--------|
 | Foggy mountain trail tiles | cliffs done (slate kit in `tiles-outdoors`); trail ground and fog to do |
-| Fog wisp (16x16) | new |
+| Fog wisp (16x16) | in the game as a code placeholder (`fog-wisp` in `placeholderArt.ts`); real art in Foggy build step 4 |
 | Drifting fog sprites | partly made (`gloom-fog.png`) |
 
 ## Step 19: Dungeon 3, Morty's Cloud Tower

@@ -14,6 +14,7 @@ export const ENEMY_BRAINS = [
   'charger',
   'swooper',
   'rocktopus',
+  'drifter',
 ] as const;
 export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 
@@ -182,6 +183,34 @@ export interface SwooperDef extends EnemyBaseDef {
 }
 
 /**
+ * A fading floater (the fog wisp): fades in and out of the fog and drifts after the leader in
+ * a gentle wave, over pits. Blows and the boomerang only touch it while it's shown and in the
+ * boys' lantern light (docs/plans/foggy.md §3); a bomb's blast lands whenever it's shown.
+ */
+export interface DrifterDef extends EnemyBaseDef {
+  brain: 'drifter';
+  driftSpeed: number;
+  /** Drifts after the leader inside chaseRadius; hovers where it is beyond giveUpRadius (px). */
+  chaseRadius: number;
+  giveUpRadius: number;
+  /** The drift's side-to-side sway: how wide (px) and how often. */
+  waveAmplitude: number;
+  wavePeriodMs: number;
+  /** How high it floats (px) and how much it bobs, every bobPeriodMs. */
+  flyHeight: number;
+  bobPx: number;
+  bobPeriodMs: number;
+  /** The fade cycle: shown, fading out, faded (harmless, untouchable), fading back in. */
+  shownMs: number;
+  fadeMs: number;
+  fadedMs: number;
+  /** How much of it shows while it's out of the lantern light (0..1). */
+  unlitAlpha: number;
+  /** Its faint light in dark rooms, seen even outside the boys' light. */
+  glow: GlowColor;
+}
+
+/**
  * Rocktopus, Dungeon 2's boss: his fight's numbers are in src/data/bosses.ts and its rules in
  * src/systems/rocktopusBrain.ts. His body frames are 80x64, his tentacles' 68x68.
  */
@@ -209,7 +238,8 @@ export type EnemyDef =
   | CroakwartEnemyDef
   | ChargerDef
   | SwooperDef
-  | RocktopusEnemyDef;
+  | RocktopusEnemyDef
+  | DrifterDef;
 
 const GLOOM_SLIME_BASE = {
   brain: 'hopper',
@@ -433,6 +463,32 @@ export const ENEMIES = {
     body: { width: 44, height: 12 },
     hurtbox: { width: 48, height: 44 },
     hurtMs: ROCKTOPUS.flinchMs,
+  },
+  fog_wisp: {
+    id: 'fog_wisp',
+    brain: 'drifter',
+    loot: 'fog_wisp',
+    // Drawn in code until its art is made (build step 4): placeholderArt.ts.
+    sheets: { idle: 'fog-wisp', move: 'fog-wisp' },
+    feetY: 16,
+    maxHp: 2,
+    contactDamage: 1,
+    body: { width: 8, height: 4 },
+    hurtbox: { width: 14, height: 14 },
+    hurtMs: 300,
+    driftSpeed: 22,
+    chaseRadius: 88,
+    giveUpRadius: 140,
+    waveAmplitude: 4,
+    wavePeriodMs: 900,
+    flyHeight: 8,
+    bobPx: 2,
+    bobPeriodMs: 1100,
+    shownMs: 2600,
+    fadeMs: 500,
+    fadedMs: 1400,
+    unlitAlpha: 0.45,
+    glow: 'violet',
   },
 } as const satisfies Record<string, EnemyDef>;
 
