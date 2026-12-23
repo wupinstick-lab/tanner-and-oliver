@@ -319,8 +319,16 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 12: docs, then a full playthrough from the lantern (checklist in
     `docs/plans/dungeon-2.md` §8), played through on PC 2026-12-21
 - [ ] 18. Foggy Pass and Foggy Peak
+  - Plan: `docs/plans/foggy.md` (approved 2026-12-21; build order in §6)
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)
+  - [x] Build step 1: both maps in (`import-foggy.py`), the trail's fog lifts with `d2_cleared`,
+    the tower door is a sign until step 19, arrival lines
+  - [ ] Build step 2: fog wisp (`test-wisp`)
+  - [ ] Build step 3: mist on the pass
+  - [ ] Build step 4: art (wisp, drifting fog)
+  - [ ] Build step 5: enemies placed, the peak's fog door, lines
+  - [ ] Build step 6: docs, then a playthrough from the end of Dungeon 2
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
