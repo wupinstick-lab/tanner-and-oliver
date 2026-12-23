@@ -421,6 +421,11 @@ export interface Room {
    * other glows light up. Unlike `dark`, it needs no lantern.
    */
   dusk: boolean;
+  /**
+   * Gloom haze outdoors (Foggy Pass): a purple-grey shade over the map that the boys' lantern
+   * clears a circle in, so it shows where blows can land on a fog wisp.
+   */
+  mist: boolean;
   objects: RoomObjects;
   defaultSpawn: Spawn;
 }
@@ -990,7 +995,7 @@ export function isDarkMap(map: TiledMap, mapName: string): boolean {
 }
 
 /** A bool map property (Map > Map Properties in Tiled); false when the map hasn't got it. */
-function mapFlag(map: TiledMap, mapName: string, name: 'dark' | 'dusk'): boolean {
+function mapFlag(map: TiledMap, mapName: string, name: 'dark' | 'dusk' | 'mist'): boolean {
   const value = map.properties?.find((p) => p.name === name)?.value;
   if (value === undefined) return false;
   if (typeof value !== 'boolean') fail(mapName, `the ${name} property must be a bool`);
@@ -1025,6 +1030,7 @@ export function parseRoom(key: MapKey, map: TiledMap): Room {
     collision: collisionGrid(map, key),
     dark: isDarkMap(map, key),
     dusk: mapFlag(map, key, 'dusk'),
+    mist: mapFlag(map, key, 'mist'),
     objects,
     defaultSpawn,
   };

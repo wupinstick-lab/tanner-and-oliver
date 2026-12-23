@@ -1052,7 +1052,12 @@ they're done, and keep this section in sync with it.
   (`lanternCircles`, any map, once the team has the lantern) are on it; only then do blows
   land. A blast lands whenever it's shown. In the dark it gives a faint violet glow
   (`glowingWisps`). Placeholder art `fog-wisp` in `placeholderArt.ts`. Test map `test-wisp`
-  (dark, no door). Next: build step 3, the mist on the pass.
+  (dark, no door). Build step 3, the mist: a map with the bool property `mist` (only
+  `foggy-pass`) gets the Darkness overlay in ART.md's Gloom `#3c2a5a` (`MIST_COLOR`,
+  `MIST_ALPHA`; look B, picked from `assets-source/objects/mist/mist-options.png`), and the
+  lantern clears the boys' circles in it (no warm glow). Puffs drift east over it, wrapping
+  round (`entities/MistPuffs.ts`, `systems/mist.ts`, `MIST_PUFFS` in `src/data/fog.ts`).
+  Next: build step 4, the wisp and drifting fog art.
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

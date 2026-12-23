@@ -4,6 +4,23 @@
  */
 export const FOG_LOOK = 'fog';
 
+/**
+ * Big soft puffs drifting slowly across a misty map (Foggy Pass), over the haze: the fog
+ * wall's puff at twice the size, flat Gloom lilac, see-through.
+ */
+export const MIST_PUFFS = {
+  texture: 'gloom-fog',
+  /** Whole pixels only (CLAUDE.md): each puff pixel is drawn 2x2. */
+  scale: 2,
+  tint: 0x8a6ac0,
+  alpha: 0.45,
+  /** One puff for every this many px of map area, so a bigger map gets more. */
+  areaPerPuff: 14_000,
+  /** px a second, to the east; each puff a little faster or slower than the last. */
+  speed: 5,
+  speedSpread: 2,
+} as const;
+
 export const FOG_WALL = {
   texture: 'gloom-fog',
   alpha: 0.9,

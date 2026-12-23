@@ -10713,5 +10713,12 @@
  "tilewidth": 16,
  "type": "map",
  "version": "1.10",
- "width": 40
+ "width": 40,
+ "properties": [
+  {
+   "name": "mist",
+   "type": "bool",
+   "value": true
+  }
+ ]
 }
