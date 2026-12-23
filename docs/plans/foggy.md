@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 18, Foggy Pass and Foggy Peak
 
 The climb from the mines trail to Morty's Cloud Tower. **Status: approved** on
-2026-12-21, with the recommended answers in §7.
+2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps, 2026-12-22).
 
 Sources: `docs/STORY.md` (Dungeon 3 "Getting there", the enemy roster, gating rules),
 `docs/plans/overworld.md` (crossings C and D, `tower-door`), `docs/ART.md`, the two maps
@@ -111,6 +111,10 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    the flag `d2_cleared`, and change the `pass-fog` line. Add both maps to `maps.ts`; routes
    are checked by `maps.test.ts` and `world.test.ts`. Add arrival lines and the tower sign.
    The wisps aren't in yet.
+   **Done 2026-12-22** (`assets-source/maps/import-foggy.py`). Lines in
+   `src/data/dialogue/foggy.ts`. An `inspect` now takes `until_flag`, so the trail's fog line
+   goes with the fog. The slimes nearest each south door moved back, since one knocked the
+   leader straight back through the door.
 2. **Fog wisp**: brain, entity and `test-wisp`. Tests cover the fade cycle, "only hit in the
    light", stun, touch, and the blast. Placeholder art at first (a tinted soft blob).
 3. **Mist on the pass**: the overlay, the drifting fog and the lantern circle. You pick from a

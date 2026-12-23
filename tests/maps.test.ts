@@ -552,15 +552,19 @@ describe('the way to the Gloomstone Mines', () => {
     expect(bats).toHaveLength(2);
   });
 
-  it('shuts the pass north behind flagged boulders and a fog wall that never opens yet', () => {
-    expect(trail.objects.doors.map((d) => d.name).sort()).toEqual(['mines-door', 'west-edge']);
+  it('shuts the pass north behind flagged boulders and a fog wall that lifts after D2', () => {
+    expect(trail.objects.doors.map((d) => d.name).sort()).toEqual([
+      'mines-door',
+      'north-edge',
+      'west-edge',
+    ]);
     expect(trail.objects.boulders.map((b) => b.flag)).toEqual([
       'boulder_mines_trail_1',
       'boulder_mines_trail_2',
       'boulder_mines_trail_3',
     ]);
     const fog = trail.objects.fogWalls;
-    expect(fog.map((f) => f.flag)).toEqual([undefined]);
+    expect(fog.map((f) => f.flag)).toEqual(['d2_cleared']);
     const start = spawnOf(trail, 'west-edge');
     const stairs = {
       x: fog[0]!.x,
@@ -568,13 +572,68 @@ describe('the way to the Gloomstone Mines', () => {
       width: fog[0]!.width,
       height: TILE_SIZE,
     };
+    const north = doorOf(trail, 'north-edge');
     // The boulders stand on the foot of the stairs until a bomb breaks them...
     expect(reaches(walkFrom(trail, start, [...fog, ...boulderBoxes]), stairs)).toBe(false);
-    // ...and then the fog still stops the boys, with something to read.
-    const top = { x: fog[0]!.x, y: 0, width: fog[0]!.width, height: 4 };
+    // ...then the fog still stops the boys until Dungeon 2 is cleared...
     expect(reaches(walkFrom(trail, start, fog), stairs)).toBe(true);
-    expect(reaches(walkFrom(trail, start, fog), top)).toBe(false);
-    expect(trail.objects.inspects.some((i) => rectsOverlap(i, fog[0]!))).toBe(true);
+    expect(reaches(walkFrom(trail, start, fog), north)).toBe(false);
+    expect(reaches(walkFrom(trail, start, []), north)).toBe(true);
+    // ...and its line goes with it.
+    const line = trail.objects.inspects.find((i) => rectsOverlap(i, fog[0]!))!;
+    expect(line.untilFlag).toBe('d2_cleared');
+  });
+});
+
+describe('Foggy Pass and Foggy Peak', () => {
+  const pass = rooms['foggy-pass'];
+  const peak = rooms['foggy-peak'];
+  const spawnOf = (room: typeof pass, name: string) =>
+    room.objects.spawns.find((s) => s.name === name)!;
+  const doorOf = (room: typeof pass, name: string) =>
+    room.objects.doors.find((d) => d.name === name)!;
+  const reaches = (spots: readonly Point[], area: Rect) =>
+    spots.some(({ x, y }) => rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), area));
+
+  it('leads up the pass to the dark peak', () => {
+    expect(pass.dark).toBe(false);
+    expect(peak.dark).toBe(true);
+    const spots = walkFrom(pass, spawnOf(pass, 'south-edge'), []);
+    expect(reaches(spots, doorOf(pass, 'north-edge'))).toBe(true);
+  });
+
+  it('has a sign on the tower door, and no door in, until Dungeon 3 is built', () => {
+    expect(peak.objects.doors.map((d) => d.name)).toEqual(['south-edge']);
+    const sign = peak.objects.inspects.find((i) => i.dialogueId === 'tower_door')!;
+    expect(sign).toBeDefined();
+    expect(isWalkable(peak, sign.x + sign.width / 2, sign.y + sign.height / 2)).toBe(false);
+    const spots = walkFrom(peak, spawnOf(peak, 'south-edge'), []);
+    const below = { x: sign.x, y: sign.y + sign.height, width: sign.width, height: 4 };
+    expect(reaches(spots, below)).toBe(true);
+  });
+
+  it('has Gloom slimes, not green ones', () => {
+    for (const room of [pass, peak]) {
+      expect(room.objects.enemies.length).toBeGreaterThan(0);
+      expect(room.objects.enemies.every((e) => e.enemyId === 'gloom_slime')).toBe(true);
+    }
+  });
+
+  it('greets the boys on the way in, not where they arrive', () => {
+    for (const [room, flag] of [
+      [pass, 'trigger_foggy_pass_arrive'],
+      [peak, 'trigger_foggy_peak_arrive'],
+    ] as const) {
+      const trigger = room.objects.triggers.find((t) => t.flag === flag)!;
+      const start = spawnOf(room, 'south-edge');
+      const inside = (x: number, y: number) =>
+        x >= trigger.x &&
+        x < trigger.x + trigger.width &&
+        y >= trigger.y &&
+        y < trigger.y + trigger.height;
+      expect(inside(start.x, start.y)).toBe(false);
+      expect(walkFrom(room, start, []).some(({ x, y }) => inside(x, y))).toBe(true);
+    }
   });
 });
 
@@ -583,6 +642,7 @@ describe('test-dark', () => {
 
   it('is one of the dark rooms, and the boys can walk to its doorway', () => {
     expect(keys.filter((k) => rooms[k].dark).sort()).toEqual([
+      'foggy-peak',
       'gloomstone-beetles',
       'gloomstone-carts',
       'gloomstone-cave',

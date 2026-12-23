@@ -228,10 +228,27 @@ export const MAPS = {
     ],
     defaultSpawn: 'west-edge',
   },
-  /** The dark trail to the Gloomstone Mines; the pass north stays fogged until Foggy Pass is in. */
+  /** The dark trail to the Gloomstone Mines; its stairs north to Foggy Pass fog up until D2. */
   'mines-trail': {
     tilesets: ['tiles-exterior', 'tiles-outdoors', 'tiles-pines', 'tiles-trail'],
     defaultSpawn: 'west-edge',
+  },
+  /** Up the trail's stairs once Dungeon 2 is cleared: the rocky way to the peak (step 18). */
+  'foggy-pass': {
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-village-coast',
+      'tiles-pines',
+      'tiles-pass',
+    ],
+    defaultSpawn: 'south-edge',
+  },
+  /** The dark cliff top over the pass, where Morty's Cloud Tower stands (Dungeon 3's door). */
+  'foggy-peak': {
+    tilesets: ['tiles-exterior', 'tiles-outdoors', 'tiles-pines', 'tiles-peak'],
+    defaultSpawn: 'south-edge',
   },
   /** Pip's lighthouse on the north coast, up the stairs from the meadow. */
   'lighthouse-hill': {

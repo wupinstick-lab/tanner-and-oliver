@@ -273,6 +273,8 @@ export interface TriggerSpot extends Rect {
 /** Something drawn on the tiles that the boys can look at with Interact (a sign, a telescope). */
 export interface InspectSpot extends Rect {
   dialogueId: DialogueId;
+  /** Gone once this flag is set (a line about fog that has since lifted). */
+  untilFlag?: FlagName;
 }
 
 /** A barrier that is gone once its flag is set. */
@@ -703,6 +705,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.inspects.push({
           ...rectOf(obj, where),
           dialogueId: requiredProp(obj, 'dialogue_id', where, isDialogue),
+          untilFlag: stringProp(obj, 'until_flag', where, isFlagName),
         });
         break;
       case 'gate': {

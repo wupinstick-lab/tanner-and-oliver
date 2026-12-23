@@ -2477,7 +2477,11 @@ export class WorldScene extends Phaser.Scene {
   private inspectable(): InspectSpot | undefined {
     const { sprite, facing } = this.leader;
     // Placed by the middle of its bottom edge, like a chest.
-    const atFeet = this.room.objects.inspects.map((spot) => ({
+    const state = getState();
+    const shown = this.room.objects.inspects.filter((spot) =>
+      spotShows(spot, (flag) => hasFlag(state, flag)),
+    );
+    const atFeet = shown.map((spot) => ({
       x: spot.x + spot.width / 2,
       y: spot.y + spot.height,
       spot,
