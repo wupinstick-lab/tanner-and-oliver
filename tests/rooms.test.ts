@@ -701,6 +701,15 @@ describe('dark rooms, torches and glows', () => {
     expect(() => parseRoom('test-room', wrong)).toThrow('dusk property must be a bool');
   });
 
+  it('reads the map-level mist property, no mist when missing', () => {
+    const clear = makeMap([spawn(1, 'start', 24, 40)]);
+    const misty = { ...clear, properties: [bool('mist', true)] };
+    expect(parseRoom('test-room', clear).mist).toBe(false);
+    expect(parseRoom('test-room', misty)).toMatchObject({ mist: true, dark: false, dusk: false });
+    const wrong = { ...clear, properties: [str('mist', 'yes')] };
+    expect(() => parseRoom('test-room', wrong)).toThrow('mist property must be a bool');
+  });
+
   it('reads torches by name, with their flag from the map', () => {
     const map = makeMap([torch(1, 'a'), torch(2, 'b', 24)]);
     expect(parseRoomObjects(map, 'test-dark').torches).toEqual([

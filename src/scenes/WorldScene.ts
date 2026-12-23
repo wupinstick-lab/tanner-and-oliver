@@ -164,6 +164,8 @@ import {
   BAT_SEEN_FADE_PX,
   DUSK_ALPHA,
   DUSK_COLOR,
+  MIST_ALPHA,
+  MIST_COLOR,
   GLOW_ALPHA,
   GLOW_COLORS,
   LANTERN_GLOW_ALPHA,
@@ -174,6 +176,7 @@ import {
 import { seenInLight } from '../systems/lighting';
 import { Bat } from '../entities/Bat';
 import { FogWisp } from '../entities/FogWisp';
+import { MistPuffs } from '../entities/MistPuffs';
 import { inBoyLight, type LightCircle } from '../systems/wispBrain';
 import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
 import { CRYSTAL_LOOKS, type CrystalLook } from '../data/crystals';
@@ -257,6 +260,8 @@ const ABOVE_DEPTH = 10_000;
 /** A dark room's overlay covers everything, roofs and treetops too; glows shine over it. */
 const DARK_DEPTH = ABOVE_DEPTH + 0.5;
 const GLOW_DEPTH = ABOVE_DEPTH + 0.6;
+/** The mist's drifting puffs lie over the haze, under the glows. */
+const MIST_PUFF_DEPTH = DARK_DEPTH + 0.05;
 /** Fireflies glow over the dusk and the dark, so they stay bright. */
 const FIREFLY_DEPTH = GLOW_DEPTH + 0.1;
 /** Space between the top of a chest and the "!" bubble over it (px). */
@@ -356,6 +361,7 @@ export class WorldScene extends Phaser.Scene {
   private pedestals: Pedestal[] = [];
   private clearGates!: ClearGates;
   private fogWalls!: FogWalls;
+  private mistPuffs?: MistPuffs;
   /** The "!" shown over an NPC the leader can talk to. */
   private talkBubble!: Phaser.GameObjects.Image;
   /** Game frame in which the last conversation closed. */
@@ -573,7 +579,12 @@ export class WorldScene extends Phaser.Scene {
       ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH)
       : this.room.dusk
         ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, DUSK_ALPHA, DUSK_COLOR)
-        : undefined;
+        : this.room.mist
+          ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, MIST_ALPHA, MIST_COLOR)
+          : undefined;
+    this.mistPuffs = this.room.mist
+      ? new MistPuffs(this, this.room.widthPx, this.room.heightPx, MIST_PUFF_DEPTH)
+      : undefined;
     this.updateDarkness(0);
 
     const { widthPx, heightPx } = this.room;
@@ -593,6 +604,7 @@ export class WorldScene extends Phaser.Scene {
     // Lights keep flickering and fog drifting while the boys talk or change rooms.
     this.updateDarkness(delta);
     this.fogWalls.update(delta);
+    this.mistPuffs?.update(delta);
     if (!modes.acceptsGameplayInput) {
       this.controls.clearPresses();
       return;
@@ -2201,9 +2213,12 @@ export class WorldScene extends Phaser.Scene {
     if (!this.darkness) return;
     const state = getState();
     const lights: LightSource[] = [];
-    // At dusk the boys can see without the lantern, so it gives no light there.
-    if (this.room.dark && boysGiveLight(state)) {
-      const lantern = { color: GLOW_COLORS.firefly, alpha: LANTERN_GLOW_ALPHA };
+    // At dusk the boys can see without the lantern, so it gives no light there. In the mist it
+    // clears a circle (where blows land on a fog wisp), with no warm glow: it's daytime.
+    if ((this.room.dark || this.room.mist) && boysGiveLight(state)) {
+      const lantern = this.room.dark
+        ? { color: GLOW_COLORS.firefly, alpha: LANTERN_GLOW_ALPHA }
+        : undefined;
       const at = (boy: Boy) => ({ x: boy.sprite.x, y: boy.sprite.y - LANTERN_HEIGHT });
       const kind = this.inkedMs > 0 ? 'inked' : 'leader';
       lights.push({ id: 'leader', kind, ...at(this.leader), glow: lantern });

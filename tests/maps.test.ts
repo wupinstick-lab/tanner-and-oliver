@@ -595,8 +595,9 @@ describe('Foggy Pass and Foggy Peak', () => {
   const reaches = (spots: readonly Point[], area: Rect) =>
     spots.some(({ x, y }) => rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), area));
 
-  it('leads up the pass to the dark peak', () => {
+  it('leads up the misty pass to the dark peak', () => {
     expect(pass.dark).toBe(false);
+    expect(keys.filter((k) => rooms[k].mist)).toEqual(['foggy-pass']);
     expect(peak.dark).toBe(true);
     const spots = walkFrom(pass, spawnOf(pass, 'south-edge'), []);
     expect(reaches(spots, doorOf(pass, 'north-edge'))).toBe(true);

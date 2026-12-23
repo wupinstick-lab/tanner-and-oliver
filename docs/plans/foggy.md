@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 18, Foggy Pass and Foggy Peak
 
 The climb from the mines trail to Morty's Cloud Tower. **Status: approved** on
-2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps) and step 2 (the fog wisp), 2026-12-22.
+2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps), step 2 (the fog wisp) and step 3 (the mist), 2026-12-22.
 
 Sources: `docs/STORY.md` (Dungeon 3 "Getting there", the enemy roster, gating rules),
 `docs/plans/overworld.md` (crossings C and D, `tower-door`), `docs/ART.md`, the two maps
@@ -125,6 +125,12 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    `test-wisp.tmj` (dark, no door; `assets-source/maps/test-wisp.py`).
 3. **Mist on the pass**: the overlay, the drifting fog and the lantern circle. You pick from a
    picture first.
+   **Done 2026-12-22**: look B, "Gloom haze" (ART.md's `#3c2a5a`, at 50%), picked from
+   `assets-source/objects/mist/mist-options.png` (`options.py` there). A map with the bool
+   property `mist` (only `foggy-pass`) gets the Darkness overlay in that colour; with the
+   lantern the boys' circles are cleared out of it (no warm glow: it's daytime). Puffs drift
+   east over it (`entities/MistPuffs.ts`, `systems/mist.ts`, `MIST_PUFFS` in `data/fog.ts`):
+   the fog wall's puff at 2x, flat Gloom lilac `#8a6ac0`, see-through, wrapping round.
 4. **Art**. Search the packs first and write the picks in `docs/asset-needs.md`: the
    Dungeon pack's flame ghost (`mz-characters` 59) recoloured to Gloom purple, or a PixelLab
    Custom character if it doesn't hold up. Needed: drift and fade frames, hurt, and a poof.

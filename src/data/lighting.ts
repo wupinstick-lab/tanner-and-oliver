@@ -19,6 +19,12 @@ export const NIGHT_ALPHA = 0.7;
  */
 export const DUSK_COLOR = 0x1c345a;
 export const DUSK_ALPHA = 0.38;
+/**
+ * Gloom haze (a map's `mist` property, Foggy Pass): ART.md's purple-grey Gloom overlay, which
+ * the lantern clears a circle in. Look B, picked from `assets-source/objects/mist/mist-options.png`.
+ */
+export const MIST_COLOR = 0x3c2a5a;
+export const MIST_ALPHA = 0.5;
 
 /** How many brightness steps a light has, counting "no light". More steps, smoother fade. */
 export const LIGHT_LEVELS = 8;
