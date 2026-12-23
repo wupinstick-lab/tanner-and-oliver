@@ -5,15 +5,16 @@
 export const FOG_LOOK = 'fog';
 
 /**
- * Big soft puffs drifting slowly across a misty map (Foggy Pass), over the haze: the fog
- * wall's puff at twice the size, flat Gloom lilac, see-through.
+ * Big clouds drifting slowly across a misty map (Foggy Pass), over the haze: the Overworld
+ * pack's four clouds in Gloom purple (look C, assets-source/objects/fog-wisp/cut-clouds.py),
+ * at twice their size, see-through. The puffs take the frames in turn.
  */
 export const MIST_PUFFS = {
-  texture: 'gloom-fog',
-  /** Whole pixels only (CLAUDE.md): each puff pixel is drawn 2x2. */
+  texture: 'mist-clouds',
+  frames: ['cloud-0', 'cloud-1', 'cloud-2', 'cloud-3'],
+  /** Whole pixels only (CLAUDE.md): each cloud pixel is drawn 2x2. */
   scale: 2,
-  tint: 0x8a6ac0,
-  alpha: 0.45,
+  alpha: 0.55,
   /** One puff for every this many px of map area, so a bigger map gets more. */
   areaPerPuff: 14_000,
   /** px a second, to the east; each puff a little faster or slower than the last. */

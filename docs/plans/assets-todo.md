@@ -86,8 +86,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Asset | Status |
 |-------|--------|
 | Foggy mountain trail tiles | cliffs done (slate kit in `tiles-outdoors`); trail ground and fog to do |
-| Fog wisp (16x16) | in the game as a code placeholder (`fog-wisp` in `placeholderArt.ts`); real art in Foggy build step 4 |
-| Drifting fog sprites | in the game: the mist on Foggy Pass reuses `gloom-fog.png` at 2x, flat lilac (`MIST_PUFFS`); softer puffs of its own could come with build step 4 |
+| Fog wisp (32x32 frames) | done 2026-12-22: PixelLab Custom character (mist swirl, gold eyes), one 8-frame `fog-wisp-drift` loop that blinks, packed by `assets-source/fog-wisp/pack.py` |
+| Drifting fog sprites | done 2026-12-22: the Overworld pack's four clouds in Gloom purple, drawn at 2x over Foggy Pass (`mist-clouds`, `assets-source/objects/fog-wisp/cut-clouds.py`; `MIST_PUFFS`) |
 
 ## Step 19: Dungeon 3, Morty's Cloud Tower
 | Asset | Status |

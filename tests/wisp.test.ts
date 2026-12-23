@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ENEMIES } from '../src/data/enemies';
 import { LOOT_TABLES } from '../src/data/loot';
 import { LIGHT_KINDS } from '../src/data/lighting';
-import { PLACEHOLDER_TEXTURES } from '../src/data/placeholderArt';
+import { SPRITE_SHEETS } from '../src/data/sprites';
 import { bladeTargets, harmfulTouch } from '../src/systems/combat';
 import {
   cycleStartMs,
@@ -97,11 +97,11 @@ describe('blows and a wisp they pass through', () => {
 });
 
 describe('fog wisp data', () => {
-  it('has its loot table, a glow and its placeholder picture', () => {
+  it('has its loot table, a glow and its drift sheet', () => {
     expect(WISP.brain).toBe('drifter');
     expect(LOOT_TABLES[WISP.loot]).toBeDefined();
     expect(WISP.glow).toBe('violet');
-    expect(PLACEHOLDER_TEXTURES.map((t) => t.key)).toContain(WISP.sheets.idle);
+    expect(SPRITE_SHEETS.map((s) => s.key)).toContain(WISP.sheets.idle);
   });
 
   it('takes one Tanner hit or two Oliver hits, and half a heart on touch', () => {

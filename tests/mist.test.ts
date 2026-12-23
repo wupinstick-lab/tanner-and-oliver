@@ -3,6 +3,15 @@ import { MIST_PUFFS } from '../src/data/fog';
 import { MIST_ALPHA, MIST_COLOR } from '../src/data/lighting';
 import { puffCount, puffStarts, puffX } from '../src/systems/mist';
 
+const CLOUD_ATLAS = Object.values(
+  import.meta.glob<{ frames: Record<string, unknown> }>(
+    '../public/assets/sprites/mist-clouds.json',
+    {
+      eager: true,
+      import: 'default',
+    },
+  ),
+)[0];
 const WIDTH = 640;
 const HEIGHT = 176;
 const PUFF_W = 96;
@@ -17,6 +26,10 @@ describe('the mist over Foggy Pass', () => {
 
   it('draws its puffs at a whole-number size', () => {
     expect(Number.isInteger(MIST_PUFFS.scale)).toBe(true);
+  });
+
+  it('takes every cloud from its sheet', () => {
+    for (const frame of MIST_PUFFS.frames) expect(CLOUD_ATLAS?.frames[frame]).toBeDefined();
   });
 });
 
