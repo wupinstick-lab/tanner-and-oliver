@@ -125,7 +125,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Dusk bat | made (recolour of the crystal bat) | no bat in the packs: no match |
 | Rock beetle | in the game (PixelLab, `assets-source/rock-beetle/`) | no match |
 | Crystal bat | made (PixelLab, `assets-source/bat/`) | no match |
-| Fog wisp | none (new) | dungeon / mz-characters 59 (orange flame ghost) recoloured to Gloom purple; mz-characters 56-58 (ghosts) |
+| Fog wisp | **done 2026-12-22**: PixelLab Custom character "Fog wisp - swirl" (look C, a swirl of Gloom mist round two gold eyes; picked from `assets-source/objects/fog-wisp/pixellab-options.png`), `fog-wisp-drift` sheet by `assets-source/fog-wisp/pack.py`. The pack ghosts below were turned down: ghosts don't fit the game | searched: dungeon / mz-characters 57 (white ghost, `_srw_monsters_1.png`; 4 directions x 3 frames, about 18x19 in its frame) recoloured to the Gloom ramp and cloud white. dungeon / mz-characters 57 (white ghost, `_srw_monsters_1.png`; 4 directions x 3 frames, about 18x19 in its frame) recoloured to the Gloom ramp and cloud white. Also searched: 56, 58 (cyan and beige ghosts, same shape), 59 (flame ghost: too fiery for fog). Mock-ups (pack face vs softer face, pale vs purple): `assets-source/objects/fog-wisp/wisp-options.png` |
 | Storm puff (24x24) and zap bolt | none (new) | no match - make with PixelLab (overworld / tileset_3 clouds for shape reference only) |
 | King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
 | Rocktopus | none (new) | no match - made with PixelLab (`sprites/rocktopus-*`) |
@@ -153,6 +153,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Hit sparkle, poof, dust, shockwave, cut leaves | drawn in code / Morty's poof | no match in these packs - PVFX pack (CC0, downloaded) or make with PixelLab |
 | Ambient flower and grass sway | none (new) | no animated flowers in the packs: no match - make with PixelLab (or tween in code) |
 | Clouds and cloud shadows (Foggy Peak, D3) | none | overworld / tileset_3 16-53 (clouds), 33-70 (shadows) |
+| Drifting fog over the mist (Foggy Pass) | **done 2026-12-22**: look C, the pack clouds below in Gloom purple at 2x (`mist-clouds`, cut by `assets-source/objects/fog-wisp/cut-clouds.py`) | used: overworld / tileset_3 16-19, 21-22, 48-50, 52-53 (four shaded clouds) recoloured to the Gloom ramp; no other fog or mist sprite in the packs. Mock-ups (1x and 2x): `assets-source/objects/fog-wisp/fog-options.png` |
 
 ## UI
 

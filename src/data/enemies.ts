@@ -468,13 +468,13 @@ export const ENEMIES = {
     id: 'fog_wisp',
     brain: 'drifter',
     loot: 'fog_wisp',
-    // Drawn in code until its art is made (build step 4): placeholderArt.ts.
-    sheets: { idle: 'fog-wisp', move: 'fog-wisp' },
-    feetY: 16,
+    // One drift loop for everything (assets-source/fog-wisp/pack.py); it only faces the viewer.
+    sheets: { idle: 'fog-wisp-drift', move: 'fog-wisp-drift' },
+    feetY: 25,
     maxHp: 2,
     contactDamage: 1,
     body: { width: 8, height: 4 },
-    hurtbox: { width: 14, height: 14 },
+    hurtbox: { width: 16, height: 18 },
     hurtMs: 300,
     driftSpeed: 22,
     chaseRadius: 88,

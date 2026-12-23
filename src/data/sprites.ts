@@ -41,6 +41,7 @@ const SLIME_HURT_FPS = 8;
 const SNAPPER_FPS = { idle: 5, walk: 8, snap: 14, hide: 12, flipped: 6, flipBack: 8 } as const;
 const PUFFSHROOM_FPS = { idle: 5, walk: 8, hurt: 14, puff: 14 } as const;
 const BEETLE_FPS = { idle: 1, walk: 12, scrape: 12, hurt: 14, dizzy: 8 } as const;
+const WISP_DRIFT_FPS = 8;
 const BAT_FPS = { fly: 10, wake: 10, sleep: 1, hurt: 12 } as const;
 const CROAKWART_FPS = {
   idle: 5,
@@ -254,6 +255,14 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
       once,
     })),
   ),
+  // The fog wisp (assets-source/fog-wisp/pack.py): one swirling drift loop that blinks.
+  {
+    key: 'fog-wisp-drift',
+    animation: 'drift',
+    frames: 8,
+    fps: WISP_DRIFT_FPS,
+    directions: FACES_VIEWER,
+  },
   {
     key: SPORE_TEXTURE,
     animation: 'cloud',

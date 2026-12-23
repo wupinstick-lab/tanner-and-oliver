@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 18, Foggy Pass and Foggy Peak
 
 The climb from the mines trail to Morty's Cloud Tower. **Status: approved** on
-2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps), step 2 (the fog wisp) and step 3 (the mist), 2026-12-22.
+2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps), step 2 (the fog wisp), step 3 (the mist) and step 4 (the art), 2026-12-22.
 
 Sources: `docs/STORY.md` (Dungeon 3 "Getting there", the enemy roster, gating rules),
 `docs/plans/overworld.md` (crossings C and D, `tower-door`), `docs/ART.md`, the two maps
@@ -135,6 +135,13 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    Dungeon pack's flame ghost (`mz-characters` 59) recoloured to Gloom purple, or a PixelLab
    Custom character if it doesn't hold up. Needed: drift and fade frames, hurt, and a poof.
    Also the drifting fog sprites. I'll show you mock-ups before anything goes in.
+   **Wisp done 2026-12-22**: the pack ghosts were turned down (ghosts don't fit the game). Three
+   PixelLab Custom characters (moth, curl, swirl; `assets-source/objects/fog-wisp/pixellab-options.png`);
+   look C, the mist swirl, was picked. One 8-frame drift loop (it blinks once) is the whole sheet,
+   `fog-wisp-drift` (`assets-source/fog-wisp/pack.py`): fade, hurt flash and poof are already done in
+   code. **Fog done 2026-12-22**: look C (`fog-options.png`), the Overworld pack's four clouds
+   recoloured to Gloom purple up to lilac grey, drawn at 2x at 55% (`mist-clouds`, cut by
+   `assets-source/objects/fog-wisp/cut-clouds.py`); the puffs take the four in turn.
 5. **Enemies placed, the peak's fog door and the lines.** Pass: two Gloom slimes, a rock
    beetle and two wisps. Peak: two Gloom slimes and three wisps behind the clear fog door.
    Also the "first wisp" trigger.

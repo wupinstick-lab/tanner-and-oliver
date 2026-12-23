@@ -9,6 +9,7 @@ import { flyHeight } from '../systems/batBrain';
 import type { Point } from '../systems/dash';
 import { cycleStartMs, driftVelocity, wispPhase } from '../systems/wispBrain';
 import type { Enemy, HitOutcome, HitSource } from './Enemy';
+import { animationKey } from '../data/sprites';
 
 /** Drifting about; reeling from a blow; knocked still by the boomerang. */
 type WispState = 'drift' | 'hurt' | 'stunned';
@@ -50,6 +51,7 @@ export class FogWisp implements Enemy {
     body.setSize(def.body.width, def.body.height);
     body.setCollideWorldBounds(true);
     this.setLift(def.flyHeight);
+    this.sprite.play(animationKey(def.sheets.idle, 'down'));
     this.show();
   }
 

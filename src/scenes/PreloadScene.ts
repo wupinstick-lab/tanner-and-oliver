@@ -30,6 +30,7 @@ import { LIFTABLE_LOOKS } from '../data/liftables';
 import { VINE_TEXTURE } from '../data/vines';
 import { PEDESTAL } from '../data/pedestal';
 import { CUTSCENE_TEXTURES } from '../data/cutscenes/effects';
+import { MIST_PUFFS } from '../data/fog';
 
 /** Loads all game assets, then builds animations and the remaining placeholder textures. */
 export class PreloadScene extends Phaser.Scene {
@@ -47,7 +48,7 @@ export class PreloadScene extends Phaser.Scene {
       );
     }
     // Atlases whose frames the game picks itself (no animations made for them).
-    for (const key of [BOMB_TEXTURE, EXPLOSION.texture]) {
+    for (const key of [BOMB_TEXTURE, EXPLOSION.texture, MIST_PUFFS.texture]) {
       this.load.atlas(key, `assets/sprites/${key}.png`, `assets/sprites/${key}.json`);
     }
     for (const key of MAP_TILESETS) this.load.image(key, `assets/tilesets/${key}.png`);

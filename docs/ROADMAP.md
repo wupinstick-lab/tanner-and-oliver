@@ -71,7 +71,7 @@ Save everything under `assets-source/<character>/<animation>/` as PNG.
 | Dusk bat | 16x16 | [x] | — | [x] |
 | Rock beetle | 16x16 | [x] | — | [x] |
 | Crystal bat | 16x16 | [x] | — | [x] |
-| Fog wisp | 16x16 | [ ] | — | [ ] |
+| Fog wisp | 16x16 | [x] | — | [x] |
 | Storm puff | 24x24 | [ ] | — | [ ] |
 | Bosses (King Croakwart, Rocktopus, Gloom Knight) | 32–96 | [ ] | — | [ ] |
 
@@ -326,7 +326,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     the tower door is a sign until step 19, arrival lines
   - [x] Build step 2: fog wisp (`test-wisp`; placeholder art drawn in code)
   - [x] Build step 3: mist on the pass (look B, Gloom haze)
-  - [ ] Build step 4: art (wisp, drifting fog)
+  - [x] Build step 4: art (the wisp, a PixelLab mist swirl; the drifting fog, pack clouds in Gloom purple at 2x)
   - [ ] Build step 5: enemies placed, the peak's fog door, lines
   - [ ] Build step 6: docs, then a playthrough from the end of Dungeon 2
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
