@@ -319,6 +319,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 12: docs, then a full playthrough from the lantern (checklist in
     `docs/plans/dungeon-2.md` §8), played through on PC 2026-12-21
 - [ ] 18. Foggy Pass and Foggy Peak
+  - Plan: `docs/plans/foggy.md` (approved 2026-12-21; build order in §6)
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
