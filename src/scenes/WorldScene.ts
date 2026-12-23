@@ -169,9 +169,12 @@ import {
   LANTERN_GLOW_ALPHA,
   LANTERN_HEIGHT,
   LIGHT_KINDS,
+  type LightKind,
 } from '../data/lighting';
 import { seenInLight } from '../systems/lighting';
 import { Bat } from '../entities/Bat';
+import { FogWisp } from '../entities/FogWisp';
+import { inBoyLight, type LightCircle } from '../systems/wispBrain';
 import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
 import { CRYSTAL_LOOKS, type CrystalLook } from '../data/crystals';
 import {
@@ -686,6 +689,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateThrows(delta);
     this.updateBombs(delta);
     this.updateCrumble(delta);
+    this.lightEnemies();
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite, this.enemies);
     this.logs.update(delta);
     this.spores.update(delta);
@@ -1043,7 +1047,8 @@ export class WorldScene extends Phaser.Scene {
     for (const { cart, box } of this.carts.rolling) {
       const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
       for (const enemy of this.enemies) {
-        if (enemy.defeated || cart.hit.has(enemy) || !rectsOverlap(box, enemy.hurtbox)) continue;
+        if (enemy.defeated || enemy.passesThrough || cart.hit.has(enemy)) continue;
+        if (!rectsOverlap(box, enemy.hurtbox)) continue;
         cart.hit.add(enemy);
         const knockback = knockbackVelocity(middle, enemy.feet, CART_KNOCKBACK_SPEED);
         this.damageEnemy(enemy, { damage: CART_DAMAGE, knockback });
@@ -1447,7 +1452,8 @@ export class WorldScene extends Phaser.Scene {
 
   /** Thrown things hurt whatever they hit, and break where they stop. */
   private updateThrows(delta: number): void {
-    const { hits, broken } = this.liftables.update(delta, this.enemies);
+    const touchable = this.enemies.filter((enemy) => !enemy.passesThrough);
+    const { hits, broken } = this.liftables.update(delta, touchable);
     for (const { target, facing } of hits) {
       const knockback = throwKnockback(facing, THROW_KNOCKBACK_SPEED);
       this.damageEnemy(target, { damage: THROW_DAMAGE, knockback });
@@ -1956,7 +1962,8 @@ export class WorldScene extends Phaser.Scene {
     if (!at || !hit) return;
     if (this.boomerang.goingOut && !this.boomerangCanPass(at)) this.boomerang.turnBack();
     for (const enemy of this.enemies) {
-      if (enemy.defeated || this.struck.has(enemy) || !rectsOverlap(enemy.hurtbox, hit)) continue;
+      if (enemy.defeated || enemy.passesThrough || this.struck.has(enemy)) continue;
+      if (!rectsOverlap(enemy.hurtbox, hit)) continue;
       this.struck.add(enemy);
       enemy.stun(STUN_MS);
       this.boomerang.turnBack();
@@ -2205,6 +2212,7 @@ export class WorldScene extends Phaser.Scene {
     lights.push(...this.torches.lights(state));
     lights.push(...this.fireflies.lights());
     lights.push(...this.glowingBats(lights));
+    lights.push(...this.glowingWisps());
     this.room.objects.glows.forEach((glow, i) =>
       lights.push({
         id: `glow-${i}`,
@@ -2249,6 +2257,51 @@ export class WorldScene extends Phaser.Scene {
       });
     }
     return glows;
+  }
+
+  /** The faint violet light of fog wisps in the dark, seen even outside the boys' light. */
+  private glowingWisps(): LightSource[] {
+    const glows: LightSource[] = [];
+    for (const [i, enemy] of this.enemies.entries()) {
+      if (!(enemy instanceof FogWisp) || enemy.glowAmount <= 0) continue;
+      const { x, y, width, height } = enemy.hurtbox;
+      glows.push({
+        id: `wisp-${i}`,
+        kind: 'glow-small',
+        x: x + width / 2,
+        y: y + height / 2,
+        glow: { color: GLOW_COLORS[enemy.def.glow], alpha: GLOW_ALPHA * enemy.glowAmount },
+        glowOnly: true,
+      });
+    }
+    return glows;
+  }
+
+  /**
+   * The boys' lantern light, wherever they are (it lights a dark room, and clears the pass's
+   * mist): whatever it falls on, a fog wisp can be hit.
+   */
+  private lanternCircles(): LightCircle[] {
+    if (!boysGiveLight(getState())) return [];
+    const circle = (boy: Boy, kind: LightKind) => ({
+      x: boy.sprite.x,
+      y: boy.sprite.y - LANTERN_HEIGHT,
+      radius: LIGHT_KINDS[kind].radius,
+    });
+    return [
+      circle(this.leader, this.inkedMs > 0 ? 'inked' : 'leader'),
+      circle(this.follower, 'follower'),
+    ];
+  }
+
+  /** Tells each enemy that cares (fog wisps) whether the lantern light is on it. */
+  private lightEnemies(): void {
+    const circles = this.lanternCircles();
+    for (const enemy of this.enemies) {
+      if (!enemy.setLit) continue;
+      const { x, y, width, height } = enemy.hurtbox;
+      enemy.setLit(inBoyLight({ x: x + width / 2, y: y + height / 2 }, circles));
+    }
   }
 
   /** The NPC with something to say that the leader is facing up close, if any. */

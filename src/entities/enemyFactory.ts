@@ -3,6 +3,7 @@ import type { EnemyDef } from '../data/enemies';
 import type { Enemy } from './Enemy';
 import { KingCroakwart } from './KingCroakwart';
 import { Bat } from './Bat';
+import { FogWisp } from './FogWisp';
 import { Puffshroom } from './Puffshroom';
 import { RockBeetle } from './RockBeetle';
 import { Rocktopus } from './Rocktopus';
@@ -29,5 +30,7 @@ export function createEnemy(scene: Phaser.Scene, def: EnemyDef, x: number, y: nu
       return new Bat(scene, def, x, y);
     case 'rocktopus':
       return new Rocktopus(scene, def, x, y);
+    case 'drifter':
+      return new FogWisp(scene, def, x, y);
   }
 }

@@ -226,6 +226,30 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
     ],
     { o: OUTLINE, d: 0x3a3a4f, m: 0x5a5a72, h: 0x8282a0 },
   ),
+  // The fog wisp until its art is made (docs/plans/foggy.md build step 4): a little Gloom
+  // ghost with a wavy tail, cloud white over the Gloom purples.
+  pixels(
+    'fog-wisp',
+    [
+      '................',
+      '.....oooooo.....',
+      '....owwwwwwo....',
+      '...owwwwwwwlo...',
+      '..owwwwwwwwwlo..',
+      '..owwdwwwdwwlo..',
+      '..owwdwwwdwwlo..',
+      '..owwwwwwwwllo..',
+      '..olwwwwwwlllo..',
+      '..ollwwwwlllmo..',
+      '..omlllllllmmo..',
+      '...ommlllmmmo...',
+      '...omo.omm.mo...',
+      '....o..omo..o...',
+      '........o.......',
+      '................',
+    ],
+    { o: 0x3c2a5a, w: 0xeef0ff, l: 0x8a6ac0, m: 0x5a3e8a, d: 0x3c2a5a },
+  ),
   // White so the rubble can be tinted (RUBBLE.tints in src/data/bombs.ts).
   pattern('rubble', ['##', '##'], 0xffffff),
   ...TOUCH_ICONS,

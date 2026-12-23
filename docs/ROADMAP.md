@@ -324,7 +324,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     `foggy-peak` (2x1, with `tower-door`)
   - [x] Build step 1: both maps in (`import-foggy.py`), the trail's fog lifts with `d2_cleared`,
     the tower door is a sign until step 19, arrival lines
-  - [ ] Build step 2: fog wisp (`test-wisp`)
+  - [x] Build step 2: fog wisp (`test-wisp`; placeholder art drawn in code)
   - [ ] Build step 3: mist on the pass
   - [ ] Build step 4: art (wisp, drifting fog)
   - [ ] Build step 5: enemies placed, the peak's fog door, lines

@@ -659,6 +659,7 @@ describe('test-dark', () => {
       'test-crystals',
       'test-dark',
       'test-enemies-2-dark',
+      'test-wisp',
     ]);
     const door = room.objects.doors[0]!;
     expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
