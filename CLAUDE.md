@@ -1061,7 +1061,14 @@ they're done, and keep this section in sync with it.
   round (`entities/MistPuffs.ts`, `systems/mist.ts`, `MIST_PUFFS` in `src/data/fog.ts`): the
   Overworld pack's four clouds in Gloom purple at 2x (`mist-clouds`, look C, cut by
   `assets-source/objects/fog-wisp/cut-clouds.py`). Build step 4 (art) is done.
-  Next: build step 5, placing the enemies, the peak's fog door and the first-wisp lines.
+  Build step 5 (`assets-source/maps/foggy-enemies.py`): the pass has two Gloom slimes, a rock
+  beetle and two wisps, with a `first-wisp` trigger (`first_wisp` lines) across the only way
+  west; the peak has two Gloom slimes and three wisps. A fog `gate` with bool `clear` (and a
+  `flag`, optional `dialogue_id`) is a clear gate made of fog: up only while the room's enemies
+  are out, then it lifts for good, fades (`FOG_WALL.liftMs`) and says its lines
+  (`FogWalls.lift`). The peak's `tower-fog` in front of the tower door uses it
+  (`peak_fog_cleared`, `peak_fog_lifted`).
+  Next: build step 6, the docs and your playthrough from the end of Dungeon 2.
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

@@ -11,6 +11,13 @@ describe('fog walls', () => {
     expect(fogStands(wall, () => true)).toBe(true);
   });
 
+  it('a clear one stands only while enemies are out and its flag is unset', () => {
+    const doorFog = { ...wall, flag: 'peak_fog_cleared' as const, clear: true };
+    expect(fogStands(doorFog, () => false, true)).toBe(true);
+    expect(fogStands(doorFog, () => false, false)).toBe(false);
+    expect(fogStands(doorFog, () => true, true)).toBe(false);
+  });
+
   it('fill the wall evenly with puffs, at least one', () => {
     expect(puffSpots(wall, 16, 16)).toEqual([
       { x: 24, y: 40 },

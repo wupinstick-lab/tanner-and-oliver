@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 18, Foggy Pass and Foggy Peak
 
 The climb from the mines trail to Morty's Cloud Tower. **Status: approved** on
-2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps), step 2 (the fog wisp), step 3 (the mist) and step 4 (the art), 2026-12-22.
+2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps), step 2 (the fog wisp), step 3 (the mist), step 4 (the art) and step 5 (enemies, fog door, lines), 2026-12-23.
 
 Sources: `docs/STORY.md` (Dungeon 3 "Getting there", the enemy roster, gating rules),
 `docs/plans/overworld.md` (crossings C and D, `tower-door`), `docs/ART.md`, the two maps
@@ -145,6 +145,15 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
 5. **Enemies placed, the peak's fog door and the lines.** Pass: two Gloom slimes, a rock
    beetle and two wisps. Peak: two Gloom slimes and three wisps behind the clear fog door.
    Also the "first wisp" trigger.
+   **Done 2026-12-23** (`assets-source/maps/foggy-enemies.py`). A fog `gate` may now take
+   bool `clear` (needs a `flag`) and a `dialogue_id`: it stands only while the room's enemies
+   are about (none out: it isn't there), and when the last one is beaten it sets its flag,
+   stops blocking, fades over `FOG_WALL.liftMs` and then says its lines (`FogWalls.lift`,
+   WorldScene `openClearGates`). The peak's `tower-fog` covers the three path tiles in front
+   of the door (flag `peak_fog_cleared`, lines `peak_fog_lifted`). The pass's third slime is
+   now a rock beetle; the `first-wisp` trigger (`trigger_foggy_pass_wisp`, lines `first_wisp`)
+   spans the only way west, just before the two wisps. `maps.test.ts` checks the counts, the
+   fog door and the trigger.
 6. **Docs, then your playthrough** from the end of Dungeon 2, on PC and on a phone.
 
 Left for later, on purpose: the inside of the tower and opening `tower-door` (step 19),

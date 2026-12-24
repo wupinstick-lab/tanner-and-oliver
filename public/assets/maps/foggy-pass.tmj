@@ -1498,14 +1498,14 @@
     {
      "height": 0,
      "id": 7,
-     "name": "slime-3",
+     "name": "beetle",
      "opacity": 1,
      "point": true,
      "properties": [
       {
        "name": "enemy_id",
        "type": "string",
-       "value": "gloom_slime"
+       "value": "rock_beetle"
       }
      ],
      "rotation": 0,
@@ -1538,6 +1538,68 @@
      "width": 96,
      "x": 352,
      "y": 112
+    },
+    {
+     "height": 0,
+     "id": 9,
+     "name": "wisp-1",
+     "point": true,
+     "properties": [
+      {
+       "name": "enemy_id",
+       "type": "string",
+       "value": "fog_wisp"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 296,
+     "y": 88
+    },
+    {
+     "height": 0,
+     "id": 10,
+     "name": "wisp-2",
+     "point": true,
+     "properties": [
+      {
+       "name": "enemy_id",
+       "type": "string",
+       "value": "fog_wisp"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 248,
+     "y": 72
+    },
+    {
+     "height": 48,
+     "id": 11,
+     "name": "first-wisp",
+     "point": false,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "trigger_foggy_pass_wisp"
+      },
+      {
+       "name": "dialogue_id",
+       "type": "string",
+       "value": "first_wisp"
+      }
+     ],
+     "rotation": 0,
+     "type": "trigger",
+     "visible": true,
+     "width": 16,
+     "x": 336,
+     "y": 64
     }
    ],
    "opacity": 1,
@@ -2001,7 +2063,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 9,
+ "nextobjectid": 12,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

@@ -23,7 +23,13 @@ import {
   PIP_AFTER_D2,
   ROCKTOPUS_DEFEATED,
 } from './dungeon2';
-import { FOGGY_PASS_ARRIVE, FOGGY_PEAK_ARRIVE, TOWER_DOOR } from './foggy';
+import {
+  FIRST_WISP,
+  FOGGY_PASS_ARRIVE,
+  FOGGY_PEAK_ARRIVE,
+  PEAK_FOG_LIFTED,
+  TOWER_DOOR,
+} from './foggy';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
   PROLOGUE_MORNING,
@@ -163,6 +169,8 @@ export const DIALOGUES = {
   foggy_pass_arrive: FOGGY_PASS_ARRIVE,
   foggy_peak_arrive: FOGGY_PEAK_ARRIVE,
   tower_door: TOWER_DOOR,
+  first_wisp: FIRST_WISP,
+  peak_fog_lifted: PEAK_FOG_LIFTED,
 } as const satisfies Record<string, Conversation>;
 
 export type DialogueId = keyof typeof DIALOGUES;

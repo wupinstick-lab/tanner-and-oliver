@@ -33,4 +33,6 @@ export const FOG_WALL = {
   driftMs: 4200,
   /** How far round the drift the next puff is (0-1), so they don't sway as one. */
   stagger: 0.37,
+  /** A clear fog wall (the tower door on Foggy Peak) fades away this fast once it lifts. */
+  liftMs: 900,
 } as const;
