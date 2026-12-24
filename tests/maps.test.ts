@@ -613,11 +613,35 @@ describe('Foggy Pass and Foggy Peak', () => {
     expect(reaches(spots, below)).toBe(true);
   });
 
-  it('has Gloom slimes, not green ones', () => {
-    for (const room of [pass, peak]) {
-      expect(room.objects.enemies.length).toBeGreaterThan(0);
-      expect(room.objects.enemies.every((e) => e.enemyId === 'gloom_slime')).toBe(true);
+  it('has the plan enemies: Gloom slimes, a rock beetle and fog wisps', () => {
+    const count = (room: typeof pass) => {
+      const out: Record<string, number> = {};
+      for (const { enemyId } of room.objects.enemies) out[enemyId] = (out[enemyId] ?? 0) + 1;
+      return out;
+    };
+    expect(count(pass)).toEqual({ gloom_slime: 2, rock_beetle: 1, fog_wisp: 2 });
+    expect(count(peak)).toEqual({ gloom_slime: 2, fog_wisp: 3 });
+  });
+
+  it("fogs the tower door until the peak's enemies are beaten, then says so", () => {
+    const fog = peak.objects.fogWalls.find((wall) => wall.flag === 'peak_fog_cleared')!;
+    expect(fog).toMatchObject({ clear: true, dialogueId: 'peak_fog_lifted' });
+    const sign = peak.objects.inspects.find((i) => i.dialogueId === 'tower_door')!;
+    const below = { x: sign.x, y: sign.y + sign.height, width: sign.width, height: 4 };
+    const start = spawnOf(peak, 'south-edge');
+    expect(reaches(walkFrom(peak, start, [fog]), below)).toBe(false);
+    // The plateau, where the enemies are, is still open with the fog up.
+    const spots = walkFrom(peak, start, [fog]);
+    for (const enemy of peak.objects.enemies.filter((e) => e.enemyId === 'gloom_slime')) {
+      expect(spots.some(({ x, y }) => Math.hypot(x - enemy.x, y - enemy.y) < TILE_SIZE)).toBe(true);
     }
+  });
+
+  it('plays the first-wisp lines on the only way up the pass', () => {
+    const trigger = pass.objects.triggers.find((t) => t.flag === 'trigger_foggy_pass_wisp')!;
+    expect(trigger.dialogueId).toBe('first_wisp');
+    const spots = walkFrom(pass, spawnOf(pass, 'south-edge'), [trigger]);
+    expect(reaches(spots, doorOf(pass, 'north-edge'))).toBe(false);
   });
 
   it('greets the boys on the way in, not where they arrive', () => {

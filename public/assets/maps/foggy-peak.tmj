@@ -1516,26 +1516,6 @@
      "y": 72.0
     },
     {
-     "height": 0,
-     "id": 8,
-     "name": "slime-3",
-     "opacity": 1,
-     "point": true,
-     "properties": [
-      {
-       "name": "enemy_id",
-       "type": "string",
-       "value": "gloom_slime"
-      }
-     ],
-     "rotation": 0,
-     "type": "enemy",
-     "visible": true,
-     "width": 0,
-     "x": 328.0,
-     "y": 68.8
-    },
-    {
      "height": 16,
      "id": 9,
      "name": "peak-arrive",
@@ -1558,6 +1538,97 @@
      "width": 128,
      "x": 208,
      "y": 128
+    },
+    {
+     "height": 0,
+     "id": 10,
+     "name": "wisp-1",
+     "point": true,
+     "properties": [
+      {
+       "name": "enemy_id",
+       "type": "string",
+       "value": "fog_wisp"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 200,
+     "y": 120
+    },
+    {
+     "height": 0,
+     "id": 11,
+     "name": "wisp-2",
+     "point": true,
+     "properties": [
+      {
+       "name": "enemy_id",
+       "type": "string",
+       "value": "fog_wisp"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 216,
+     "y": 64
+    },
+    {
+     "height": 0,
+     "id": 12,
+     "name": "wisp-3",
+     "point": true,
+     "properties": [
+      {
+       "name": "enemy_id",
+       "type": "string",
+       "value": "fog_wisp"
+      }
+     ],
+     "rotation": 0,
+     "type": "enemy",
+     "visible": true,
+     "width": 0,
+     "x": 360,
+     "y": 104
+    },
+    {
+     "height": 16,
+     "id": 13,
+     "name": "tower-fog",
+     "point": false,
+     "properties": [
+      {
+       "name": "look",
+       "type": "string",
+       "value": "fog"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "peak_fog_cleared"
+      },
+      {
+       "name": "dialogue_id",
+       "type": "string",
+       "value": "peak_fog_lifted"
+      },
+      {
+       "name": "clear",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "rotation": 0,
+     "type": "gate",
+     "visible": true,
+     "width": 48,
+     "x": 256,
+     "y": 112
     }
    ],
    "opacity": 1,
@@ -2021,7 +2092,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 10,
+ "nextobjectid": 14,
  "orientation": "orthogonal",
  "properties": [
   {

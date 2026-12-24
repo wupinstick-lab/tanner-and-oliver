@@ -198,6 +198,7 @@ import {
   TALK_WIDTH,
 } from '../data/dialogueBox';
 import type { DialogueId } from '../data/dialogue';
+import { FOG_WALL } from '../data/fog';
 import type { SpeakerId } from '../data/speakers';
 import { frontTarget, oppositeFacing, talkTarget, type TalkShape } from '../systems/interaction';
 import { CHEST_SIZES, ITEM_GET_ICON_OFFSET_Y, ITEM_GET_MS, type ChestLook } from '../data/chests';
@@ -497,7 +498,7 @@ export class WorldScene extends Phaser.Scene {
     blockers.push(...this.clearGates.solids);
     this.fogWalls = new FogWalls(
       this,
-      objects.fogWalls.filter((wall) => fogStands(wall, has)),
+      objects.fogWalls.filter((wall) => fogStands(wall, has, enemySpots.length > 0)),
     );
     blockers.push(...this.fogWalls.solids);
     this.talkBubble = this.add
@@ -1093,7 +1094,7 @@ export class WorldScene extends Phaser.Scene {
     const boys = withBoys ? Object.values(this.boys) : [];
     return [
       ...doors,
-      ...this.fogWalls.walls,
+      ...this.fogWalls.spots,
       ...boys.map((boy) => boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT)),
       ...this.enemies.map((enemy) => enemy.hurtbox),
       ...npcs.map((npc) => boxAtFeet(npc.x, npc.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT)),
@@ -1509,13 +1510,24 @@ export class WorldScene extends Phaser.Scene {
     this.fetching.delete(drop);
   }
 
-  /** The last enemy is beaten: the room's clear gates open for good. */
+  /** The last enemy is beaten: the room's clear gates open and its clear fog lifts, for good. */
   private openClearGates(): void {
     const state = getState();
     const opened = this.clearGates.openAll(state, this.room.tileSize);
-    if (opened.length === 0) return;
+    const lifted = this.fogWalls.lift(state);
+    if (opened.length === 0 && lifted.length === 0) return;
     for (const { x, y } of opened) this.poof(x, y);
     saves.save(state);
+    const says = lifted.find((wall) => wall.dialogueId)?.dialogueId;
+    if (says) this.time.delayedCall(FOG_WALL.liftMs, () => this.sayAfterFight(says));
+  }
+
+  /** Lines once a fight is over (e.g. the fog lifting from a door), if nothing else is on. */
+  private sayAfterFight(dialogueId: DialogueId): void {
+    if (!modes.transition('Dialogue')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    events.emit('dialogue_started', { dialogueId });
   }
 
   /** Only the leader can be hurt; the follower walks through enemies like a Zelda companion. */

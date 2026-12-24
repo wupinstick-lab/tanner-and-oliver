@@ -1,16 +1,30 @@
+import type { DialogueId } from '../data/dialogue';
 import type { FlagName } from '../data/flags';
 import type { Rect } from './combat';
 import type { Point } from './dash';
 
 /**
  * A wall of Gloom fog. With a flag it's gone once the story sets that flag; without one it
- * always stands (the map behind it isn't in the game yet).
+ * always stands (the map behind it isn't in the game yet). A `clear` one works like a clear
+ * gate: it stands while the room's enemies are about, and lifts for good (sets its flag,
+ * then says its lines, if any) once they're all beaten.
  */
 export interface FogWallSpot extends Rect {
   flag?: FlagName;
+  clear?: boolean;
+  dialogueId?: DialogueId;
 }
 
-export function fogStands(spot: FogWallSpot, hasFlag: (flag: FlagName) => boolean): boolean {
+/**
+ * Whether the wall is up when the room loads. A clear one needs enemies out, as a clear gate
+ * does: with none (they only turn up later in the story) it isn't there at all.
+ */
+export function fogStands(
+  spot: FogWallSpot,
+  hasFlag: (flag: FlagName) => boolean,
+  enemiesOut = true,
+): boolean {
+  if (spot.clear && !enemiesOut) return false;
   return spot.flag === undefined || !hasFlag(spot.flag);
 }
 

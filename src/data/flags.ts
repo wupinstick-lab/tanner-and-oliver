@@ -29,6 +29,8 @@ export const FLAGS = [
   'd2_cleared',
   'glowstone_2',
   'heart_container_d2',
+  // The fog lifts from Morty's tower door once the plateau's wisps are beaten (Foggy Peak).
+  'peak_fog_cleared',
   'd3_cleared',
   'glowstone_3',
   'game_complete',
@@ -145,6 +147,7 @@ export const FLAGS = [
   'trigger_firefly_meadow_arrive',
   'trigger_foggy_pass_arrive',
   'trigger_foggy_peak_arrive',
+  'trigger_foggy_pass_wisp',
   // Torches stay lit: one flag per torch, named torch_<map>_<torch name in Tiled>.
   'torch_test_dark_a',
   'torch_test_dark_b',

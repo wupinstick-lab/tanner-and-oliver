@@ -721,10 +721,21 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         if (flag && torches) fail(where, 'a gate opens by a flag or by needs_torches, not both');
         const clear = boolProp(obj, 'clear', where);
         if (stringProp(obj, 'look', where) === FOG_LOOK) {
-          if (clear || torches || stringProp(obj, 'stays_open_flag', where)) {
+          if (torches || stringProp(obj, 'stays_open_flag', where)) {
             fail(where, 'a fog gate only takes a flag (or none: then it never opens)');
           }
-          out.fogWalls.push({ flag, x, y, width, height });
+          if (clear && !flag) fail(where, 'a clear fog gate needs a flag (set once it lifts)');
+          const dialogueId = stringProp(obj, 'dialogue_id', where, isDialogue);
+          if (dialogueId && !clear) fail(where, 'only a clear fog gate says lines as it lifts');
+          out.fogWalls.push({
+            flag,
+            x,
+            y,
+            width,
+            height,
+            ...(clear ? { clear } : {}),
+            ...(dialogueId ? { dialogueId } : {}),
+          });
         } else if (clear) {
           if (!flag) fail(where, 'a clear gate needs a flag (set once its room is cleared)');
           out.clearGates.push({ flag, x, y, width, height });
