@@ -1069,7 +1069,9 @@ they're done, and keep this section in sync with it.
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
   sheets `tiles-cove`, `tiles-lookout`; `tiles-rowboat` is used by the cove. Over Lighthouse
-  Hill's east bridge, no gate of their own (the way there needs `d1_cleared`). Arrival lines, and
+  Hill's east bridge, or straight up the beach from Firefly Meadow (`cove-meadow-beach.py`: 18
+  tiles wide; a `door` with bool `keeps_place` brings the boys out at the same spot along the
+  edge, `arrivalAlong` in `systems/rooms.ts`), no gate of their own (the way there needs `d1_cleared`). Arrival lines, and
   `inspect`s on the rowboat ("B + S", Grandpa and Old Squall), the telescope (the far-off ship)
   and the book of unsent invitations: `src/data/dialogue/coast.ts`. Three slimes in the cove; two
   slimes and a dusk bat at the lookout. Still to do: crabs and seagull, the message in a bottle,

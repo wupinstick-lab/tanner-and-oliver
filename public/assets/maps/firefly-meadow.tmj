@@ -918,23 +918,23 @@
     1826,
     1847,
     1988,
-    448,
-    447,
-    282,
     0,
     0,
     0,
     0,
     0,
     0,
-    282,
     0,
     0,
     0,
     0,
     0,
     0,
-    447,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -1811,23 +1811,23 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
     0,
     0,
     0,
     0,
     0,
     0,
-    1,
     0,
     0,
     0,
     0,
     0,
     0,
-    1,
+    0,
+    0,
+    0,
+    0,
+    0,
     0,
     0,
     0,
@@ -3081,6 +3081,54 @@
      "width": 8.0,
      "x": 632.0,
      "y": 120.0
+    },
+    {
+     "height": 0,
+     "id": 28,
+     "name": "north-edge-cove",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 488.0,
+     "y": 24.0
+    },
+    {
+     "height": 8.0,
+     "id": 29,
+     "name": "north-edge-cove",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "pebble-cove"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-edge"
+      },
+      {
+       "name": "keeps_place",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 288,
+     "x": 320,
+     "y": 0
     }
    ],
    "opacity": 1,
@@ -3984,7 +4032,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 28,
+ "nextobjectid": 30,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -337,6 +337,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   (1x2: telescope, unsent invitations)
   - [x] Build step 1: both maps in (`import-cove-lookout.py`), the hill's bridge open, arrival
     lines, the rowboat, telescope and book to look at
+  - [x] The beach between the cove and Firefly Meadow is open all the way along
+    (`cove-meadow-beach.py`)
+  - [ ] Plan for the rest: `docs/plans/coast.md` (proposed 2026-12-26, questions in §8)
   - [ ] Crabs and seagull, message in a bottle, the cove's tide-pool puzzle, the lookout's puzzle
   - [ ] `sea-cave-door` and the sea cave (cracked wall, heart piece; heart pieces are planned in
     `docs/plans/collectibles.md`)

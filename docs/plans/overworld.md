@@ -40,7 +40,7 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 | `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
 | `farm-fields` | 1x2 | 40, 11 | yes | The farmer's land; its road runs east onto Lighthouse Hill's farm corner. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
 | `lighthouse-hill` | 2x2 | 60, 11 | yes | Pip's lighthouse on the north coast, above the village. |
-| `pebble-cove` | 1x2 | 100, 11 | yes | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
+| `pebble-cove` | 1x2 | 100, 11 | yes | Optional. Grandpa's old rowboat (TRILOGY seed). Open beach down to Firefly Meadow. |
 | `morty-lookout` | 1x2 | 120, 11 | yes | Optional dead end. Morty's old spying post. |
 | `foggy-pass` | 2x1 | 140, 22 | yes | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Peak moved down a screen with it. The names Foggy Pass and Foggy Peak were switched on 2026-12-16 (the peak is now the top map, with the tower); the picture and `overworld-v2.md` still have the old names. |
 | `treehouse-yard` | 1x2 | 0, 33 | yes, rebuild | Prologue tutorial; ladder up to the treehouse. Was 2x1. |
@@ -79,6 +79,7 @@ names stay as they are.
 | `mines-trail` / `north-edge` | `foggy-pass` / `south-edge` | y 33, x 160-180 | **C:** bomb boulders and a Gloom fog wall | `has_bombs` and `d2_cleared` |
 | `foggy-pass` / `north-edge` | `foggy-peak` / `south-edge` | y 22, x 140-180 | **D:** `foggy-peak` is dark | `has_lantern` |
 | `lighthouse-hill` / `east-edge` | `pebble-cove` / `west-edge` | x 100, y 11-33 | — | — |
+| `firefly-meadow` / `north-edge-cove` | `pebble-cove` / `south-edge` | y 33, x 100-118 (the whole beach; `keeps_place` doors) | — | — |
 | `pebble-cove` / `east-edge` | `morty-lookout` / `west-edge` | x 120, y 11-33 | — | — |
 
 The door itself only needs to cover the path where it crosses; the span is the stretch of
@@ -87,8 +88,8 @@ has its way back (the same pair the other way round), as `tests/maps.test.ts` re
 
 **No door on these touching edges** (cliffs or coast), so no gate can be skipped: woods /
 yard; lighthouse hill / village (the hill's cliff face, as
-before); cove and lookout / lake and meadow; lookout / foggy peak and foggy pass; pass / lake; mines trail /
-anything but the lake and the pass. `pebble-cove` and `morty-lookout` are dead ends: the only
+before); cove / lake; lookout / lake and meadow; lookout / foggy peak and foggy pass; pass / lake; mines trail /
+anything but the lake and the pass. `morty-lookout` is a dead end: the only
 way out is back the way the boys came. The farm road (`farm-fields` / `east-edge`) only reaches
 the hill's farm corner, which cliffs and fence wall off from the rest of the hill.
 

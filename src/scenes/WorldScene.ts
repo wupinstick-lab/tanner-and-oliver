@@ -217,9 +217,11 @@ import type { FlagName } from '../data/flags';
 import { addSmallKey, isPickupThere, useOpener } from '../systems/keys';
 import {
   clearSpotAhead,
+  arrivalAlong,
   clearStart,
   doorAt,
   parseRoom,
+  placeAlong,
   resolveStart,
   isWalkable,
   spotBehind,
@@ -274,6 +276,8 @@ const EMPTY_TILE = -1;
 export interface WorldSceneData {
   /** Spawn point in the new room (state.room) to arrive at. */
   arriveAt?: string;
+  /** Through a `keepsPlace` door: how far along it the leader walked in (px). */
+  arriveAlong?: number;
   /** Fade in from black, then play (after a cutscene, in the Transition state). */
   fadeIn?: boolean;
 }
@@ -448,6 +452,9 @@ export class WorldScene extends Phaser.Scene {
       START_MAP,
       data.arriveAt,
     );
+    if (data.arriveAt !== undefined && data.arriveAlong !== undefined) {
+      Object.assign(start, arrivalAlong(start.room, data.arriveAt, start, data.arriveAlong));
+    }
     this.room = start.room;
     state.room = start.room.key;
     state.position = { x: start.x, y: start.y };
@@ -1665,10 +1672,12 @@ export class WorldScene extends Phaser.Scene {
     if (!modes.transition('Transition')) return;
     this.freezeAction();
     this.talkBubble.setVisible(false);
+    const { x, y } = this.leader.sprite;
+    const arriveAlong = door.keepsPlace ? placeAlong(door, x, y) : undefined;
     const camera = this.cameras.main;
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       getState().room = door.targetMap;
-      this.scene.restart({ arriveAt: door.targetSpawn } satisfies WorldSceneData);
+      this.scene.restart({ arriveAt: door.targetSpawn, arriveAlong } satisfies WorldSceneData);
     });
     camera.fadeOut(ROOM_FADE_MS);
   }

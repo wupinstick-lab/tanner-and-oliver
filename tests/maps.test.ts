@@ -11,10 +11,12 @@ import { PICKUPS } from '../src/data/pickups';
 import { ITEMS, type ItemDef } from '../src/data/items';
 import {
   MAP_LAYERS,
+  arrivalAlong,
   clearSpotAhead,
   clearStart,
   isWalkable,
   parseRoom,
+  placeAlong,
   resolveStart,
   type TiledMap,
 } from '../src/systems/rooms';
@@ -673,6 +675,31 @@ describe("Pebble Cove and Morty's lookout", () => {
   it("keeps the hill's farm corner walled off from the cove, so the village fog still counts", () => {
     const farmCorner = walkFrom(hill, spawnOf(hill, 'west-edge'), []);
     expect(reaches(farmCorner, doorOf(hill, 'east-edge'))).toBe(false);
+  });
+
+  it('opens the whole beach between the cove and the meadow', () => {
+    const meadow = rooms['firefly-meadow'];
+    for (const [from, name, to, spawnName] of [
+      [cove, 'south-edge', meadow, 'north-edge-cove'],
+      [meadow, 'north-edge-cove', cove, 'south-edge'],
+    ] as const) {
+      const door = doorOf(from, name);
+      expect(door.keepsPlace).toBe(true);
+      const spots = walkFrom(from, spawnOf(from, name), []);
+      const arriveFrom = walkFrom(to, spawnOf(to, spawnName), []);
+      // Every tile of it can be walked into, and comes out near the same place on free ground.
+      for (let x = door.x + TILE_SIZE / 2; x < door.x + door.width; x += TILE_SIZE) {
+        expect(reaches(spots, { x: x - 1, y: door.y, width: 2, height: door.height })).toBe(true);
+        const spawn = spawnOf(to, spawnName);
+        const out = arrivalAlong(to, spawnName, spawn, placeAlong(door, x, door.y));
+        const same = doorOf(to, spawnName).x + (x - door.x);
+        expect(Math.abs(out.x - same)).toBeLessThanOrEqual(TILE_SIZE);
+        expect(arriveFrom.some((s) => Math.hypot(s.x - out.x, s.y - out.y) < 4)).toBe(true);
+        for (const slime of to.objects.enemies) {
+          expect(Math.hypot(slime.x - out.x, slime.y - out.y)).toBeGreaterThan(SLIME_CHASE);
+        }
+      }
+    }
   });
 
   it('lets the boys look at the rowboat, the telescope and the book', () => {
