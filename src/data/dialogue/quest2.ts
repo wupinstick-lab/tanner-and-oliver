@@ -127,15 +127,3 @@ export const TRAIL_PASS_FOG: Conversation = {
     },
   ],
 };
-
-/** The fog over the bridge to Pebble Cove. */
-export const HILL_COVE_FOG: Conversation = {
-  lines: [
-    {
-      byBoy: {
-        tanner: 'There is a bridge in there somewhere. I can see one whole plank.',
-        oliver: "A bridge with no other side? Nope. Even I can't outrun that.",
-      },
-    },
-  ],
-};

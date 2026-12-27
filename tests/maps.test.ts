@@ -40,6 +40,8 @@ import { OLIVER_SPEED } from '../src/data/constants';
 import { FIREFLY_HEIGHT } from '../src/data/fireflies';
 import { FIREFLY_FLAGS, boomerangBox, underRock } from '../src/systems/fireflies';
 
+const SLIME_CHASE = ENEMIES.slime.chaseRadius;
+
 /** The real map files, exactly as the game loads them. */
 const files = import.meta.glob<string>('../public/assets/maps/*.tmj', {
   query: '?raw',
@@ -416,24 +418,6 @@ describe('Quest 2 maps', () => {
     expect(reaches(onHill, { x: pip.x - 8, y: pip.y, width: 16, height: 16 })).toBe(true);
   });
 
-  it('keeps the boys from the edges whose maps are not in the game yet', () => {
-    for (const [room, spawn] of [[hill, 'south-edge']] as const) {
-      const { fogWalls, inspects } = room.objects;
-      // No flag: this fog stays until the map behind it is built.
-      expect(fogWalls.map((f) => f.flag)).toEqual([undefined]);
-      const spots = walkFrom(room, spawnOf(room, spawn), fogWalls);
-      const edge = {
-        x: room.widthPx - 4,
-        y: fogWalls[0]!.y,
-        width: 4,
-        height: fogWalls[0]!.height,
-      };
-      expect(reaches(spots, edge)).toBe(false);
-      // Something to read where the path meets the fog.
-      expect(inspects.some((i) => rectsOverlap(i, fogWalls[0]!))).toBe(true);
-    }
-  });
-
   it('gives the lantern only through Pip: no chest, pickup or pedestal in any map has it', () => {
     for (const key of keys) {
       const { chests, pickups, pedestals } = rooms[key].objects;
@@ -658,6 +642,80 @@ describe('Foggy Pass and Foggy Peak', () => {
         y < trigger.y + trigger.height;
       expect(inside(start.x, start.y)).toBe(false);
       expect(walkFrom(room, start, []).some(({ x, y }) => inside(x, y))).toBe(true);
+    }
+  });
+});
+
+describe("Pebble Cove and Morty's lookout", () => {
+  const hill = rooms['lighthouse-hill'];
+  const cove = rooms['pebble-cove'];
+  const lookout = rooms['morty-lookout'];
+  const spawnOf = (room: typeof cove, name: string) =>
+    room.objects.spawns.find((s) => s.name === name)!;
+  const doorOf = (room: typeof cove, name: string) =>
+    room.objects.doors.find((d) => d.name === name)!;
+  const reaches = (spots: readonly Point[], area: Rect) =>
+    spots.some(({ x, y }) => rectsOverlap(boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT), area));
+  /** A boy can stand right beside it (within a few px), so the "!" can show. */
+  const beside = (spots: readonly Point[], r: Rect) =>
+    reaches(spots, { x: r.x - 4, y: r.y - 4, width: r.width + 8, height: r.height + 8 });
+
+  it("leads over the hill's bridge, through the cove and on to the lookout", () => {
+    expect(hill.objects.fogWalls).toEqual([]);
+    const onHill = walkFrom(hill, spawnOf(hill, 'south-edge'), []);
+    expect(reaches(onHill, doorOf(hill, 'east-edge'))).toBe(true);
+    const inCove = walkFrom(cove, spawnOf(cove, 'west-edge'), []);
+    expect(reaches(inCove, doorOf(cove, 'east-edge'))).toBe(true);
+    // The lookout is a dead end.
+    expect(lookout.objects.doors.map((d) => d.name)).toEqual(['west-edge']);
+  });
+
+  it("keeps the hill's farm corner walled off from the cove, so the village fog still counts", () => {
+    const farmCorner = walkFrom(hill, spawnOf(hill, 'west-edge'), []);
+    expect(reaches(farmCorner, doorOf(hill, 'east-edge'))).toBe(false);
+  });
+
+  it('lets the boys look at the rowboat, the telescope and the book', () => {
+    for (const [room, ids] of [
+      [cove, ['cove_rowboat']],
+      [lookout, ['lookout_telescope', 'lookout_book']],
+    ] as const) {
+      expect(room.objects.inspects.map((i) => i.dialogueId)).toEqual(ids);
+      const spots = walkFrom(room, spawnOf(room, 'west-edge'), []);
+      for (const inspect of room.objects.inspects) {
+        expect(beside(spots, inspect), inspect.dialogueId).toBe(true);
+      }
+    }
+  });
+
+  it('greets the boys on the way in, not where they arrive', () => {
+    for (const [room, flag] of [
+      [cove, 'trigger_pebble_cove_arrive'],
+      [lookout, 'trigger_morty_lookout_arrive'],
+    ] as const) {
+      const trigger = room.objects.triggers.find((t) => t.flag === flag)!;
+      const start = spawnOf(room, 'west-edge');
+      expect(reaches([start], trigger)).toBe(false);
+      expect(reaches(walkFrom(room, start, []), trigger)).toBe(true);
+    }
+  });
+
+  it('has slimes, and a dusk bat at the lookout, none so near a way in that they chase at once', () => {
+    const ids = (room: typeof cove) => room.objects.enemies.map((e) => e.enemyId).sort();
+    expect(ids(cove)).toEqual(['slime', 'slime', 'slime']);
+    expect(ids(lookout)).toEqual(['dusk_bat', 'slime', 'slime']);
+    for (const [room, names] of [
+      [hill, ['east-edge', 'south-edge']],
+      [cove, ['west-edge', 'east-edge']],
+      [lookout, ['west-edge']],
+    ] as const) {
+      for (const name of names) {
+        const { x, y } = spawnOf(room, name);
+        for (const enemy of room.objects.enemies.filter((e) => e.enemyId === 'slime')) {
+          const away = Math.hypot(enemy.x - x, enemy.y - y);
+          expect(away, `${name}: slime at ${enemy.x},${enemy.y}`).toBeGreaterThan(SLIME_CHASE);
+        }
+      }
     }
   });
 });
