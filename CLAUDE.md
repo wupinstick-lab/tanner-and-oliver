@@ -1035,7 +1035,7 @@ they're done, and keep this section in sync with it.
   (`heart_container_d2`) appears. Speaker `rocktopus` (a 32x32 crop of his face). Arrival lines
   `gloomstone_cave`; Grandpa (`grandpa_after_d2`) and Pip (`pip_after_d2`) send the boys to
   Foggy Pass. `maps.test.ts` checks the cave.
-- Foggy Pass and Foggy Peak (ROADMAP step 18, built, waiting for your playthrough; plan
+- Foggy Pass and Foggy Peak (ROADMAP step 18, finished 2026-12-26; plan
   `docs/plans/foggy.md`, approved 2026-12-21). Build step 1: `foggy-pass` and the dark `foggy-peak` are in the game
   (`assets-source/maps/import-foggy.py`; edit them in `public/assets/maps` from now on; new
   sheets `tiles-pass`, `tiles-peak`). The mines trail's `north-edge` leads to the pass once
@@ -1066,8 +1066,8 @@ they're done, and keep this section in sync with it.
   are out, then it lifts for good, fades (`FOG_WALL.liftMs`) and says its lines
   (`FogWalls.lift`). The peak's `tower-fog` in front of the tower door uses it
   (`peak_fog_cleared`, `peak_fog_lifted`).
-  Docs done (build step 6). Left: your playthrough from the end of Dungeon 2, on PC and a phone
-  (checklist in `docs/plans/foggy.md` §6). After it: step 19, Dungeon 3, which starts with a plan.
+  Played through (checklist in `docs/plans/foggy.md` §6). Next: step 19, Dungeon 3, which starts
+  with a plan.
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
@@ -1098,7 +1098,7 @@ they're done, and keep this section in sync with it.
   (hand-painted by `assets-source/slime-gloom-small/paint.py`).
 - Known bugs: none open. Used keys: an item's `usedUpBy` (ITEMS) is the flag of the lock it
   opens; once set, `listedItems` leaves the key off the Pause list (it stays owned, `has_*`
-  kept). Waiting for your play-test (ROADMAP "Known bugs"). Touch controls are tested and working on a real phone. Art note:
+  kept). Touch controls are tested and working on a real phone. Art note:
   the boys' sword-swing frames show only 5–8 px of blade, so the swing looks small.
 - HUD: hearts (11x10, painted by `assets-source/ui/hearts/paint.py`), coin and key counts in one
   row on a navy plate, the leader's name on its own plate; layout in `src/data/hud.ts`. It ends
