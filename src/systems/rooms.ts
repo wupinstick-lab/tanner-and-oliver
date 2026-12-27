@@ -11,6 +11,7 @@ import {
   type ChestContents,
   type ChestSize,
 } from '../data/chests';
+import { BOY_BODY_HEIGHT, BOY_BODY_WIDTH } from '../data/constants';
 import { isFlagName, type FlagName } from '../data/flags';
 import { isItemId } from '../data/items';
 import { MAPS, dungeonOf, isMapKey, type MapKey } from '../data/maps';
@@ -113,6 +114,11 @@ export interface Door {
   height: number;
   targetMap: MapKey;
   targetSpawn: string;
+  /**
+   * A wide open edge (Tiled `keeps_place`): the boys come out at the same spot along the
+   * door named like the target spawn, instead of all at the spawn itself.
+   */
+  keepsPlace?: true;
 }
 
 export interface NpcSpot {
@@ -655,6 +661,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           height,
           targetMap: requiredProp(obj, 'target_map', where, isMapKey),
           targetSpawn: requiredProp(obj, 'target_spawn', where),
+          ...(boolProp(obj, 'keeps_place', where) ? { keepsPlace: true as const } : {}),
         });
         break;
       }
@@ -1060,6 +1067,43 @@ export function isWalkable(
 /** The door whose rectangle the leader's feet are in, if any. */
 export function doorAt(doors: readonly Door[], x: number, y: number): Door | undefined {
   return doors.find((d) => x >= d.x && x < d.x + d.width && y >= d.y && y < d.y + d.height);
+}
+
+/** How far along a door (px from its left or top end) a boy walked into it. */
+export function placeAlong(door: Door, x: number, y: number): number {
+  return door.width > door.height ? x - door.x : y - door.y;
+}
+
+/** Looks for free ground this many px further along each time. */
+const ALONG_STEP = 4;
+
+/**
+ * Where the boys come out of a `keepsPlace` door: as far along it as they went in, level
+ * with its spawn. If something solid is there, the nearest free spot along the door; with
+ * none (or no door named like the spawn), the spawn.
+ */
+export function arrivalAlong(
+  room: Pick<Room, 'collision' | 'tileSize' | 'objects'>,
+  spawnName: string,
+  spawn: { x: number; y: number },
+  along: number,
+): { x: number; y: number } {
+  const door = room.objects.doors.find((d) => d.name === spawnName);
+  if (!door) return { x: spawn.x, y: spawn.y };
+  const alongX = door.width > door.height;
+  const length = alongX ? door.width : door.height;
+  const fits = ({ x, y }: { x: number; y: number }) =>
+    [x - BOY_BODY_WIDTH / 2, x + BOY_BODY_WIDTH / 2 - 1].every((cx) =>
+      [y - BOY_BODY_HEIGHT, y - 1].every((cy) => isWalkable(room, cx, cy)),
+    );
+  for (let off = 0; off <= length; off += ALONG_STEP) {
+    for (const at of [along - off, along + off]) {
+      if (at < 0 || at > length) continue;
+      const spot = alongX ? { x: door.x + at, y: spawn.y } : { x: spawn.x, y: door.y + at };
+      if (fits(spot)) return spot;
+    }
+  }
+  return { x: spawn.x, y: spawn.y };
 }
 
 /**

@@ -103,7 +103,8 @@ Whispering Woods. Both ways are open from the start.
 | Pebble Cove (east of Lighthouse Hill) | No | Dungeon 1 cleared | Old rowboat, calm crabs, tide-pool puzzle, bomb secret (heart piece) |
 | Morty's lookout (east of the cove) | No | Dungeon 1 cleared | Morty's old spying post, telescope, unsent festival invitations |
 
-The cove and the lookout are only reachable through Firefly Meadow and Lighthouse Hill, so
+The cove and the lookout are only reachable through Firefly Meadow (straight up the beach into
+the cove, or by way of Lighthouse Hill), so
 they need `d1_cleared` like the rest of that side of the map. Layout, sizes and doors:
 `docs/plans/overworld.md`. These areas have no door on their cliff edges, so they can
 never be used to skip a gate.
@@ -246,7 +247,8 @@ Fog wisp (lantern, Foggy Peak), Storm puff (shield reflect, D3).
 - Optional areas (Pebble Cove, Morty's lookout) use only the sword, shield and boomerang,
   except one bomb secret in the cove (a reason to come back after Dungeon 2). The farm
   fields need nothing but Oliver's dash.
-- The farm fields, cove and lookout are dead ends with no door on their cliff edges.
+- The farm fields and lookout are dead ends with no door on their cliff edges. The cove's only
+  open edges are the hill's bridge, the lookout's and the beach down to Firefly Meadow.
 
 ---
 

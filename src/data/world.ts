@@ -83,5 +83,7 @@ export const WORLD_CROSSINGS: readonly WorldCrossing[] = [
     gate: ['has_lantern'],
   },
   { from: 'lighthouse-hill', door: 'east-edge', to: 'pebble-cove', spawn: 'west-edge' },
+  // The open beach, as wide as the cove: both maps are behind gate A, so nothing is skipped.
+  { from: 'firefly-meadow', door: 'north-edge-cove', to: 'pebble-cove', spawn: 'south-edge' },
   { from: 'pebble-cove', door: 'east-edge', to: 'morty-lookout', spawn: 'west-edge' },
 ];
