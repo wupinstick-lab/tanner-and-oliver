@@ -699,8 +699,7 @@ they're done, and keep this section in sync with it.
   area sits (separate maps joined by edge doors, on whole-screen positions in a 10x5-screen
   world), each area's map key, and the names of every door, spawn and gate between them
   (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside, dungeons
-  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not in the game yet):
-  `foggy-peak`, `foggy-pass`, and the
+  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not in the game yet): the
   optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2, and the village's
   `north-edge` (map x 4-7, a short path west of Grandpa's cabin) and the woods' `south-edge`
   (map x 24-27) meet at world x 24-27 (`assets-source/maps/world-v2-doors.py`, targeted
@@ -816,7 +815,7 @@ they're done, and keep this section in sync with it.
   migration wakes saves left in these four maps at the map's default spawn. New sheets: `tiles-pines` (drawn by
   the user), `tiles-slope-cliff`, `tiles-village-coast` (beach, animated sea and waterfall),
   `tiles-ruins`, `tiles-farm`. Finished but still outside the repo:
-  `pebble-cove`, `morty-lookout`, `foggy-pass`, `foggy-peak`.
+  `pebble-cove`, `morty-lookout`.
 - Fog walls (Quest 2 build step 1): a Tiled `gate` with `look` `fog` is a wall of drifting Gloom
   fog. With a `flag` it's gone once the story has set it (read when the map loads; no switch or
   orb needed); with none it never opens (the map behind it isn't in the game yet). It stops the
@@ -969,9 +968,8 @@ they're done, and keep this section in sync with it.
   game (`assets-source/maps/import-d2-trail.py`; edit them in `public/assets/maps` from now on;
   new sheets `tiles-lake`, `tiles-trail`). Firefly Meadow's `east-edge` leads to the lake (its
   fog is gone). The trail's stairs north are blocked by three `boulder`s (flags
-  `boulder_mines_trail_1..3`) and a fog wall with no flag (an inspect, `trail_pass_fog`) until
-  `foggy-pass` comes in (step 18: give the fog the flag `d2_cleared` and put the `north-edge`
-  door in). `mines-door` is left out until room 1, `gloomstone-gate` (step 8). Two dusk bats on
+  `boulder_mines_trail_1..3`) and a fog wall (flag `d2_cleared`, with an inspect,
+  `trail_pass_fog`); behind them the `north-edge` door leads to Foggy Pass. Two dusk bats on
   the lake's east shore.
 - Gloomstone Mines rooms 1 to 5 (Dungeon 2 build step 8): `gloomstone-gate` (torch gate north,
   two Gloom slimes, arrival lines), `-junction` (crossroads; north a cracked `mine_wall` with
@@ -1037,8 +1035,8 @@ they're done, and keep this section in sync with it.
   (`heart_container_d2`) appears. Speaker `rocktopus` (a 32x32 crop of his face). Arrival lines
   `gloomstone_cave`; Grandpa (`grandpa_after_d2`) and Pip (`pip_after_d2`) send the boys to
   Foggy Pass. `maps.test.ts` checks the cave.
-- Foggy Pass and Foggy Peak (ROADMAP step 18, in progress; plan `docs/plans/foggy.md`, approved
-  2026-12-21). Build step 1: `foggy-pass` and the dark `foggy-peak` are in the game
+- Foggy Pass and Foggy Peak (ROADMAP step 18, built, waiting for your playthrough; plan
+  `docs/plans/foggy.md`, approved 2026-12-21). Build step 1: `foggy-pass` and the dark `foggy-peak` are in the game
   (`assets-source/maps/import-foggy.py`; edit them in `public/assets/maps` from now on; new
   sheets `tiles-pass`, `tiles-peak`). The mines trail's `north-edge` leads to the pass once
   `d2_cleared` lifts its fog (the boulders still need bombs); an `inspect` may take
@@ -1068,7 +1066,8 @@ they're done, and keep this section in sync with it.
   are out, then it lifts for good, fades (`FOG_WALL.liftMs`) and says its lines
   (`FogWalls.lift`). The peak's `tower-fog` in front of the tower door uses it
   (`peak_fog_cleared`, `peak_fog_lifted`).
-  Next: build step 6, the docs and your playthrough from the end of Dungeon 2.
+  Docs done (build step 6). Left: your playthrough from the end of Dungeon 2, on PC and a phone
+  (checklist in `docs/plans/foggy.md` §6). After it: step 19, Dungeon 3, which starts with a plan.
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

@@ -36,18 +36,18 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 
 | Map | Size (screens) | World tile x, y | Exists? | Notes |
 |-----|----------------|-----------------|---------|-------|
-| `foggy-peak` | 2x1 | 140, 11 | new | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
+| `foggy-peak` | 2x1 | 140, 11 | yes | **Dark** (`dark: true`). Gloom fog. Cloud Tower door at the top. |
 | `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
-| `farm-fields` | 1x2 | 40, 11 | new | The farmer's land; its road runs east onto Lighthouse Hill's farm corner. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
+| `farm-fields` | 1x2 | 40, 11 | yes | The farmer's land; its road runs east onto Lighthouse Hill's farm corner. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
 | `lighthouse-hill` | 2x2 | 60, 11 | yes | Pip's lighthouse on the north coast, above the village. |
 | `pebble-cove` | 1x2 | 100, 11 | new | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
 | `morty-lookout` | 1x2 | 120, 11 | new | Optional dead end. Morty's old spying post. |
-| `foggy-pass` | 2x1 | 140, 22 | new | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Peak moved down a screen with it. The names Foggy Pass and Foggy Peak were switched on 2026-12-16 (the peak is now the top map, with the tower); the picture and `overworld-v2.md` still have the old names. |
+| `foggy-pass` | 2x1 | 140, 22 | yes | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Peak moved down a screen with it. The names Foggy Pass and Foggy Peak were switched on 2026-12-16 (the peak is now the top map, with the tower); the picture and `overworld-v2.md` still have the old names. |
 | `treehouse-yard` | 1x2 | 0, 33 | yes, rebuild | Prologue tutorial; ladder up to the treehouse. Was 2x1. |
 | `pinebrook-village` | 3x2 | 20, 33 | yes | The hub. |
 | `firefly-meadow` | 2x2 | 80, 33 | yes | Quest 2 fireflies. |
-| `glimmer-lake` | 2x2 | 120, 33 | new | The lake. |
-| `mines-trail` | 2x2 | 160, 33 | new | **Dark** (`dark: true`). Gloomstone Mines entrance. |
+| `glimmer-lake` | 2x2 | 120, 33 | yes | The lake. |
+| `mines-trail` | 2x2 | 160, 33 | yes | **Dark** (`dark: true`). Gloomstone Mines entrance. |
 
 The whole world is 200x55 tiles (10x5 screens, about 3200x880 px). Its top row of screens
 (y 0-11) is open sea with no map.
@@ -156,9 +156,10 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
     `gate` with flag `d1_cleared` (the "Lighthouse Hill" sign changes its words once it's gone);
   - done (Dungeon 2 build step 7): `glimmer-lake` and `mines-trail` are in the game and the
     meadow's east-edge fog is gone. Until `pebble-cove` is in, a fog wall with no flag shuts
-    the hill's east edge, and `lighthouse-door` can only be looked at. Until `foggy-pass` is
-    in, the trail's north fog has no flag and its `north-edge` door is left out; `mines-door`
-    comes in with `gloomstone-gate` (Dungeon 2 build step 8);
+    the hill's east edge, and `lighthouse-door` can only be looked at;
+  - done (step 18): `foggy-pass` and `foggy-peak` are in the game. The trail's north fog lifts
+    with `d2_cleared`, and its `north-edge` door leads to the pass. Until `tower-gate` is in
+    (step 19), the peak's `tower-door` can only be looked at (its spawn is there);
   - done: the chicken chase moved out to `farm-fields` (the `chicken` area, and the farm
     gate trigger and hints as one trigger over the meadow, same flag). The farmer stays by
     her empty pen and sends the boys up the north road.
@@ -174,7 +175,7 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
 ## Still to make
 
 - Done: the `fog` look for gates (Gloom fog wall), made of the cutscene's `gloom-fog.png`.
-- Bomb boulders: the bombs mechanic does not exist yet (Dungeon 2).
+- Done: bomb boulders (`boulder` objects, on the mines trail).
 - Tiles for the new areas: the Exterior, Nature Dungeon and other Super Retro World packs
   (palette-snapped by `build.py`, as for Pinebrook and the yard); options to be shown before
   use.

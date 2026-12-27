@@ -1,7 +1,7 @@
 # Plan: ROADMAP step 18, Foggy Pass and Foggy Peak
 
 The climb from the mines trail to Morty's Cloud Tower. **Status: approved** on
-2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps), step 2 (the fog wisp), step 3 (the mist), step 4 (the art) and step 5 (enemies, fog door, lines), 2026-12-23.
+2026-12-21, with the recommended answers in §7. **Built:** step 1 (the maps), step 2 (the fog wisp), step 3 (the mist), step 4 (the art), step 5 (enemies, fog door, lines), 2026-12-23, and step 6's docs, 2026-12-26. **Left:** your playthrough (checklist in §6).
 
 Sources: `docs/STORY.md` (Dungeon 3 "Getting there", the enemy roster, gating rules),
 `docs/plans/overworld.md` (crossings C and D, `tower-door`), `docs/ART.md`, the two maps
@@ -155,6 +155,22 @@ Each step is its own PR, with `npm run lint` and `npm test` run and the game che
    spans the only way west, just before the two wisps. `maps.test.ts` checks the counts, the
    fog door and the trigger.
 6. **Docs, then your playthrough** from the end of Dungeon 2, on PC and on a phone.
+   **Docs done 2026-12-26.** Checklist, in play order:
+   - The mines trail: the fog over the north stairs is gone, and so is its line. Bomb the three
+     boulders, then go up the stairs.
+   - Foggy Pass: the arrival lines; the lantern clears a circle in the mist. Is the mist too
+     thick, or too thin? The Gloom slimes and the rock beetle.
+   - The first wisps: their lines come just before you meet them. Is it clear that they can
+     only be hit in the lantern light, and not while faded? Try the sword, the boomerang and a
+     bomb.
+   - Foggy Peak (dark): the arrival lines, the first look at the tower. Beat all five enemies
+     (three wisps, two Gloom slimes): the fog in front of the door fades and the boys say so.
+   - The tower door: its sign. It stays locked until Dungeon 3.
+   - Go back down and up again: the boulders and the tower's fog stay gone, and no lines
+     repeat. Save and reload on both maps.
+   - The Pause screen: no Shrine Key, Croak Key or Tentacle Key left in the list (ROADMAP
+     "Known bugs").
+   - On a phone: hitting wisps with touch controls, and whether the mist slows the game down.
 
 Left for later, on purpose: the inside of the tower and opening `tower-door` (step 19),
 `pebble-cove` and `morty-lookout` (step 19b), and the storm puff and Gloom Knight (step 19).
