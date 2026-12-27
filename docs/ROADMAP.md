@@ -13,7 +13,7 @@ it's done. Prompts in quotes are ready to paste into the Code tab.
 
 ## Known bugs (fix one per session; tick when fixed and play-tested)
 Found while playing. Fix these before moving on to Dungeon 2 (step 17).
-- [ ] **Shrine Key and Croak Key stay in the inventory after use** (found in a Dungeon 1
+- [x] **Shrine Key and Croak Key stay in the inventory after use** (found in a Dungeon 1
   playthrough, 2026-12-18). Both still show on the Pause screen's Items list after they have
   opened their lock. Expected: each key disappears from the inventory (and the Pause list) the
   moment it opens its lock.
@@ -33,7 +33,7 @@ Found while playing. Fix these before moving on to Dungeon 2 (step 17).
   - **Fixed** (2026-12-18, branch `fix/used-keys`): an item's `usedUpBy` in ITEMS names the
     flag of the lock it opens, and `listedItems` (`src/core/GameState.ts`) leaves it off the
     Pause list once that flag is set. `has_*` flags and the inventory are unchanged, so no
-    save migration. Checked with a test save; left: your play-test opening both locks.
+    save migration. Checked with a test save, then play-tested (2026-12-26).
 
 ---
 
@@ -318,7 +318,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     heart container, the tunnel out, Grandpa's and Pip's lines
   - [x] Build step 12: docs, then a full playthrough from the lantern (checklist in
     `docs/plans/dungeon-2.md` §8), played through on PC 2026-12-21
-- [ ] 18. Foggy Pass and Foggy Peak
+- [x] 18. Foggy Pass and Foggy Peak (finished 2026-12-26)
   - Plan: `docs/plans/foggy.md` (approved 2026-12-21; build order in §6)
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)
@@ -329,7 +329,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 4: art (the wisp, a PixelLab mist swirl; the drifting fog, pack clouds in Gloom purple at 2x)
   - [x] Build step 5: enemies placed, the peak's fog door, lines
   - [x] Build step 6: docs
-  - [ ] A full playthrough from the end of Dungeon 2, on PC and on a phone (checklist in
+  - [x] A full playthrough from the end of Dungeon 2, on PC and on a phone (checklist in
     `docs/plans/foggy.md` §6)
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
