@@ -256,8 +256,8 @@ and the rowboat to Pebble Cove. Since Quest 2 build step 5 the storm's map is no
 by hand: `assets-source/maps/storm/build_storm.py` copies the real farm fields, Lighthouse Hill,
 village and Firefly Meadow into it where they sit in the world (60x44, world x 40-100, y 11-55),
 merges their tilesets and places the cutscene's marks (the lamp is found from the lighthouse's
-tiles); rerun it after changing those maps. `tiles-rowboat` is no longer used by any map (kept
-for Pebble Cove). What follows describes the old hand-drawn map. Top to bottom: the open
+tiles); rerun it after changing those maps. `tiles-rowboat` is only used by Pebble Cove
+now. What follows describes the old hand-drawn map. Top to bottom: the open
 sea (the lighthouse beam sweeps it in the post-credits scene), the lighthouse on the high
 coast with Grandpa's old rowboat tied to a jetty in a cove, the hill's dark slate rock face
 cut by the path, Firefly Meadow, and two Pinebrook red houses on the village road. New
@@ -699,8 +699,7 @@ they're done, and keep this section in sync with it.
   area sits (separate maps joined by edge doors, on whole-screen positions in a 10x5-screen
   world), each area's map key, and the names of every door, spawn and gate between them
   (kebab-case: `<dir>-edge` crossings, `<place>-door` outside, `entrance` inside, dungeons
-  start in `<dungeon>-gate`). Build new areas to match it. Planned maps (not in the game yet): the
-  optional `pebble-cove` (Grandpa's rowboat) and `morty-lookout`. The yard is rebuilt 1x2, and the village's
+  start in `<dungeon>-gate`). Build new areas to match it. Every outdoor area is in the game. The yard is rebuilt 1x2, and the village's
   `north-edge` (map x 4-7, a short path west of Grandpa's cabin) and the woods' `south-edge`
   (map x 24-27) meet at world x 24-27 (`assets-source/maps/world-v2-doors.py`, targeted
   edits). `farm-fields` is built (1x2, drafted by
@@ -814,8 +813,7 @@ they're done, and keep this section in sync with it.
   (the yard keeps Tanner's boulder); the farm has no slimes. Save version 5: the 4 → 5
   migration wakes saves left in these four maps at the map's default spawn. New sheets: `tiles-pines` (drawn by
   the user), `tiles-slope-cliff`, `tiles-village-coast` (beach, animated sea and waterfall),
-  `tiles-ruins`, `tiles-farm`. Finished but still outside the repo:
-  `pebble-cove`, `morty-lookout`.
+  `tiles-ruins`, `tiles-farm`.
 - Fog walls (Quest 2 build step 1): a Tiled `gate` with `look` `fog` is a wall of drifting Gloom
   fog. With a `flag` it's gone once the story has set it (read when the map loads; no switch or
   orb needed); with none it never opens (the map behind it isn't in the game yet). It stops the
@@ -824,9 +822,8 @@ they're done, and keep this section in sync with it.
   `assets-source/maps/test-fog.py`).
 - Quest 2 maps (build step 2): `firefly-meadow` and `lighthouse-hill` are in the game, brought in by
   `assets-source/maps/import-quest2.py`, behind the village's new `east-edge` (fog until
-  `d1_cleared`); edit them in `public/assets/maps` from now on. A fog wall with no flag shuts the
-  hill's east edge until `pebble-cove` comes in (take out the `cove-fog` gate and inspect then; the
-  meadow's `lake-fog` went with Dungeon 2 build step 7), and `lighthouse-door` is only an `inspect` on a solid tile until there is
+  `d1_cleared`); edit them in `public/assets/maps` from now on. The hill's `east-edge` bridge leads
+  to Pebble Cove (step 19b); `lighthouse-door` is only an `inspect` on a solid tile until there is
   an inside. Pip (`pip-nervous-idle`, `pip-talk`) stands on the hill;
   the farm fields' `east-edge` road (rows 16-17) leads to the hill's `west-edge`, onto a farm corner
   (barn, crops) that cliffs and fence wall off from the rest of the hill (`farm-hill-road.py`); Quest 2's
@@ -1068,6 +1065,15 @@ they're done, and keep this section in sync with it.
   (`peak_fog_cleared`, `peak_fog_lifted`).
   Played through (checklist in `docs/plans/foggy.md` §6). Next: step 19, Dungeon 3, which starts
   with a plan.
+- Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
+  `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
+  `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
+  sheets `tiles-cove`, `tiles-lookout`; `tiles-rowboat` is used by the cove. Over Lighthouse
+  Hill's east bridge, no gate of their own (the way there needs `d1_cleared`). Arrival lines, and
+  `inspect`s on the rowboat ("B + S", Grandpa and Old Squall), the telescope (the far-off ship)
+  and the book of unsent invitations: `src/data/dialogue/coast.ts`. Three slimes in the cove; two
+  slimes and a dusk bat at the lookout. Still to do: crabs and seagull, the message in a bottle,
+  the tide-pool puzzle, `sea-cave-door` (bombs, heart piece) and the lookout's puzzle.
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

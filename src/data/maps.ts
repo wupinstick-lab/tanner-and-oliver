@@ -269,6 +269,29 @@ export const MAPS = {
     ],
     defaultSpawn: 'south-edge',
   },
+  /** Over the hill's bridge, optional: Grandpa's old rowboat (step 19b). */
+  'pebble-cove': {
+    tilesets: [
+      'tiles-exterior',
+      'tiles-outdoors',
+      'tiles-village-coast',
+      'tiles-rowboat',
+      'tiles-cove',
+    ],
+    defaultSpawn: 'west-edge',
+  },
+  /** Past the cove, optional: Morty's old spying camp (step 19b). */
+  'morty-lookout': {
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-outdoors',
+      'tiles-village-coast',
+      'tiles-pines',
+      'tiles-lookout',
+    ],
+    defaultSpawn: 'west-edge',
+  },
   'heros-shrine': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   'heros-shrine-altar': { tilesets: ['tiles-shrine'], defaultSpawn: 'entrance' },
   treehouse: { tilesets: ['tiles-home'], defaultSpawn: 'start' },

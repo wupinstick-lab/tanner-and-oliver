@@ -145,6 +145,8 @@ export const FLAGS = [
   'trigger_heros_shrine_slimes',
   'trigger_heros_shrine_altar',
   'trigger_firefly_meadow_arrive',
+  'trigger_pebble_cove_arrive',
+  'trigger_morty_lookout_arrive',
   'trigger_foggy_pass_arrive',
   'trigger_foggy_peak_arrive',
   'trigger_foggy_pass_wisp',

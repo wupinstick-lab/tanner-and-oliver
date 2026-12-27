@@ -30,6 +30,13 @@ import {
   PEAK_FOG_LIFTED,
   TOWER_DOOR,
 } from './foggy';
+import {
+  COVE_ROWBOAT,
+  LOOKOUT_BOOK,
+  LOOKOUT_TELESCOPE,
+  MORTY_LOOKOUT_ARRIVE,
+  PEBBLE_COVE_ARRIVE,
+} from './coast';
 import { GRANDPA_INTRO } from './grandpa-bramble';
 import {
   PROLOGUE_MORNING,
@@ -82,7 +89,6 @@ import {
   PIP_AFTER,
   PIP_LANTERN,
   PIP_WAITING,
-  HILL_COVE_FOG,
   LIGHTHOUSE_DOOR,
   TRAIL_PASS_FOG,
   PIP,
@@ -165,7 +171,11 @@ export const DIALOGUES = {
   fireflies_all: FIREFLIES_ALL,
   lighthouse_door: LIGHTHOUSE_DOOR,
   trail_pass_fog: TRAIL_PASS_FOG,
-  hill_cove_fog: HILL_COVE_FOG,
+  pebble_cove_arrive: PEBBLE_COVE_ARRIVE,
+  cove_rowboat: COVE_ROWBOAT,
+  morty_lookout_arrive: MORTY_LOOKOUT_ARRIVE,
+  lookout_telescope: LOOKOUT_TELESCOPE,
+  lookout_book: LOOKOUT_BOOK,
   foggy_pass_arrive: FOGGY_PASS_ARRIVE,
   foggy_peak_arrive: FOGGY_PEAK_ARRIVE,
   tower_door: TOWER_DOOR,

@@ -99,6 +99,14 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Morty Muks, bolts and glows | done |
 | Four corner torches | done (`torch` art) |
 
+## Step 19b: Pebble Cove and Morty's lookout
+| Asset | Status |
+|-------|--------|
+| Cove and lookout tiles, rowboat, telescope, book, tents, campfire | done (the user's maps: `tiles-cove`, `tiles-lookout`, `tiles-rowboat` and the shared sheets) |
+| Harmless crabs and a seagull | new |
+| Message in a bottle, heart piece | new |
+| Campfire and candle flicker | new (still pictures now) |
+
 ## Step 20: Ending
 | Asset | Status |
 |-------|--------|

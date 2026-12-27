@@ -40,8 +40,8 @@ world space, so walking out of one map puts the boys at the same spot in the nex
 | `whispering-woods` | 2x2 | 0, 11 | yes | Hero's Shrine and Thornroot Hollow doors. Needs a new `east-edge` door; its `south-edge` must sit in its right half. |
 | `farm-fields` | 1x2 | 40, 11 | yes | The farmer's land; its road runs east onto Lighthouse Hill's farm corner. The farmer's land and the runaway-chicken chase (Quest 1, Oliver's dash). A few slimes. |
 | `lighthouse-hill` | 2x2 | 60, 11 | yes | Pip's lighthouse on the north coast, above the village. |
-| `pebble-cove` | 1x2 | 100, 11 | new | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
-| `morty-lookout` | 1x2 | 120, 11 | new | Optional dead end. Morty's old spying post. |
+| `pebble-cove` | 1x2 | 100, 11 | yes | Optional dead end. Grandpa's old rowboat (TRILOGY seed). |
+| `morty-lookout` | 1x2 | 120, 11 | yes | Optional dead end. Morty's old spying post. |
 | `foggy-pass` | 2x1 | 140, 22 | yes | Rocky trail, bomb boulders. Was 2x2; on 2026-12-15 it became 2x1 and Foggy Peak moved down a screen with it. The names Foggy Pass and Foggy Peak were switched on 2026-12-16 (the peak is now the top map, with the tower); the picture and `overworld-v2.md` still have the old names. |
 | `treehouse-yard` | 1x2 | 0, 33 | yes, rebuild | Prologue tutorial; ladder up to the treehouse. Was 2x1. |
 | `pinebrook-village` | 3x2 | 20, 33 | yes | The hub. |
@@ -155,8 +155,9 @@ Dungeon exits: after each boss a way out leads back to the same outdoor spawn
   - done: the `east-edge` door and spawn at the east end of the main road, and the fog wall
     `gate` with flag `d1_cleared` (the "Lighthouse Hill" sign changes its words once it's gone);
   - done (Dungeon 2 build step 7): `glimmer-lake` and `mines-trail` are in the game and the
-    meadow's east-edge fog is gone. Until `pebble-cove` is in, a fog wall with no flag shuts
-    the hill's east edge, and `lighthouse-door` can only be looked at;
+    meadow's east-edge fog is gone. `lighthouse-door` can only be looked at;
+  - done (step 19b, build step 1): `pebble-cove` and `morty-lookout` are in the game, and the
+    fog on the hill's east bridge is gone;
   - done (step 18): `foggy-pass` and `foggy-peak` are in the game. The trail's north fog lifts
     with `d2_cleared`, and its `north-edge` door leads to the pass. Until `tower-gate` is in
     (step 19), the peak's `tower-door` can only be looked at (its spawn is there);

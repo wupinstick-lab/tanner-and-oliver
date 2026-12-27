@@ -231,44 +231,50 @@
                  "type":"enemy",
                  "visible":true,
                  "width":0,
-                 "x":568,
-                 "y":272
+                 "x":552,
+                 "y":251.2
                 }, 
                 {
                  "height":48,
                  "id":11,
-                 "name":"cove-fog",
+                 "name":"east-edge",
                  "opacity":1,
                  "properties":[
                         {
-                         "name":"look",
+                         "name":"target_map",
                          "type":"string",
-                         "value":"fog"
+                         "value":"pebble-cove"
+                        }, 
+                        {
+                         "name":"target_spawn",
+                         "type":"string",
+                         "value":"west-edge"
                         }],
                  "rotation":0,
-                 "type":"gate",
+                 "type":"door",
                  "visible":true,
-                 "width":16,
-                 "x":624,
+                 "width":8,
+                 "x":632,
                  "y":240
                 }, 
                 {
-                 "height":16,
+                 "height":0,
                  "id":12,
-                 "name":"cove-fog",
+                 "name":"east-edge",
                  "opacity":1,
+                 "point":true,
                  "properties":[
                         {
-                         "name":"dialogue_id",
+                         "name":"facing",
                          "type":"string",
-                         "value":"hill_cove_fog"
+                         "value":"left"
                         }],
                  "rotation":0,
-                 "type":"inspect",
+                 "type":"spawn",
                  "visible":true,
-                 "width":16,
-                 "x":624,
-                 "y":256
+                 "width":0,
+                 "x":616,
+                 "y":268
                 }, 
                 {
                  "height":16,

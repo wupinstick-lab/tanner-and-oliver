@@ -335,6 +335,11 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)
+  - [x] Build step 1: both maps in (`import-cove-lookout.py`), the hill's bridge open, arrival
+    lines, the rowboat, telescope and book to look at
+  - [ ] Crabs and seagull, message in a bottle, the cove's tide-pool puzzle, the lookout's puzzle
+  - [ ] `sea-cave-door` and the sea cave (cracked wall, heart piece; heart pieces are planned in
+    `docs/plans/collectibles.md`)
 - [ ] 20. Ending: festival cutscene and credits
 
 Prompt pattern: "Build [part] following docs/STORY.md and docs/ART.md. Show me the plan
