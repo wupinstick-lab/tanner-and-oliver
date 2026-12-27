@@ -208,11 +208,11 @@ and can drop a heart or coins. Each dungeon has one enemy that teaches its new i
 | **Slime** (green) | 16x16 | made | Wanders, hops toward a nearby boy, ½ heart on touch | Any sword hit; 1 hit |
 | **Gloom slime** (purple) | 16x16 | made (recolor) | Like the slime but faster, 2 hits, splits into 2 small slimes once | Sword; Tanner's heavy hit prevents the split |
 | **Thorn snapper** | 16x16 | made | Turtle-like bramble creature: plods toward a nearby boy and snaps; hides in its thorny shell (sword bounces off) | Boomerang flips it onto its back, then any hit works |
-| **Puffshroom** | 16x16 | planned | Waddles slowly; when hit, puffs a spore cloud that briefly slows the boys | Hit, then back away; Oliver's dash escapes the cloud |
-| **Dusk bat** | 16x16 | planned | Sleeps until a boy is near, then swoops in wavy lines | Boomerang knocks it down; sword finishes it |
-| **Rock beetle** | 16x16 | planned | Armored shell; charges in straight lines and bonks into walls | Bombs crack the shell, or hit it while it's dizzy after a wall bonk |
-| **Crystal bat** | 16x16 | planned | Glows cyan; only fully visible in lantern light | Lantern reveals it; boomerang or sword |
-| **Fog wisp** | 16x16 | planned | Fades in and out of the fog; drifts toward the boys | Can only be hit while the lantern light is on it |
+| **Puffshroom** | 16x16 | made | Waddles slowly; when hit, puffs a spore cloud that briefly slows the boys | Hit, then back away; Oliver's dash escapes the cloud |
+| **Dusk bat** | 16x16 | made | Sleeps until a boy is near, then swoops in wavy lines | Boomerang knocks it down; sword finishes it |
+| **Rock beetle** | 16x16 | made | Armored shell; charges in straight lines and bonks into walls | Bombs crack the shell, or hit it while it's dizzy after a wall bonk |
+| **Crystal bat** | 16x16 | made | Glows cyan; only fully visible in lantern light | Lantern reveals it; boomerang or sword |
+| **Fog wisp** | 16x16 | made | Fades in and out of the fog; drifts toward the boys | Can only be hit while the lantern light is on it |
 | **Storm puff** | 24x24 | planned | Small grumpy cloud that floats and fires small zap bolts | Shield reflects the bolts back at it |
 
 ### Where they appear

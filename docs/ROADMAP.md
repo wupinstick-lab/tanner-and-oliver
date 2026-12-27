@@ -328,7 +328,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 3: mist on the pass (look B, Gloom haze)
   - [x] Build step 4: art (the wisp, a PixelLab mist swirl; the drifting fog, pack clouds in Gloom purple at 2x)
   - [x] Build step 5: enemies placed, the peak's fog door, lines
-  - [ ] Build step 6: docs, then a playthrough from the end of Dungeon 2
+  - [x] Build step 6: docs
+  - [ ] A full playthrough from the end of Dungeon 2, on PC and on a phone (checklist in
+    `docs/plans/foggy.md` §6)
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`

@@ -22,7 +22,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Sparkle (poof, chest, pickups) and leaf (vine cut) particles | 3x3 / 3x2 code patterns, tinted | ART.md particles; may stay, or become 2-4 frame sprites in the effects pass |
 | Gaps (test rooms) and the Hero's Shrine pit | drawn in code | Thornroot pits use the `Pit` terrain in `tiles-thornroot`; the shrine pit needs tiles too |
 | Pinebrook fountain and hen coop | old `tiles-overworld` (no pack match yet) | The last old tiles on a real map; once replaced, `tiles-overworld` can go with the test rooms |
-| Test rooms (`test-room`, `test-room-east`, `test-puzzle`, `test-push`, `test-dark`) | old `tiles-overworld`, `tiles-trees`, `tiles-cave` | Delete with the test rooms once Quest 2 moves the lantern to Pip |
+| Test rooms (`test-room`, `test-room-east`, `test-puzzle`, `test-push`, `test-dark`) | old `tiles-overworld`, `tiles-trees`, `tiles-cave` | Can be deleted with the test rooms: the lantern comes from Pip now |
 | Dialogue portraits | 16x16 face crops at 2x | ART.md wants detailed 32x32 or 48x48 portraits |
 | Boys' sword swing | real frames, but only 5-8 px of blade show | The swing looks small; redo the swing frames or add a slash effect |
 | Outdoor maps' grass, dirt paths, spaced-out trees and flat ground | old look (`tiles-exterior` ground) | Redrawn map by map with the outdoor style's tiles (ROADMAP Phase 4.7); the tiles are made |
@@ -85,14 +85,14 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 18: Foggy Pass and Foggy Peak
 | Asset | Status |
 |-------|--------|
-| Foggy mountain trail tiles | cliffs done (slate kit in `tiles-outdoors`); trail ground and fog to do |
+| Foggy mountain trail tiles | done (the user's maps: `tiles-pass`, `tiles-peak` and the shared sheets; the mist is a Gloom shade drawn by the game) |
 | Fog wisp (32x32 frames) | done 2026-12-22: PixelLab Custom character (mist swirl, gold eyes), one 8-frame `fog-wisp-drift` loop that blinks, packed by `assets-source/fog-wisp/pack.py` |
 | Drifting fog sprites | done 2026-12-22: the Overworld pack's four clouds in Gloom purple, drawn at 2x over Foggy Pass (`mist-clouds`, `assets-source/objects/fog-wisp/cut-clouds.py`; `MIST_PUFFS`) |
 
 ## Step 19: Dungeon 3, Morty's Cloud Tower
 | Asset | Status |
 |-------|--------|
-| The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; place it in `foggy-peak`, door in the bottom middle |
+| The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; it stands in `foggy-peak` (as part of `tiles-peak`), its door a look-at spot until the inside exists |
 | Tower tiles (inside) | new: Buch's tileset recoloured to Gloom purple and Stone |
 | Storm puff (24x24) and its zap bolt | new |
 | Gloom Knight mid-boss | new |
