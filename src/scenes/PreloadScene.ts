@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { BUILD_ID, withVersion } from '../core/assetVersion';
 import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
 import { MAPS, MAP_TILESETS } from '../data/maps';
@@ -39,6 +40,13 @@ export class PreloadScene extends Phaser.Scene {
   }
 
   preload(): void {
+    // Every file below is asked for with this build's id, so none comes from an older build.
+    this.load.on(
+      Phaser.Loader.Events.ADD,
+      (_key: string, _type: string, _loader: unknown, file: Phaser.Loader.File) => {
+        if (typeof file.url === 'string') file.url = withVersion(file.url, BUILD_ID);
+      },
+    );
     // Relative paths so the game also works under GitHub Pages' /tanner-and-oliver/ base.
     for (const sheet of SPRITE_SHEETS) {
       this.load.atlas(
