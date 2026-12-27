@@ -50,6 +50,8 @@ instead of guessing.
 
 - `vite.config.ts` sets `base: '/tanner-and-oliver/'` so asset paths work on Pages.
 - Load all assets with relative paths from `/public/assets`, never absolute `/assets/...`.
+- Files loaded in PreloadScene get `?v=<build id>` (`src/core/assetVersion.ts`), so a new build
+  never runs with maps or art the browser kept from an old one.
 - `.github/workflows/deploy.yml` builds and publishes `/dist`. Don't edit it unless asked.
 - The game must work in desktop browsers and on phones/tablets (touch controls).
 
