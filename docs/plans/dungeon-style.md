@@ -81,6 +81,8 @@ Each step ends with `npm run lint` and `npm test`.
 
 - Room 3's key door: the chained door's south version made now (`chain_door_s`, 32x16).
 - The gates keep `gate.png` (bars) for now; restyling them is in `docs/polish.md`.
-- The Hero's Shrine stays as it is; bringing it in line is in `docs/polish.md`.
+- The Hero's Shrine stays as it is for now. (Done 2026-12-27: look A, "white temple", with a
+  little moss; `assets-source/maps/heros-shrine-kit.py`.)
 
-Steps 1 to 5 done; step 6 (light in rooms that aren't dark) is still to do.
+Steps 1 to 5 done. Step 6: glows in lit rooms work since 2026-12-27 (`glow` objects, used by the
+Hero's Shrine); dark corners, and glows in Thornroot's rooms, are still to do.

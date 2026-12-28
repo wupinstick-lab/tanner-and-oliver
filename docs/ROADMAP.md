@@ -238,7 +238,7 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
 - Dialogue portraits: 16x16 face crops now; ART.md wants 32x32 or 48x48 portraits.
 - The boys' sword swing shows only 5-8 px of blade: redo the frames or add a slash effect.
 - Pinebrook's fountain and hen coop (old `tiles-overworld`, the last old tiles on a real map).
-- The Hero's Shrine pit and the test rooms' gaps (drawn in code).
+- The test rooms' gaps (drawn in code).
 - The test rooms and their old sheets (`tiles-overworld`, `tiles-trees`, `tiles-cave`):
   delete them once Quest 2 moves the lantern to Pip.
 - Particles (sparkle, leaf) are tinted code patterns: fine for now, revisit in step 23.

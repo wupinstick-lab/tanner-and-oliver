@@ -223,16 +223,17 @@ in mind for Thornroot Hollow and the effects pass. `tests/world.test.ts` checks 
 `src/data/world.ts` (from `docs/plans/overworld.md`): sizes, whole screens, no overlaps,
 every crossing at least a screen of shared edge, doors lining up both ways, and no edge door
 the plan doesn't list.
-The Hero's Shrine rooms are converted too (`assets-source/maps/heros-shrine-srw.py`; Objects
-and Collision layers kept): style B, "bright holy stone", picked from three
-mock-ups (`assets-source/maps/heros-shrine-srw-options.png`). Their own snapped sheet,
-`tiles-shrine` (`build.py`): a `Floor` corner terrain (pale tiled floor with a raised rim
-round the dark, solid wall tops; Dungeon pack), the lilac-grey brick wall face (3x3, used
-two rows tall), doorway tiles for a wall's bottom row (the lit one sits under the barred gate
-to the altar), a white pillar (Nature Dungeon) and rune floor plates (blue ones flank the
-pedestal). Brick wraps round the sides and bottom of both rooms, and the trial's way-out
-`clear` gate now sits in the bottom doorway (row 10) instead of on the floor above it. The
-pit is still drawn in code.
+The Hero's Shrine rooms are in the dungeon style (ART.md "Dungeon rooms") since 2026-12-27:
+look A, "white temple", with a few moss patches, picked from
+`assets-source/maps/heros-shrine-kit-options.png` and drawn by `heros-shrine-kit.py` there
+(edit the two maps in Tiled from now on). Same objects and puzzle. Their sheet `tiles-shrine`
+has the Dungeon pack's sample-room kit at its end: walls in Stone, floor and statues a step
+lighter (`build.py` pieces can be `recolour`ed after snapping), a pit (`drawn` false), light
+niches, brazier columns with blue flames, praying statues by the pedestal, a blue rug and moss.
+The older pieces before them (floor terrain, brick face, doorways, pillar, rune plates) are not
+used by a map any more. The niches and flames shine through `glow` objects (`crystal`, the new
+`glow_size` `large`): a room that isn't dark, dusk or misty draws its `glow` objects with
+`entities/Glows.ts` alone (which Darkness uses for its glows too), with no darkness over it.
 The treehouse is converted too (`assets-source/maps/treehouse-srw.py`; Objects and Collision
 layers kept, plus the potted tree made solid): look B, "green walls", picked from three
 mock-ups (`assets-source/maps/treehouse-srw-options.png`). Its own snapped sheet, `tiles-home`
@@ -596,7 +597,7 @@ they're done, and keep this section in sync with it.
   `torch_lit` event; saves). A `gate` with `needs_torches` ("a,b,c") instead of `flag` opens
   once they're all lit; a `chest` with `needs_torches` stays hidden until then. Any object
   with `glow` (`firefly`, `crystal`, `violet`, `gold`, `torch`; optional `glow_size`
-  `small`/`medium`) gives a small coloured light; a bare `glow` object is just a light. A
+  `small`/`medium`/`large`) gives a small coloured light; a bare `glow` object is just a light. A
   `crystal` point (middle of the base) is a crystal cluster with a `look` (`CRYSTAL_LOOKS`
   in `src/data/crystals.ts`: where its base sits, its solid part if any, its glow colour and
   size). The default look `crystal` is a solid 24x24 cluster that glows crystal cyan unless

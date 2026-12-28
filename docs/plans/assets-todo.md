@@ -20,7 +20,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Touch button icons (attack, interact, item, swap, dash, pause) | placeholder | |
 | Dialogue "more" arrow | placeholder | Fine as is unless the dialogue box is redrawn |
 | Sparkle (poof, chest, pickups) and leaf (vine cut) particles | 3x3 / 3x2 code patterns, tinted | ART.md particles; may stay, or become 2-4 frame sprites in the effects pass |
-| Gaps (test rooms) and the Hero's Shrine pit | drawn in code | Thornroot pits use the `Pit` terrain in `tiles-thornroot`; the shrine pit needs tiles too |
+| Gaps (test rooms) | drawn in code | Dungeon and shrine pits use their sheets' `kit pit` tiles |
 | Pinebrook fountain and hen coop | old `tiles-overworld` (no pack match yet) | The last old tiles on a real map; once replaced, `tiles-overworld` can go with the test rooms |
 | Test rooms (`test-room`, `test-room-east`, `test-puzzle`, `test-push`, `test-dark`) | old `tiles-overworld`, `tiles-trees`, `tiles-cave` | Can be deleted with the test rooms: the lantern comes from Pip now |
 | Dialogue portraits | 16x16 face crops at 2x | ART.md wants detailed 32x32 or 48x48 portraits |

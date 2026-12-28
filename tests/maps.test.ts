@@ -380,6 +380,16 @@ describe('Quest 1 maps', () => {
     ]);
   });
 
+  it('lights both shrine rooms with their niches and braziers, without making them dark', () => {
+    for (const room of [trial, altar]) {
+      expect(room.dark).toBe(false);
+      expect(room.objects.glows).toHaveLength(4);
+      expect(room.objects.glows.every((g) => g.color === 'crystal' && g.size === 'large')).toBe(
+        true,
+      );
+    }
+  });
+
   it('revives the boys inside the trial room, not under or behind its shut clear gate', () => {
     const gate = trial.objects.clearGates[0]!;
     const covered = (x: number, y: number) =>
