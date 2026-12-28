@@ -297,6 +297,7 @@ export interface GateSpot extends Rect {
  */
 export interface ClearGateSpot extends Rect {
   flag: FlagName;
+  look: GateLook;
 }
 
 /**
@@ -745,7 +746,9 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           });
         } else if (clear) {
           if (!flag) fail(where, 'a clear gate needs a flag (set once its room is cleared)');
-          out.clearGates.push({ flag, x, y, width, height });
+          const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
+          if ('pegs' in GATE_LOOKS[look]) fail(where, 'a clear gate cannot be pegs');
+          out.clearGates.push({ flag, look, x, y, width, height });
         } else if (flag) {
           const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
           const staysOpenFlag = stringProp(obj, 'stays_open_flag', where, isFlagName);

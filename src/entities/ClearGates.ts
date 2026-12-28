@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { GATE_TEXTURE } from '../data/blocks';
+import { GATE_LOOKS } from '../data/blocks';
 import { hasFlag, setFlag, type GameState } from '../core/GameState';
 import type { ClearGateSpot } from '../systems/rooms';
 import type { Point } from '../systems/dash';
@@ -31,7 +31,7 @@ export class ClearGates {
       if (hasFlag(state, spot.flag)) continue;
       const { x, y, width, height } = spot;
       const image = scene.add
-        .tileSprite(x, y, width, height, GATE_TEXTURE)
+        .tileSprite(x, y, width, height, GATE_LOOKS[spot.look].texture)
         .setOrigin(0)
         .setDepth(y + height);
       const blocker = scene.add.zone(x + width / 2, y + height / 2, width, height);
