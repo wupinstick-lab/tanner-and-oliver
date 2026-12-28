@@ -160,6 +160,7 @@ import {
 } from '../data/liftables';
 import { TorchPuzzle, type Torch } from '../entities/TorchPuzzle';
 import { Darkness, type LightSource } from '../entities/Darkness';
+import { Glows } from '../entities/Glows';
 import {
   BAT_SEEN_FADE_PX,
   DUSK_ALPHA,
@@ -382,8 +383,10 @@ export class WorldScene extends Phaser.Scene {
   }
   private puzzle!: PushPuzzle;
   private torches!: TorchPuzzle;
-  /** Only in dark rooms. */
+  /** Only in dark, dusk and mist rooms. */
   private darkness?: Darkness;
+  /** The map's `glow` objects in any other room, which has no darkness to light up. */
+  private litRoomGlows?: Glows;
   /** What Tanner is doing with a block, for his push or pull animation. */
   private lean: Lean | undefined;
   /** Time left stepping back with a block he is pulling; input is ignored meanwhile. */
@@ -590,6 +593,7 @@ export class WorldScene extends Phaser.Scene {
         : this.room.mist
           ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, MIST_ALPHA, MIST_COLOR)
           : undefined;
+    this.litRoomGlows = this.darkness ? undefined : new Glows(this, GLOW_DEPTH);
     this.mistPuffs = this.room.mist
       ? new MistPuffs(this, this.room.widthPx, this.room.heightPx, MIST_PUFF_DEPTH)
       : undefined;
@@ -2228,10 +2232,16 @@ export class WorldScene extends Phaser.Scene {
     saves.save(state);
   }
 
-  /** Every light in a dark room: the lantern around the boys, lit torches and glows. */
+  /**
+   * Every light in a dark room: the lantern around the boys, lit torches and glows. A lit room
+   * only draws the glows its map asks for.
+   */
   private updateDarkness(delta: number): void {
     this.inkedMs = Math.max(0, this.inkedMs - delta);
-    if (!this.darkness) return;
+    if (!this.darkness) {
+      this.litRoomGlows?.update(delta, this.mapGlows());
+      return;
+    }
     const state = getState();
     const lights: LightSource[] = [];
     // At dusk the boys can see without the lantern, so it gives no light there. In the mist it
@@ -2249,16 +2259,19 @@ export class WorldScene extends Phaser.Scene {
     lights.push(...this.fireflies.lights());
     lights.push(...this.glowingBats(lights));
     lights.push(...this.glowingWisps());
-    this.room.objects.glows.forEach((glow, i) =>
-      lights.push({
-        id: `glow-${i}`,
-        kind: glow.size === 'medium' ? 'glow-medium' : 'glow-small',
-        x: glow.x,
-        y: glow.y,
-        glow: { color: GLOW_COLORS[glow.color], alpha: GLOW_ALPHA },
-      }),
-    );
+    lights.push(...this.mapGlows());
     this.darkness.update(delta, lights);
+  }
+
+  /** The room's `glow` objects (and crystals) as lights. */
+  private mapGlows(): LightSource[] {
+    return this.room.objects.glows.map((glow, i) => ({
+      id: `glow-${i}`,
+      kind: `glow-${glow.size}` as const,
+      x: glow.x,
+      y: glow.y,
+      glow: { color: GLOW_COLORS[glow.color], alpha: GLOW_ALPHA },
+    }));
   }
 
   /**

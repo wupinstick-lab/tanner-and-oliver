@@ -46,8 +46,9 @@ One-line summary: _SNES-quality pixel art, cozy storybook colors, modern glow an
 
 Every dungeon is built from one kit, the Dungeon pack's sample dungeon rooms
 (`dungeon-pack-full_version/legacy/legacy_tiles/atlas_x16.png`), snapped by `build.py` to
-that dungeon's ramps: Thornroot Hollow (D1) in Wood, with iron in Stone; the other dungeons
-pick theirs when they're built. A room is a box seen from 3/4 view: a bright floor sunk
+that dungeon's ramps: Thornroot Hollow (D1) in Wood, with iron in Stone; the Gloomstone Mines
+(D2) in Stone; the Hero's Shrine in Stone with its floor and statues a step lighter (into White
+feathers), a blue rug and blue flames; Dungeon 3 picks its own when it's built. A room is a box seen from 3/4 view: a bright floor sunk
 between darker walls, with near-black beyond. A one-screen room (20x11) keeps 3 rows for
 the north wall and 1 tile for each other side. Reference mock-up:
 `assets-source/maps/thornroot-hub-brown.png`; plan and tile ids: `docs/plans/dungeon-style.md`.
@@ -184,7 +185,9 @@ in Tiled.
   - Light falloff: 8 brightness steps blended with a 4x4 ordered (Bayer) dither. It fades
     smoothly but every pixel stays crisp. Never use a blur or a scaled-up soft sprite.
   - Light sizes (radius): leading boy 44 px, follower 24 px at 70% strength, torch 36 px,
-    small glow 10 px, medium glow 18 px.
+    small glow 10 px, medium glow 18 px, large glow 34 px.
+  - A lit room has no darkness, but its `glow` objects still shine (the Hero's Shrine's blue
+    flames and niches).
   - Flicker: each light's radius changes by at most 1 px, picked every ~140 ms (standing
     still is the most likely pick). Lights flicker out of step with each other.
   - Colour: lights cut holes in the darkness; colour comes from a soft additive glow on

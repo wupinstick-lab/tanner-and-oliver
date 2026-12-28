@@ -51,6 +51,7 @@ export const LIGHT_KINDS = {
   torch: { radius: 36, strength: 0.95 },
   'glow-small': { radius: 10, strength: 0.6 },
   'glow-medium': { radius: 18, strength: 0.75 },
+  'glow-large': { radius: 34, strength: 0.75 },
 } as const satisfies Record<string, LightLook>;
 
 export type LightKind = keyof typeof LIGHT_KINDS;
@@ -80,7 +81,7 @@ export const GLOW_COLORS = {
 
 export type GlowColor = keyof typeof GLOW_COLORS;
 
-export const GLOW_SIZES = ['small', 'medium'] as const;
+export const GLOW_SIZES = ['small', 'medium', 'large'] as const;
 export type GlowSize = (typeof GLOW_SIZES)[number];
 
 /** How strong the coloured additive glow is; "soft and subtle, never neon". */
