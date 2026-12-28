@@ -852,6 +852,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_thornroot_hub_orb"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_thornroot"
       }
      ]
     },

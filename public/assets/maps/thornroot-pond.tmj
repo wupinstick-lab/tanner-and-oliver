@@ -755,7 +755,7 @@
      "type": "gate",
      "name": "exit tunnel",
      "x": 224,
-     "y": 48,
+     "y": 32,
      "width": 32,
      "height": 16,
      "point": false,
@@ -771,6 +771,11 @@
        "name": "clear",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_thornroot"
       }
      ]
     },
@@ -795,6 +800,11 @@
        "name": "clear",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_thornroot"
       }
      ]
     },

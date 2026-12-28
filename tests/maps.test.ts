@@ -929,6 +929,23 @@ describe('Gloomstone Mines, rooms 6 to 10', () => {
     }
   });
 
+  it("gives every dungeon gate its dungeon's look, with a side view in a side doorway", () => {
+    for (const [key, room] of Object.entries(rooms)) {
+      const name = key.startsWith('gloomstone-')
+        ? 'mine'
+        : key.startsWith('thornroot-')
+          ? 'thornroot'
+          : undefined;
+      if (!name) continue;
+      const { gates, clearGates, torchGates } = room.objects;
+      for (const gate of [...gates, ...clearGates, ...torchGates]) {
+        const side = gate.x === 0 ? '_w' : gate.x + gate.width === room.widthPx ? '_e' : '';
+        const looks = side ? [`portcullis_${name}${side}`] : [`portcullis_${name}`, `pegs_${name}`];
+        expect(looks, `${key} at ${gate.x},${gate.y}`).toContain(gate.look);
+      }
+    }
+  });
+
   it('shuts the beetle den until they are beaten, with boulders in its west door', () => {
     const den = rooms['gloomstone-beetles'];
     expect(den.objects.clearGates).toHaveLength(1);

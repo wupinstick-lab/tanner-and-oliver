@@ -681,7 +681,7 @@ they're done, and keep this section in sync with it.
   there): raised while shut, they sink flat into the floor to open (half sunk for
   `PEG_SINK_MS` on the way) and stay drawn there, so the boys walk over them; a timed gate's
   pegs rise again. On the `test-carts` nook and timed gates and Thornroot's log-room chest gate
-  and bridge gate (`assets-source/maps/peg-gates.py`). Clear gates take a `look` too (not pegs): the shrine's way out is `portcullis` (Nature Dungeon pack, pale stone, `assets-source/objects/portcullis/cut.py`, for north and south doorways). Other clear gates and torch gates are still bars. A Tiled `pedestal` point (`pickup_id`, optional
+  and bridge gate (`assets-source/maps/peg-gates.py`). Clear gates take a `look` too (not pegs): the shrine's way out is `portcullis` (Nature Dungeon pack, pale stone, `assets-source/objects/portcullis/cut.py`, for north and south doorways). Doorway gates in Thornroot and the mines (clear, torch and flag gates) are `portcullis_thornroot` and `portcullis_mine`, with `_e`/`_w` painted side views (16x32) in side doorways (`dungeons.py` there; `show.py` draws every gate in its room; looks set by `assets-source/maps/dungeon-gate-looks.py`); the two gates standing on open floor before a key door are pegs. Only the test rooms still use `bars`, the default. A Tiled `pedestal` point (`pickup_id`, optional
   `dialogue_id`; `entities/Pedestal.ts`, `src/data/pedestal.ts`) holds the Sword and Shield:
   Interact takes it like a chest's treasure. On the way back 3 slimes appear (`enemy` with
   `needs_flag` has_sword; triggers take `needs_flag` too) and a `gate` with bool `clear`

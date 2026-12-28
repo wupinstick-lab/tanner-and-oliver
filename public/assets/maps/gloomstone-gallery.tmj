@@ -918,6 +918,11 @@
        "name": "needs_torches",
        "type": "string",
        "value": "ledge,wall,floor,door"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_mine"
       }
      ]
     },

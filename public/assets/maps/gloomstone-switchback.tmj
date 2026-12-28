@@ -1046,6 +1046,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_gloomstone_switchback_plate"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_mine_e"
       }
      ]
     },

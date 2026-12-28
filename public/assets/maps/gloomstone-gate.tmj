@@ -876,6 +876,11 @@
        "name": "needs_torches",
        "type": "string",
        "value": "left,right"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_mine"
       }
      ]
     },

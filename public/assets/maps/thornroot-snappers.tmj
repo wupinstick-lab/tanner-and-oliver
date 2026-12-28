@@ -771,6 +771,11 @@
        "name": "clear",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_thornroot"
       }
      ]
     },
@@ -795,6 +800,11 @@
        "name": "clear",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_thornroot_w"
       }
      ]
     },
