@@ -374,7 +374,9 @@ describe('Quest 1 maps', () => {
   });
 
   it('shuts the trial room behind the slimes, and keeps the gear on the altar', () => {
-    expect(trial.objects.clearGates.map((g) => g.flag)).toEqual(['gate_heros_shrine_slimes']);
+    expect(trial.objects.clearGates).toEqual([
+      expect.objectContaining({ flag: 'gate_heros_shrine_slimes', look: 'portcullis' }),
+    ]);
     expect(altar.objects.pedestals).toEqual([
       expect.objectContaining({ pickupId: 'sword-and-shield', dialogueId: 'shrine_gear' }),
     ]);

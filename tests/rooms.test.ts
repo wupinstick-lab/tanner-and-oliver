@@ -259,10 +259,32 @@ describe('parseRoomObjects', () => {
     ]);
     expect(objects.pedestals).toEqual([{ pickupId: 'sword-and-shield', x: 8, y: 40 }]);
     expect(objects.clearGates).toEqual([
-      { x: 16, y: 32, ...rect, flag: 'gate_heros_shrine_slimes' },
+      { x: 16, y: 32, ...rect, flag: 'gate_heros_shrine_slimes', look: 'bars' },
     ]);
     expect(objects.gates).toEqual([]);
     expect(objects.enemies[0]?.needsFlag).toBe('has_sword');
+  });
+
+  it('gives a clear gate its look, but never pegs', () => {
+    const gate = (look: string) =>
+      makeMap([
+        {
+          id: 1,
+          name: 'out',
+          type: 'gate',
+          x: 0,
+          y: 0,
+          width: 32,
+          height: 16,
+          properties: [
+            str('flag', 'gate_heros_shrine_slimes'),
+            { name: 'clear', type: 'bool', value: true },
+            str('look', look),
+          ],
+        },
+      ]);
+    expect(parseRoomObjects(gate('portcullis'), 'm').clearGates[0]?.look).toBe('portcullis');
+    expect(() => parseRoomObjects(gate('pegs_mine'), 'm')).toThrow('cannot be pegs');
   });
 
   it('faces down when a spawn has no facing', () => {

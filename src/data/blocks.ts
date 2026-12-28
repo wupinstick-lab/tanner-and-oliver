@@ -79,12 +79,15 @@ export interface GateLookDef {
 /**
  * What a gate looks like (Tiled `look`). `bars` is the hand-painted iron gate; `barred_door` is
  * the pack's barred stone arch, drawn over the matching open arch tiles (a 16x32 gate on them).
+ * `portcullis` is the Nature Dungeon pack's, in pale stone, seen from the front: for a north or
+ * south doorway (assets-source/objects/portcullis/cut.py).
  * Pegs (assets-source/objects/peg/paint.py, one shape in each dungeon's colours) wall off part
  * of a room, not a doorway.
  */
 export const GATE_LOOKS = {
   bars: { texture: GATE_TEXTURE },
   barred_door: { texture: 'gate-barred-door' },
+  portcullis: { texture: 'gate-portcullis' },
   pegs_mine: { texture: 'peg-mine-up', pegs: { mid: 'peg-mine-mid', down: 'peg-mine-down' } },
   pegs_thornroot: {
     texture: 'peg-thornroot-up',
