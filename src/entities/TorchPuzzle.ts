@@ -1,5 +1,6 @@
 import * as Phaser from 'phaser';
 import type { Facing } from '../components/movement';
+import { GATE_LOOKS } from '../data/blocks';
 import { SHADOW_ALPHA } from '../data/constants';
 import { GLOW_ALPHA, GLOW_COLORS } from '../data/lighting';
 import {
@@ -132,9 +133,9 @@ export class TorchPuzzle {
   }
 
   private addGate(spot: TorchGateSpot): void {
-    const { x, y, width, height } = spot;
+    const { x, y, width, height, look } = spot;
     const image = this.scene.add
-      .tileSprite(x, y, width, height, 'gate')
+      .tileSprite(x, y, width, height, GATE_LOOKS[look].texture)
       .setOrigin(0)
       .setDepth(y + height);
     this.gates.push({ spot, image, blocker: this.addBlocker(spot) });

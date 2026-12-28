@@ -857,6 +857,11 @@
        "name": "clear",
        "type": "bool",
        "value": true
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_mine"
       }
      ]
     },

@@ -868,6 +868,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_gloomstone_carts_plate"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_mine"
       }
      ]
     },

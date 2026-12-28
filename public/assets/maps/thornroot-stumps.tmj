@@ -895,6 +895,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_thornroot_stumps_gate"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_thornroot"
       }
      ]
     },

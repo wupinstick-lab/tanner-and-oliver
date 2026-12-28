@@ -759,7 +759,14 @@ describe('dark rooms, torches and glows', () => {
     ]);
     const objects = parseRoomObjects(map, 'test-dark');
     expect(objects.torchGates).toEqual([
-      { torches: ['torch_test_dark_a', 'torch_test_dark_b'], x: 32, y: 16, width: 16, height: 32 },
+      {
+        torches: ['torch_test_dark_a', 'torch_test_dark_b'],
+        look: 'bars',
+        x: 32,
+        y: 16,
+        width: 16,
+        height: 32,
+      },
     ]);
     expect(objects.gates).toEqual([]);
     expect(objects.chests[0]?.needsTorches).toEqual(['torch_test_dark_b']);

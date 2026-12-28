@@ -329,6 +329,7 @@ export interface PedestalSpot {
 /** A barrier that is gone once every torch it lists is lit. */
 export interface TorchGateSpot extends Rect {
   torches: FlagName[];
+  look: GateLook;
 }
 
 /** A torch, placed by the middle of its base. Its name in Tiled is its id within the room. */
@@ -727,6 +728,12 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         const flag = stringProp(obj, 'flag', where, isFlagName);
         const torches = needsTorches(obj, where);
         if (flag && torches) fail(where, 'a gate opens by a flag or by needs_torches, not both');
+        // Only a flag's gate sinks and rises, so only it can be pegs.
+        const plainLook = (): GateLook => {
+          const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
+          if ('pegs' in GATE_LOOKS[look]) fail(where, 'a clear or torch gate cannot be pegs');
+          return look;
+        };
         const clear = boolProp(obj, 'clear', where);
         if (stringProp(obj, 'look', where) === FOG_LOOK) {
           if (torches || stringProp(obj, 'stays_open_flag', where)) {
@@ -746,15 +753,14 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           });
         } else if (clear) {
           if (!flag) fail(where, 'a clear gate needs a flag (set once its room is cleared)');
-          const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
-          if ('pegs' in GATE_LOOKS[look]) fail(where, 'a clear gate cannot be pegs');
-          out.clearGates.push({ flag, look, x, y, width, height });
+          out.clearGates.push({ flag, look: plainLook(), x, y, width, height });
         } else if (flag) {
           const look = stringProp(obj, 'look', where, isGateLook) ?? DEFAULT_GATE_LOOK;
           const staysOpenFlag = stringProp(obj, 'stays_open_flag', where, isFlagName);
           out.gates.push({ flag, look, staysOpenFlag, x, y, width, height });
-        } else if (torches) out.torchGates.push({ torches, x, y, width, height });
-        else fail(where, 'a gate needs a flag or a needs_torches property');
+        } else if (torches) {
+          out.torchGates.push({ torches, look: plainLook(), x, y, width, height });
+        } else fail(where, 'a gate needs a flag or a needs_torches property');
         break;
       }
       case 'torch': {
