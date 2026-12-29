@@ -31,6 +31,7 @@ import {
   TOWER_DOOR,
 } from './foggy';
 import {
+  COVE_BOTTLE,
   COVE_ROWBOAT,
   LOOKOUT_BOOK,
   LOOKOUT_TELESCOPE,
@@ -173,6 +174,7 @@ export const DIALOGUES = {
   trail_pass_fog: TRAIL_PASS_FOG,
   pebble_cove_arrive: PEBBLE_COVE_ARRIVE,
   cove_rowboat: COVE_ROWBOAT,
+  cove_bottle: COVE_BOTTLE,
   morty_lookout_arrive: MORTY_LOOKOUT_ARRIVE,
   lookout_telescope: LOOKOUT_TELESCOPE,
   lookout_book: LOOKOUT_BOOK,

@@ -43,6 +43,7 @@ import type { FogWallSpot } from './fogWalls';
 import { FOG_LOOK } from '../data/fog';
 import { FIREFLY_KINDS, type FireflyKind } from '../data/fireflies';
 import { isFireflyFlag } from './fireflies';
+import { CRITTER_KINDS, type CritterKind } from '../data/critters';
 import { KEY_DOOR_DIALOGUE, LOCK_LOOKS, type LockLook } from '../data/locks';
 import type { LockOpener } from './keys';
 
@@ -283,6 +284,9 @@ export interface InspectSpot extends Rect {
   untilFlag?: FlagName;
 }
 
+/** A crab's strip of sand (it keeps to the middle row of it), or a gull's perch. */
+export type CritterSpot = { kind: 'crab'; area: Rect } | { kind: 'gull'; x: number; y: number };
+
 /** A barrier that is gone once its flag is set. */
 export interface GateSpot extends Rect {
   flag: FlagName;
@@ -407,6 +411,8 @@ export interface RoomObjects {
   tentacleHoles: Point[];
   triggers: TriggerSpot[];
   inspects: InspectSpot[];
+  /** Harmless animals: crabs and gulls (src/data/critters.ts). */
+  critters: CritterSpot[];
   /** Areas a runaway chicken roams (docs/STORY.md Quest 1). */
   chickens: Rect[];
   fireflies: FireflySpot[];
@@ -517,6 +523,10 @@ function isFireflyKind(value: string): value is FireflyKind {
   return (FIREFLY_KINDS as readonly string[]).includes(value);
 }
 
+function isCritterKind(value: string): value is CritterKind {
+  return (CRITTER_KINDS as readonly string[]).includes(value);
+}
+
 function rectOf(obj: TiledObject, where: string): Rect {
   const { x, y, width = 0, height = 0 } = obj;
   if (obj.point || width <= 0 || height <= 0)
@@ -622,6 +632,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     tentacleHoles: [],
     triggers: [],
     inspects: [],
+    critters: [],
     chickens: [],
     fireflies: [],
     locks: [],
@@ -891,6 +902,13 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           y,
         });
         break;
+      case 'critter': {
+        const kind = requiredProp(obj, 'kind', where, isCritterKind);
+        if (kind === 'crab') out.critters.push({ kind, area: rectOf(obj, where) });
+        else if (obj.point) out.critters.push({ kind, x, y });
+        else fail(where, 'a gull must be a point (its perch)');
+        break;
+      }
       case 'chicken':
         out.chickens.push(rectOf(obj, where));
         break;

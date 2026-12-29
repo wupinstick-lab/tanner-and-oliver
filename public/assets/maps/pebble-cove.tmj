@@ -751,7 +751,7 @@
     2017,
     2018,
     0,
-    0,
+    2038,
     281,
     2020,
     0,
@@ -1204,7 +1204,7 @@
     0,
     0,
     0,
-    0,
+    1,
     1,
     1,
     0,
@@ -1605,6 +1605,101 @@
      "width": 288,
      "x": 0,
      "y": 344.0
+    },
+    {
+     "height": 16,
+     "id": 12,
+     "name": "bottle",
+     "point": false,
+     "properties": [
+      {
+       "name": "dialogue_id",
+       "type": "string",
+       "value": "cove_bottle"
+      }
+     ],
+     "rotation": 0,
+     "type": "inspect",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 224
+    },
+    {
+     "height": 8.0,
+     "id": 13,
+     "name": "crab west",
+     "point": false,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "crab"
+      }
+     ],
+     "rotation": 0,
+     "type": "critter",
+     "visible": true,
+     "width": 48,
+     "x": 40.0,
+     "y": 232.0
+    },
+    {
+     "height": 8.0,
+     "id": 14,
+     "name": "crab south",
+     "point": false,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "crab"
+      }
+     ],
+     "rotation": 0,
+     "type": "critter",
+     "visible": true,
+     "width": 64,
+     "x": 36.0,
+     "y": 308.0
+    },
+    {
+     "height": 8.0,
+     "id": 15,
+     "name": "crab east",
+     "point": false,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "crab"
+      }
+     ],
+     "rotation": 0,
+     "type": "critter",
+     "visible": true,
+     "width": 64,
+     "x": 176,
+     "y": 324.0
+    },
+    {
+     "height": 0,
+     "id": 16,
+     "name": "gull",
+     "point": true,
+     "properties": [
+      {
+       "name": "kind",
+       "type": "string",
+       "value": "gull"
+      }
+     ],
+     "rotation": 0,
+     "type": "critter",
+     "visible": true,
+     "width": 0,
+     "x": 182.4,
+     "y": 185.6
     }
    ],
    "opacity": 1,
@@ -2068,7 +2163,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 12,
+ "nextobjectid": 17,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",

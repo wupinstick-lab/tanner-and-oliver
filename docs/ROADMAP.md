@@ -339,8 +339,10 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     lines, the rowboat, telescope and book to look at
   - [x] The beach between the cove and Firefly Meadow is open all the way along
     (`cove-meadow-beach.py`)
-  - [ ] Plan for the rest: `docs/plans/coast.md` (proposed 2026-12-26, questions in §8)
-  - [ ] Crabs and seagull, message in a bottle, the cove's tide-pool puzzle, the lookout's puzzle
+  - [x] Plan for the rest: `docs/plans/coast.md` (approved 2026-12-28 with the recommended answers)
+  - [x] Plan step 1: crabs and gull (`critter` objects), the message in a bottle
+  - [ ] Plan step 2: heart pieces (pickup, count, banner, Pause screen)
+  - [ ] Plan steps 3 and 4: the cove's tide-pool puzzle, the lookout's puzzle
   - [ ] `sea-cave-door` and the sea cave (cracked wall, heart piece; heart pieces are planned in
     `docs/plans/collectibles.md`)
 - [ ] 20. Ending: festival cutscene and credits

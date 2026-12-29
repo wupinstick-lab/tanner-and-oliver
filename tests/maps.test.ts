@@ -714,15 +714,32 @@ describe("Pebble Cove and Morty's lookout", () => {
     }
   });
 
-  it('lets the boys look at the rowboat, the telescope and the book', () => {
+  it('lets the boys look at the rowboat, the bottle, the telescope and the book', () => {
     for (const [room, ids] of [
-      [cove, ['cove_rowboat']],
+      [cove, ['cove_rowboat', 'cove_bottle']],
       [lookout, ['lookout_telescope', 'lookout_book']],
     ] as const) {
       expect(room.objects.inspects.map((i) => i.dialogueId)).toEqual(ids);
       const spots = walkFrom(room, spawnOf(room, 'west-edge'), []);
       for (const inspect of room.objects.inspects) {
         expect(beside(spots, inspect), inspect.dialogueId).toBe(true);
+      }
+    }
+  });
+
+  it('keeps the crabs on open sand and the gull on the dock, all within reach', () => {
+    const { critters } = cove.objects;
+    expect(critters.map((c) => c.kind).sort()).toEqual(['crab', 'crab', 'crab', 'gull']);
+    const spots = walkFrom(cove, spawnOf(cove, 'west-edge'), []);
+    for (const critter of critters) {
+      if (critter.kind === 'gull') {
+        expect(spots.some((s) => Math.hypot(s.x - critter.x, s.y - critter.y) < 8)).toBe(true);
+        continue;
+      }
+      const { area } = critter;
+      const y = area.y + area.height / 2;
+      for (let x = area.x; x <= area.x + area.width; x += TILE_SIZE / 2) {
+        expect(isWalkable(cove, x, y), `crab at ${x},${y}`).toBe(true);
       }
     }
   });

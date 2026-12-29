@@ -103,8 +103,9 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Asset | Status |
 |-------|--------|
 | Cove and lookout tiles, rowboat, telescope, book, tents, campfire | done (the user's maps: `tiles-cove`, `tiles-lookout`, `tiles-rowboat` and the shared sheets) |
-| Harmless crabs and a seagull | new |
-| Message in a bottle, heart piece | new |
+| Harmless crabs and a seagull | done (`crab-idle`, `crab-scuttle`, `gull-idle`, `gull-fly`: Exterior and Ranch packs, `assets-source/objects/critters/make.py`) |
+| Message in a bottle | done (Interior pack, `tiles-cove` tile 44, same script) |
+| Heart piece | new |
 | Campfire and candle flicker | new (still pictures now) |
 
 ## Step 20: Ending
