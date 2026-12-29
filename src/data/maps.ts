@@ -49,6 +49,8 @@ export const MAPS = {
   'test-enemies-2-dark': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** Fog wisps in the dark (Foggy build step 2): only the lantern's light lets blows land. */
   'test-wisp': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
+  /** Pieces of heart (docs/plans/coast.md step 2); no door leads here. */
+  'test-heart': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** Every crystal look in a dark room of tiles-gloomstone (build step 6); no door leads here. */
   'test-crystals': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
   'test-cracked': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },

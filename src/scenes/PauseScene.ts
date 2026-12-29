@@ -11,6 +11,8 @@ import {
 } from '../core/GameState';
 import { HUD } from '../data/hud';
 import { ITEMS, type ItemId } from '../data/items';
+import { HEART_PIECE_COUNT, PIECES_PER_HEART } from '../data/heartPieces';
+import { heartPieceCount, heartPieceTexture, piecesInHeart } from '../systems/heartPieces';
 import { SharpText } from '../ui/SharpText';
 import { UI_CREAM, UI_NAVY } from '../ui/textStyles';
 
@@ -56,7 +58,19 @@ export class PauseScene extends Phaser.Scene {
     new SharpText(this, GAME_WIDTH / 2, TITLE_Y, 'Paused', { scale: 2 }).setOrigin(0.5);
     new SharpText(this, GAME_WIDTH / 2, HINT_Y, 'Game saved. Esc or tap to resume').setOrigin(0.5);
     this.showItems();
+    this.showHeartPieces();
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => this.onTap(pointer));
+  }
+
+  /** The heart being filled, once the team has found a piece. */
+  private showHeartPieces(): void {
+    const state = getState();
+    if (heartPieceCount(state) === 0) return;
+    const { x, y, textX } = HEART_PIECE_COUNT;
+    const pieces = piecesInHeart(state);
+    this.add.image(x, y, heartPieceTexture(pieces));
+    const count = `Pieces of Heart: ${pieces}/${PIECES_PER_HEART}`;
+    new SharpText(this, x + textX, y, count).setOrigin(0, 0.5);
   }
 
   private showItems(): void {

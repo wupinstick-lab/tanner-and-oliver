@@ -29,6 +29,12 @@ export const FLAGS = [
   'd2_cleared',
   'glowstone_2',
   'heart_container_d2',
+  // Pieces of heart: one flag per piece, named heart_piece_<map>_<name>; four make a heart.
+  'heart_piece_test_heart_1',
+  'heart_piece_test_heart_2',
+  'heart_piece_test_heart_3',
+  'heart_piece_test_heart_4',
+  'heart_piece_test_heart_5',
   // The fog lifts from Morty's tower door once the plateau's wisps are beaten (Foggy Peak).
   'peak_fog_cleared',
   'd3_cleared',

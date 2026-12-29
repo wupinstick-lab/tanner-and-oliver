@@ -1,7 +1,8 @@
 # Plan: hidden collectibles (proposed 2026-12-17)
 
 Two collectibles: **Gloomlings** (easy to medium finds, cosmetic reward) and **Heart Pieces**
-(harder finds, 4 pieces = +1 heart). Nothing here is built yet. Placements are proposals, to be
+(harder finds, 4 pieces = +1 heart). Heart pieces are built since 2026-12-28 (the
+code, art and `test-heart`; none placed yet), Gloomlings are not. Placements are proposals, to be
 checked against `docs/plans/overworld.md` and STORY.md gating before any map is edited.
 
 ## Rules

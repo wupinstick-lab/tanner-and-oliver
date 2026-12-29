@@ -43,6 +43,7 @@ import type { FogWallSpot } from './fogWalls';
 import { FOG_LOOK } from '../data/fog';
 import { FIREFLY_KINDS, type FireflyKind } from '../data/fireflies';
 import { isFireflyFlag } from './fireflies';
+import { isHeartPieceFlag } from './heartPieces';
 import { CRITTER_KINDS, type CritterKind } from '../data/critters';
 import { KEY_DOOR_DIALOGUE, LOCK_LOOKS, type LockLook } from '../data/locks';
 import type { LockOpener } from './keys';
@@ -954,6 +955,9 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         const def: PickupDef = PICKUPS[pickupId];
         if ((def.smallKey || def.heartContainer) && !flag) {
           fail(where, `a ${pickupId} lying about needs a flag, so it is only picked up once`);
+        }
+        if (def.heartPiece && !(flag && isHeartPieceFlag(flag))) {
+          fail(where, 'a piece of heart needs a heart_piece_... flag, which is how it is counted');
         }
         const needsFlag = stringProp(obj, 'needs_flag', where, isFlagName);
         const respawnMs = countProp(obj, 'respawn_ms', where);

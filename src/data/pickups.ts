@@ -1,4 +1,5 @@
 import { SMALL_KEY_ICON, SMALL_KEY_NAME } from './dungeons';
+import { HEART_PIECE_ICON } from './heartPieces';
 import type { ItemId } from './items';
 
 /** The shine an item on the ground plays now and then to catch the eye. */
@@ -35,6 +36,11 @@ export interface PickupDef {
    * picked up only once.
    */
   heartContainer?: true;
+  /**
+   * A piece of heart: every fourth makes one more heart (`items` is empty). Placed with a
+   * `heart_piece_...` flag; held up with its own banner (src/systems/heartPieces.ts).
+   */
+  heartPiece?: true;
   /** A treasure: the leader holds it up with "You got ...!", like a chest's. */
   holdUp?: true;
   /**
@@ -108,6 +114,15 @@ export const PICKUPS = {
     groundY: 7,
     heartContainer: true,
     holdUp: true,
+  },
+  /** A quarter of a heart (docs/plans/collectibles.md). */
+  'heart-piece': {
+    name: 'Piece of Heart',
+    items: [],
+    icon: HEART_PIECE_ICON,
+    size: 16,
+    groundY: 7,
+    heartPiece: true,
   },
   /** Five bombs (the bomb icon with a 5 on it, assets-source/items/bomb/pickup5.py). */
   'bombs-5': {

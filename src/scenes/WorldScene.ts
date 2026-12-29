@@ -99,6 +99,8 @@ import { collectDrop, rollLoot } from '../systems/loot';
 import { Chicken } from '../entities/Chicken';
 import { Critters } from '../entities/Critters';
 import { Fireflies, type Firefly } from '../entities/Fireflies';
+import { heartPieceMessage, heldUpTexture, takeHeartPiece } from '../systems/heartPieces';
+import { HEART_PIECE_MIDDLE_UP, PIECES_PER_HEART } from '../data/heartPieces';
 import { canCatchFireflies, putInJar } from '../systems/fireflies';
 import { FIREFLY_ALL_DIALOGUE, FIREFLY_FIRST_DIALOGUE } from '../data/fireflies';
 import { LockedDoor } from '../entities/LockedDoor';
@@ -1725,6 +1727,8 @@ export class WorldScene extends Phaser.Scene {
       addItem(state, item);
       events.emit('item_collected', { id: item });
     }
+    // Before the flag is set below: a piece counts by its flag.
+    const pieces = def.heartPiece && pickup.flag ? takeHeartPiece(state, pickup.flag) : undefined;
     if (pickup.flag) setFlag(state, pickup.flag);
     if (def.smallKey && this.dungeon) addSmallKey(state, this.dungeon);
     if (def.heartContainer) addHeartContainer(state);
@@ -1742,7 +1746,8 @@ export class WorldScene extends Phaser.Scene {
         if (this.pickupThere(pickup.spot)) this.createPickup(pickup.spot);
       });
     }
-    if (def.holdUp) this.holdUpPickup(def);
+    if (def.holdUp) this.holdUpFound(gotMessage(def.name), def.icon);
+    if (pieces) this.holdUpHeartPiece(pieces);
   }
 
   /** An item someone handed over in a conversation: held up with its banner, like a chest's. */
@@ -1756,12 +1761,20 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** A treasure lying about: held up with its banner, like a chest's. */
-  private holdUpPickup(def: PickupDef): void {
+  private holdUpFound(message: string, icon: string): void {
     if (!modes.transition('Cutscene')) return;
     this.freezeAction();
     this.talkBubble.setVisible(false);
-    events.emit('treasure_got', { message: gotMessage(def.name) });
-    this.holdUpTreasure(def.icon);
+    events.emit('treasure_got', { message });
+    this.holdUpTreasure(icon);
+  }
+
+  /** The piece, held up; the fourth is held up as the whole heart it makes, sparkling. */
+  private holdUpHeartPiece(filled: number): void {
+    this.holdUpFound(heartPieceMessage(filled), heldUpTexture(filled));
+    if (filled < PIECES_PER_HEART) return;
+    const { x, y } = this.leader.sprite;
+    this.poof(x, y - ITEM_GET_ICON_OFFSET_Y - HEART_PIECE_MIDDLE_UP);
   }
 
   /**

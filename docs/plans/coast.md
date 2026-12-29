@@ -2,7 +2,8 @@
 
 Crabs and a gull, the message in a bottle, a puzzle in each area, and the sea cave with its
 heart piece. **Status: approved** on 2026-12-28, with every recommendation in §8. Both maps
-are in (merged earlier); of the build order in §7, step 1 (critters and the bottle) is built.
+are in (merged earlier); of the build order in §7, steps 1 (critters and the bottle) and
+2 (heart pieces) are built.
 
 Sources: `docs/STORY.md` (optional areas, gating rules, sequel seeds), `docs/TRILOGY.md`,
 `docs/plans/overworld-v2.md` (the first ideas), `docs/plans/collectibles.md` (heart pieces),
@@ -134,7 +135,8 @@ You see mock-ups before any of it goes in.
 | Cave inside | Interior pack's round stone cave room with a sand floor (`tileset_D` cells 80-135) |
 | Rope bridge, planks | Dungeon and Gigantic Tree packs (plank bridges, rope rails) |
 | Driftwood, bottle | Cut from logs we have; the bottle from the Exterior or Market pack |
-| Heart piece and its quarters | Cut from our own heart container |
+| Heart piece | Ranch pack `icons/heart_04` (your pick), in our colours |
+| Its quarters, on the Pause screen | Ninja Adventure's heart that fills by quarters (`Ui/Receptacle/Heart.png`), in our colours; no Super Retro pack has quarters |
 | Sandbars | The cove's own beach tiles |
 
 ## 7. Build order
@@ -142,7 +144,7 @@ You see mock-ups before any of it goes in.
 Each step is its own pull request, with lint and tests run and the game checked.
 
 1. **Critters and the bottle.** (Built.) Crabs, gull, bottle lines. The cove feels alive straight away.
-2. **Heart pieces.** The pickup, count, banner and Pause screen, with a test map. Nothing placed.
+2. **Heart pieces.** (Built.) The pickup, count, banner and Pause screen, with a test map. Nothing placed.
 3. **Tide-pool puzzle.** Driftwood and rope bridge looks, the sandbars, the chest.
 4. **Lookout puzzle.** Plank look, the rock, the plate and pegs, the first heart piece, and the
    telescope's new line.
