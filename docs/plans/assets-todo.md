@@ -106,6 +106,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Harmless crabs and a seagull | done (`crab-idle`, `crab-scuttle`, `gull-idle`, `gull-fly`: Exterior and Ranch packs, `assets-source/objects/critters/make.py`) |
 | Message in a bottle | done (Interior pack, `tiles-cove` tile 44, same script) |
 | Heart piece | done (`heart-piece`, Ranch pack `heart_04`; the Pause screen's `heart-pieces-0..4`, Ninja Adventure; `assets-source/objects/heart-piece/cut.py`) |
+| Rope bridge and driftwood | done (`rope-bridge-up/-mid/-down`, `driftwood`, `assets-source/objects/rope-bridge/paint.py`) |
 | Campfire and candle flicker | new (still pictures now) |
 
 ## Step 20: Ending

@@ -2,8 +2,8 @@
 
 Crabs and a gull, the message in a bottle, a puzzle in each area, and the sea cave with its
 heart piece. **Status: approved** on 2026-12-28, with every recommendation in §8. Both maps
-are in (merged earlier); of the build order in §7, steps 1 (critters and the bottle) and
-2 (heart pieces) are built.
+are in (merged earlier); of the build order in §7, steps 1 (critters and the bottle),
+2 (heart pieces) and 3 (the tide-pool puzzle) are built.
 
 Sources: `docs/STORY.md` (optional areas, gating rules, sequel seeds), `docs/TRILOGY.md`,
 `docs/plans/overworld-v2.md` (the first ideas), `docs/plans/collectibles.md` (heart pieces),
@@ -39,9 +39,10 @@ North of the dock, all of it in what is now open sea:
 ```
       cols 8        12 13 14 15   17
 row  2         o                         o  orb on a rock in the sea
+row  5                         S  C  S   C  chest
 row  6      R  R  D  R  R      S  S  S   D  driftwood      R  rock
-row  7      S  S  S  S  S  =  =  S  C  S   S  sand   =  rope bridge   C  chest
-row  8      S  S  S  S  S      S  S  S
+row  7      S  S  S  S  S  =  =  S  S      S  sand   =  rope bridge
+row  8      S  S  S  S  S
 row  9      ~  ~  ~  ~                   ~  water Oliver dashes (2 tiles)
 row 10      ~  ~  ~  ~
 row 11      the end of the dock
@@ -133,8 +134,9 @@ You see mock-ups before any of it goes in.
 | Gull | Ranch pack, `bird_01`: sitting, and four flying frames. White, so it already looks like a gull. |
 | Cave mouth in grey rock | Exterior pack, `tileset_0` cell 99 or 251. It has grass on top, so the outcrop gets a grassy cap. |
 | Cave inside | Interior pack's round stone cave room with a sand floor (`tileset_D` cells 80-135) |
-| Rope bridge, planks | Dungeon and Gigantic Tree packs (plank bridges, rope rails) |
-| Driftwood, bottle | Cut from logs we have; the bottle from the Exterior or Market pack |
+| Rope bridge | Hand-painted (look A, `assets-source/maps/cove-sandbars-options.png`); the packs only have rope fences and plank bridges |
+| Rotten planks | Dungeon and Gigantic Tree packs (plank bridges) |
+| Driftwood, bottle | Our stump, sun-bleached (look B); the bottle from the Exterior or Market pack |
 | Heart piece | Ranch pack `icons/heart_04` (your pick), in our colours |
 | Its quarters, on the Pause screen | Ninja Adventure's heart that fills by quarters (`Ui/Receptacle/Heart.png`), in our colours; no Super Retro pack has quarters |
 | Sandbars | The cove's own beach tiles |
@@ -145,7 +147,7 @@ Each step is its own pull request, with lint and tests run and the game checked.
 
 1. **Critters and the bottle.** (Built.) Crabs, gull, bottle lines. The cove feels alive straight away.
 2. **Heart pieces.** (Built.) The pickup, count, banner and Pause screen, with a test map. Nothing placed.
-3. **Tide-pool puzzle.** Driftwood and rope bridge looks, the sandbars, the chest.
+3. **Tide-pool puzzle.** (Built.) Driftwood and rope bridge looks, the sandbars, the chest.
 4. **Lookout puzzle.** Plank look, the rock, the plate and pegs, the first heart piece, and the
    telescope's new line.
 5. **Sea cave.** The outcrop, the cave mouth, the `sea-cave` room, the second heart piece.

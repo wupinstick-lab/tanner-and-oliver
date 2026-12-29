@@ -95,6 +95,7 @@ export const FLAGS = [
   'chest_gloomstone_storeroom_coins',
   'chest_gloomstone_gallery_key',
   'chest_gloomstone_shaft_key',
+  'chest_pebble_cove_coins',
   'puzzle_gloomstone_carts_plate',
   'puzzle_gloomstone_depot_gate',
   'puzzle_gloomstone_switchback_plate',
@@ -121,6 +122,7 @@ export const FLAGS = [
   'puzzle_thornroot_stumps_gate',
   'puzzle_thornroot_logs_gate',
   'puzzle_thornroot_bridge_gate',
+  'puzzle_pebble_cove_bridge',
   // Flagged vines stay cut: one flag per vine, named vine_<map>_<what>.
   'vine_test_vine_gap',
   'vine_whispering_woods_hollow',

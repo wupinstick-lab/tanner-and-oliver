@@ -22,6 +22,7 @@ import {
   FLICKER_INTERVAL_MS,
   KNOCKBACK_MS,
   POOF,
+  SPLASH,
   SCREEN_SHAKE_INTENSITY,
   SCREEN_SHAKE_MS,
   SWING_MS,
@@ -1033,7 +1034,7 @@ export class WorldScene extends Phaser.Scene {
     if (step.stepBack) this.stepBack(step.stepBack);
     if (step.fell) {
       const { at, inMs } = step.fell;
-      this.time.delayedCall(inMs, () => this.poof(at.x, at.y));
+      this.time.delayedCall(inMs, () => this.fallIn(at));
     }
 
     const state = getState();
@@ -1167,7 +1168,9 @@ export class WorldScene extends Phaser.Scene {
     const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
     const landed = landingSpot(boy.sprite, body, this.pits);
     if (!landed) {
-      this.dust(boy.sprite.x, boy.sprite.y);
+      const { x, y } = boy.sprite;
+      if (this.overWater({ x, y: y - 1 })) this.burst(x, y, SPLASH);
+      else this.dust(x, y);
       boy.sprite.setPosition(boy.dashFrom.x, boy.dashFrom.y);
       this.dust(boy.dashFrom.x, boy.dashFrom.y);
       return;
@@ -2107,8 +2110,18 @@ export class WorldScene extends Phaser.Scene {
     this.burst(x, y, POOF);
   }
 
-  /** A one-off burst of sparkles (a poof, a clink off a shell). */
-  private burst(x: number, y: number, spec: typeof POOF | typeof CLINK): void {
+  /** Something has gone down a pit: a splash if it's water, a puff if not. */
+  private fallIn({ x, y }: Point): void {
+    this.burst(x, y, this.overWater({ x, y }) ? SPLASH : POOF);
+  }
+
+  private overWater({ x, y }: Point): boolean {
+    const spot = { x: x - 1, y: y - 1, width: 2, height: 2 };
+    return this.room.objects.gaps.some((gap) => gap.water && rectsOverlap(gap, spot));
+  }
+
+  /** A one-off burst of sparkles (a poof, a splash, a clink off a shell). */
+  private burst(x: number, y: number, spec: typeof POOF | typeof SPLASH | typeof CLINK): void {
     const emitter = this.add.particles(x, y, 'sparkle', {
       speed: { min: spec.speedMin, max: spec.speedMax },
       lifespan: spec.lifespanMs,

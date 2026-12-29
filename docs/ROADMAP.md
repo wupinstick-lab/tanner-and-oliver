@@ -342,7 +342,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Plan for the rest: `docs/plans/coast.md` (approved 2026-12-28 with the recommended answers)
   - [x] Plan step 1: crabs and gull (`critter` objects), the message in a bottle
   - [x] Plan step 2: heart pieces (pickup, count, banner, Pause screen; `test-heart`, none placed yet)
-  - [ ] Plan steps 3 and 4: the cove's tide-pool puzzle, the lookout's puzzle
+  - [x] Plan step 3: the cove's tide-pool puzzle (sandbars, driftwood, orb, rope bridge, 30 coins)
+  - [ ] Plan step 4: the lookout's puzzle
   - [ ] `sea-cave-door` and the sea cave (cracked wall, heart piece; heart pieces are planned in
     `docs/plans/collectibles.md`)
 - [ ] 20. Ending: festival cutscene and credits

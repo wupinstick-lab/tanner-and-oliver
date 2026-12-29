@@ -22,7 +22,8 @@ import {
 } from '../src/systems/rooms';
 import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
 import { canPull, canSlideTo, fallsInto, pulledTo, pushedTo } from '../src/systems/blocks';
-import { BLOCK_LOOKS } from '../src/data/blocks';
+import { BLOCK_LOOKS, ORB_HIT_HEIGHT, ORB_HIT_WIDTH } from '../src/data/blocks';
+import { flightHitbox } from '../src/systems/boomerang';
 import { DASH_MS, DASH_SPEED } from '../src/data/dash';
 import { CROAKWART_DEFEAT, ROCKTOPUS, ROCKTOPUS_DEFEAT } from '../src/data/bosses';
 import { ENEMIES } from '../src/data/enemies';
@@ -754,6 +755,161 @@ describe("Pebble Cove and Morty's lookout", () => {
       expect(reaches([start], trigger)).toBe(false);
       expect(reaches(walkFrom(room, start, []), trigger)).toBe(true);
     }
+  });
+
+  describe('the tide-pool puzzle', () => {
+    const T = TILE_SIZE;
+    const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
+    const { gaps, blocks, orbs, gates, chests, flyovers } = cove.objects;
+    const wood: Rect = { x: blocks[0]!.x, y: blocks[0]!.y, width: T, height: T };
+    const bridge = gates[0]!;
+    const chest = chests[0]!;
+    const box: Rect = { x: chest.x - T / 2, y: chest.y - T, width: T, height: T };
+    const orb = orbs[0]!;
+    /** Feet in the middle of a tile. */
+    const on = (r: Pick<Rect, 'x' | 'y'>): Point => ({ x: r.x + T / 2, y: r.y + T / 2 + 4 });
+    const beach = walkFrom(cove, spawnOf(cove, 'west-edge'), gaps);
+    const bar = on({ x: wood.x, y: wood.y + 2 * T });
+    /** Where a dash from any of these spots may land, eight ways. */
+    const dashFrom = (spots: readonly Point[]) => {
+      const far = (DASH_SPEED * DASH_MS) / 1000;
+      const ways = [-1, 0, 1].flatMap((x) => [-1, 0, 1].map((y) => ({ x, y })));
+      return spots.flatMap((s) =>
+        ways.flatMap(({ x, y }) => {
+          const n = Math.hypot(x, y) || 1;
+          // Walls and the raised bridge stop a dash; water doesn't.
+          let at = s;
+          for (let d = 2; d <= far; d += 2) {
+            const next = { x: s.x + (x / n) * d, y: s.y + (y / n) * d };
+            const b = boxAtFeet(next.x, next.y, body.width, body.height);
+            const corners = [
+              [b.x, b.y],
+              [b.x + b.width - 0.01, b.y],
+              [b.x, b.y + b.height - 0.01],
+              [b.x + b.width - 0.01, b.y + b.height - 0.01],
+            ] as const;
+            if (!corners.every(([cx, cy]) => isWalkable(cove, cx, cy))) break;
+            if (rectsOverlap(b, bridge)) break;
+            at = next;
+          }
+          const landed = landingSpot(at, body, gaps);
+          return landed ? [landed] : [];
+        }),
+      );
+    };
+
+    it('is all Dungeon 1 gear: a dash, a push and a throw for 30 coins', () => {
+      expect(gaps.map((g) => [g.drawn, g.water])).toEqual([[false, true]]);
+      expect(blocks.map((b) => [b.look, b.flag])).toEqual([['driftwood', undefined]]);
+      expect(gates.map((g) => [g.look, g.flag])).toEqual([['rope_bridge', orb.flag]]);
+      expect(orb.timerMs).toBeUndefined();
+      expect(chest.contents).toEqual({ kind: 'coins', amount: 30 });
+    });
+
+    it('reaches the first sandbar only by a dash over the water, and back the same way', () => {
+      expect(reaches(beach, wood)).toBe(false);
+      expect(beach.some((s) => Math.hypot(s.x - bar.x, s.y - bar.y) < T)).toBe(false);
+      const onBar = walkFrom(cove, bar, [...gaps, wood, bridge]);
+      const near = (spots: readonly Point[], all: readonly Point[]) =>
+        spots.some((s) => all.some((p) => Math.hypot(s.x - p.x, s.y - p.y) < 4));
+      expect(near(dashFrom(beach), onBar)).toBe(true);
+      expect(near(dashFrom(onBar), beach)).toBe(true);
+    });
+
+    it('keeps the chest out of reach until the bridge is down', () => {
+      const onBar = walkFrom(cove, bar, [...gaps, bridge]);
+      const chestSide = walkFrom(cove, on({ x: box.x, y: box.y + T }), [...gaps, box, bridge]);
+      expect(beside(onBar, box)).toBe(false);
+      expect(beside(chestSide, box)).toBe(true);
+      const landings = dashFrom([...beach]).concat(dashFrom(onBar));
+      const over = landings.filter((s) => s.x > bridge.x + bridge.width && s.y < 8 * T);
+      expect(over).toEqual([]);
+      expect(beside(walkFrom(cove, bar, [...gaps, box]), box)).toBe(true);
+    });
+
+    it('lights the orb only from the gap the driftwood fills', () => {
+      const post: Rect = {
+        x: orb.x - ORB_HIT_WIDTH / 2,
+        y: orb.y - ORB_HIT_HEIGHT,
+        width: ORB_HIT_WIDTH,
+        height: ORB_HIT_HEIGHT,
+      };
+      const s = Math.SQRT1_2;
+      const ways = [
+        [0, -1], [0, 1], [1, 0], [-1, 0], [s, s], [s, -s], [-s, s], [-s, -s],
+      ] as const; // prettier-ignore
+      const lights = (from: Point, solid: readonly Rect[]) =>
+        ways.some(([dx, dy]) => {
+          for (let d = 0; d <= BOOMERANG_RANGE; d += 2) {
+            const at = { x: from.x + dx * d, y: from.y - BOOMERANG_HEIGHT + dy * d };
+            const hit = flightHitbox(at, BOOMERANG_HIT_SIZE);
+            if (rectsOverlap(hit, post)) return true;
+            const over = [...flyovers, ...gaps].some((r) => rectsOverlap(r, hit));
+            if (!over && !isWalkable(cove, at.x, at.y)) return false;
+            if (solid.some((r) => rectsOverlap(r, hit))) return false;
+          }
+          return false;
+        });
+      const onBar = walkFrom(cove, bar, [...gaps, bridge, wood]);
+      expect([...beach, ...onBar].filter((p) => lights(p, [wood, bridge]))).toEqual([]);
+      expect(lights(on({ x: wood.x, y: wood.y + T }), [bridge])).toBe(true);
+    });
+
+    it('never shuts the boys in, wherever Tanner shoves the driftwood', () => {
+      const facings = ['up', 'down', 'left', 'right'] as const;
+      const step = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] } as const;
+      const tileKey = (r: Pick<Rect, 'x' | 'y'>) => `${r.x / T},${r.y / T}`;
+      type State = { at: Rect; wood?: Rect };
+      const key = (s: State) => `${tileKey(s.at)} ${s.wood ? tileKey(s.wood) : 'sunk'}`;
+      const open = (r: Rect, block?: Rect) =>
+        isWalkable(cove, r.x + 8, r.y + 8) &&
+        ![box, ...gaps, ...(block ? [block] : [])].some((o) => rectsOverlap(o, r));
+      for (const shut of [[bridge], []] as Rect[][]) {
+        const next = ({ at, wood: block }: State): State[] =>
+          facings.flatMap((f): State[] => {
+            const ahead = pushedTo(at, f, T);
+            if (shut.some((g) => rectsOverlap(g, ahead))) return [];
+            if (open(ahead, block)) return [{ at: ahead, wood: block }];
+            if (!block || tileKey(block) !== tileKey(ahead)) return [];
+            const moves: State[] = [];
+            const target = pushedTo(block, f, T);
+            if (fallsInto(target, gaps, T)) moves.push({ at });
+            else if (canSlideTo(target, cove, [...gaps, ...shut, box]))
+              moves.push({ at, wood: target });
+            const [dx, dy] = step[f];
+            const back = { ...at, x: at.x - dx * T, y: at.y - dy * T };
+            if (canPull(block, on(at), body, f, cove, [...gaps, ...shut, box]))
+              moves.push({ at: back, wood: at });
+            return moves;
+          });
+        const first: State = { at: { ...wood, y: wood.y + 2 * T }, wood };
+        const states = new Map([[key(first), first]]);
+        const before = new Map<string, string[]>();
+        for (const state of states.values()) {
+          for (const n of next(state)) {
+            before.set(key(n), [...(before.get(key(n)) ?? []), key(state)]);
+            if (!states.has(key(n))) states.set(key(n), n);
+          }
+        }
+        // Home is any tile of the bar's south side: Oliver dashes to the dock from there.
+        const south = wood.y + 2 * T;
+        const home = [...states].filter(
+          ([, s]) => s.at.y === south && s.at.x >= gaps[0]!.x && s.at.x < gaps[0]!.x + 4 * T,
+        );
+        const safe = new Set(home.map(([k]) => k));
+        for (const k of safe) for (const b of before.get(k) ?? []) safe.add(b);
+        expect([...states.keys()].filter((k) => !safe.has(k))).toEqual([]);
+        expect(states.size).toBeGreaterThan(50);
+      }
+    });
+
+    it('starts the boys on the beach after a reload, not on a sandbar', () => {
+      const start = resolveStart(cove.key, bar, () => cove, cove.key);
+      expect({ x: start.x, y: start.y }).toEqual({
+        x: cove.defaultSpawn.x,
+        y: cove.defaultSpawn.y,
+      });
+    });
   });
 
   it('has slimes, and a dusk bat at the lookout, none so near a way in that they chase at once', () => {
