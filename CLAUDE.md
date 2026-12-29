@@ -1085,7 +1085,14 @@ they're done, and keep this section in sync with it.
   drawing in `entities/Critters.ts`, numbers in `src/data/critters.ts`, art by
   `assets-source/objects/critters/make.py` (also the bottle, `tiles-cove` tile 44). The cove has
   three crabs, a gull on the dock and the bottle (`cove_bottle`, an `inspect`), placed by
-  `assets-source/maps/cove-critters.py`. Next: step 2, heart pieces; then the tide-pool puzzle,
+  `assets-source/maps/cove-critters.py`. Step 2 is done: the `heart-piece` pickup
+  (`heartPiece` in PICKUPS) needs a flag named `heart_piece_<map>_<name>` (in FLAGS; exactly one
+  spot each); the count comes from the flags (`systems/heartPieces.ts`, `src/data/heartPieces.ts`,
+  save version unchanged). Taking one holds it up with "Piece of Heart!
+  (2/4)"; the fourth is held up as a whole heart, calls `addHeartContainer` and sparkles. The Pause screen shows the heart and
+  "Pieces of Heart: 2/4" top-left once one is found. Art: the piece is the Ranch pack's
+  `heart_04` (the user's pick), the Pause heart Ninja Adventure's quarters, both recoloured (`assets-source/objects/heart-piece/cut.py`). Test map: `test-heart.tmj` (no door;
+  `assets-source/maps/test-heart.py`). None placed yet. Next: the tide-pool puzzle,
   the lookout's puzzle and `sea-cave-door` (bombs, heart piece).
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,

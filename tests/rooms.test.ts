@@ -158,6 +158,19 @@ describe('parseRoomObjects', () => {
     });
   });
 
+  it('only takes a piece of heart with a heart_piece flag', () => {
+    const piece = (...flag: string[]) => {
+      const properties = [str('pickup_id', 'heart-piece'), ...flag.map((f) => str('flag', f))];
+      const spot = { id: 1, name: '', type: 'pickup', x: 16, y: 32, point: true, properties };
+      return parseRoomObjects(makeMap([spot]), 'm').pickups;
+    };
+    expect(piece('heart_piece_test_heart_1')).toMatchObject([
+      { pickupId: 'heart-piece', flag: 'heart_piece_test_heart_1' },
+    ]);
+    expect(() => piece()).toThrow('heart_piece_');
+    expect(() => piece('heart_container_d1')).toThrow('heart_piece_');
+  });
+
   it('reads critters: a crab has a strip of sand, a gull a perch', () => {
     const critter = (kind: string, shape: Partial<TiledObject>) => {
       const spot = { id: 1, name: '', type: 'critter', x: 16, y: 32, ...shape };

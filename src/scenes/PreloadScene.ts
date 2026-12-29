@@ -4,6 +4,7 @@ import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
 import { MAPS, MAP_TILESETS } from '../data/maps';
 import { HEART_TEXTURES } from '../data/hud';
+import { HEART_PIECE_TEXTURES } from '../data/heartPieces';
 import { ITEMS } from '../data/items';
 import { PICKUPS } from '../data/pickups';
 import { CHEST_SIZES } from '../data/chests';
@@ -112,6 +113,7 @@ export class PreloadScene extends Phaser.Scene {
       ROCKTOPUS_TEXTURES.inkBlob,
       ROCKTOPUS_TEXTURES.inkSplat,
       ...Object.values(HEART_TEXTURES),
+      ...HEART_PIECE_TEXTURES,
     ];
     for (const key of stills) this.load.image(key, `assets/sprites/${key}.png`);
     this.load.font(FONT_FAMILY, FONT_FILE, 'truetype');
