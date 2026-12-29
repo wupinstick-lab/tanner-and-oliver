@@ -162,6 +162,9 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Dialogue box frame | code-drawn navy box | ranch / sprites-extra 153-156 (9-slice UI boxes: basic, cute, default) as a base; keep ours unless restyled |
 | Pause menu, item-select frame, HUD item box | none / code | ranch / sprites-extra 153-156 |
 | Touch button icons | placeholder | exterior / mz-characters 10 (sword, shield, potion icons) for Attack/Item; the rest: make with PixelLab |
+| Pebble Cove crab | `crab-idle`, `crab-scuttle` | exterior / tileset_4 cell 44 - used (eyes and scuttle frames painted on) |
+| Pebble Cove gull | `gull-idle`, `gull-fly` | ranch / birds bird_01 - used |
+| Message in a bottle | `tiles-cove` tile 44 | interior / tileset_C cell 52 - used (laid on its side, note added) |
 | Title screen art and logo | `sprites/title-art.jpg` (the author's painting) | no match - done |
 
 ## Needs with no match (make with PixelLab)

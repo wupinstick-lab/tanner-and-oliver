@@ -226,7 +226,7 @@ and can drop a heart or coins. Each dungeon has one enemy that teaches its new i
 | Lighthouse Hill & Firefly Meadow | Slime, Dusk bat (evening) | — |
 | Farm fields | Slime (a few) | — |
 | Pebble Cove (optional) | Slime, Dusk bat (evening); harmless crabs and seagull | — |
-| Morty's lookout (optional) | Dusk bat, Slime, a few Gloom puffs near the telescope | — |
+| Morty's lookout (optional) | Dusk bat, Slime | — |
 | Glimmer Lake | Slime, Dusk bat | — |
 | **Gloomstone Mines (D2)** | Gloom slime, Rock beetle, Crystal bat | Rocktopus |
 | Foggy Pass | Gloom slime, Fog wisp, Rock beetle | — |

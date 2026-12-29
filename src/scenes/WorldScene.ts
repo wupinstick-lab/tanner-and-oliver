@@ -97,6 +97,7 @@ import { Drop } from '../entities/Drop';
 import { DROPS, LOOT_TABLES, type LootTable } from '../data/loot';
 import { collectDrop, rollLoot } from '../systems/loot';
 import { Chicken } from '../entities/Chicken';
+import { Critters } from '../entities/Critters';
 import { Fireflies, type Firefly } from '../entities/Fireflies';
 import { canCatchFireflies, putInJar } from '../systems/fireflies';
 import { FIREFLY_ALL_DIALOGUE, FIREFLY_FIRST_DIALOGUE } from '../data/fireflies';
@@ -362,6 +363,7 @@ export class WorldScene extends Phaser.Scene {
   private npcs: Npc[] = [];
   private chests: Chest[] = [];
   private chickens: Chicken[] = [];
+  private critters!: Critters;
   private fireflies!: Fireflies;
   private locks: LockedDoor[] = [];
   private pedestals: Pedestal[] = [];
@@ -580,6 +582,7 @@ export class WorldScene extends Phaser.Scene {
       for (const blocker of blockers) this.physics.add.collider(chicken.sprite, blocker);
       this.chickens.push(chicken);
     }
+    this.critters = new Critters(this, objects.critters, this.room, ABOVE_DEPTH);
     const free = objects.fireflies.filter((spot) => !hasFlag(state, spot.flag));
     this.fireflies = new Fireflies(this, free, FIREFLY_DEPTH);
     for (const spot of objects.pickups) {
@@ -720,6 +723,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateBoomerang(delta);
     this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
+    this.critters.update(delta, this.leader.sprite);
     if (this.checkChickenCatch()) return;
     this.fireflies.update(delta, this.leader.sprite);
     if (this.checkFireflyTouch()) return;
@@ -2206,6 +2210,7 @@ export class WorldScene extends Phaser.Scene {
     }
     for (const enemy of this.enemies) enemy.stop();
     for (const chicken of this.chickens) chicken.stop();
+    this.critters.stop();
   }
 
   /** The unlit torch the leader is facing up close, if the team has the lantern. */

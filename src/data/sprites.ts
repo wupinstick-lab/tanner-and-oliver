@@ -11,6 +11,7 @@ import { DOOR_ROOTS_FPS, DOOR_ROOTS_SHEET, THORN_BUSH_FPS, THORN_BUSH_SHEET } fr
 import { BOOMERANG_FPS, BOOMERANG_FRAMES, BOOMERANG_TEXTURE, THROW_FPS } from './boomerang';
 import { SPORE_FRAMES, SPORE_TEXTURE } from './spores';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
+import { CRAB_SHEETS, CRITTER_FPS, GULL_SHEETS } from './critters';
 import { SHRINE_FPS, SHRINE_FRAMES, SHRINE_SHEETS } from './locks';
 
 /** Row order of every 4-direction sheet in public/assets/sprites (docs/ART.md). */
@@ -54,6 +55,7 @@ const CROAKWART_FPS = {
   defeated: 8,
 } as const;
 const FACES_VIEWER: readonly Facing[] = ['down'];
+const FACES_SIDEWAYS: readonly Facing[] = ['left', 'right'];
 
 /** The sword-and-shield sheets each boy uses once he has the sword. */
 function armedSheets(boy: string): SpriteSheetDef[] {
@@ -141,6 +143,35 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     fps: CHICKEN_FPS.coughKey,
     directions: FACES_VIEWER,
     once: true,
+  },
+  // Pebble Cove's crabs and gull (assets-source/objects/critters/make.py).
+  {
+    key: CRAB_SHEETS.idle,
+    animation: 'idle',
+    frames: 2,
+    fps: CRITTER_FPS.crabIdle,
+    directions: FACES_VIEWER,
+  },
+  {
+    key: CRAB_SHEETS.scuttle,
+    animation: 'scuttle',
+    frames: 4,
+    fps: CRITTER_FPS.crabScuttle,
+    directions: FACES_VIEWER,
+  },
+  {
+    key: GULL_SHEETS.idle,
+    animation: 'idle',
+    frames: 1,
+    fps: CRITTER_FPS.gullIdle,
+    directions: FACES_SIDEWAYS,
+  },
+  {
+    key: GULL_SHEETS.fly,
+    animation: 'fly',
+    frames: 4,
+    fps: CRITTER_FPS.gullFly,
+    directions: FACES_SIDEWAYS,
   },
   { key: 'chicken-brown-idle', animation: 'idle', frames: 4, fps: CHICKEN_FPS.idle },
   {

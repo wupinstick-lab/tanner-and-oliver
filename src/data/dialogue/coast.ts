@@ -23,6 +23,20 @@ export const COVE_ROWBOAT: Conversation = {
   ],
 };
 
+/** A bottle washed up on the sand: Old Squall's half of the compass story (docs/TRILOGY.md). */
+export const COVE_BOTTLE: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: "A message in a bottle! It's torn, and most of it got wet." },
+    { speaker: 'oliver', text: '"...broke the compass, so neither of us... the sea keeps... -S."' },
+    {
+      byBoy: {
+        tanner: 'Who breaks a compass? And who is S? I bet it stands for Sandwich.',
+        oliver: 'Somebody was really cross about a compass. Put it back, quick.',
+      },
+    },
+  ],
+};
+
 /** The boys find the camp Morty spied from. */
 export const MORTY_LOOKOUT_ARRIVE: Conversation = {
   lines: [

@@ -150,11 +150,26 @@ describe('parseRoomObjects', () => {
       inspects: [],
       clearGates: [],
       fogWalls: [],
+      critters: [],
       chickens: [],
       fireflies: [],
       locks: [],
       pedestals: [],
     });
+  });
+
+  it('reads critters: a crab has a strip of sand, a gull a perch', () => {
+    const critter = (kind: string, shape: Partial<TiledObject>) => {
+      const spot = { id: 1, name: '', type: 'critter', x: 16, y: 32, ...shape };
+      return parseRoomObjects(makeMap([{ ...spot, properties: [str('kind', kind)] }]), 'm')
+        .critters;
+    };
+    const strip = { width: 48, height: 8 };
+    expect(critter('crab', strip)).toEqual([{ kind: 'crab', area: { x: 16, y: 32, ...strip } }]);
+    expect(critter('gull', { point: true })).toEqual([{ kind: 'gull', x: 16, y: 32 }]);
+    expect(() => critter('crab', { point: true })).toThrow('rectangle');
+    expect(() => critter('gull', strip)).toThrow('point');
+    expect(() => critter('walrus', strip)).toThrow('unknown kind');
   });
 
   it('reads fireflies: a fast one roams a rectangle, rock and high ones are points', () => {
