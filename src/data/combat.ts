@@ -58,6 +58,16 @@ export const POOF = {
   tints: [0xf8f08a, 0xeef0ff, 0xb8e07a],
 } as const;
 
+/** The splash when a boy or a block comes down in water (a `gap` with `water`). */
+export const SPLASH = {
+  count: 16,
+  speedMin: 25,
+  speedMax: 75,
+  lifespanMs: 400,
+  /** The three lightest of ART.md's Water ramp. */
+  tints: [0x4a90d9, 0x7cc0f0, 0xc8ecff],
+} as const;
+
 /** A blow that clinks off a shell pushes the boy back this fast (no damage). */
 export const CLINK_PUSH_SPEED = 90;
 /** The little burst of sparks where a blow clinks off a shell. */

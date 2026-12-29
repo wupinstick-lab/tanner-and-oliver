@@ -32,6 +32,8 @@ export const BLOCK_LOOKS = {
   shrine_stone: { texture: 'shrine-stone', tiles: 2 },
   /** A heavy tree stump in Thornroot Hollow (Dungeon 1); Tanner can push or pull it. */
   stump: { texture: 'stump', tiles: 1 },
+  /** A sun-bleached stump washed up on Pebble Cove's sandbar. */
+  driftwood: { texture: 'driftwood', tiles: 1 },
 } as const satisfies Record<string, BlockLookDef>;
 
 /** Floor switches and gates (painted in docs/ART.md colours; assets-source/objects/shrine). */
@@ -74,6 +76,10 @@ export interface GateLookDef {
   texture: string;
   /** Pegs sink into the floor to open (through `mid`) and stay drawn there, flat (`down`). */
   pegs?: { mid: string; down: string };
+  /** One picture bigger than the gate, this far from its corner (px), instead of repeating. */
+  picture?: { x: number; y: number; width: number; height: number };
+  /** How long `mid` shows, if not PEG_SINK_MS. */
+  sinkMs?: number;
 }
 
 /**
@@ -85,6 +91,8 @@ export interface GateLookDef {
  * (dungeons.py there).
  * Pegs (assets-source/objects/peg/paint.py, one shape in each dungeon's colours) wall off part
  * of a room, not a doorway.
+ * `rope_bridge` works like pegs too: rolled up on the east bank of two tiles of water, it drops
+ * across and the boys walk over it (assets-source/objects/rope-bridge/paint.py).
  */
 export const GATE_LOOKS = {
   bars: { texture: GATE_TEXTURE },
@@ -100,6 +108,12 @@ export const GATE_LOOKS = {
   pegs_thornroot: {
     texture: 'peg-thornroot-up',
     pegs: { mid: 'peg-thornroot-mid', down: 'peg-thornroot-down' },
+  },
+  rope_bridge: {
+    texture: 'rope-bridge-up',
+    pegs: { mid: 'rope-bridge-mid', down: 'rope-bridge-down' },
+    picture: { x: -8, y: -8, width: 48, height: 32 },
+    sinkMs: 220,
   },
 } as const satisfies Record<string, GateLookDef>;
 

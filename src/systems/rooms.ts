@@ -263,6 +263,8 @@ export interface BoulderSpot {
 export interface GapSpot extends Rect {
   /** False when the map's own tiles show the gap (e.g. a creek), so no pit is drawn. */
   drawn: boolean;
+  /** Water: whatever comes down in it makes a splash. */
+  water?: true;
 }
 
 /**
@@ -680,7 +682,11 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         break;
       }
       case 'gap':
-        out.gaps.push({ ...rectOf(obj, where), drawn: boolProp(obj, 'drawn', where) ?? true });
+        out.gaps.push({
+          ...rectOf(obj, where),
+          drawn: boolProp(obj, 'drawn', where) ?? true,
+          ...(boolProp(obj, 'water', where) ? { water: true as const } : {}),
+        });
         break;
       case 'block':
         out.blocks.push({

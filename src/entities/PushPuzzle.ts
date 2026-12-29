@@ -313,7 +313,7 @@ export class PushPuzzle {
     if (!pegs) return;
     const raisedDepth = image.y + image.height;
     image.setTexture(pegs.mid).setDepth(raisedDepth);
-    this.scene.time.delayedCall(PEG_SINK_MS, () => {
+    this.scene.time.delayedCall(look.sinkMs ?? PEG_SINK_MS, () => {
       if (!image.active) return;
       if (up) image.setTexture(look.texture).setDepth(raisedDepth);
       else image.setTexture(pegs.down).setDepth(SWITCH_DEPTH);
@@ -322,9 +322,17 @@ export class PushPuzzle {
 
   /** A pegs gate already open for good is still there, flat in the floor. */
   private addFlatPegs({ look, x, y, width, height }: GateSpot): void {
-    const { pegs }: GateLookDef = GATE_LOOKS[look];
-    if (!pegs) return;
-    this.scene.add.tileSprite(x, y, width, height, pegs.down).setOrigin(0).setDepth(SWITCH_DEPTH);
+    const def: GateLookDef = GATE_LOOKS[look];
+    if (!def.pegs) return;
+    this.gateImage({ x, y, width, height }, def, def.pegs.down).setDepth(SWITCH_DEPTH);
+  }
+
+  /** A gate's picture: repeated over its rectangle, or one picture set round it. */
+  private gateImage(rect: Rect, { picture }: GateLookDef, texture: string) {
+    const { x, y, width, height } = picture
+      ? { ...picture, x: rect.x + picture.x, y: rect.y + picture.y }
+      : rect;
+    return this.scene.add.tileSprite(x, y, width, height, texture).setOrigin(0);
   }
 
   /** Takes gates away for good; returns the middle of each of their tiles (for a puff). */
@@ -393,10 +401,7 @@ export class PushPuzzle {
   private addGate({ flag, look, staysOpenFlag, x, y, width, height }: GateSpot): void {
     const rect = { x, y, width, height };
     const def: GateLookDef = GATE_LOOKS[look];
-    const image = this.scene.add
-      .tileSprite(x, y, width, height, def.texture)
-      .setOrigin(0)
-      .setDepth(y + height);
+    const image = this.gateImage(rect, def, def.texture).setDepth(y + height);
     const blocker = this.addBlocker(rect);
     this.gates.push({ flag, staysOpenFlag, open: false, rect, image, blocker, look: def });
   }
