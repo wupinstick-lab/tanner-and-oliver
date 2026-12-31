@@ -1066,8 +1066,8 @@ they're done, and keep this section in sync with it.
   are out, then it lifts for good, fades (`FOG_WALL.liftMs`) and says its lines
   (`FogWalls.lift`). The peak's `tower-fog` in front of the tower door uses it
   (`peak_fog_cleared`, `peak_fog_lifted`).
-  Played through (checklist in `docs/plans/foggy.md` §6). Next: step 19, Dungeon 3, which starts
-  with a plan.
+  Played through (checklist in `docs/plans/foggy.md` §6). Next: step 19, Dungeon 3: plan
+  `docs/plans/dungeon-3.md`, approved 2026-12-31 with the recommended answers; not started.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
@@ -1136,7 +1136,7 @@ they're done, and keep this section in sync with it.
   `boomerang-spin.png` (128x16, 8 frames turning clockwise, made only by mirroring and quarter
   turns, with an atlas JSON; `BOOMERANG_FRAMES`, 24 fps) and a comparison board. No glow. The old PixelLab wood boomerang and `clean.py` are kept beside it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
-  needed: dungeon tiles for D1 and D2 (no pack matches; Buch's tileset covers D3 after a recolour), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (storm
+  needed: dungeon tiles for D3 (`tiles-tower`, from the Dungeon pack kit), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (storm
   puff; pack picks or PixelLab), the Gloom Knight. Dungeon 2's
   enemies are drawn and in the game since build step 5 (PixelLab Custom characters, in ART.md
   colours; sheets packed by `assets-source/pack-d2-enemies.py`):
