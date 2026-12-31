@@ -1,10 +1,10 @@
 import * as Phaser from 'phaser';
 import {
-  CRUMBLE_CRACKED_TEXTURE,
   CRUMBLE_DROP_MS,
+  CRUMBLE_LOOKS,
   CRUMBLE_SHAKE_EVERY_MS,
   CRUMBLE_SHAKE_PX,
-  CRUMBLE_TEXTURE,
+  type CrumbleLookDef,
 } from '../data/crumble';
 import type { Rect } from '../systems/combat';
 import {
@@ -13,9 +13,17 @@ import {
   onCrumble,
   stepOn,
   tickCrumble,
+  type CrumbleSpot,
   type CrumbleTile,
 } from '../systems/crumble';
 import type { Point } from '../systems/dash';
+
+/** The tile's own frame, for a look drawn as a sheet. */
+function frameOf({ look, column, row }: CrumbleTile): number | undefined {
+  const { sheet }: CrumbleLookDef = CRUMBLE_LOOKS[look];
+  if (!sheet) return undefined;
+  return (row % sheet.down) * sheet.across + (column % sheet.across);
+}
 
 /**
  * A room's crumbling floor (docs/plans/dungeon-2.md 2.3): each tile cracks when stepped on,
@@ -29,15 +37,18 @@ export class CrumbleFloor {
   /** `depth`: over the floor and the pits under it, under everything standing on it. */
   constructor(
     private readonly scene: Phaser.Scene,
-    areas: readonly Rect[],
+    areas: readonly CrumbleSpot[],
     tileSize: number,
     depth: number,
   ) {
     this.tiles = crumbleTiles(areas, tileSize);
     for (const tile of this.tiles) {
+      const { texture, sheet }: CrumbleLookDef = CRUMBLE_LOOKS[tile.look];
       const image = scene.add
-        .image(tile.x + tile.width / 2, tile.y + tile.height / 2, CRUMBLE_TEXTURE)
+        .image(tile.x + tile.width / 2, tile.y + tile.height / 2, texture, frameOf(tile))
         .setDepth(depth);
+      // Placed by the middle of the tile, whatever its picture shows above it.
+      if (sheet) image.setOrigin(0.5, (sheet.above + tile.height / 2) / image.height);
       this.images.set(tile, image);
     }
   }
@@ -45,7 +56,7 @@ export class CrumbleFloor {
   /** Whatever presses on the box (a boy's feet, a bomb) starts the tiles under it cracking. */
   press(box: Rect): void {
     for (const tile of stepOn(this.tiles, box)) {
-      this.images.get(tile)?.setTexture(CRUMBLE_CRACKED_TEXTURE);
+      this.images.get(tile)?.setTexture(CRUMBLE_LOOKS[tile.look].cracked, frameOf(tile));
     }
   }
 
@@ -60,7 +71,7 @@ export class CrumbleFloor {
   }
 
   /** Shakes the cracking tiles and drops the ones whose time is up; returns those. */
-  update(delta: number): Rect[] {
+  update(delta: number): CrumbleTile[] {
     const fell = tickCrumble(this.tiles, delta);
     for (const tile of this.tiles) {
       if (tile.state !== 'cracking') continue;
@@ -68,7 +79,7 @@ export class CrumbleFloor {
       this.images.get(tile)?.setX(tile.x + tile.width / 2 + side * CRUMBLE_SHAKE_PX);
     }
     for (const tile of fell) this.drop(tile);
-    return fell.map(({ x, y, width, height }) => ({ x, y, width, height }));
+    return fell;
   }
 
   /** The tile shrinks away into the dark below. */

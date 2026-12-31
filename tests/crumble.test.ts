@@ -16,7 +16,7 @@ const box = (x: number, y: number) => boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_H
 
 describe('crumbling floor', () => {
   it('splits an area into whole tiles', () => {
-    const tiles = crumbleTiles([{ x: 32, y: 16, width: 48, height: 16 }], T);
+    const tiles = crumbleTiles([{ x: 32, y: 16, width: 48, height: 16, look: 'floor' }], T);
     expect(tiles.map((t) => [t.x, t.y, t.state])).toEqual([
       [32, 16, 'whole'],
       [48, 16, 'whole'],
@@ -24,8 +24,18 @@ describe('crumbling floor', () => {
     ]);
   });
 
+  it('tells each tile its look and its place in the area, for looks drawn as a sheet', () => {
+    const tiles = crumbleTiles([{ x: 32, y: 48, width: 32, height: 32, look: 'planks' }], T);
+    expect(tiles.map((t) => [t.look, t.column, t.row])).toEqual([
+      ['planks', 0, 0],
+      ['planks', 1, 0],
+      ['planks', 0, 1],
+      ['planks', 1, 1],
+    ]);
+  });
+
   it('cracks the tiles a box touches, then drops them after CRUMBLE_MS', () => {
-    const tiles = crumbleTiles([{ x: 0, y: 0, width: 32, height: 16 }], T);
+    const tiles = crumbleTiles([{ x: 0, y: 0, width: 32, height: 16, look: 'floor' }], T);
     const started = stepOn(tiles, box(16, 10));
     expect(started).toHaveLength(2);
     expect(stepOn(tiles, box(16, 10))).toHaveLength(0);
@@ -35,7 +45,10 @@ describe('crumbling floor', () => {
   });
 
   it('only drops a boy whose middle is over the hole', () => {
-    const tiles: CrumbleTile[] = crumbleTiles([{ x: 16, y: 0, width: 16, height: 16 }], T);
+    const tiles: CrumbleTile[] = crumbleTiles(
+      [{ x: 16, y: 0, width: 16, height: 16, look: 'floor' }],
+      T,
+    );
     for (const tile of tiles) tile.state = 'fallen';
     expect(fallsThrough(tiles, { x: 20, y: 10 }, BOY_BODY_HEIGHT)).toBe(true);
     expect(fallsThrough(tiles, { x: 14, y: 10 }, BOY_BODY_HEIGHT)).toBe(false);
@@ -48,7 +61,7 @@ describe('crumbling floor', () => {
     ['Tanner', TANNER_SPEED],
     ['Oliver', OLIVER_SPEED],
   ])('%s cannot walk across it', (_name, speed) => {
-    const tiles = crumbleTiles([{ x: 32, y: 0, width: 64, height: 16 }], T);
+    const tiles = crumbleTiles([{ x: 32, y: 0, width: 64, height: 16, look: 'floor' }], T);
     const frameMs = 1000 / 60;
     let fell = false;
     for (let x = 20; x < 110 && !fell; x += (speed * frameMs) / 1000) {

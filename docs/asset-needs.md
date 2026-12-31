@@ -166,6 +166,8 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Pause screen heart (0 to 4 quarters) | `heart-pieces-0..4`, cut by `assets-source/objects/heart-piece/cut.py` | no match in the Super Retro packs (exterior / mz-characters 10 and ranch / sprites-extra 82-87 have only full, half, empty, container); ninja-adventure / `Ui/Receptacle/Heart.png` - used |
 | Pebble Cove rope bridge (up, dropping, down) | `rope-bridge-up/-mid/-down`, painted by `assets-source/objects/rope-bridge/paint.py` | no match: rope fences (gigantic-tree / tileset_0 147-181, tileset_1 147-199) and plank bridges (dungeon / tileset_3 83-119) only |
 | Pebble Cove driftwood | `driftwood`, our stump (nature-dungeon) bleached by the same script | exterior / tileset_1 56-57 (roped log bundle) also tried; the stump was picked |
+| Lookout sea rock | `tiles-lookout` 144-159, by `assets-source/objects/lookout-rock/make.py` | ranch / cliff_03 (raised rock) - used, in the lookout cliff's reds |
+| Lookout rotten planks | `rotten-planks`, `rotten-planks-cracked`, same script | dungeon / tileset_3 147-149 - used, bleached, with holes and cracks painted on; exterior / tileset_4 10-11 also tried |
 | Pebble Cove crab | `crab-idle`, `crab-scuttle` | exterior / tileset_4 cell 44 - used (eyes and scuttle frames painted on) |
 | Pebble Cove gull | `gull-idle`, `gull-fly` | ranch / birds bird_01 - used |
 | Message in a bottle | `tiles-cove` tile 44 | interior / tileset_C cell 52 - used (laid on its side, note added) |

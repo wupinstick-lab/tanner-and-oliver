@@ -469,6 +469,10 @@
     0,
     0,
     0,
+    3029,
+    3030,
+    3031,
+    3032,
     0,
     0,
     0,
@@ -485,14 +489,10 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
+    3033,
+    3034,
+    3035,
+    3036,
     0,
     0,
     282,
@@ -509,6 +509,10 @@
     447,
     0,
     0,
+    3037,
+    3038,
+    3039,
+    3040,
     0,
     0,
     0,
@@ -525,14 +529,10 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    281,
+    3041,
+    3042,
+    3043,
+    3044,
     0,
     0,
     0,
@@ -923,6 +923,8 @@
     1,
     1,
     1,
+    0,
+    0,
     1,
     1,
     1,
@@ -941,6 +943,8 @@
     1,
     1,
     1,
+    0,
+    0,
     1,
     1,
     1,
@@ -959,6 +963,8 @@
     1,
     1,
     1,
+    0,
+    0,
     1,
     1,
     1,
@@ -977,6 +983,8 @@
     1,
     1,
     1,
+    0,
+    0,
     1,
     1,
     1,
@@ -995,6 +1003,8 @@
     1,
     1,
     1,
+    0,
+    0,
     1,
     1,
     1,
@@ -1013,18 +1023,8 @@
     1,
     1,
     1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
-    1,
+    0,
+    0,
     1,
     1,
     1,
@@ -1468,7 +1468,7 @@
      "type": "enemy",
      "visible": true,
      "width": 0,
-     "x": 232.0,
+     "x": 296.0,
      "y": 139.2
     },
     {
@@ -1532,6 +1532,121 @@
      "width": 16,
      "x": 48,
      "y": 240
+    },
+    {
+     "height": 32,
+     "id": 9,
+     "name": "rotten planks",
+     "point": false,
+     "properties": [
+      {
+       "name": "look",
+       "type": "string",
+       "value": "planks"
+      }
+     ],
+     "rotation": 0,
+     "type": "crumble",
+     "visible": true,
+     "width": 32,
+     "x": 192,
+     "y": 48
+    },
+    {
+     "height": 16,
+     "id": 10,
+     "name": "plank pegs",
+     "point": false,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "puzzle_morty_lookout_plate"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_thornroot"
+      }
+     ],
+     "rotation": 0,
+     "type": "gate",
+     "visible": true,
+     "width": 32,
+     "x": 192,
+     "y": 80
+    },
+    {
+     "height": 16,
+     "id": 11,
+     "name": "plate",
+     "point": false,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "puzzle_morty_lookout_plate"
+      }
+     ],
+     "rotation": 0,
+     "type": "switch",
+     "visible": true,
+     "width": 16,
+     "x": 224,
+     "y": 96
+    },
+    {
+     "height": 16,
+     "id": 12,
+     "name": "boulder",
+     "point": false,
+     "properties": [
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "puzzle_morty_lookout_plate"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "boulder"
+      }
+     ],
+     "rotation": 0,
+     "type": "block",
+     "visible": true,
+     "width": 16,
+     "x": 208,
+     "y": 128
+    },
+    {
+     "height": 0,
+     "id": 13,
+     "name": "rock heart",
+     "point": true,
+     "properties": [
+      {
+       "name": "pickup_id",
+       "type": "string",
+       "value": "heart-piece"
+      },
+      {
+       "name": "flag",
+       "type": "string",
+       "value": "heart_piece_morty_lookout_rock"
+      },
+      {
+       "name": "wedged",
+       "type": "bool",
+       "value": true
+      }
+     ],
+     "rotation": 0,
+     "type": "pickup",
+     "visible": true,
+     "width": 0,
+     "x": 208,
+     "y": 18.0
     }
    ],
    "opacity": 1,
@@ -1995,7 +2110,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 9,
+ "nextobjectid": 14,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.12.2",
@@ -10481,12 +10596,12 @@
    "columns": 16,
    "firstgid": 2885,
    "image": "../tilesets/tiles-lookout.png",
-   "imageheight": 144,
+   "imageheight": 160,
    "imagewidth": 256,
    "margin": 0,
    "name": "tiles-lookout",
    "spacing": 0,
-   "tilecount": 144,
+   "tilecount": 160,
    "tileheight": 16,
    "tiles": [
     {

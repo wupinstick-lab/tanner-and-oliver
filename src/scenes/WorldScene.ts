@@ -117,6 +117,7 @@ import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
 import { Bombs, type LitBomb } from '../entities/Bombs';
 import { Breakables } from '../entities/Breakables';
+import { CRUMBLE_LOOKS, type CrumbleLookDef } from '../data/crumble';
 import { CrumbleFloor } from '../entities/CrumbleFloor';
 import { MineCarts, type Cart } from '../entities/MineCarts';
 import { CART_BOY_DAMAGE, CART_DAMAGE, CART_KNOCKBACK_SPEED } from '../data/carts';
@@ -404,7 +405,7 @@ export class WorldScene extends Phaser.Scene {
   /** Levers already flipped by this swing (each is flipped once a swing). */
   private leversThisSwing = new Set<LeverSpot>();
   /** Pits left where crumbling floor fell; gone when the room loads again. */
-  private fallenPits: Rect[] = [];
+  private fallenPits: GapSpot[] = [];
   /** Where the leader last stood clear of crumbling floor: back here if it drops him. */
   private crumbleSafe: Point = { x: 0, y: 0 };
   private vines!: Vines;
@@ -537,7 +538,10 @@ export class WorldScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
 
     // Blocks reset when a room loads, so one may now be where the boys would appear.
-    const covered = (bx: number, by: number) => this.spotCovered(bx, by);
+    // Nor on crumbling floor: it would drop him with nowhere safe to put him back.
+    const covered = (bx: number, by: number) =>
+      this.spotCovered(bx, by) ||
+      this.crumble.touches(boxAtFeet(bx, by, BOY_BODY_WIDTH, BOY_BODY_HEIGHT));
     const throughDoor = data.arriveAt !== undefined;
     const { x, y, facing } = clearStart(this.room, start, throughDoor, covered);
     state.position = { x, y };
@@ -1180,7 +1184,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** Every pit in the room: the map's own and those left by crumbling floor. */
-  private get pits(): Rect[] {
+  private get pits(): GapSpot[] {
     return [...this.room.objects.gaps, ...this.fallenPits];
   }
 
@@ -1201,7 +1205,9 @@ export class WorldScene extends Phaser.Scene {
       this.crumble.press({ x: bomb.x - 1, y: bomb.y - 1, width: 2, height: 2 });
     }
     for (const tile of this.crumble.update(delta)) {
-      this.openPit(tile);
+      this.openPit(tile, CRUMBLE_LOOKS[tile.look]);
+      if (this.overWater({ x: tile.x + tile.width / 2, y: tile.y + tile.height / 2 }))
+        this.burst(tile.x + tile.width / 2, tile.y + tile.height / 2, SPLASH);
       this.bombs.sinkIn(tile);
       // A heart or coin lying there goes down with the floor.
       const over = (d: Drop) => rectsOverlap(tile, { x: d.x - 1, y: d.y - 1, width: 2, height: 2 });
@@ -1216,10 +1222,14 @@ export class WorldScene extends Phaser.Scene {
     }
   }
 
-  /** A fallen tile turns into a pit: drawn, and walking stops at it as at any other. */
-  private openPit(tile: Rect): void {
-    this.fallenPits.push(tile);
-    const zone = this.createGap({ ...tile, drawn: true });
+  /**
+   * A fallen tile turns into a pit, and walking stops at it as at any other. It's drawn,
+   * unless the map shows the water under it.
+   */
+  private openPit({ x, y, width, height }: Rect, { water }: CrumbleLookDef): void {
+    const pit: GapSpot = { x, y, width, height, drawn: !water, ...(water && { water }) };
+    this.fallenPits.push(pit);
+    const zone = this.createGap(pit);
     for (const boy of Object.values(this.boys)) {
       this.physics.add.collider(boy.sprite, zone, undefined, () => boy.dashMs <= 0);
     }
@@ -1232,7 +1242,9 @@ export class WorldScene extends Phaser.Scene {
   /** The floor went from under him: back where he stepped onto it, unhurt, like a dash. */
   private dropThroughFloor(): void {
     const leader = this.leader;
-    this.dust(leader.sprite.x, leader.sprite.y);
+    const { x, y } = leader.sprite;
+    if (this.overWater({ x, y: y - 1 })) this.burst(x, y, SPLASH);
+    else this.dust(x, y);
     leader.sprite.setVelocity(0, 0);
     leader.sprite.setPosition(this.crumbleSafe.x, this.crumbleSafe.y);
     this.dust(this.crumbleSafe.x, this.crumbleSafe.y);
@@ -2060,7 +2072,8 @@ export class WorldScene extends Phaser.Scene {
       });
     }
     for (const pickup of this.pickups) {
-      if (this.fetching.has(pickup) || !rectsOverlap(this.pickupArea(pickup), hit)) continue;
+      if (pickup.spot.wedged || this.fetching.has(pickup)) continue;
+      if (!rectsOverlap(this.pickupArea(pickup), hit)) continue;
       this.fetching.add(pickup);
       pickup.shadow.setVisible(false);
       this.boomerang.fetched.push({
@@ -2117,7 +2130,7 @@ export class WorldScene extends Phaser.Scene {
 
   private overWater({ x, y }: Point): boolean {
     const spot = { x: x - 1, y: y - 1, width: 2, height: 2 };
-    return this.room.objects.gaps.some((gap) => gap.water && rectsOverlap(gap, spot));
+    return this.pits.some((gap) => gap.water && rectsOverlap(gap, spot));
   }
 
   /** A one-off burst of sparkles (a poof, a splash, a clink off a shell). */

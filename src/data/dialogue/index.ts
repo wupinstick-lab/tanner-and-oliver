@@ -35,6 +35,7 @@ import {
   COVE_ROWBOAT,
   LOOKOUT_BOOK,
   LOOKOUT_TELESCOPE,
+  LOOKOUT_TELESCOPE_SHIP,
   MORTY_LOOKOUT_ARRIVE,
   PEBBLE_COVE_ARRIVE,
 } from './coast';
@@ -177,6 +178,7 @@ export const DIALOGUES = {
   cove_bottle: COVE_BOTTLE,
   morty_lookout_arrive: MORTY_LOOKOUT_ARRIVE,
   lookout_telescope: LOOKOUT_TELESCOPE,
+  lookout_telescope_ship: LOOKOUT_TELESCOPE_SHIP,
   lookout_book: LOOKOUT_BOOK,
   foggy_pass_arrive: FOGGY_PASS_ARRIVE,
   foggy_peak_arrive: FOGGY_PEAK_ARRIVE,
@@ -208,6 +210,7 @@ export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVari
     { when: 'quest1_started', use: 'grandpa_waiting' },
   ],
   farmer: [{ when: 'has_shrine_key', use: 'farmer_thanks' }],
+  lookout_telescope: [{ when: 'heart_piece_morty_lookout_rock', use: 'lookout_telescope_ship' }],
   sign_lighthouse_hill: [{ when: 'd1_cleared', use: 'sign_lighthouse_hill_open' }],
   pip: [
     { when: 'd2_cleared', use: 'pip_after_d2' },

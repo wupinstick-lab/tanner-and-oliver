@@ -14,7 +14,8 @@ import { registerLightTextures } from '../entities/Darkness';
 import { CROAKWART_TONGUE, ROCKTOPUS_TEXTURES } from '../data/bosses';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURES } from '../data/crystals';
-import { CRUMBLE_CRACKED_TEXTURE, CRUMBLE_TEXTURE } from '../data/crumble';
+import { CRUMBLE_LOOKS, type CrumbleLookDef } from '../data/crumble';
+import { TILE_SIZE } from '../data/constants';
 import { BOMB_TEXTURE, CRACKED_FILE_TEXTURES, EXPLOSION } from '../data/bombs';
 import { CART_TEXTURES, LEVER_TEXTURES, RAIL_BUMPERS, RAIL_PIECES } from '../data/carts';
 import {
@@ -83,11 +84,17 @@ export class PreloadScene extends Phaser.Scene {
     const liftables = Object.values(LIFTABLE_LOOKS).flatMap((look) =>
       'broken' in look ? [look.texture, look.broken] : [look.texture],
     );
+    for (const look of Object.values(CRUMBLE_LOOKS) as CrumbleLookDef[]) {
+      if (!look.sheet) continue;
+      const frame = { frameWidth: TILE_SIZE, frameHeight: TILE_SIZE + look.sheet.above };
+      for (const key of [look.texture, look.cracked])
+        this.load.spritesheet(key, `assets/sprites/${key}.png`, frame);
+    }
     const stills = [
       TORCH_UNLIT,
       ...CRYSTAL_TEXTURES,
-      CRUMBLE_TEXTURE,
-      CRUMBLE_CRACKED_TEXTURE,
+      CRUMBLE_LOOKS.floor.texture,
+      CRUMBLE_LOOKS.floor.cracked,
       ...CRACKED_FILE_TEXTURES,
       ...Object.values(CART_TEXTURES),
       ...Object.values(LEVER_TEXTURES),

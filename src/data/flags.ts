@@ -35,6 +35,7 @@ export const FLAGS = [
   'heart_piece_test_heart_3',
   'heart_piece_test_heart_4',
   'heart_piece_test_heart_5',
+  'heart_piece_morty_lookout_rock',
   // The fog lifts from Morty's tower door once the plateau's wisps are beaten (Foggy Peak).
   'peak_fog_cleared',
   'd3_cleared',
@@ -123,6 +124,7 @@ export const FLAGS = [
   'puzzle_thornroot_logs_gate',
   'puzzle_thornroot_bridge_gate',
   'puzzle_pebble_cove_bridge',
+  'puzzle_morty_lookout_plate',
   // Flagged vines stay cut: one flag per vine, named vine_<map>_<what>.
   'vine_test_vine_gap',
   'vine_whispering_woods_hollow',

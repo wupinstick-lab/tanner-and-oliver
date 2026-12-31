@@ -12,9 +12,29 @@ export const CRUMBLE_SHAKE_EVERY_MS = 40;
 /** How long a fallen tile takes to shrink away into the pit below. */
 export const CRUMBLE_DROP_MS = 220;
 
-/**
- * Whole and cracking (under a foot): PixelLab cracks on the mine floor slab
- * (assets-source/objects/mine-props/cut-crumble.py).
- */
-export const CRUMBLE_TEXTURE = 'crumble-floor';
-export const CRUMBLE_CRACKED_TEXTURE = 'crumble-floor-cracked';
+/** How a crumbling floor looks: whole, and cracking under a foot. */
+export interface CrumbleLookDef {
+  texture: string;
+  cracked: string;
+  /**
+   * When it isn't one picture for every tile: a sheet this many tiles across and down, laid
+   * over the area from its top left. Each frame is a tile plus `above` px over it.
+   */
+  sheet?: { across: number; down: number; above: number };
+  /** Over water: the map shows the sea where it fell, and falling in splashes. */
+  water?: true;
+}
+
+export const CRUMBLE_LOOKS = {
+  /** PixelLab cracks on the mine floor slab (assets-source/objects/mine-props/cut-crumble.py). */
+  floor: { texture: 'crumble-floor', cracked: 'crumble-floor-cracked' },
+  /** Rotten planks over the sea at Morty's lookout (assets-source/objects/lookout-rock/make.py). */
+  planks: {
+    texture: 'rotten-planks',
+    cracked: 'rotten-planks-cracked',
+    sheet: { across: 2, down: 2, above: 10 },
+    water: true,
+  },
+} as const satisfies Record<string, CrumbleLookDef>;
+export type CrumbleLook = keyof typeof CRUMBLE_LOOKS;
+export const DEFAULT_CRUMBLE_LOOK: CrumbleLook = 'floor';

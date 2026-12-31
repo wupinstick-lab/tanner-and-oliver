@@ -107,6 +107,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Message in a bottle | done (Interior pack, `tiles-cove` tile 44, same script) |
 | Heart piece | done (`heart-piece`, Ranch pack `heart_04`; the Pause screen's `heart-pieces-0..4`, Ninja Adventure; `assets-source/objects/heart-piece/cut.py`) |
 | Rope bridge and driftwood | done (`rope-bridge-up/-mid/-down`, `driftwood`, `assets-source/objects/rope-bridge/paint.py`) |
+| Lookout rock and rotten planks | done (`tiles-lookout` 144-159, `rotten-planks`, `rotten-planks-cracked`; Ranch and Dungeon packs, `assets-source/objects/lookout-rock/make.py`) |
 | Campfire and candle flicker | new (still pictures now) |
 
 ## Step 20: Ending
