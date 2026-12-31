@@ -1115,7 +1115,8 @@ they're done, and keep this section in sync with it.
   `sea-cave-door` leads to `sea-cave`, a lit one-screen grotto: crystals, two crabs, flat stones
   over a pool to the second piece of heart (`heart_piece_sea_cave_pool`), no enemies. Its walls
   are their own sheet, `tiles-sea-cave` (`assets-source/objects/sea-cave/make.py`); edit the room
-  in Tiled from now on. Next: the playthrough (step 6).
+  in Tiled from now on. Step 6: played through on PC
+  (2026-12-31); the phone playthrough is left.
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,

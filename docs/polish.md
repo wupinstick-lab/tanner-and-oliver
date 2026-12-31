@@ -38,6 +38,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 (move ticked items here)
 
+- [x] [morty-lookout] a red rock stood in the way between the book and the pink tent, at the foot of the stairs. Taken out.
 - [x] [HUD] the placeholder hearts are hard to see over the red roofs, try real heart art with a dark outline or a backing plate. Now bigger, bright red hearts with a white rim on a navy plate.
 - [x] [HUD] in Thornroot Hollow the "Coins" and "Keys" text sits over the pale earth slab caps and is hard to read, try a dark outline or a backing plate. Now coin and key icons with a number, in the same row as the hearts.
 - [x] [pinebrook-village] the fence behind the hen coop ran into and behind the coop. The old pen is gone; the coop has its own pen by the farm road now.
