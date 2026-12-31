@@ -108,6 +108,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Heart piece | done (`heart-piece`, Ranch pack `heart_04`; the Pause screen's `heart-pieces-0..4`, Ninja Adventure; `assets-source/objects/heart-piece/cut.py`) |
 | Rope bridge and driftwood | done (`rope-bridge-up/-mid/-down`, `driftwood`, `assets-source/objects/rope-bridge/paint.py`) |
 | Lookout rock and rotten planks | done (`tiles-lookout` 144-159, `rotten-planks`, `rotten-planks-cracked`; Ranch and Dungeon packs, `assets-source/objects/lookout-rock/make.py`) |
+| Sea cave and its cracked rock | done (`tiles-cove` 48-63, `cracked-slate-rock`, `tiles-sea-cave`; our slate cliff and the Dungeon pack's cave mouth, `assets-source/objects/sea-cave/make.py`) |
 | Campfire and candle flicker | new (still pictures now) |
 
 ## Step 20: Ending

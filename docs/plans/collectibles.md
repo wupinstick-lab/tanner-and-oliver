@@ -62,7 +62,7 @@ Dungeon 3 and the Foggy areas get more later, for a higher total in the sequels.
 
 | # | Where | How | Needs |
 |---|-------|-----|-------|
-| 1 | `pebble-cove` | Bomb secret (already planned in STORY.md) | bombs, `d1_cleared` |
+| 1 | `pebble-cove` | Built: in the sea cave behind the cracked rock | bombs, `d1_cleared` |
 | 2 | `farm-fields` | "Race you!" timed dash course against a villager | dash |
 | 3 | `pinebrook-village` | Baker's snack-delivery favor (Tanner's snack joke) | none |
 | 4 | `whispering-woods` | Piece on an island, boomerang grabs it | boomerang |

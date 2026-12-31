@@ -36,6 +36,7 @@ export const FLAGS = [
   'heart_piece_test_heart_4',
   'heart_piece_test_heart_5',
   'heart_piece_morty_lookout_rock',
+  'heart_piece_sea_cave_pool',
   // The fog lifts from Morty's tower door once the plateau's wisps are beaten (Foggy Peak).
   'peak_fog_cleared',
   'd3_cleared',
@@ -65,6 +66,7 @@ export const FLAGS = [
   // Walls and boulders bombs broke for good: wall_<map>_<what>, boulder_<map>_<what>.
   'wall_test_bombs_alcove',
   'wall_test_cracked_alcove',
+  'wall_pebble_cove_cave',
   'wall_gloomstone_junction_north',
   'wall_gloomstone_gate_storeroom',
   'wall_gloomstone_gallery_torch',

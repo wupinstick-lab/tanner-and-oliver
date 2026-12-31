@@ -37,6 +37,22 @@ export const COVE_BOTTLE: Conversation = {
   ],
 };
 
+/** The cracked rock on the beach, before the boys have bombs (coast.md 4). */
+export const COVE_CRACK: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: "There's a big crack in this rock. I can hear water inside!" },
+    { speaker: 'tanner', text: 'I pushed it. It pushed back. It needs a really big BOOM.' },
+  ],
+};
+
+/** The same crack once they carry bombs. */
+export const COVE_CRACK_BOMBS: Conversation = {
+  lines: [
+    { speaker: 'tanner', text: 'Hey, crack! Guess who has bombs now?' },
+    { speaker: 'oliver', text: 'Put one down right here. Then RUN.' },
+  ],
+};
+
 /** The boys find the camp Morty spied from. */
 export const MORTY_LOOKOUT_ARRIVE: Conversation = {
   lines: [
