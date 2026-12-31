@@ -1,3 +1,5 @@
+import { CRUMBLE_LOOKS, DEFAULT_CRUMBLE_LOOK, type CrumbleLook } from '../data/crumble';
+import type { CrumbleSpot } from './crumble';
 import type { Facing } from '../components/movement';
 import type { Rect } from './combat';
 import type { Point } from './dash';
@@ -149,6 +151,8 @@ export interface PickupSpot {
   needsFlag?: FlagName;
   /** Comes back this long after it's taken, while the boys are still in the room. */
   respawnMs?: number;
+  /** Stuck fast: the boys can take it, but the boomerang can't fetch it. */
+  wedged?: true;
   x: number;
   y: number;
 }
@@ -397,7 +401,7 @@ export interface RoomObjects {
   cracked: CrackedSpot[];
   boulders: BoulderSpot[];
   /** Floor that cracks and falls into a pit once the leader steps on it. */
-  crumbles: Rect[];
+  crumbles: CrumbleSpot[];
   /** Mine carts (their tile middles, on a rail), the rails, the points and the levers. */
   carts: { x: number; y: number }[];
   rails: RailSpot[];
@@ -508,6 +512,7 @@ const isLiftableLook = (v: string): v is LiftableLook => Object.hasOwn(LIFTABLE_
 const isGateLook = (v: string): v is GateLook => Object.hasOwn(GATE_LOOKS, v);
 const isLockLook = (v: string): v is LockLook => Object.hasOwn(LOCK_LOOKS, v);
 const isVineLook = (v: string): v is VineLook => Object.hasOwn(VINE_LOOKS, v);
+const isCrumbleLook = (v: string): v is CrumbleLook => Object.hasOwn(CRUMBLE_LOOKS, v);
 const isCrackedLook = (v: string): v is CrackedLook => Object.hasOwn(CRACKED_LOOKS, v);
 const isCrystalLook = (v: string): v is CrystalLook => Object.hasOwn(CRYSTAL_LOOKS, v);
 
@@ -861,7 +866,8 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         const area = rectOf(obj, where);
         if (!isTileAligned(area, map.tilewidth))
           fail(where, 'a crumbling floor must line up with the tiles');
-        out.crumbles.push(area);
+        const look = stringProp(obj, 'look', where, isCrumbleLook) ?? DEFAULT_CRUMBLE_LOOK;
+        out.crumbles.push({ ...area, look });
         break;
       }
       case 'boulder':
@@ -975,6 +981,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           flag,
           needsFlag,
           ...(respawnMs !== undefined && { respawnMs }),
+          ...(boolProp(obj, 'wedged', where) && { wedged: true as const }),
           x,
           y,
         });

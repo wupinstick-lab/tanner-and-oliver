@@ -8,6 +8,8 @@ import {
 } from '../src/data/constants';
 import { MAPS, MAP_TILESETS, START_MAP, dungeonOf, type MapKey } from '../src/data/maps';
 import { PICKUPS } from '../src/data/pickups';
+import { DIALOGUE_VARIANTS } from '../src/data/dialogue';
+import { resolveDialogue } from '../src/systems/dialogue';
 import { ITEMS, type ItemDef } from '../src/data/items';
 import {
   MAP_LAYERS,
@@ -909,6 +911,112 @@ describe("Pebble Cove and Morty's lookout", () => {
         x: cove.defaultSpawn.x,
         y: cove.defaultSpawn.y,
       });
+    });
+  });
+
+  describe("the lookout's puzzle", () => {
+    const T = TILE_SIZE;
+    const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
+    const { crumbles, gates, switches, blocks, pickups } = lookout.objects;
+    const planks = crumbles[0]!;
+    const pegs = gates[0]!;
+    const plate = { ...switches[0]!, width: T, height: T };
+    const boulder: Rect = { x: blocks[0]!.x, y: blocks[0]!.y, width: T, height: T };
+    const heart = pickups[0]!;
+    const { size } = PICKUPS[heart.pickupId];
+    const taking = { x: heart.x - size / 2, y: heart.y - size / 2, width: size, height: size };
+    const start = spawnOf(lookout, 'west-edge');
+
+    it('holds a piece of heart the boomerang cannot fetch over the planks', () => {
+      expect(heart).toMatchObject({
+        pickupId: 'heart-piece',
+        flag: 'heart_piece_morty_lookout_rock',
+        wedged: true,
+      });
+      expect(planks.look).toBe('planks');
+      expect([pegs.flag, plate.flag, blocks[0]!.flag]).toEqual(
+        Array(3).fill('puzzle_morty_lookout_plate'),
+      );
+    });
+
+    it('keeps the heart behind the pegs, then behind planks only a dash crosses', () => {
+      expect(reaches(walkFrom(lookout, start, [boulder, pegs]), planks)).toBe(false);
+      expect(reaches(walkFrom(lookout, start, [boulder, planks]), pegs)).toBe(true);
+      expect(reaches(walkFrom(lookout, start, [boulder, planks]), taking)).toBe(false);
+      expect(reaches(walkFrom(lookout, start, [boulder]), taking)).toBe(true);
+    });
+
+    it('lets Oliver dash there, and back again over the hole', () => {
+      const far = (DASH_SPEED * DASH_MS) / 1000;
+      const cliff = walkFrom(lookout, start, [boulder, planks]);
+      const rock = walkFrom(lookout, { x: heart.x, y: heart.y + 8 }, [planks]);
+      const lands = (from: readonly Point[], way: number, there: readonly Point[]) =>
+        from.some(({ x, y }) => {
+          const straight = Array.from({ length: far }, (_, d) => y + way * d);
+          if (!straight.every((at) => isWalkable(lookout, x, at - 1))) return false;
+          const at = landingSpot({ x, y: y + way * far }, body, [planks]);
+          return !!at && there.some((p) => Math.hypot(p.x - at.x, p.y - at.y) < 4);
+        });
+      expect(lands(cliff, -1, rock)).toBe(true);
+      expect(lands(rock, 1, cliff)).toBe(true);
+    });
+
+    it('takes the boulder one push right and two up, and never shuts the boys in', () => {
+      const facings = ['up', 'down', 'left', 'right'] as const;
+      type State = { at: Rect; rock: Rect };
+      const tileKey = (r: Rect) => `${r.x / T},${r.y / T}`;
+      const key = (s: State) => `${tileKey(s.at)} ${tileKey(s.rock)}`;
+      const open = (r: Rect) => isWalkable(lookout, r.x + 8, r.y + 8) && !rectsOverlap(r, pegs);
+      const next = ({ at, rock }: State): State[] =>
+        facings.flatMap((f): State[] => {
+          const ahead = pushedTo(at, f, T);
+          if (tileKey(ahead) !== tileKey(rock)) return open(ahead) ? [{ at: ahead, rock }] : [];
+          const moves: State[] = [];
+          const target = pushedTo(rock, f, T);
+          if (canSlideTo(target, lookout, [pegs])) moves.push({ at, rock: target });
+          const feet = { x: at.x + T / 2, y: at.y + T / 2 + 4 };
+          if (canPull(rock, feet, body, f, lookout, [pegs]))
+            moves.push({ at: { ...at, x: 2 * at.x - rock.x, y: 2 * at.y - rock.y }, rock: at });
+          return moves;
+        });
+      const tile = { x: Math.floor(start.x / T) * T, y: Math.floor(start.y / T) * T };
+      const home: State = { at: { ...tile, width: T, height: T }, rock: boulder };
+      const states = new Map([[key(home), home]]);
+      const before = new Map<string, string[]>();
+      for (const state of states.values()) {
+        // On the plate it stays, and the pegs are down.
+        if (tileKey(state.rock) === tileKey(plate)) continue;
+        for (const n of next(state)) {
+          before.set(key(n), [...(before.get(key(n)) ?? []), key(state)]);
+          if (!states.has(key(n))) states.set(key(n), n);
+        }
+      }
+      expect([...states.values()].some((s) => tileKey(s.rock) === tileKey(plate))).toBe(true);
+      const right = pushedTo(boulder, 'right', T);
+      expect(tileKey(pushedTo(pushedTo(right, 'up', T), 'up', T))).toBe(tileKey(plate));
+      // From everywhere, he can still get back to the way in (where leaving resets it).
+      const solvedOrHome = [...states].filter(
+        ([, s]) => tileKey(s.at) === tileKey(home.at) || tileKey(s.rock) === tileKey(plate),
+      );
+      const safe = new Set(solvedOrHome.map(([k]) => k));
+      for (const k of safe) for (const b of before.get(k) ?? []) safe.add(b);
+      expect([...states.keys()].filter((k) => !safe.has(k))).toEqual([]);
+      // Solved, the boulder leaves the way to the pegs open.
+      expect(reaches(walkFrom(lookout, start, [plate, planks]), pegs)).toBe(true);
+    });
+
+    it('has the bat asleep too far off to wake while Tanner pushes', () => {
+      const bat = lookout.objects.enemies.find((e) => e.enemyId === 'dusk_bat')!;
+      expect(isWalkable(lookout, bat.x, bat.y)).toBe(true);
+      // He pushes it up from the plate's column.
+      expect(bat.x - (plate.x + T / 2)).toBeGreaterThan(ENEMIES.dusk_bat.wakeRadius);
+    });
+
+    it('spots the heart through the telescope, and only the ship once it is taken', () => {
+      const line = (taken: boolean) =>
+        resolveDialogue('lookout_telescope', DIALOGUE_VARIANTS, () => taken);
+      expect(line(false)).toBe('lookout_telescope');
+      expect(line(true)).toBe('lookout_telescope_ship');
     });
   });
 

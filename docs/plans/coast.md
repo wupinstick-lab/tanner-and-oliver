@@ -69,8 +69,8 @@ row 11      the end of the dock
       cols 11 12 13 14
 row  0      S  S  S  S      S  the rock, with the heart piece on it
 row  1      S  S  S  S
-row  2         p  p         p  rotten planks (3 tiles long)
-row  3         p  p
+row  2         =  =         =  the rock's lip, planks nailed on (they stay)
+row  3         p  p         p  rotten planks, which fall
 row  4         p  p
 row  5         |  |         |  pegs, down once the plate is held
 row  6      the cliff top                   plate at col 14
@@ -79,11 +79,12 @@ row  8               B      B  boulder, col 13
 
 1. The boulder goes right once, then up twice: three pushes onto the plate. The pegs sink for
    good.
-2. Oliver dashes the planks. It is the same three tiles as the crumbling floor in the mines, so
-   it asks for nothing new.
-3. If the planks fall, the hole is still three tiles, so he can dash back.
+2. Oliver dashes the planks. It is no longer than the crumbling floor in the mines, so it asks
+   for nothing new.
+3. If the planks fall, the hole is two tiles, so he can dash back.
 
-The dusk bat sleeps right by the boulder now, so it moves over to the east side.
+The boomerang can't fetch the heart piece (`wedged`): thrown from the pegs it reaches the rock,
+which would skip the dash. The dusk bat moved from beside the boulder to the east side.
 
 **Checked:** I ran both layouts against the maps' real collision. Neither reward can be reached
 before its puzzle is solved, and both can be reached after. The dash lengths and the boomerang's
@@ -148,7 +149,7 @@ Each step is its own pull request, with lint and tests run and the game checked.
 1. **Critters and the bottle.** (Built.) Crabs, gull, bottle lines. The cove feels alive straight away.
 2. **Heart pieces.** (Built.) The pickup, count, banner and Pause screen, with a test map. Nothing placed.
 3. **Tide-pool puzzle.** (Built.) Driftwood and rope bridge looks, the sandbars, the chest.
-4. **Lookout puzzle.** Plank look, the rock, the plate and pegs, the first heart piece, and the
+4. **Lookout puzzle.** (Built.) Plank look, the rock, the plate and pegs, the first heart piece, and the
    telescope's new line.
 5. **Sea cave.** The outcrop, the cave mouth, the `sea-cave` room, the second heart piece.
 6. **Docs, then your playthrough** on PC and on a phone: once after Dungeon 1, and again with

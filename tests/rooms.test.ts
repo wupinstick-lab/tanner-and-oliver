@@ -1212,8 +1212,12 @@ describe('dark rooms, torches and glows', () => {
       makeMap([{ id: 1, name: '', x: 0, y: 0, ...obj }]);
     const floor = one({ type: 'crumble', x: 32, y: 16, width: 48, height: 16 });
     expect(parseRoomObjects(floor, 'm').crumbles).toEqual([
-      { x: 32, y: 16, width: 48, height: 16 },
+      { x: 32, y: 16, width: 48, height: 16, look: 'floor' },
     ]);
+    const look = (value: string) =>
+      one({ type: 'crumble', width: 16, height: 16, properties: [str('look', value)] });
+    expect(parseRoomObjects(look('planks'), 'm').crumbles[0]!.look).toBe('planks');
+    expect(() => parseRoomObjects(look('jelly'), 'm')).toThrow('jelly');
     const offGrid = one({ type: 'crumble', x: 32, y: 20, width: 16, height: 16 });
     expect(() => parseRoomObjects(offGrid, 'm')).toThrow(/line up/);
   });

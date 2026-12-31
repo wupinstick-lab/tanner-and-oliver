@@ -67,7 +67,7 @@ Dungeon 3 and the Foggy areas get more later, for a higher total in the sequels.
 | 3 | `pinebrook-village` | Baker's snack-delivery favor (Tanner's snack joke) | none |
 | 4 | `whispering-woods` | Piece on an island, boomerang grabs it | boomerang |
 | 5 | Thornroot Hollow (D1) | Hidden side room behind a vine wall and an orb | sword, boomerang |
-| 6 | `morty-lookout` | Telescope puzzle | `d1_cleared` |
+| 6 | `morty-lookout` | Built: on the rock off the cliff (boulder, then dash the planks) | `d1_cleared` |
 | 7 | Gloomstone Mines (D2) | Torch puzzle reveals a chest | lantern |
 | 8 | `glimmer-lake` | Island reached by dash across gaps | dash, `d1_cleared` |
 

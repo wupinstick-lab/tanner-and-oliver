@@ -122,7 +122,7 @@ optional later: `pebble-cove` / `sea-cave-door` to a tiny cave (bombs, heart pie
   loneliness, per TRILOGY.md).
 - Small puzzle with sword, shield and boomerang only (Tanner pushes a block onto a switch,
   Oliver dashes a crumbling plank). Reward: a heart piece or coins.
-- Enemies: dusk bats and slimes, a few gloom puffs near the telescope.
+- Enemies: a dusk bat and slimes.
 - Optional Game 2 seed: on a clear evening the telescope shows a faint pirate-ship shape far
   out at sea. No gameplay.
 

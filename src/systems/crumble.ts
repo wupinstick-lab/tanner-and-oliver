@@ -1,18 +1,33 @@
-import { CRUMBLE_MS } from '../data/crumble';
+import { CRUMBLE_MS, type CrumbleLook } from '../data/crumble';
 import type { Point } from './dash';
 import { rectsOverlap, type Rect } from './combat';
 import { tilesOf } from './vines';
 
+/** An area of crumbling floor. */
+export interface CrumbleSpot extends Rect {
+  look: CrumbleLook;
+}
+
 /** One tile of crumbling floor: whole, cracking (with how long it has held), or fallen. */
-export interface CrumbleTile extends Rect {
+export interface CrumbleTile extends CrumbleSpot {
+  /** Which tile of its area it is, from the top left. */
+  column: number;
+  row: number;
   state: 'whole' | 'cracking' | 'fallen';
   crackMs: number;
 }
 
 /** Splits crumbling areas into their tiles, all whole. */
-export function crumbleTiles(areas: readonly Rect[], tileSize: number): CrumbleTile[] {
+export function crumbleTiles(areas: readonly CrumbleSpot[], tileSize: number): CrumbleTile[] {
   return areas.flatMap((area) =>
-    tilesOf(area, tileSize).map((tile) => ({ ...tile, state: 'whole' as const, crackMs: 0 })),
+    tilesOf(area, tileSize).map((tile) => ({
+      ...tile,
+      look: area.look,
+      column: (tile.x - area.x) / tileSize,
+      row: (tile.y - area.y) / tileSize,
+      state: 'whole' as const,
+      crackMs: 0,
+    })),
   );
 }
 

@@ -45,8 +45,16 @@ export const MORTY_LOOKOUT_ARRIVE: Conversation = {
   ],
 };
 
-/** Morty's telescope: the pirate ship of the post-credits scene, far out at sea. */
+/** Morty's telescope, until they've fetched the piece of heart off the rock (coast.md 3). */
 export const LOOKOUT_TELESCOPE: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Sea. More sea. Wait! Something SHINY, on that rock right there!' },
+    { speaker: 'tanner', text: "You don't need a telescope for that. You need better planks." },
+  ],
+};
+
+/** After that: the pirate ship of the post-credits scene, far out at sea. */
+export const LOOKOUT_TELESCOPE_SHIP: Conversation = {
   lines: [
     { speaker: 'oliver', text: 'Sea. More sea. Even more sea. And... is that a SHIP?' },
     { speaker: 'tanner', text: "Let me see! Its sails are full of holes. Oh. Now it's gone." },

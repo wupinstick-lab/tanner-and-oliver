@@ -1092,15 +1092,23 @@ they're done, and keep this section in sync with it.
   (2/4)"; the fourth is held up as a whole heart, calls `addHeartContainer` and sparkles. The Pause screen shows the heart and
   "Pieces of Heart: 2/4" top-left once one is found. Art: the piece is the Ranch pack's
   `heart_04` (the user's pick), the Pause heart Ninja Adventure's quarters, both recoloured (`assets-source/objects/heart-piece/cut.py`). Test map: `test-heart.tmj` (no door;
-  `assets-source/maps/test-heart.py`). None placed yet.
+  `assets-source/maps/test-heart.py`). The first is on the lookout's rock (step 4).
   Step 3 is done, the tide-pool puzzle in the cove (`assets-source/maps/cove-sandbars.py`): Oliver
   dashes from the dock to a sandbar, Tanner pulls the bleached stump (block look `driftwood`) out
   of the gap in a row of rocks, a boomerang through the gap lights an orb out at sea, and the rope
   bridge (gate look `rope_bridge`: like pegs, but one bigger `picture`, with its own `sinkMs`)
   drops to a second sandbar and its chest (30 coins). A `gap` with bool `water` splashes
   (`SPLASH`) instead of puffing. Art: `assets-source/objects/rope-bridge/paint.py`.
-  `maps.test.ts` tries every place the stump can go. Next:
-  the lookout's puzzle and `sea-cave-door` (bombs, heart piece).
+  `maps.test.ts` tries every place the stump can go.
+  Step 4 is done, the lookout's puzzle (`assets-source/maps/lookout-puzzle.py`, look B): Tanner
+  pushes the boulder right once and up twice onto the plate, the pegs (`pegs_thornroot`) sink, and
+  Oliver dashes the rotten planks to the red rock and its piece of heart. A `crumble` takes a
+  `look` (`CRUMBLE_LOOKS` in `src/data/crumble.ts`): `floor` (default) or `planks` (a sheet laid
+  over the area; over the sea, so a fallen tile splashes and shows the map's water, not a pit).
+  A `pickup` with bool `wedged` can't be fetched by the boomerang (it would skip the dash). A save
+  made on crumbling floor starts at the default spawn. The telescope spots the piece until it's
+  taken, then only the ship (`lookout_telescope_ship`). Art: `assets-source/objects/lookout-rock/
+  make.py` (the rock is `tiles-lookout` 144-159). Next: `sea-cave-door` (bombs, heart piece).
 - Dungeon 2 is finished (played through on PC, 2026-12-21; plan in `docs/plans/dungeon-2.md`).
   Build step 6: art. `tiles-gloomstone` is made (`build.py` `gloomstone()`; only `test-crystals` uses it so far): the Dungeon pack kit in Stone as in Thornroot, but the north wall's two brick rows are nine 48x32 PixelLab wall sections (plain, cracked, cyan and violet crystals, broken, timber brace, iron hook, grate; `assets-source/dungeon-2-walls/grid/`). `build.py` ramps `gloom` and `cyan` are only for pieces that name them. The crystal clusters are in (`crystal` looks, see Darkness and lantern). Pegs for in-room gates are in (see Quest 1 below). The rails and cart are in (see Build step 4 below). Crumbling floor in (see Build step 3). The bomb-able mine wall is in (cracked look `mine_wall`, see Build step 2). Timber and rail bumpers in (PixelLab; timber as `mine timber` tiles at the end of `tiles-gloomstone`: a support frame, a banded post, a log bundle, a crate and a barrel, tops in Above, bases solid; `test-cracked` shows them and all four bumpers). Bombs done too (see Build step 2), and the enemy sprites. Quest 2 is finished (played through on PC and a phone, 2026-12-18; plan in `docs/plans/quest-2.md`). Dungeon 1 is finished. Its plan is in `docs/plans/dungeon-1.md` (rooms,
   features, build order); its tiles are built ahead of the rooms: `tiles-thornroot` (look A,
