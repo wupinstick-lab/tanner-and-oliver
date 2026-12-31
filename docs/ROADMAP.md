@@ -344,8 +344,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Plan step 2: heart pieces (pickup, count, banner, Pause screen; `test-heart`)
   - [x] Plan step 3: the cove's tide-pool puzzle (sandbars, driftwood, orb, rope bridge, 30 coins)
   - [x] Plan step 4: the lookout's puzzle (boulder, plate, pegs, rotten planks, first heart piece)
-  - [ ] `sea-cave-door` and the sea cave (cracked wall, heart piece; heart pieces are planned in
-    `docs/plans/collectibles.md`)
+  - [x] Plan step 5: the sea cave behind the cracked rock (`sea-cave`: bombs, second heart piece)
+  - [ ] Plan step 6: a playthrough on PC and on a phone, once after Dungeon 1 and again with bombs
 - [ ] 20. Ending: festival cutscene and credits
 
 Prompt pattern: "Build [part] following docs/STORY.md and docs/ART.md. Show me the plan

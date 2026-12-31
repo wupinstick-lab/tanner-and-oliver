@@ -109,7 +109,7 @@ out and its arrival spawn are both `entrance`. Dungeons start in a room called
 | `whispering-woods` | `shrine-door` | `heros-shrine` / `entrance` | (exists) Shrine Key |
 | `whispering-woods` | `hollow-door` | `thornroot-gate` / `entrance` (D1) | (exists) Vine wall: sword |
 | `lighthouse-hill` | `lighthouse-door` | `lighthouse` / `entrance` | — |
-| `pebble-cove` | `sea-cave-door` | `sea-cave` / `entrance` | optional, later: cracked wall, bombs |
+| `pebble-cove` | `sea-cave-door` | `sea-cave` / `entrance` | optional: cracked wall, bombs |
 | `mines-trail` | `mines-door` | `gloomstone-gate` / `entrance` (D2) | (the trail is dark: lantern) |
 | `foggy-peak` | `tower-door` | `tower-gate` / `entrance` (D3) | (route: bombs, `d2_cleared`, lantern) |
 

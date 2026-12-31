@@ -170,6 +170,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Lookout rotten planks | `rotten-planks`, `rotten-planks-cracked`, same script | dungeon / tileset_3 147-149 - used, bleached, with holes and cracks painted on; exterior / tileset_4 10-11 also tried |
 | Pebble Cove crab | `crab-idle`, `crab-scuttle` | exterior / tileset_4 cell 44 - used (eyes and scuttle frames painted on) |
 | Pebble Cove gull | `gull-idle`, `gull-fly` | ranch / birds bird_01 - used |
+| Sea cave: rock, mouth and walls | `tiles-cove` 48-63, `cracked-slate-rock`, `tiles-sea-cave`, by `assets-source/objects/sea-cave/make.py` | the slate cliff already in `tiles-outdoors` (odyssey-exterior) and dungeon / tileset_1 cell 59 (cave mouth) - used; interior / tileset_D 80-135 (round cave) and ranch / cliff_03 were looks A and C |
 | Message in a bottle | `tiles-cove` tile 44 | interior / tileset_C cell 52 - used (laid on its side, note added) |
 | Title screen art and logo | `sprites/title-art.jpg` (the author's painting) | no match - done |
 

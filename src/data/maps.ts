@@ -282,6 +282,11 @@ export const MAPS = {
     ],
     defaultSpawn: 'west-edge',
   },
+  /** Behind the cracked rock on the cove's beach, optional: a piece of heart (step 19b). */
+  'sea-cave': {
+    tilesets: ['tiles-outdoors', 'tiles-village-coast', 'tiles-cove', 'tiles-sea-cave'],
+    defaultSpawn: 'entrance',
+  },
   /** Past the cove, optional: Morty's old spying camp (step 19b). */
   'morty-lookout': {
     tilesets: [

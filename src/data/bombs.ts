@@ -63,11 +63,16 @@ export const CRACKED_LOOKS = {
   // The `broken` mine wall section (assets-source/objects/mine-props/cut-cracked-wall.py), set
   // into a Gloomstone Mines north wall in place of a section.
   mine_wall: { kind: 'whole', texture: 'cracked-mine-wall', width: 48, height: 32 },
+  // The slate rock's front in Pebble Cove, over its open mouth (assets-source/objects/sea-cave).
+  slate_rock: { kind: 'whole', texture: 'cracked-slate-rock', width: 32, height: 32 },
 } as const satisfies Record<string, CrackedLookDef>;
 export type CrackedLook = keyof typeof CRACKED_LOOKS;
 export const DEFAULT_CRACKED_LOOK: CrackedLook = 'stone';
 /** Every cracked-wall picture loaded from a file (`stone` is drawn in code). */
-export const CRACKED_FILE_TEXTURES: string[] = [CRACKED_LOOKS.mine_wall.texture];
+export const CRACKED_FILE_TEXTURES: string[] = [
+  CRACKED_LOOKS.mine_wall.texture,
+  CRACKED_LOOKS.slate_rock.texture,
+];
 export const BOULDER_TEXTURE = 'block-boulder';
 export const BOULDER_SIZE = 16;
 /** Rubble flying where one breaks (Stone ramp). */

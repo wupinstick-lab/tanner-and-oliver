@@ -32,6 +32,8 @@ import {
 } from './foggy';
 import {
   COVE_BOTTLE,
+  COVE_CRACK,
+  COVE_CRACK_BOMBS,
   COVE_ROWBOAT,
   LOOKOUT_BOOK,
   LOOKOUT_TELESCOPE,
@@ -176,6 +178,8 @@ export const DIALOGUES = {
   pebble_cove_arrive: PEBBLE_COVE_ARRIVE,
   cove_rowboat: COVE_ROWBOAT,
   cove_bottle: COVE_BOTTLE,
+  cove_crack: COVE_CRACK,
+  cove_crack_bombs: COVE_CRACK_BOMBS,
   morty_lookout_arrive: MORTY_LOOKOUT_ARRIVE,
   lookout_telescope: LOOKOUT_TELESCOPE,
   lookout_telescope_ship: LOOKOUT_TELESCOPE_SHIP,
@@ -210,6 +214,7 @@ export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVari
     { when: 'quest1_started', use: 'grandpa_waiting' },
   ],
   farmer: [{ when: 'has_shrine_key', use: 'farmer_thanks' }],
+  cove_crack: [{ when: 'has_bombs', use: 'cove_crack_bombs' }],
   lookout_telescope: [{ when: 'heart_piece_morty_lookout_rock', use: 'lookout_telescope_ship' }],
   sign_lighthouse_hill: [{ when: 'd1_cleared', use: 'sign_lighthouse_hill_open' }],
   pip: [

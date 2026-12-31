@@ -3,7 +3,7 @@
 Crabs and a gull, the message in a bottle, a puzzle in each area, and the sea cave with its
 heart piece. **Status: approved** on 2026-12-28, with every recommendation in §8. Both maps
 are in (merged earlier); of the build order in §7, steps 1 (critters and the bottle),
-2 (heart pieces) and 3 (the tide-pool puzzle) are built.
+2 (heart pieces), 3 (the tide-pool puzzle), 4 (the lookout) and 5 (the sea cave) are built.
 
 Sources: `docs/STORY.md` (optional areas, gating rules, sequel seeds), `docs/TRILOGY.md`,
 `docs/plans/overworld-v2.md` (the first ideas), `docs/plans/collectibles.md` (heart pieces),
@@ -93,14 +93,16 @@ the driftwood can be pushed.
 
 ## 4. The sea cave
 
-- **Where:** neither cliff in the cove has a front the boys can stand below. So a new grey rock
-  outcrop goes on the **west beach**, cols 0-3, rows 9-12, with the mouth at cols 1-2. The small
-  stones there now make way, and one slime moves.
+- **Where:** neither cliff in the cove has a front the boys can stand below. So a slate
+  rock with a grassy top (look B, `assets-source/maps/sea-cave-options.png`) stands on the **west
+  beach**, cols 0-3, rows 9-12, with the mouth at cols 1-2. The small stones there made way, and
+  one slime moved to the dock.
 - **The way in:** a `cracked` wall over the mouth (flag `wall_pebble_cove_cave`). Behind it is the
   door `sea-cave-door`, the name in the world plan.
-- **Inside:** `sea-cave`, one screen, lit, no enemies. Rock pools, a few crabs, and the heart
-  piece on a rock in the middle. It is a reward, not another test.
-- Before Dungeon 2, looking at the crack gives a hint: "it needs a really big BOOM".
+- **Inside:** `sea-cave`, one screen, lit, no enemies: a slate grotto with cyan crystals, two
+  crabs, and a rock pool with flat stones out to the heart piece on a rock in the middle. It is a reward, not another test.
+- Before Dungeon 2, looking at the crack gives a hint: "it needs a really big BOOM". Once the
+  boys have bombs the line changes.
 
 ## 5. What the game needs
 
@@ -133,8 +135,8 @@ You see mock-ups before any of it goes in.
 |-------|--------|
 | Crab | Exterior pack, `tileset_4` cell 44 (one picture). A second frame is painted by hand for the scuttle; its purple legs are snapped to our colours. |
 | Gull | Ranch pack, `bird_01`: sitting, and four flying frames. White, so it already looks like a gull. |
-| Cave mouth in grey rock | Exterior pack, `tileset_0` cell 99 or 251. It has grass on top, so the outcrop gets a grassy cap. |
-| Cave inside | Interior pack's round stone cave room with a sand floor (`tileset_D` cells 80-135) |
+| Cave mouth in grey rock | Our slate cliff (`tiles-outdoors`, Odyssey pack) for the rock, with the Dungeon pack's cave mouth (`tileset_1` cell 59) made two tiles wide. The crack is painted. |
+| Cave inside | Walls from the same slate; the floor, shore and sea are the cove's own tiles; the mines' cyan crystals |
 | Rope bridge | Hand-painted (look A, `assets-source/maps/cove-sandbars-options.png`); the packs only have rope fences and plank bridges |
 | Rotten planks | Dungeon and Gigantic Tree packs (plank bridges) |
 | Driftwood, bottle | Our stump, sun-bleached (look B); the bottle from the Exterior or Market pack |
@@ -151,7 +153,7 @@ Each step is its own pull request, with lint and tests run and the game checked.
 3. **Tide-pool puzzle.** (Built.) Driftwood and rope bridge looks, the sandbars, the chest.
 4. **Lookout puzzle.** (Built.) Plank look, the rock, the plate and pegs, the first heart piece, and the
    telescope's new line.
-5. **Sea cave.** The outcrop, the cave mouth, the `sea-cave` room, the second heart piece.
+5. **Sea cave.** (Built.) The outcrop, the cave mouth, the `sea-cave` room, the second heart piece.
 6. **Docs, then your playthrough** on PC and on a phone: once after Dungeon 1, and again with
    bombs for the cave.
 

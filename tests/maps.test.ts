@@ -25,6 +25,7 @@ import {
 import { boxAtFeet, rectsOverlap, type Rect } from '../src/systems/combat';
 import { canPull, canSlideTo, fallsInto, pulledTo, pushedTo } from '../src/systems/blocks';
 import { BLOCK_LOOKS, ORB_HIT_HEIGHT, ORB_HIT_WIDTH } from '../src/data/blocks';
+import { inBlast } from '../src/systems/bombs';
 import { flightHitbox } from '../src/systems/boomerang';
 import { DASH_MS, DASH_SPEED } from '../src/data/dash';
 import { CROAKWART_DEFEAT, ROCKTOPUS, ROCKTOPUS_DEFEAT } from '../src/data/bosses';
@@ -719,7 +720,7 @@ describe("Pebble Cove and Morty's lookout", () => {
 
   it('lets the boys look at the rowboat, the bottle, the telescope and the book', () => {
     for (const [room, ids] of [
-      [cove, ['cove_rowboat', 'cove_bottle']],
+      [cove, ['cove_rowboat', 'cove_bottle', 'cove_crack']],
       [lookout, ['lookout_telescope', 'lookout_book']],
     ] as const) {
       expect(room.objects.inspects.map((i) => i.dialogueId)).toEqual(ids);
@@ -1020,13 +1021,66 @@ describe("Pebble Cove and Morty's lookout", () => {
     });
   });
 
+  describe('the sea cave', () => {
+    const cave = rooms['sea-cave'];
+    const crack = cove.objects.cracked[0]!;
+    const inside = spawnOf(cave, 'entrance');
+    const heart = cave.objects.pickups[0]!;
+
+    it('is shut by the cracked rock until a bomb opens it for good', () => {
+      expect(cove.objects.cracked).toHaveLength(1);
+      expect(crack).toMatchObject({ look: 'slate_rock', flag: 'wall_pebble_cove_cave' });
+      const door = doorOf(cove, 'sea-cave-door');
+      const start = spawnOf(cove, 'west-edge');
+      const shut = walkFrom(cove, start, [crack]);
+      expect(reaches(shut, door)).toBe(false);
+      expect(reaches(walkFrom(cove, start, []), door)).toBe(true);
+      // A bomb set down on the sand in front reaches it.
+      expect(shut.some((at) => inBlast(at, crack))).toBe(true);
+    });
+
+    it('tells the boys they need a big boom, until the crack is gone', () => {
+      const look = cove.objects.inspects.find((i) => i.dialogueId === 'cove_crack')!;
+      expect(look.untilFlag).toBe(crack.flag);
+      const line = (bombs: boolean) =>
+        resolveDialogue('cove_crack', DIALOGUE_VARIANTS, () => bombs);
+      expect(line(false)).toBe('cove_crack');
+      expect(line(true)).toBe('cove_crack_bombs');
+    });
+
+    it('is a lit room with no enemies and a piece of heart to walk to', () => {
+      expect(cave.dark).toBe(false);
+      expect(cave.objects.enemies).toEqual([]);
+      expect(heart).toMatchObject({
+        pickupId: 'heart-piece',
+        flag: 'heart_piece_sea_cave_pool',
+      });
+      const { size } = PICKUPS['heart-piece'];
+      const spots = walkFrom(cave, inside, []);
+      expect(reaches(spots, boxAtFeet(heart.x, heart.y + size / 2, size, size))).toBe(true);
+      expect(reaches(spots, doorOf(cave, 'entrance'))).toBe(true);
+      // The water round the stones can't be walked on.
+      expect(isWalkable(cave, 7.5 * TILE_SIZE, 5.5 * TILE_SIZE)).toBe(false);
+    });
+
+    it('keeps its crabs on the sand', () => {
+      const crabs = cave.objects.critters.flatMap((c) => (c.kind === 'crab' ? [c.area] : []));
+      expect(crabs).toHaveLength(2);
+      for (const area of crabs) {
+        for (let x = area.x; x <= area.x + area.width; x += TILE_SIZE / 2) {
+          expect(isWalkable(cave, x, area.y + area.height / 2), `crab at ${x}`).toBe(true);
+        }
+      }
+    });
+  });
+
   it('has slimes, and a dusk bat at the lookout, none so near a way in that they chase at once', () => {
     const ids = (room: typeof cove) => room.objects.enemies.map((e) => e.enemyId).sort();
     expect(ids(cove)).toEqual(['slime', 'slime', 'slime']);
     expect(ids(lookout)).toEqual(['dusk_bat', 'slime', 'slime']);
     for (const [room, names] of [
       [hill, ['east-edge', 'south-edge']],
-      [cove, ['west-edge', 'east-edge']],
+      [cove, ['west-edge', 'east-edge', 'sea-cave-door']],
       [lookout, ['west-edge']],
     ] as const) {
       for (const name of names) {
