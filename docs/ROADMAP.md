@@ -112,8 +112,8 @@ see Phase 4.5 and `docs/asset-catalog.md`). The packs below are fallbacks.
 - [x] RPG Audio — Kenney (kenney.nl) → sound effects
 - [x] RPG enemies (updated) — Redshrike (OpenGameArt, CC-BY 3.0) → slimes, mushroom
   enemies, flame skulls (gloom wisps), armoured knight; recolour outlines to ART.md
-- [x] Top down dungeon tileset — Buch (OpenGameArt, CC-BY 3.0) → Dungeon 3 Cloud Tower,
-  recolour to gloom purple + stone ramps
+- [x] Top down dungeon tileset — Buch (OpenGameArt, CC-BY 3.0) → was for Dungeon 3
+  Cloud Tower; not used (2026-12-31: the tower uses the Dungeon pack kit)
 - [x] Public Pixel Font — GGBotNet (CC0) → dialogue and HUD text (8px grid); replaced by
       Jersey 15 (Google Fonts, OFL) for all text on 2026-12-17
 - CC-BY packs need their authors named in the game credits (see LICENSES.md).
@@ -255,8 +255,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
   characters, `assets-source/rocktopus/`: body, three rock plates, tentacle, pebble and ink).
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
-- Step 19, Dungeon 3: tower tiles for the inside (Buch's tileset recoloured; the outside is
-  done, `tiles-cloud-tower`), storm puff, Gloom Knight.
+- Step 19, Dungeon 3: tower tiles for the inside (`tiles-tower`, from the Dungeon pack kit; the
+  outside is done, `tiles-cloud-tower`), storm puff, Gloom Knight.
 - Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
 - Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,
   ambient flower and grass sway, additive glow sprites.
@@ -332,6 +332,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] A full playthrough from the end of Dungeon 2, on PC and on a phone (checklist in
     `docs/plans/foggy.md` §6)
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
+  - Plan: `docs/plans/dungeon-3.md` (approved 2026-12-31; build order in §8)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)
