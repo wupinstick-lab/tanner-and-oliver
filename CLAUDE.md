@@ -1040,8 +1040,8 @@ they're done, and keep this section in sync with it.
   (`assets-source/maps/import-foggy.py`; edit them in `public/assets/maps` from now on; new
   sheets `tiles-pass`, `tiles-peak`). The mines trail's `north-edge` leads to the pass once
   `d2_cleared` lifts its fog (the boulders still need bombs); an `inspect` may take
-  `until_flag`, so the trail's fog line goes with it. The peak's `tower-door` is an inspect
-  (`tower_door`) until Dungeon 3's `tower-gate` exists; its spawn is kept. Gloom slimes on
+  `until_flag`, so the trail's fog line goes with it. The peak's `tower-door` leads
+  into Dungeon 3's `tower-gate` (step 19). Gloom slimes on
   both, arrival lines in `src/data/dialogue/foggy.ts`. Build step 2, the fog wisp (`drifter`
   brain, `fog_wisp`; `systems/wispBrain.ts`, `entities/FogWisp.ts`): fades in and out
   (`shownMs`, `fadeMs`, `fadedMs`; faded it can't hurt or be hurt) and drifts after the leader
@@ -1117,7 +1117,22 @@ they're done, and keep this section in sync with it.
   up white and gold and swells, and hurt; south only). Cloud floor is a seamless PixelLab texture
   (`assets-source/objects/tower/cloud.py`) drawn as an `edged` crumble look: each tile's frame is
   picked by its open sides (`edgesOf` in `systems/crumble.ts`), again whenever one falls, so a
-  hole gets puffy edges too. Step 4 is done. Next: step 5, the peak's door and rooms 1 to 6.
+  hole gets puffy edges too. Step 4 is done. Build step 5, floors 1 and 2: the peak's
+  `tower-door` leads into `tower-gate` (great hall, Morty's portrait, the small-key door east, the
+  back stairs in fog until `tower_knight_beaten`), then `-gallery` (the shield's lesson: a lane
+  statue sent its own bolt sinks the pegs, an aiming one's bolt goes to the storm crystal; Small
+  Key 1), `-puffs` (two storm puffs over a hole, clear gate), `-terrace` (outside; a cloud dash to
+  coins, the small-key door, the cracked wall to `-pantry` and its piece of heart), `-cloudwalk`
+  (stone islands, cloud between, an orb for the boomerang, Small Key 2) and `-crossfire`. There a
+  block plugs the one-tile neck over the sky, so only Tanner gets through, and it shields him
+  from the statues; the timed storm crystal sinks the pegs over a gap Oliver dashes, and a
+  trigger past them (`trigger_tower_crossfire_over`, the gate's `stays_open_flag`) keeps them down
+  so the way back from room 7 is never shut. Its stairs up are a fog wall until step 7. All lit,
+  one sheet, dungeon `tower`, drafted by `assets-source/maps/tower-srw.py`; edit the rooms in
+  Tiled from now on. New: cracked look `tower_wall`, the `shield` hint (done by blocking), the
+  portrait and pantry furniture at the end of `tiles-tower`, lines in
+  `src/data/dialogue/dungeon3.ts`. `maps.test.ts` also tries every dash, so no puzzle can be
+  skipped that way. Next: step 6, the Gloom Knight.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

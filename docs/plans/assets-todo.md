@@ -92,12 +92,14 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 19: Dungeon 3, Morty's Cloud Tower
 | Asset | Status |
 |-------|--------|
-| The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; it stands in `foggy-peak` (as part of `tiles-peak`), its door a look-at spot until the inside exists |
+| The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; it stands in `foggy-peak` (as part of `tiles-peak`), its door leads in |
 | Tower tiles (inside) | done: `tiles-tower`, the Dungeon pack kit in Gloom purple (look A), with windows, stars, night sky and the roof's grey edge cloud drawn by `assets-source/objects/tower/make.py` |
 | Bolt statue (awake, warning, asleep) and storm crystal (off, on) | done: the Fire Dungeon pack's winged gargoyle (`sprites/bolt-statue*`) and the Market pack's gem on a stand (`sprites/storm-crystal-*`), by `assets-source/objects/tower/objects.py` |
 | Tower gates, pegs and chained doors | done (same script): `portcullis_tower` (north/south, `_e`, `_w`), `pegs_tower`, `chain_door_violet_n`, `_e`, `_big`; a south or west door is made if a room needs one |
 | Storm puff (24x24) | done: PixelLab Custom character, look B "bolt tail" (`sprites/storm-puff-{hover,charge,hurt}`, `assets-source/storm-puff/pack.py`). Its zap is the magic bolt |
 | Cloud floor (whole, coming apart) | done: a seamless PixelLab texture with puffy edges (`sprites/cloud-floor*`, `assets-source/objects/tower/cloud.py`) |
+| Morty's portrait, the cracked tower wall | done: drawn by `assets-source/objects/tower/make.py` (Morty from his own `happy` frame; `sprites/cracked-tower-wall.png`) |
+| Pantry: shelves, crates, tables, stove, snacks | done: Market, Interior and Exterior packs, at the end of `tiles-tower` |
 | Gloom Knight mid-boss | new |
 | Morty Muks, bolts and glows | done |
 | Four corner torches | done (`torch` art) |

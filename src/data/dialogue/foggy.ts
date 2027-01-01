@@ -45,16 +45,3 @@ export const PEAK_FOG_LIFTED: Conversation = {
     { speaker: 'tanner', text: 'Those wisps were holding it there. Nice teamwork, fog.' },
   ],
 };
-
-/** The tower door, before there is an inside (step 19). */
-export const TOWER_DOOR: Conversation = {
-  lines: [
-    { speaker: 'oliver', text: '"NO VISITORS. ESPECIALLY KIDS. -M.M."' },
-    {
-      byBoy: {
-        tanner: "It's locked. I pushed. I pulled. I said please. Nothing.",
-        oliver: "Locked. Even I can't run through a door. I checked. Twice.",
-      },
-    },
-  ],
-};

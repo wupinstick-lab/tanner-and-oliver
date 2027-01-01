@@ -1,7 +1,8 @@
 import type { BoyId } from '../core/GameState';
 
 /** What the player does that makes a hint go away. */
-export type HintAction = 'move' | 'interact' | 'swap' | 'push' | 'dash' | 'attack' | 'item';
+export type HintAction =
+  'move' | 'interact' | 'swap' | 'push' | 'dash' | 'attack' | 'item' | 'block';
 
 /**
  * A control hint shown in the bar at the top of the screen until the player does it.
@@ -69,6 +70,13 @@ export const HINTS = {
     keys: 'J/Space',
     touchIcon: 'touch-icon-attack',
     doneBy: 'attack',
+  },
+  /** The Cloud Tower's first bolt statue: the shield needs no button, only facing the bolt. */
+  shield: {
+    text: 'your shield blocks it',
+    keys: 'Face the bolt',
+    touchLabel: 'Face the bolt',
+    doneBy: 'block',
   },
   /** Shown once the boys get the boomerang (its `hint` in ITEMS). */
   item: {

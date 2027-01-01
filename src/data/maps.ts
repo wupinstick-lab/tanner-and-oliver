@@ -120,6 +120,14 @@ export const MAPS = {
     defaultSpawn: 'south-door',
     dungeon: 'gloomstone',
   },
+  // Morty's Cloud Tower (Dungeon 3), drafted by assets-source/maps/tower-srw.py.
+  'tower-gate': { tilesets: ['tiles-tower'], defaultSpawn: 'entrance', dungeon: 'tower' },
+  'tower-gallery': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
+  'tower-puffs': { tilesets: ['tiles-tower'], defaultSpawn: 'west-door', dungeon: 'tower' },
+  'tower-terrace': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
+  'tower-cloudwalk': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
+  'tower-crossfire': { tilesets: ['tiles-tower'], defaultSpawn: 'west-door', dungeon: 'tower' },
+  'tower-pantry': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
   'thornroot-gate': {
     tilesets: THORNROOT_TILESETS,
