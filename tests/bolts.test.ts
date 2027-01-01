@@ -6,7 +6,7 @@ import {
   clearShot,
   startStatueClock,
   statueAim,
-  tickStatue,
+  tickShot,
   type BoltStatueSpot,
 } from '../src/systems/bolts';
 
@@ -20,7 +20,7 @@ describe('statue clock', () => {
     const shots: number[] = [];
     let warned = 0;
     for (let ms = frameMs; ms <= forMs; ms += frameMs) {
-      const step = tickStatue(clock, frameMs, spot.intervalMs, WARN, sees(ms));
+      const step = tickShot(clock, frameMs, spot.intervalMs, WARN, sees(ms));
       if (step.fires) shots.push(ms);
       if (step.warning) warned += frameMs;
     }
@@ -50,8 +50,8 @@ describe('statue clock', () => {
 
   it('fires once, not a burst, after a long stall', () => {
     const clock = startStatueClock(lane, WARN);
-    expect(tickStatue(clock, 60000, 2000, WARN, true).fires).toBe(true);
-    expect(tickStatue(clock, 16, 2000, WARN, true).fires).toBe(false);
+    expect(tickShot(clock, 60000, 2000, WARN, true).fires).toBe(true);
+    expect(tickShot(clock, 16, 2000, WARN, true).fires).toBe(false);
   });
 });
 

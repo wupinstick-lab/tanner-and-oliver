@@ -1,4 +1,4 @@
-import { STATUE_TEXTURES, STORM_CRYSTAL_OFF, STORM_CRYSTAL_ON } from './bolts';
+import { STORM_PUFF_TEXTURES, STATUE_TEXTURES, STORM_CRYSTAL_OFF, STORM_CRYSTAL_ON } from './bolts';
 
 /**
  * Placeholder textures drawn in code until real sprites exist.
@@ -191,6 +191,51 @@ const BOLT_THINGS: PlaceholderTexture[] = [
   }),
 ];
 
+/** A small grumpy cloud: `w`, `l`, `d` light to dark, `k` its frown and eyes. */
+const STORM_PUFF = [
+  '........oooooo..........',
+  '......oowwwwwwoo........',
+  '.....owwwwwwwwwwooo.....',
+  '....owwwwwwwwwwwwwwoo...',
+  '..ooowwwwwwwwwwwwwwwwo..',
+  '.owwwwwwwwwwwwwwwwwwwwo.',
+  'owwwwookwwwwwwkoowwwwwwo',
+  'owwwwwwkkwwwwkkwwwwwwwlo',
+  'owwwwwwkkwwwwkkwwwwwwllo',
+  'olwwwwwwwwwwwwwwwwwwlllo',
+  'ollwwwwwwkkkkwwwwwwllldo',
+  '.ollwwwwkwwwwkwwwllllddo',
+  '.oollllwwwwwwwwlllllddo.',
+  '..ooddlllllllllllldddo..',
+  '....oooddddddddddoooo...',
+  '.......oooooooooo.......',
+];
+
+/** The storm puff (docs/plans/dungeon-3.md 4.1) until build step 4's art. */
+const STORM_PUFFS: PlaceholderTexture[] = [
+  pixels(STORM_PUFF_TEXTURES.idle, STORM_PUFF, {
+    o: OUTLINE,
+    k: OUTLINE,
+    w: 0x8a6ac0,
+    l: 0x5a3e8a,
+    d: 0x3c2a5a,
+  }),
+  pixels(STORM_PUFF_TEXTURES.charge, STORM_PUFF, {
+    o: OUTLINE,
+    k: OUTLINE,
+    w: 0xeef0ff,
+    l: 0xa070e0,
+    d: 0x8a6ac0,
+  }),
+  pixels(STORM_PUFF_TEXTURES.hurt, STORM_PUFF, {
+    o: OUTLINE,
+    k: 0xeef0ff,
+    w: 0x5a3e8a,
+    l: 0x5a3e8a,
+    d: 0x3c2a5a,
+  }),
+];
+
 export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   {
     key: 'tile-grass-a',
@@ -310,5 +355,6 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   // White so the rubble can be tinted (RUBBLE.tints in src/data/bombs.ts).
   pattern('rubble', ['##', '##'], 0xffffff),
   ...BOLT_THINGS,
+  ...STORM_PUFFS,
   ...TOUCH_ICONS,
 ];

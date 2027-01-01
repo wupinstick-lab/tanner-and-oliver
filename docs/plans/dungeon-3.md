@@ -3,7 +3,7 @@
 The shield, the Gloom Knight, Morty Muks, Glow Stone 3. **Status: approved** 2026-12-31,
 with the recommended answers in §9. Done: build step 1 (the shield, bolts,
 statues and storm crystals, `test-shield`; the statue and crystal are placeholder art in code).
-Next: step 2, the storm puff.
+Step 2 (the storm puff, `test-enemies-3`; placeholder art in code). Next: step 3.
 
 Sources: `docs/STORY.md` (Dungeon 3, enemy roster, gating rules), `docs/ART.md` (Cloud Tower
 mood: stormy and magical, Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`;

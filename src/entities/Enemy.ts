@@ -21,6 +21,14 @@ export interface EnemyReach {
   from: Point;
 }
 
+/** What an enemy that fires magic bolts is given to shoot with. */
+export interface BoltGun {
+  /** Whether a bolt from this point would get to the leader. */
+  sees(from: Point): boolean;
+  /** Fires from a point along a unit vector; the shield can send it back at the enemy. */
+  fire(from: Point, dir: Point): void;
+}
+
 /** What a blow did: hurt it, beat it, or clinked off (a thorn snapper's shell). */
 export type HitOutcome = 'hurt' | 'defeated' | 'blocked';
 
@@ -49,6 +57,8 @@ export interface Enemy {
   setLit?(lit: boolean): void;
   /** Is given the room's walkable test, for enemies that need to see past walls. */
   setGround?(walkable: (x: number, y: number) => boolean): void;
+  /** Is given the means to fire magic bolts, for enemies that do (the storm puff). */
+  setGun?(gun: BoltGun): void;
   /** `others` is every enemy in the room (King Croakwart counts the slimes about). */
   update(deltaMs: number, target: Point, others?: readonly Enemy[]): void;
   takeHit(source: HitSource): HitOutcome;

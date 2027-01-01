@@ -1084,7 +1084,16 @@ they're done, and keep this section in sync with it.
   bolt lights it, the sword and boomerang clink off. Pure logic in `systems/shield.ts` and
   `systems/bolts.ts`, drawing in `entities/Bolts.ts` and `entities/BoltStatues.ts`, numbers in
   `src/data/bolts.ts`; the statue and crystal are placeholders in `placeholderArt.ts`. Test map:
-  `test-shield.tmj` (no door; `assets-source/maps/test-shield.py`). Next: step 2, the storm puff.
+  `test-shield.tmj` (no door; `assets-source/maps/test-shield.py`). Build step 2, the
+  storm puff (`zapper` brain, `storm_puff`, 2 HP; `systems/zapperBrain.ts`, `entities/StormPuff.ts`):
+  hovers within `roamRadius` of where it was placed, so it may be placed over a pit, keeping its
+  distance; every `zapEveryMs`, if it sees the leader within `noticeRadius`, it holds still, swells
+  up for `warnMs` and fires a magic bolt. Enemies that shoot get a `BoltGun` from WorldScene
+  (`Enemy.setGun`: `sees`, `fire`) and share the statues' shot clock (`tickShot`). A bolt bounced at
+  the enemy that fired it follows it (`Bolt.homesOn`), so a good block never misses. A hit or the
+  boomerang's stun makes it swell up again from the start. Its pictures are placeholders in
+  `placeholderArt.ts`. Test map: `test-enemies-3.tmj` (no door;
+  `assets-source/maps/test-enemies-3.py`). Next: step 3.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

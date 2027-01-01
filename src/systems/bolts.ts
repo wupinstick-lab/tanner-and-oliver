@@ -17,22 +17,22 @@ export interface BoltStatueSpot extends Point {
   flag?: FlagName;
 }
 
-/** Time until a statue's next bolt. */
-export interface StatueClock {
+/** Time until the next bolt of a statue (or a storm puff). */
+export interface ShotClock {
   waitMs: number;
 }
 
-export function startStatueClock(spot: BoltStatueSpot, warnMs: number): StatueClock {
+export function startStatueClock(spot: BoltStatueSpot, warnMs: number): ShotClock {
   // Never without a warning, even right after the boys walk in.
   return { waitMs: Math.max(warnMs, spot.offsetMs ?? spot.intervalMs) };
 }
 
 /**
- * Counts down to the next bolt. A statue that can't see its target holds just before its
+ * Counts down to the next bolt. A shooter that can't see its target holds just before its
  * warning, so he always gets the full warning once he steps into sight.
  */
-export function tickStatue(
-  clock: StatueClock,
+export function tickShot(
+  clock: ShotClock,
   deltaMs: number,
   intervalMs: number,
   warnMs: number,

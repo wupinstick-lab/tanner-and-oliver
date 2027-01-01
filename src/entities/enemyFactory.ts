@@ -8,6 +8,7 @@ import { Puffshroom } from './Puffshroom';
 import { RockBeetle } from './RockBeetle';
 import { Rocktopus } from './Rocktopus';
 import { Slime } from './Slime';
+import { StormPuff } from './StormPuff';
 import { ThornSnapper } from './ThornSnapper';
 
 /**
@@ -32,5 +33,7 @@ export function createEnemy(scene: Phaser.Scene, def: EnemyDef, x: number, y: nu
       return new Rocktopus(scene, def, x, y);
     case 'drifter':
       return new FogWisp(scene, def, x, y);
+    case 'zapper':
+      return new StormPuff(scene, def, x, y);
   }
 }
