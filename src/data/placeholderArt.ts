@@ -1,5 +1,3 @@
-import { STORM_PUFF_TEXTURES } from './bolts';
-
 /**
  * Placeholder textures drawn in code until real sprites exist.
  * Colors come from the palette in docs/ART.md. Delete entries as real art replaces them.
@@ -110,100 +108,6 @@ const TOUCH_ICONS: PlaceholderTexture[] = [
     UI_CREAM,
   ),
   pattern('touch-icon-pause', ['##.##', '##.##', '##.##', '##.##', '##.##'], UI_CREAM),
-];
-
-/** A small grumpy cloud: `w`, `l`, `d` light to dark, `k` its frown and eyes. */
-const STORM_PUFF = [
-  '........oooooo..........',
-  '......oowwwwwwoo........',
-  '.....owwwwwwwwwwooo.....',
-  '....owwwwwwwwwwwwwwoo...',
-  '..ooowwwwwwwwwwwwwwwwo..',
-  '.owwwwwwwwwwwwwwwwwwwwo.',
-  'owwwwookwwwwwwkoowwwwwwo',
-  'owwwwwwkkwwwwkkwwwwwwwlo',
-  'owwwwwwkkwwwwkkwwwwwwllo',
-  'olwwwwwwwwwwwwwwwwwwlllo',
-  'ollwwwwwwkkkkwwwwwwllldo',
-  '.ollwwwwkwwwwkwwwllllddo',
-  '.oollllwwwwwwwwlllllddo.',
-  '..ooddlllllllllllldddo..',
-  '....oooddddddddddoooo...',
-  '.......oooooooooo.......',
-];
-
-/** The storm puff (docs/plans/dungeon-3.md 4.1) until build step 4's art. */
-const STORM_PUFFS: PlaceholderTexture[] = [
-  pixels(STORM_PUFF_TEXTURES.idle, STORM_PUFF, {
-    o: OUTLINE,
-    k: OUTLINE,
-    w: 0x8a6ac0,
-    l: 0x5a3e8a,
-    d: 0x3c2a5a,
-  }),
-  pixels(STORM_PUFF_TEXTURES.charge, STORM_PUFF, {
-    o: OUTLINE,
-    k: OUTLINE,
-    w: 0xeef0ff,
-    l: 0xa070e0,
-    d: 0x8a6ac0,
-  }),
-  pixels(STORM_PUFF_TEXTURES.hurt, STORM_PUFF, {
-    o: OUTLINE,
-    k: 0xeef0ff,
-    w: 0x5a3e8a,
-    l: 0x5a3e8a,
-    d: 0x3c2a5a,
-  }),
-];
-
-/** Cloud to walk on: billows that join from tile to tile; stepped on, it comes apart. */
-const CLOUD_COLORS = { w: 0xeef0ff, l: 0xdcdcec, s: 0xb0b0c8 };
-const CLOUD_FLOOR: PlaceholderTexture[] = [
-  pixels(
-    'cloud-floor',
-    [
-      'wwwwwwllwwwwwwww',
-      'wwwwwwwlwwwwwwww',
-      'wwwwwwwlwwwwwwww',
-      'lwwwwwlllwwwwwwl',
-      'llwwwllwwllwwlll',
-      'wlllllwwwwlllllw',
-      'wwwslwwwwwwlswww',
-      'wwwwlwwwwwwlwwww',
-      'wwwwlwwwwwwlwwww',
-      'wwwwllwwwwllwwww',
-      'wwwlllllllllwwww',
-      'wwllwwlsslwwllww',
-      'lllwwwwllwwwwlll',
-      'slwwwwwlwwwwwwls',
-      'lwwwwwwlwwwwwwwl',
-      'wwwwwwllwwwwwwww',
-    ],
-    CLOUD_COLORS,
-  ),
-  pixels(
-    'cloud-floor-cracked',
-    [
-      '..wwww....wwww..',
-      '.wwwwww..wwwwww.',
-      '.wwwwwl..wwwwwl.',
-      '.lwwwll..lwwwll.',
-      '..llls....llls..',
-      '.....wwwww......',
-      'ww..wwwwwww..www',
-      'www.wwwwwwl.wwww',
-      'wwl.lwwwwll.lwww',
-      'lls..lllls...lll',
-      '.......ss.......',
-      '..www.....wwww..',
-      '.wwwww...wwwwww.',
-      '.lwwwl...lwwwwl.',
-      '..lls.....llls..',
-      '................',
-    ],
-    CLOUD_COLORS,
-  ),
 ];
 
 export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
@@ -324,7 +228,5 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   ),
   // White so the rubble can be tinted (RUBBLE.tints in src/data/bombs.ts).
   pattern('rubble', ['##', '##'], 0xffffff),
-  ...STORM_PUFFS,
-  ...CLOUD_FLOOR,
   ...TOUCH_ICONS,
 ];

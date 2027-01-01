@@ -9,6 +9,7 @@ import {
 import type { Rect } from '../systems/combat';
 import {
   crumbleTiles,
+  edgesOf,
   fallsThrough,
   onCrumble,
   stepOn,
@@ -19,10 +20,14 @@ import {
 import type { Point } from '../systems/dash';
 
 /** The tile's own frame, for a look drawn as a sheet. */
-function frameOf({ look, column, row }: CrumbleTile): number | undefined {
-  const { sheet }: CrumbleLookDef = CRUMBLE_LOOKS[look];
-  if (!sheet) return undefined;
-  return (row % sheet.down) * sheet.across + (column % sheet.across);
+function frameOf(tile: CrumbleTile, tiles: readonly CrumbleTile[]): number | undefined {
+  const { sheet, edged }: CrumbleLookDef = CRUMBLE_LOOKS[tile.look];
+  if (sheet) return (tile.row % sheet.down) * sheet.across + (tile.column % sheet.across);
+  if (!edged) return undefined;
+  // By its place in the room, not in its area, so areas side by side join up.
+  const column = (tile.x / tile.width) % edged.across;
+  const row = (tile.y / tile.height) % edged.down;
+  return edgesOf(tiles, tile) * edged.across * edged.down + row * edged.across + column;
 }
 
 /**
@@ -45,7 +50,7 @@ export class CrumbleFloor {
     for (const tile of this.tiles) {
       const { texture, sheet }: CrumbleLookDef = CRUMBLE_LOOKS[tile.look];
       const image = scene.add
-        .image(tile.x + tile.width / 2, tile.y + tile.height / 2, texture, frameOf(tile))
+        .image(tile.x + tile.width / 2, tile.y + tile.height / 2, texture, frameOf(tile, this.tiles))
         .setDepth(depth);
       // Placed by the middle of the tile, whatever its picture shows above it.
       if (sheet) image.setOrigin(0.5, (sheet.above + tile.height / 2) / image.height);
@@ -56,7 +61,7 @@ export class CrumbleFloor {
   /** Whatever presses on the box (a boy's feet, a bomb) starts the tiles under it cracking. */
   press(box: Rect): void {
     for (const tile of stepOn(this.tiles, box)) {
-      this.images.get(tile)?.setTexture(CRUMBLE_LOOKS[tile.look].cracked, frameOf(tile));
+      this.images.get(tile)?.setTexture(CRUMBLE_LOOKS[tile.look].cracked, frameOf(tile, this.tiles));
     }
   }
 
@@ -79,7 +84,17 @@ export class CrumbleFloor {
       this.images.get(tile)?.setX(tile.x + tile.width / 2 + side * CRUMBLE_SHAKE_PX);
     }
     for (const tile of fell) this.drop(tile);
+    if (fell.length > 0) this.redrawEdges();
     return fell;
+  }
+
+  /** What's left round a hole gets an edge towards it. */
+  private redrawEdges(): void {
+    for (const [tile, image] of this.images) {
+      const { edged }: CrumbleLookDef = CRUMBLE_LOOKS[tile.look];
+      const frame = edged && frameOf(tile, this.tiles);
+      if (frame !== undefined) image.setFrame(frame);
+    }
   }
 
   /** The tile shrinks away into the dark below. */

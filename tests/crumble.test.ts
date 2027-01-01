@@ -4,6 +4,7 @@ import { CRUMBLE_MS } from '../src/data/crumble';
 import { boxAtFeet } from '../src/systems/combat';
 import {
   crumbleTiles,
+  edgesOf,
   fallsThrough,
   onCrumble,
   stepOn,
@@ -32,6 +33,21 @@ describe('crumbling floor', () => {
       ['planks', 0, 1],
       ['planks', 1, 1],
     ]);
+  });
+
+  it('finds the sides where the floor ends, across areas and round fallen tiles', () => {
+    const tiles = crumbleTiles(
+      [
+        { x: 0, y: 0, width: 32, height: 16, look: 'cloud' },
+        { x: 32, y: 0, width: 16, height: 16, look: 'cloud' },
+        { x: 0, y: 16, width: 16, height: 16, look: 'floor' },
+      ],
+      T,
+    );
+    const edges = () => tiles.slice(0, 3).map((tile) => edgesOf(tiles, tile));
+    expect(edges()).toEqual([1 + 4 + 8, 1 + 4, 1 + 2 + 4]);
+    tiles[1]!.state = 'fallen';
+    expect(edges()).toEqual([15, 1 + 4, 15]);
   });
 
   it('cracks the tiles a box touches, then drops them after CRUMBLE_MS', () => {

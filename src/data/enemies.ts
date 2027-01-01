@@ -2,7 +2,6 @@ import type { LootId } from './loot';
 import { KING_CROAKWART, ROCKTOPUS } from './bosses';
 import type { GlowColor } from './lighting';
 import type { HoverNumbers } from '../systems/zapperBrain';
-import { STORM_PUFF_TEXTURES } from './bolts';
 
 /**
  * How an enemy behaves; each brain has its own entity class (src/entities/enemyFactory.ts)
@@ -515,13 +514,18 @@ export const ENEMIES = {
     id: 'storm_puff',
     brain: 'zapper',
     loot: 'storm_puff',
-    // Still pictures drawn in code until build step 4's art.
-    sheets: { ...STORM_PUFF_TEXTURES, move: STORM_PUFF_TEXTURES.idle },
-    feetY: 20,
+    // assets-source/storm-puff/pack.py; it only faces the viewer. Its bolt hangs 4 px below feetY.
+    sheets: {
+      idle: 'storm-puff-hover',
+      move: 'storm-puff-hover',
+      charge: 'storm-puff-charge',
+      hurt: 'storm-puff-hurt',
+    },
+    feetY: 29,
     maxHp: 2,
     contactDamage: 1,
     body: { width: 10, height: 5 },
-    hurtbox: { width: 20, height: 14 },
+    hurtbox: { width: 22, height: 22 },
     hurtMs: 350,
     hoverSpeed: 20,
     keepAway: 52,

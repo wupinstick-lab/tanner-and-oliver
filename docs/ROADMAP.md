@@ -72,7 +72,7 @@ Save everything under `assets-source/<character>/<animation>/` as PNG.
 | Rock beetle | 16x16 | [x] | — | [x] |
 | Crystal bat | 16x16 | [x] | — | [x] |
 | Fog wisp | 16x16 | [x] | — | [x] |
-| Storm puff | 24x24 | [ ] | — | [ ] |
+| Storm puff | 24x24 | [x] | — | [x] |
 | Bosses (King Croakwart, Rocktopus, Gloom Knight) | 32–96 | [ ] | — | [ ] |
 
 Done extras: Morty's magic bolt and reflected bolt (16x16, 4 frames) with 32x32 glow
@@ -255,8 +255,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
   characters, `assets-source/rocktopus/`: body, three rock plates, tentacle, pebble and ink).
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
-- Step 19, Dungeon 3: the tower's cloud floor (its tiles, gates, statue and crystal are done,
-  `tiles-tower` inside and `tiles-cloud-tower` outside), storm puff, Gloom Knight.
+- Step 19, Dungeon 3: Gloom Knight (the tower's tiles, gates, statue, crystal, cloud floor and
+  storm puff are done: `tiles-tower` inside and `tiles-cloud-tower` outside).
 - Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
 - Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,
   ambient flower and grass sway, additive glow sprites.
@@ -334,13 +334,13 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
   - Plan: `docs/plans/dungeon-3.md` (approved 2026-12-31; build order in §8)
   - [x] Build step 1: the shield, magic bolts, bolt statues, storm crystals (`test-shield`)
-  - [x] Build step 2: storm puff (`test-enemies-3`; placeholder art drawn in code)
+  - [x] Build step 2: storm puff (`test-enemies-3`)
   - [x] Build step 3: cloud floor, relightable torches, the Gloom coming and going (`test-cloud`)
     - [ ] Try blocking on a phone: is turning to face a bolt with the joystick fair?
-  - [ ] Build step 4: art
+  - [x] Build step 4: art
     - [x] The tower's look (A, "Gloom purple", grey edge cloud on the roof only) and `tiles-tower`
     - [x] Gates, pegs, violet chained doors, bolt statue, storm crystal (`test-shield`)
-    - [ ] Storm puff, cloud floor
+    - [x] Storm puff (look B, "bolt tail") and cloud floor
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

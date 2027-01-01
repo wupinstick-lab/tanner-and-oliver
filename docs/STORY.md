@@ -214,7 +214,7 @@ and can drop a heart or coins. Each dungeon has one enemy that teaches its new i
 | **Rock beetle** | 16x16 | made | Armored shell; charges in straight lines and bonks into walls | Bombs crack the shell, or hit it while it's dizzy after a wall bonk |
 | **Crystal bat** | 16x16 | made | Glows cyan; only fully visible in lantern light | Lantern reveals it; boomerang or sword |
 | **Fog wisp** | 16x16 | made | Fades in and out of the fog; drifts toward the boys | Can only be hit while the lantern light is on it |
-| **Storm puff** | 24x24 | planned | Small grumpy cloud that floats and fires small zap bolts | Shield reflects the bolts back at it |
+| **Storm puff** | 24x24 | made | Small grumpy cloud that floats and fires small zap bolts | Shield reflects the bolts back at it |
 
 ### Where they appear
 | Area | Enemies | Boss |
