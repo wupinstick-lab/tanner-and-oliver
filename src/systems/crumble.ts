@@ -31,6 +31,29 @@ export function crumbleTiles(areas: readonly CrumbleSpot[], tileSize: number): C
   );
 }
 
+/** The sides of a tile, as `edgesOf` adds them up. */
+const SIDES = [
+  { bit: 1, dx: 0, dy: -1 },
+  { bit: 2, dx: 1, dy: 0 },
+  { bit: 4, dx: 0, dy: 1 },
+  { bit: 8, dx: -1, dy: 0 },
+] as const;
+
+/**
+ * Which sides of a tile have no more of the same floor beyond them (north 1, east 2, south 4,
+ * west 8, added up): where it ends, or where the next tile has fallen.
+ */
+export function edgesOf(tiles: readonly CrumbleTile[], tile: CrumbleTile): number {
+  return SIDES.reduce((open, { bit, dx, dy }) => {
+    const x = tile.x + dx * tile.width;
+    const y = tile.y + dy * tile.height;
+    const joined = tiles.some(
+      (t) => t.x === x && t.y === y && t.look === tile.look && t.state !== 'fallen',
+    );
+    return joined ? open : open + bit;
+  }, 0);
+}
+
 /** Whole tiles the box touches start to crack. Returns the ones that just started. */
 export function stepOn(tiles: readonly CrumbleTile[], box: Rect): CrumbleTile[] {
   const started = tiles.filter((tile) => tile.state === 'whole' && rectsOverlap(tile, box));

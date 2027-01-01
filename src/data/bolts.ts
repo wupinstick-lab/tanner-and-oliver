@@ -80,10 +80,3 @@ export const STATUE_WARN_MS = 450;
 
 export const STORM_CRYSTAL_ON = 'storm-crystal-on';
 export const STORM_CRYSTAL_OFF = 'storm-crystal-off';
-
-/** The storm puff (docs/plans/dungeon-3.md §4.1): at rest, swelling up to zap, and hit. */
-export const STORM_PUFF_TEXTURES = {
-  idle: 'storm-puff',
-  charge: 'storm-puff-charge',
-  hurt: 'storm-puff-hurt',
-} as const;

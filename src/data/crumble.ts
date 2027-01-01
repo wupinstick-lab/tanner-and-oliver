@@ -21,6 +21,11 @@ export interface CrumbleLookDef {
    * over the area from its top left. Each frame is a tile plus `above` px over it.
    */
   sheet?: { across: number; down: number; above: number };
+  /**
+   * When its edges are drawn where no more of it joins on: a sheet of this many tiles across
+   * and down that repeat, once for each set of open sides (`edgesOf` in systems/crumble.ts).
+   */
+  edged?: { across: number; down: number };
   /** Over water: the map shows the sea where it fell, and falling in splashes. */
   water?: true;
   /** Over the sky: the map shows it where the tile was, which goes in a puff of wisps. */
@@ -37,8 +42,13 @@ export const CRUMBLE_LOOKS = {
     sheet: { across: 2, down: 2, above: 10 },
     water: true,
   },
-  /** Cloud, in Morty's Cloud Tower (docs/plans/dungeon-3.md §2.3). Placeholder art in code. */
-  cloud: { texture: 'cloud-floor', cracked: 'cloud-floor-cracked', sky: true },
+  /** Cloud, in Morty's Cloud Tower (assets-source/objects/tower/cloud.py). */
+  cloud: {
+    texture: 'cloud-floor',
+    cracked: 'cloud-floor-cracked',
+    edged: { across: 2, down: 2 },
+    sky: true,
+  },
 } as const satisfies Record<string, CrumbleLookDef>;
 
 /** The wisps a tile of cloud leaves as it goes, or a boy who drops through one. */

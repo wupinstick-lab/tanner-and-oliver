@@ -2,12 +2,10 @@
 
 The shield, the Gloom Knight, Morty Muks, Glow Stone 3. **Status: approved** 2026-12-31,
 with the recommended answers in §9. Done: build step 1 (the shield, bolts,
-statues and storm crystals, `test-shield`; the statue and crystal are placeholder art in code).
-Step 2 (the storm puff, `test-enemies-3`; placeholder art in code). Step 3
-(cloud floor, relightable torches, the Gloom coming and going, `test-cloud`; cloud is placeholder
-art in code). Step 4, the
-art, is under way: the look is picked (A, "Gloom purple", with C's edge cloud on the roof only)
-and `tiles-tower` is made, and so are the gates, doors, bolt statue and storm crystal.
+statues and storm crystals, `test-shield`). Step 2 (the storm puff, `test-enemies-3`). Step 3
+(cloud floor, relightable torches, the Gloom coming and going, `test-cloud`). Step 4, the art: the
+look is A, "Gloom purple", with C's edge cloud on the roof only (`tiles-tower`), and the gates,
+doors, bolt statue, storm crystal, storm puff and cloud floor are made.
 
 Sources: `docs/STORY.md` (Dungeon 3, enemy roster, gating rules), `docs/ART.md` (Cloud Tower
 mood: stormy and magical, Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`;
@@ -292,8 +290,8 @@ one branch and PR.
 1. The shield, bolts, statues and storm crystals. `test-shield`. Placeholder art in code.
 2. Storm puff. `test-enemies-3`.
 3. Cloud floor, relightable torches, and darkness that comes and goes. `test-cloud`.
-4. Art: the three mock-ups (Q4, done), then `tiles-tower` (done), gates, statue, crystal
-   (done), storm puff, cloud floor.
+4. Art: the three mock-ups (Q4, done), then `tiles-tower` (done), gates, statue, crystal,
+   storm puff, cloud floor (all done).
 5. The peak's door, and rooms 1 to 6 (floors 1 and 2) with the pantry.
 6. The Gloom Knight: brain, art, `test-boss-3`.
 7. Rooms 7 to 10 (the dark floor, the knight, the back stairs).

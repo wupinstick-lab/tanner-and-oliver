@@ -129,7 +129,8 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Bolt statue (D3) | **done 2027-01-01**: `sprites/bolt-statue*` | used: fire-dungeon / tileset_C 187-189, 203-205 (winged gargoyle) in Stone. Also looked at: its hooded and horned knight statues (184-250), dungeon / legacy atlas 646-743 (seated statue, 2x3, too big for a lane), water-dungeon / tileset_C 142-159 (angel) |
 | Storm crystal (D3) | **done 2027-01-01**: `sprites/storm-crystal-off/on` | used: market / tileset_B 206, 222 (big gem on a stand), purple unlit, Gold lit. Also looked at: dungeon / `cristals.png` (the Glow Stones' shape, so not used) |
 | Tower gates and doors (D3) | **done 2027-01-01**: `gate-portcullis-tower*`, `peg-tower-*`, `chain-door-violet-*` | used: nature-dungeon / `!doors_02.png` portcullis, dungeon / legacy atlas chained door with its pink gem turned violet; side views and pegs are our own |
-| Storm puff (24x24) and zap bolt | none (new) | no match - make with PixelLab (overworld / tileset_3 clouds for shape reference only) |
+| Storm puff (24x24) and zap bolt | **done 2027-01-01**: `sprites/storm-puff-*`; the zap is Morty's magic bolt | no match - made with PixelLab (searched again by name and catalog: only the Overworld pack's world-map clouds, no faces) |
+| Cloud floor (D3) | **done 2027-01-01**: `sprites/cloud-floor*` | no match - PixelLab texture (overworld / tileset_3 16-53 are small single clouds, not ground) |
 | King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
 | Rocktopus | none (new) | no match - made with PixelLab (`sprites/rocktopus-*`) |
 | Gloom Knight | none (new) | fire-dungeon / tileset_C 216-250 (horned knight statue) as a reference only; no match - make with PixelLab |
@@ -179,8 +180,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 
 ## Needs with no match (make with PixelLab)
 
-Still to make: storm puff and its zap bolt, Gloom
-Knight; map and compass icons, refill icons, shopkeeper hats; lighthouse interior, cloud floor, dusk-teal meadow
+Still to make: Gloom Knight; map and compass icons, refill icons, shopkeeper hats; lighthouse interior, dusk-teal meadow
 grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
 flower sway, hit and poof effects (or the PVFX pack).
 

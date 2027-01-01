@@ -91,8 +91,9 @@ export class PreloadScene extends Phaser.Scene {
       'broken' in look ? [look.texture, look.broken] : [look.texture],
     );
     for (const look of Object.values(CRUMBLE_LOOKS) as CrumbleLookDef[]) {
-      if (!look.sheet) continue;
-      const frame = { frameWidth: TILE_SIZE, frameHeight: TILE_SIZE + look.sheet.above };
+      if (!look.sheet && !look.edged) continue;
+      const above = look.sheet?.above ?? 0;
+      const frame = { frameWidth: TILE_SIZE, frameHeight: TILE_SIZE + above };
       for (const key of [look.texture, look.cracked])
         this.load.spritesheet(key, `assets/sprites/${key}.png`, frame);
     }

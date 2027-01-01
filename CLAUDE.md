@@ -1091,8 +1091,7 @@ they're done, and keep this section in sync with it.
   up for `warnMs` and fires a magic bolt. Enemies that shoot get a `BoltGun` from WorldScene
   (`Enemy.setGun`: `sees`, `fire`) and share the statues' shot clock (`tickShot`). A bolt bounced at
   the enemy that fired it follows it (`Bolt.homesOn`), so a good block never misses. A hit or the
-  boomerang's stun makes it swell up again from the start. Its pictures are placeholders in
-  `placeholderArt.ts`. Test map: `test-enemies-3.tmj` (no door;
+  boomerang's stun makes it swell up again from the start. Test map: `test-enemies-3.tmj` (no door;
   `assets-source/maps/test-enemies-3.py`). Build step 3: cloud floor is the `crumble` look `cloud`
   (`sky` in `CRUMBLE_LOOKS`: a fallen tile goes in `CLOUD_WISPS` and shows the map's sky, not a
   pit; same rules and timing). A `torch` with bool `relight` has no flag and saves nothing: it
@@ -1101,9 +1100,8 @@ they're done, and keep this section in sync with it.
   (`Room.gloom`, worked out from its torches): the darkness closes in while any is out and lifts
   once all burn (`tickGloom` in `systems/gloom.ts`, `GLOOM_FALL_MS`, `GLOOM_LIFT_MS`), and like a
   dark room it can't be entered without the lantern. A Tiled `gust` rectangle (optional `torches`
-  "a,b", else all) blows them out each time the leader steps in. Placeholder art (`CLOUD_FLOOR`).
-  Test map: `test-cloud.tmj` (no door; `assets-source/maps/test-cloud.py`). Build step 4,
-  the art, is under way. The tower's look is A, "Gloom purple", with look C's grey edge cloud on the
+  "a,b", else all) blows them out each time the leader steps in. Test map: `test-cloud.tmj` (no door; `assets-source/maps/test-cloud.py`). Build step 4,
+  the art. The tower's look is A, "Gloom purple", with look C's grey edge cloud on the
   roof only (`assets-source/maps/tower-options.png`; the white cloud is floor to walk on).
   `tiles-tower` is made (`build.py` `tower()`): the Dungeon pack kit in Stone turned purple
   (`TOWER_FLOOR`, `TOWER_WALL`), a rug, stairs (one row, repeats down) and a brazier column, plus
@@ -1114,7 +1112,12 @@ they're done, and keep this section in sync with it.
   `portcullis_tower` (`_e`, `_w`) and `pegs_tower`, lock looks `chain_door_violet_n`, `_e` and
   `_big`, the bolt statue (the Fire Dungeon pack's gargoyle: violet eyes, white before a shot,
   darker asleep) and the storm crystal (the Market pack's gem on a stand, gold once lit).
-  `test-shield` is laid with the tower tiles and shows them. Next: storm puff, cloud floor.
+  `test-shield` is laid with the tower tiles and shows them. The storm puff is a PixelLab Custom
+  character, look B "bolt tail" (`assets-source/storm-puff/pack.py`: hover, charge, when it lights
+  up white and gold and swells, and hurt; south only). Cloud floor is a seamless PixelLab texture
+  (`assets-source/objects/tower/cloud.py`) drawn as an `edged` crumble look: each tile's frame is
+  picked by its open sides (`edgesOf` in `systems/crumble.ts`), again whenever one falls, so a
+  hole gets puffy edges too. Step 4 is done. Next: step 5, the peak's door and rooms 1 to 6.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
@@ -1183,8 +1186,7 @@ they're done, and keep this section in sync with it.
   `boomerang-spin.png` (128x16, 8 frames turning clockwise, made only by mirroring and quarter
   turns, with an atlas JSON; `BOOMERANG_FRAMES`, 24 fps) and a comparison board. No glow. The old PixelLab wood boomerang and `clean.py` are kept beside it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
-  needed: ambient flower animation. Art still to make: the other enemies in the STORY.md roster (storm
-  puff; pack picks or PixelLab), the Gloom Knight. Dungeon 2's
+  needed: ambient flower animation. Art still to make: the Gloom Knight. Dungeon 2's
   enemies are drawn and in the game since build step 5 (PixelLab Custom characters, in ART.md
   colours; sheets packed by `assets-source/pack-d2-enemies.py`):
   the rock beetle (`assets-source/rock-beetle/`: walk, scrape, hurt in four directions (west

@@ -44,6 +44,8 @@ const SNAPPER_FPS = { idle: 5, walk: 8, snap: 14, hide: 12, flipped: 6, flipBack
 const PUFFSHROOM_FPS = { idle: 5, walk: 8, hurt: 14, puff: 14 } as const;
 const BEETLE_FPS = { idle: 1, walk: 12, scrape: 12, hurt: 14, dizzy: 8 } as const;
 const WISP_DRIFT_FPS = 8;
+/** Charging lasts a little less than the puff's `warnMs`, so it holds at its brightest. */
+const STORM_PUFF_FPS = { hover: 7, charge: 9, hurt: 12 } as const;
 const BAT_FPS = { fly: 10, wake: 10, sleep: 1, hurt: 12 } as const;
 const CROAKWART_FPS = {
   idle: 5,
@@ -302,6 +304,21 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     fps: WISP_DRIFT_FPS,
     directions: FACES_VIEWER,
   },
+  // The storm puff (assets-source/storm-puff/pack.py), facing the viewer only.
+  ...(
+    [
+      ['hover', 8, STORM_PUFF_FPS.hover, false],
+      ['charge', 6, STORM_PUFF_FPS.charge, true],
+      ['hurt', 4, STORM_PUFF_FPS.hurt, true],
+    ] as const
+  ).map(([animation, frames, fps, once]) => ({
+    key: `storm-puff-${animation}`,
+    animation,
+    frames,
+    fps,
+    directions: FACES_VIEWER,
+    once,
+  })),
   {
     key: SPORE_TEXTURE,
     animation: 'cloud',

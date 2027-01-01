@@ -4,6 +4,7 @@ import { BOLT_HEIGHT } from '../data/bolts';
 import { HIT_FLASH_MS, KNOCKBACK_MS } from '../data/combat';
 import { SHADOW_ALPHA } from '../data/constants';
 import type { ZapperDef } from '../data/enemies';
+import { animationKey } from '../data/sprites';
 import { applyDamage, createHealth, isDefeated, type Health } from '../components/health';
 import { flyHeight } from '../systems/batBrain';
 import { aimAt, tickShot, type ShotClock } from '../systems/bolts';
@@ -50,6 +51,7 @@ export class StormPuff implements Enemy {
     body.setSize(def.body.width, def.body.height);
     body.setCollideWorldBounds(true);
     this.setLift(def.flyHeight);
+    this.play('idle');
     this.syncDepthAndShadow();
   }
 
@@ -115,9 +117,9 @@ export class StormPuff implements Enemy {
     const near =
       Math.hypot(target.x - this.sprite.x, target.y - this.sprite.y) <= this.def.noticeRadius;
     const sees = near && (this.gun?.sees(muzzle) ?? false);
-    const { warnMs, zapEveryMs, sheets } = this.def;
+    const { warnMs, zapEveryMs } = this.def;
     const { warning, fires } = tickShot(this.clock, deltaMs, zapEveryMs, warnMs, sees);
-    this.sprite.setTexture(warning ? sheets.charge : sheets.idle);
+    this.play(warning ? 'charge' : 'idle');
     if (fires) this.gun?.fire(muzzle, aimAt(muzzle, { x: target.x, y: target.y - BOLT_HEIGHT }));
     // It holds still to swell up, which is also the time to get at it.
     const v = warning ? { x: 0, y: 0 } : hoverVelocity(this.feet, this.home, target, this.def);
@@ -139,7 +141,12 @@ export class StormPuff implements Enemy {
     this.stateMs = ms;
     // It has to swell up again from the start before it zaps.
     this.clock.waitMs = Math.max(this.clock.waitMs, this.def.warnMs);
-    this.sprite.setTexture(this.def.sheets.hurt);
+    this.play('hurt');
+  }
+
+  /** Carries on if it's already playing; it only ever faces the viewer. */
+  private play(sheet: keyof ZapperDef['sheets']): void {
+    this.sprite.play(animationKey(this.def.sheets[sheet], 'down'), true);
   }
 
   /**

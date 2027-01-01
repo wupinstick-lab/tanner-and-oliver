@@ -4,7 +4,7 @@ import { BOY_COMBAT, SWORD_REACH } from '../src/data/combat';
 import { OLIVER_SPEED, TANNER_SPEED } from '../src/data/constants';
 import { ENEMIES } from '../src/data/enemies';
 import { LOOT_TABLES } from '../src/data/loot';
-import { PLACEHOLDER_TEXTURES } from '../src/data/placeholderArt';
+import { SPRITE_SHEETS } from '../src/data/sprites';
 import { hoverVelocity, startPuffClock } from '../src/systems/zapperBrain';
 
 const PUFF = ENEMIES.storm_puff;
@@ -78,9 +78,14 @@ describe('storm puff numbers', () => {
     expect(a.waitMs).not.toBe(b.waitMs);
   });
 
-  it('has its pictures and a loot table', () => {
-    const drawn = PLACEHOLDER_TEXTURES.map((t) => t.key);
-    for (const key of Object.values(PUFF.sheets)) expect(drawn).toContain(key);
+  it('has lit right up by the time it zaps', () => {
+    const charge = SPRITE_SHEETS.find((s) => s.key === PUFF.sheets.charge)!;
+    expect((charge.frames / charge.fps) * 1000).toBeLessThanOrEqual(PUFF.warnMs);
+  });
+
+  it('has its sheets and a loot table', () => {
+    const sheets = SPRITE_SHEETS.map((s) => s.key);
+    for (const key of Object.values(PUFF.sheets)) expect(sheets).toContain(key);
     expect(LOOT_TABLES[PUFF.loot]).toBeDefined();
   });
 });
