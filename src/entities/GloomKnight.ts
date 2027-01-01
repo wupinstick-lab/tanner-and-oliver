@@ -7,6 +7,7 @@ import {
 import { HIT_FLASH_MS, SCREEN_SHAKE_INTENSITY, SCREEN_SHAKE_MS } from '../data/combat';
 import { SHADOW_ALPHA } from '../data/constants';
 import type { GloomKnightEnemyDef } from '../data/enemies';
+import { animationKey } from '../data/sprites';
 import { boxAtFeet, rectsOverlap, type Rect } from '../systems/combat';
 import type { Point } from '../systems/dash';
 import { GloomKnightBrain, helmetRest, type GloomKnightAction } from '../systems/gloomKnightBrain';
@@ -21,18 +22,28 @@ const STRIP_COLOR = 0x2a1e2e;
 const STRIP_ALPHA = 0.35;
 /** His shadow, as a multiple of the small character shadow. */
 const SHADOW_SCALE = 2;
-/** The sword's middle from his feet: held over his head, and down in front of him. */
-const SWORD_UP_HEIGHT = 38;
-const SWORD_DOWN_REACH = 22;
+/** The sword's middle from his feet when it's down in front of him. */
+const SWORD_DOWN_REACH = 28;
 const SWORD_DOWN_HEIGHT = 5;
-/** Carried upright at his side while he walks. */
-const SWORD_CARRIED = { x: 15, y: -15 };
+/** ...and upright in his fist, carried while he walks and lifted to strike. */
+const SWORD_CARRIED = {
+  down: { x: -16, y: -25 },
+  up: { x: 16, y: -25 },
+  left: { x: -9, y: -25 },
+  right: { x: 9, y: -25 },
+} as const;
+const SWORD_LIFTED = {
+  down: { x: -12, y: -52 },
+  up: { x: 12, y: -52 },
+  left: { x: -14, y: -28 },
+  right: { x: 14, y: -28 },
+} as const;
 /** Where the popped helmet lands, from his feet, and how high it flies. */
-const HELMET_SPOT = { x: -20, y: 2 };
+const HELMET_SPOT = { x: -30, y: 2 };
 const HELMET_POP_HEIGHT = 22;
 /** The helmet's middle above his feet when it's on. */
 const HELMET_ON_HEIGHT = 24;
-const HELMET_HALF_HEIGHT = 8;
+const HELMET_HALF_HEIGHT = 11;
 /** He rocks a pixel from side to side while he walks, staggers or falls apart. */
 const ROCK_MS = 180;
 /** The strip of the leader that has to be under the sword: the floor at his feet. */
@@ -82,11 +93,10 @@ export class GloomKnight implements Boss {
     this.suit = scene.add.image(x, y, TEXTURES.empty).setOrigin(0.5, 1).setVisible(false);
     this.helmet = scene.add.image(x, y, TEXTURES.helmet).setVisible(false);
     this.sword = scene.add.image(x, y, TEXTURES.sword);
-    this.sprite = scene.physics.add.sprite(x, y, TEXTURES.front);
+    this.sprite = scene.physics.add.sprite(x, y, def.sheets.idle);
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
     body.setCollideWorldBounds(true);
     this.bar = new BossBar(scene, def.maxHp);
-    this.wear(TEXTURES.front);
     this.draw();
   }
 
@@ -127,6 +137,7 @@ export class GloomKnight implements Boss {
   update(deltaMs: number, target: Point): void {
     this.leader = { x: target.x, y: target.y };
     this.ageMs += deltaMs;
+    this.sprite.anims.resume();
     this.brain.update(deltaMs, { leader: this.leader, feet: this.feet });
     this.react();
     const { velocity, slideTo } = this.brain;
@@ -161,6 +172,7 @@ export class GloomKnight implements Boss {
 
   stop(): void {
     this.sprite.setVelocity(0, 0);
+    this.sprite.anims.pause();
   }
 
   /**
@@ -171,17 +183,20 @@ export class GloomKnight implements Boss {
     const { x, y } = this.brain.stand;
     const { dizzyMs, rollSpeed, rollStopShort, rollClear, rollQuarterPx } = GLOOM_KNIGHT_DEFEAT;
     this.strip.clear();
-    this.sprite.setVisible(false).setVelocity(0, 0);
+    this.sprite.setVelocity(0, 0).setPosition(x, y).setDepth(y).clearTint();
+    this.pose('idle');
     this.shadow.setPosition(x, y - 1);
-    this.suit.setPosition(x, y).setDepth(y).setTexture(TEXTURES.front).setVisible(true);
+    this.suit.setVisible(false);
     this.helmet.setVisible(false);
     this.scene.tweens.addCounter({
       from: 0,
       to: dizzyMs,
       duration: dizzyMs,
-      onUpdate: (tween) => this.suit.setX(Math.round(x) + rocking(tween.getValue() ?? 0)),
+      onUpdate: (tween) => this.sprite.setX(Math.round(x) + rocking(tween.getValue() ?? 0)),
       onComplete: () => {
-        this.suit.setTexture(TEXTURES.heap).setX(Math.round(x));
+        this.sprite.setVisible(false);
+        this.suit.setTexture(TEXTURES.heap).setPosition(Math.round(x), Math.round(y)).setDepth(y);
+        this.suit.setVisible(true);
         this.sword.setVisible(false);
         this.scene.cameras.main.shake(SCREEN_SHAKE_MS, SCREEN_SHAKE_INTENSITY);
         const from = { x, y: y + HELMET_SPOT.y };
@@ -213,7 +228,8 @@ export class GloomKnight implements Boss {
   flop(splashed: (at: Point) => void): void {
     const { x, y } = this.brain.stand;
     const { flopMs, fogRise } = GLOOM_KNIGHT_DEFEAT;
-    this.wear(TEXTURES.fog);
+    this.pose('fog');
+    this.sprite.anims.resume();
     this.sprite
       .clearTint()
       .setPosition(x, y)
@@ -255,23 +271,20 @@ export class GloomKnight implements Boss {
   }
 
   private draw(): void {
-    const { action, isFog, stand, facing } = this.brain;
+    const { action, isFog, stand } = this.brain;
     const bare = action === 'open' || action === 'close';
-    const textures = {
-      up: TEXTURES.back,
-      down: TEXTURES.front,
-      left: TEXTURES.side,
-      right: TEXTURES.side,
-    };
-    this.wear(isFog ? TEXTURES.fog : bare ? TEXTURES.empty : textures[facing]);
-    this.sprite.setFlipX(!isFog && !bare && facing === 'left');
+    this.pose(this.sheet());
+    // Headless he's the still suit; the sprite is there again once he's whole, or as fog.
+    this.sprite.setVisible(!bare);
     const faint = isFog && this.passesThrough;
     this.sprite.setAlpha(faint ? GLOOM_KNIGHT.fog.unlitAlpha : 1).setDepth(this.sprite.y);
     if (this.flashMs > 0) this.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     else this.sprite.clearTint();
 
-    this.suit.setVisible(isFog).setPosition(Math.round(stand.x), Math.round(stand.y));
-    this.suit.setDepth(stand.y);
+    this.suit.setVisible(isFog || bare).setDepth(stand.y);
+    this.suit.setPosition(Math.round(stand.x), Math.round(stand.y));
+    if (bare && this.flashMs > 0) this.suit.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+    else this.suit.clearTint();
     this.shadow.setPosition(Math.round(stand.x), Math.round(stand.y) - 1).setDepth(stand.y - 1);
     this.drawHelmet(isFog || bare);
     this.drawSword();
@@ -301,15 +314,15 @@ export class GloomKnight implements Boss {
     const at = { x: Math.round(stand.x), y: Math.round(stand.y) };
     this.sword.clearTint();
     if (action === 'walk') {
-      const side = facing === 'left' ? -1 : 1;
-      const depth = stand.y + (facing === 'up' ? -0.5 : 0.5);
-      this.sword.setPosition(at.x + side * SWORD_CARRIED.x, at.y + SWORD_CARRIED.y);
-      this.sword.setAngle(0).setDepth(depth);
+      const hand = SWORD_CARRIED[facing];
+      this.sword.setPosition(at.x + hand.x, at.y + hand.y);
+      this.sword.setAngle(0).setDepth(stand.y + (facing === 'up' ? -0.5 : 0.5));
       return;
     }
     if (action === 'windup') {
+      const hand = SWORD_LIFTED[facing];
       this.sword
-        .setPosition(at.x, at.y - SWORD_UP_HEIGHT)
+        .setPosition(at.x + hand.x, at.y + hand.y)
         .setAngle(0)
         .setDepth(stand.y + 0.5);
       if (Math.floor(this.ageMs / WARN_BLINK_MS) % 2 === 0) {
@@ -334,14 +347,39 @@ export class GloomKnight implements Boss {
     this.strip.fillRect(Math.round(strip.x), Math.round(strip.y), strip.width, strip.height);
   }
 
-  /** Changes his picture; his body stays the same box at his feet. */
-  private wear(texture: string): void {
-    if (this.sprite.texture.key !== texture) this.sprite.setTexture(texture);
-    this.sprite.setOrigin(0.5, 1);
+  /** Which of his sheets shows what he's doing. */
+  private sheet(): keyof GloomKnightEnemyDef['sheets'] {
+    const { action, isFog, velocity } = this.brain;
+    if (isFog) return 'fog';
+    switch (action) {
+      case 'walk':
+        return velocity.x === 0 && velocity.y === 0 ? 'idle' : 'move';
+      case 'windup':
+        return 'raise';
+      case 'swing':
+        return 'chop';
+      // Staggering, he leans on his sword.
+      case 'stuck':
+      case 'stagger':
+        return 'stuck';
+      case 'pull':
+        return 'pull';
+      default:
+        return 'idle';
+    }
+  }
+
+  /** Plays one of his sheets; his body stays the same box at his feet. */
+  private pose(sheet: keyof GloomKnightEnemyDef['sheets']): void {
+    const isFog = sheet === 'fog';
+    const facing = isFog ? 'down' : this.brain.facing;
+    this.sprite.play(animationKey(this.def.sheets[sheet], facing), true);
+    const feetY = isFog ? this.def.fogFeetY : this.def.feetY;
+    this.sprite.setOrigin(0.5, feetY / this.sprite.height);
     const { width, height } = this.def.body;
     const body = this.sprite.body as Phaser.Physics.Arcade.Body;
     body.setSize(width, height, false);
-    body.setOffset((this.sprite.width - width) / 2, this.sprite.height - height);
+    body.setOffset((this.sprite.width - width) / 2, feetY - height);
   }
 }
 

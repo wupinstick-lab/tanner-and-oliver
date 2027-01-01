@@ -218,8 +218,8 @@ describe('the fog', () => {
 describe('his helmet', () => {
   it("rolls to just short of the boys' feet, and always clear of the heap", () => {
     expect(helmetRest({ x: 100, y: 100 }, { x: 100, y: 180 }, 18, 26)).toEqual({ x: 100, y: 162 });
-    expect(helmetRest({ x: 100, y: 100 }, { x: 90, y: 80 }, 18, 26)).toEqual({ x: 74, y: 100 });
-    expect(helmetRest({ x: 100, y: 100 }, { x: 100, y: 100 }, 18, 26)).toEqual({ x: 126, y: 100 });
+    expect(helmetRest({ x: 100, y: 100 }, { x: 90, y: 80 }, 18, 26)).toEqual({ x: 126, y: 100 });
+    expect(helmetRest({ x: 100, y: 100 }, { x: 110, y: 100 }, 18, 26)).toEqual({ x: 74, y: 100 });
   });
 });
 

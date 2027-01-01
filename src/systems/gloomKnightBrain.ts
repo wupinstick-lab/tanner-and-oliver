@@ -84,12 +84,12 @@ function towards(from: Point, to: Point, speed: number): Point {
 
 /**
  * Where his helmet rolls to from the heap: just short of the leader's feet, or out to the
- * leader's side of the heap when he's standing right by it.
+ * heap's far side when he's standing right by it, so he never hides it.
  */
 export function helmetRest(heap: Point, leader: Point, stopShort: number, clear: number): Point {
   const away = Math.hypot(leader.x - heap.x, leader.y - heap.y);
   const roll = away - stopShort;
-  if (roll < clear) return { x: heap.x + (leader.x < heap.x ? -clear : clear), y: heap.y };
+  if (roll < clear) return { x: heap.x + (leader.x < heap.x ? clear : -clear), y: heap.y };
   return {
     x: heap.x + ((leader.x - heap.x) * roll) / away,
     y: heap.y + ((leader.y - heap.y) * roll) / away,

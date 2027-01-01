@@ -298,7 +298,7 @@ one branch and PR.
    storm puff, cloud floor (all done).
 5. The peak's door, and rooms 1 to 6 (floors 1 and 2) with the pantry (done 2027-01-01,
    `assets-source/maps/tower-srw.py`).
-6. The Gloom Knight: brain and `test-boss-3` (done 2027-01-01), art.
+6. The Gloom Knight: brain, `test-boss-3` and art (done 2027-01-01).
 7. Rooms 7 to 10 (the dark floor, the knight, the back stairs).
 8. Rooms 11 to 13 (to the Hat Key and Morty's room).
 9. Morty: brain, copies, the Gloom, `test-boss-4`.

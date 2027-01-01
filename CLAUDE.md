@@ -1142,9 +1142,12 @@ they're done, and keep this section in sync with it.
   faster. He's a `Boss` with no stone (`BossDefeat.coughs` is optional): he falls in a heap, the
   helmet rolls over and says `gloom_knight_defeated` (speaker `gloom-knight`), the fog drifts off.
   `entities/BossBar.ts` is the health bar (the two older bosses still draw their own). In the
-  dark he lights himself. His pictures are placeholders in `placeholderArt.ts`
-  (`GLOOM_KNIGHT_TEXTURES`). Test map: `test-boss-3.tmj` (dark, no door;
-  `assets-source/maps/test-boss-3.py`). Next: his real art, then step 7.
+  dark he lights himself. Test map: `test-boss-3.tmj` (dark, no door;
+  `assets-source/maps/test-boss-3.py`). His art is look B, "horns and plume": two PixelLab
+  characters, the armour (walk and swing in four directions, 64x56 frames, feet on row 52) and the
+  fog (a drift loop, 40x40), packed by `assets-source/gloom-knight/pack.py`, which also cuts the
+  helmet, empty suit and heap. His sword is always its own picture (hand-painted, `paint.py`
+  there), so it can stay stuck in the floor. Step 6 is done. Next: step 7.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
@@ -1213,7 +1216,7 @@ they're done, and keep this section in sync with it.
   `boomerang-spin.png` (128x16, 8 frames turning clockwise, made only by mirroring and quarter
   turns, with an atlas JSON; `BOOMERANG_FRAMES`, 24 fps) and a comparison board. No glow. The old PixelLab wood boomerang and `clean.py` are kept beside it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
-  needed: ambient flower animation. Art still to make: the Gloom Knight. Dungeon 2's
+  needed: ambient flower animation. Every planned enemy so far is drawn. Dungeon 2's
   enemies are drawn and in the game since build step 5 (PixelLab Custom characters, in ART.md
   colours; sheets packed by `assets-source/pack-d2-enemies.py`):
   the rock beetle (`assets-source/rock-beetle/`: walk, scrape, hurt in four directions (west

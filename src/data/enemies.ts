@@ -1,5 +1,5 @@
 import type { LootId } from './loot';
-import { GLOOM_KNIGHT, GLOOM_KNIGHT_TEXTURES, KING_CROAKWART, ROCKTOPUS } from './bosses';
+import { GLOOM_KNIGHT, KING_CROAKWART, ROCKTOPUS } from './bosses';
 import type { GlowColor } from './lighting';
 import type { HoverNumbers } from '../systems/zapperBrain';
 
@@ -256,6 +256,17 @@ export interface RocktopusEnemyDef extends EnemyBaseDef {
  */
 export interface GloomKnightEnemyDef extends EnemyBaseDef {
   brain: 'gloom_knight';
+  sheets: EnemyBaseDef['sheets'] & {
+    /** Lifting his sword, bringing it down, bent over it while it's stuck, and pulling it out. */
+    raise: string;
+    chop: string;
+    stuck: string;
+    pull: string;
+    /** The fog that comes out of him, facing the viewer only. */
+    fog: string;
+  };
+  /** The row of the fog's 40x40 frame that's on the floor. */
+  fogFeetY: number;
   /** The fog that comes out of it. */
   fogHurtbox: { width: number; height: number };
   /** His fog's faint light in dark rooms, seen even outside the boys' light. */
@@ -556,14 +567,22 @@ export const ENEMIES = {
     id: 'gloom_knight',
     brain: 'gloom_knight',
     loot: 'none',
-    // Still pictures until his real art is made (GLOOM_KNIGHT_TEXTURES).
-    sheets: { idle: GLOOM_KNIGHT_TEXTURES.front, move: GLOOM_KNIGHT_TEXTURES.front },
-    feetY: 31,
+    sheets: {
+      idle: 'gloom-knight-idle',
+      move: 'gloom-knight-walk',
+      raise: 'gloom-knight-raise',
+      chop: 'gloom-knight-chop',
+      stuck: 'gloom-knight-stuck',
+      pull: 'gloom-knight-pull',
+      fog: 'gloom-knight-fog',
+    },
+    feetY: 52,
+    fogFeetY: 38,
     maxHp: GLOOM_KNIGHT.maxHp,
     contactDamage: GLOOM_KNIGHT.contactDamage,
     body: { width: 20, height: 8 },
-    hurtbox: { width: 24, height: 26 },
-    fogHurtbox: { width: 22, height: 16 },
+    hurtbox: { width: 28, height: 30 },
+    fogHurtbox: { width: 26, height: 22 },
     hurtMs: GLOOM_KNIGHT.flinchMs,
     glow: 'violet',
   },

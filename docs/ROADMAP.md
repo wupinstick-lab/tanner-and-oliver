@@ -255,8 +255,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
   characters, `assets-source/rocktopus/`: body, three rock plates, tentacle, pebble and ink).
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
-- Step 19, Dungeon 3: Gloom Knight (the tower's tiles, gates, statue, crystal, cloud floor,
-  storm puff, portrait and pantry are done: `tiles-tower` inside and `tiles-cloud-tower` outside).
+- Step 19, Dungeon 3: done (the tower's tiles, gates, statue, crystal, cloud floor, storm puff,
+  Gloom Knight, portrait and pantry: `tiles-tower` inside and `tiles-cloud-tower` outside).
 - Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
 - Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,
   ambient flower and grass sway, additive glow sprites.
@@ -344,9 +344,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 5: the peak's door, rooms 1 to 6 and the pantry (`tower-srw.py`), played
     through on PC 2027-01-01
     - [ ] Try them on a phone (blocking, the cloud dashes, the crossfire's timer)
-  - [ ] Build step 6: the Gloom Knight
-    - [x] How he fights (`test-boss-3`; placeholder art drawn in code)
-    - [ ] His art: pick a look, then PixelLab
+  - [x] Build step 6: the Gloom Knight
+    - [x] How he fights (`test-boss-3`)
+    - [x] His art: look B, "horns and plume" (PixelLab)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

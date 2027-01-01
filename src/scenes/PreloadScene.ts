@@ -12,7 +12,7 @@ import { CHEST_SIZES } from '../data/chests';
 import { FONT_FAMILY, FONT_FILE } from '../data/font';
 import { registerPortraits } from '../ui/portraits';
 import { registerLightTextures } from '../entities/Darkness';
-import { CROAKWART_TONGUE, ROCKTOPUS_TEXTURES } from '../data/bosses';
+import { CROAKWART_TONGUE, GLOOM_KNIGHT_TEXTURES, ROCKTOPUS_TEXTURES } from '../data/bosses';
 import { TORCH_UNLIT } from '../data/torches';
 import { CRYSTAL_TEXTURES } from '../data/crystals';
 import { CRUMBLE_LOOKS, type CrumbleLookDef } from '../data/crumble';
@@ -130,6 +130,7 @@ export class PreloadScene extends Phaser.Scene {
       ROCKTOPUS_TEXTURES.pebble,
       ROCKTOPUS_TEXTURES.inkBlob,
       ROCKTOPUS_TEXTURES.inkSplat,
+      ...Object.values(GLOOM_KNIGHT_TEXTURES),
       ...Object.values(HEART_TEXTURES),
       ...HEART_PIECE_TEXTURES,
     ];

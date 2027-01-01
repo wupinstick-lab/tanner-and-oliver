@@ -346,7 +346,7 @@ export const GLOOM_KNIGHT: GloomKnightDef = {
   maxHp: 10,
   walkSpeed: 28,
   restMs: 500,
-  swing: { warnMs: 800, downMs: 120, stuckMs: 2000, length: 38, width: 24, damage: 1 },
+  swing: { warnMs: 800, downMs: 120, stuckMs: 2000, length: 44, width: 24, damage: 1 },
   pullMs: 500,
   staggerMs: 2000,
   flinchMs: 250,
@@ -379,27 +379,22 @@ export const GLOOM_KNIGHT_DEFEAT = {
   sinkMs: 300,
   /** The helmet rolls this fast (px per second) and stops this short of the boys' feet. */
   rollSpeed: 70,
-  rollStopShort: 18,
+  rollStopShort: 22,
   /** ...but at least this far, out of the heap. */
-  rollClear: 26,
+  rollClear: 32,
   /** It turns a quarter every this many px. */
   rollQuarterPx: 10,
   /** How far the last fog rises as it goes. */
   fogRise: 24,
 } as const;
 
-/** His pictures (placeholders in placeholderArt.ts until build step 6's art). */
+/** His still pictures (assets-source/gloom-knight/pack.py); his sheets are in enemies.ts. */
 export const GLOOM_KNIGHT_TEXTURES = {
-  front: 'gloom-knight-front',
-  back: 'gloom-knight-back',
-  /** Facing right; mirrored for left. */
-  side: 'gloom-knight-side',
   /** No helmet, nobody in. */
   empty: 'gloom-knight-empty',
   heap: 'gloom-knight-heap',
   helmet: 'gloom-knight-helmet',
   /** Point up; turned in quarters. */
   sword: 'gloom-knight-sword',
-  fog: 'gloom-knight-fog',
   portrait: 'gloom-knight-portrait',
 } as const;
