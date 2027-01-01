@@ -31,6 +31,7 @@ import {
   TOWER_GALLERY,
   TOWER_GATE,
   TOWER_PANTRY,
+  GLOOM_KNIGHT_DEFEATED,
   TOWER_PORTRAIT,
   TOWER_PUFFS,
   TOWER_TERRACE,
@@ -200,6 +201,7 @@ export const DIALOGUES = {
   tower_cloudwalk: TOWER_CLOUDWALK,
   tower_crossfire: TOWER_CROSSFIRE,
   tower_pantry: TOWER_PANTRY,
+  gloom_knight_defeated: GLOOM_KNIGHT_DEFEATED,
   first_wisp: FIRST_WISP,
   peak_fog_lifted: PEAK_FOG_LIFTED,
 } as const satisfies Record<string, Conversation>;

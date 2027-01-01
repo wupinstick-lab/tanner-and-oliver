@@ -98,3 +98,13 @@ export const TOWER_PANTRY: Conversation = {
     { speaker: 'tanner', text: 'We could leave him a thank-you note. After one drumstick.' },
   ],
 };
+
+/** Room 9: the Gloom Knight falls to bits and his helmet says sorry. */
+export const GLOOM_KNIGHT_DEFEATED: Conversation = {
+  lines: [
+    { speaker: 'gloom-knight', text: "Ow. Sorry. Sorry! The fog got in and I couldn't stop it." },
+    { speaker: 'oliver', text: "It's just a helmet! There was nobody in there at all!" },
+    { speaker: 'gloom-knight', text: 'I used to hold coats in the hall. I was very good at it.' },
+    { speaker: 'tanner', text: "Don't worry. Once we beat Morty, you can hold my coat." },
+  ],
+};

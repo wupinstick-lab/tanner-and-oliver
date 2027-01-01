@@ -181,6 +181,10 @@ Beaten: the armour falls down in a heap, and the helmet rolls to the boys' feet 
 Pure brain `systems/gloomKnightBrain.ts`, numbers in `src/data/bosses.ts`. Test map:
 `test-boss-3.tmj`.
 
+As built: the fog comes out after every 2 HP lost, so the fight has at least three swings and
+two fogs, whoever leads. It slips away from the boys as it comes out, and can't be hit until it
+turns on them. Touching him only hurts while he walks, so stepping round his sword is safe.
+
 ### 4.3 Morty Muks (final boss)
 
 STORY.md fixes the three phases. 15 HP, one third each; the small gold bar at the top. His
@@ -294,7 +298,7 @@ one branch and PR.
    storm puff, cloud floor (all done).
 5. The peak's door, and rooms 1 to 6 (floors 1 and 2) with the pantry (done 2027-01-01,
    `assets-source/maps/tower-srw.py`).
-6. The Gloom Knight: brain, art, `test-boss-3`.
+6. The Gloom Knight: brain, `test-boss-3` and art (done 2027-01-01).
 7. Rooms 7 to 10 (the dark floor, the knight, the back stairs).
 8. Rooms 11 to 13 (to the Hat Key and Morty's room).
 9. Morty: brain, copies, the Gloom, `test-boss-4`.

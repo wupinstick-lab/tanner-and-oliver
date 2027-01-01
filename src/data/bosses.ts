@@ -3,8 +3,8 @@ import type { PickupId } from './pickups';
 
 /** How a beaten boss goes (WorldScene `beatBoss`, the `Boss` shape in entities/Enemy.ts). */
 export interface BossDefeat {
-  /** The pickup it coughs up; it lands on its `pickup` spot in the room. */
-  coughs: PickupId;
+  /** The pickup it coughs up, if any; it lands on its `pickup` spot in the room. */
+  coughs?: PickupId;
   /** What it says once the stone has landed. */
   dialogueId: DialogueId;
   /** Sitting dizzy before the sulk. */
@@ -291,3 +291,110 @@ export const ROCKTOPUS: RocktopusDef = {
   backMs: 700,
   grumpySpeed: 0.75,
 };
+
+/**
+ * The Gloom Knight, the Cloud Tower's mid-boss (docs/plans/dungeon-3.md §4.2): the rules are in
+ * src/systems/gloomKnightBrain.ts. Times in ms, distances in px, speeds in px per second,
+ * damage in half-hearts.
+ */
+export interface GloomKnightDef {
+  /** 5 Tanner hits or 10 Oliver hits. */
+  maxHp: number;
+  walkSpeed: number;
+  /** He stands a moment after each swing before he comes on again. */
+  restMs: number;
+  swing: {
+    /** The sword goes up, and the floor shows where it will land. */
+    warnMs: number;
+    downMs: number;
+    /** It's stuck in the floor: blows get through. */
+    stuckMs: number;
+    /** The strip it comes down on, from his feet. */
+    length: number;
+    width: number;
+    damage: number;
+  };
+  /** Pulling the sword out again. */
+  pullMs: number;
+  /** A bomb leaves him staggering this long: blows get through. */
+  staggerMs: number;
+  flinchMs: number;
+  /** The helmet pops off once he has lost this much since the fog last went in. */
+  fogAfterDamage: number;
+  openMs: number;
+  closeMs: number;
+  fog: {
+    speed: number;
+    /** How long it stays out, if it isn't hit `backAfterDamage` worth first. */
+    outMs: number;
+    backAfterDamage: number;
+    /** It slips away from the leader at first: this long, it can't hurt or be hurt. */
+    riseMs: number;
+    riseSpeed: number;
+    returnMs: number;
+    /** How much of it shows out of the lantern light (0..1). */
+    unlitAlpha: number;
+  };
+  /** Each time the fog goes back in, his moves take this share of the time they did... */
+  pacePerRound: number;
+  /** ...but never less than this share of what they took at first. */
+  fastestPace: number;
+  contactDamage: number;
+}
+
+export const GLOOM_KNIGHT: GloomKnightDef = {
+  maxHp: 10,
+  walkSpeed: 28,
+  restMs: 500,
+  swing: { warnMs: 800, downMs: 120, stuckMs: 2000, length: 44, width: 24, damage: 1 },
+  pullMs: 500,
+  staggerMs: 2000,
+  flinchMs: 250,
+  fogAfterDamage: 2,
+  openMs: 900,
+  closeMs: 700,
+  fog: {
+    speed: 34,
+    outMs: 7000,
+    backAfterDamage: 2,
+    riseMs: 900,
+    riseSpeed: 60,
+    returnMs: 700,
+    unlitAlpha: 0.45,
+  },
+  pacePerRound: 0.85,
+  fastestPace: 0.65,
+  contactDamage: 1,
+};
+
+/** Beaten: the armour falls in a heap and his helmet rolls to the boys and says sorry. */
+export const GLOOM_KNIGHT_DEFEAT = {
+  dialogueId: 'gloom_knight_defeated',
+  /** He wobbles before he falls apart. */
+  dizzyMs: 900,
+  stoneFlightMs: 0,
+  stoneArc: 0,
+  /** The last of the fog drifts away. */
+  flopMs: 900,
+  sinkMs: 300,
+  /** The helmet rolls this fast (px per second) and stops this short of the boys' feet. */
+  rollSpeed: 70,
+  rollStopShort: 22,
+  /** ...but at least this far, out of the heap. */
+  rollClear: 32,
+  /** It turns a quarter every this many px. */
+  rollQuarterPx: 10,
+  /** How far the last fog rises as it goes. */
+  fogRise: 24,
+} as const;
+
+/** His still pictures (assets-source/gloom-knight/pack.py); his sheets are in enemies.ts. */
+export const GLOOM_KNIGHT_TEXTURES = {
+  /** No helmet, nobody in. */
+  empty: 'gloom-knight-empty',
+  heap: 'gloom-knight-heap',
+  helmet: 'gloom-knight-helmet',
+  /** Point up; turned in quarters. */
+  sword: 'gloom-knight-sword',
+  portrait: 'gloom-knight-portrait',
+} as const;

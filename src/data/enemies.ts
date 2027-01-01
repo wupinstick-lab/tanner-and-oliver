@@ -1,5 +1,5 @@
 import type { LootId } from './loot';
-import { KING_CROAKWART, ROCKTOPUS } from './bosses';
+import { GLOOM_KNIGHT, KING_CROAKWART, ROCKTOPUS } from './bosses';
 import type { GlowColor } from './lighting';
 import type { HoverNumbers } from '../systems/zapperBrain';
 
@@ -17,6 +17,7 @@ export const ENEMY_BRAINS = [
   'rocktopus',
   'drifter',
   'zapper',
+  'gloom_knight',
 ] as const;
 export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 
@@ -249,6 +250,29 @@ export interface RocktopusEnemyDef extends EnemyBaseDef {
   tentacleOrigin: { x: number; y: number; size: number };
 }
 
+/**
+ * The Gloom Knight, the Cloud Tower's mid-boss: his fight's numbers are in src/data/bosses.ts
+ * and its rules in src/systems/gloomKnightBrain.ts. `body` and `hurtbox` are his armour's.
+ */
+export interface GloomKnightEnemyDef extends EnemyBaseDef {
+  brain: 'gloom_knight';
+  sheets: EnemyBaseDef['sheets'] & {
+    /** Lifting his sword, bringing it down, bent over it while it's stuck, and pulling it out. */
+    raise: string;
+    chop: string;
+    stuck: string;
+    pull: string;
+    /** The fog that comes out of him, facing the viewer only. */
+    fog: string;
+  };
+  /** The row of the fog's 40x40 frame that's on the floor. */
+  fogFeetY: number;
+  /** The fog that comes out of it. */
+  fogHurtbox: { width: number; height: number };
+  /** His fog's faint light in dark rooms, seen even outside the boys' light. */
+  glow: GlowColor;
+}
+
 /** Everything that makes one kind of enemy; adding an enemy should only need a new entry. */
 export type EnemyDef =
   | HopperDef
@@ -259,7 +283,8 @@ export type EnemyDef =
   | SwooperDef
   | RocktopusEnemyDef
   | DrifterDef
-  | ZapperDef;
+  | ZapperDef
+  | GloomKnightEnemyDef;
 
 const GLOOM_SLIME_BASE = {
   brain: 'hopper',
@@ -537,6 +562,29 @@ export const ENEMIES = {
     flyHeight: 6,
     bobPx: 2,
     bobPeriodMs: 1300,
+  },
+  gloom_knight: {
+    id: 'gloom_knight',
+    brain: 'gloom_knight',
+    loot: 'none',
+    sheets: {
+      idle: 'gloom-knight-idle',
+      move: 'gloom-knight-walk',
+      raise: 'gloom-knight-raise',
+      chop: 'gloom-knight-chop',
+      stuck: 'gloom-knight-stuck',
+      pull: 'gloom-knight-pull',
+      fog: 'gloom-knight-fog',
+    },
+    feetY: 52,
+    fogFeetY: 38,
+    maxHp: GLOOM_KNIGHT.maxHp,
+    contactDamage: GLOOM_KNIGHT.contactDamage,
+    body: { width: 20, height: 8 },
+    hurtbox: { width: 28, height: 30 },
+    fogHurtbox: { width: 26, height: 22 },
+    hurtMs: GLOOM_KNIGHT.flinchMs,
+    glow: 'violet',
   },
 } as const satisfies Record<string, EnemyDef>;
 

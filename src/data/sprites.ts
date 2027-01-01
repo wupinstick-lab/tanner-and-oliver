@@ -46,6 +46,7 @@ const BEETLE_FPS = { idle: 1, walk: 12, scrape: 12, hurt: 14, dizzy: 8 } as cons
 const WISP_DRIFT_FPS = 8;
 /** Charging lasts a little less than the puff's `warnMs`, so it holds at its brightest. */
 const STORM_PUFF_FPS = { hover: 7, charge: 9, hurt: 12 } as const;
+const GLOOM_KNIGHT_FPS = { walk: 8, raise: 10, chop: 16, stuck: 4, pull: 8, fog: 8 } as const;
 const BAT_FPS = { fly: 10, wake: 10, sleep: 1, hurt: 12 } as const;
 const CROAKWART_FPS = {
   idle: 5,
@@ -408,6 +409,30 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     directions: FACES_VIEWER,
     once,
   })),
+  // The Gloom Knight, 64x56 frames, and his fog, 40x40 (assets-source/gloom-knight/pack.py).
+  ...(
+    [
+      ['idle', 1, 1, false],
+      ['walk', 6, GLOOM_KNIGHT_FPS.walk, false],
+      ['raise', 4, GLOOM_KNIGHT_FPS.raise, true],
+      ['chop', 2, GLOOM_KNIGHT_FPS.chop, true],
+      ['stuck', 2, GLOOM_KNIGHT_FPS.stuck, false],
+      ['pull', 3, GLOOM_KNIGHT_FPS.pull, true],
+    ] as const
+  ).map(([animation, frames, fps, once]) => ({
+    key: `gloom-knight-${animation}`,
+    animation,
+    frames,
+    fps,
+    once,
+  })),
+  {
+    key: 'gloom-knight-fog',
+    animation: 'fog',
+    frames: 8,
+    fps: GLOOM_KNIGHT_FPS.fog,
+    directions: FACES_VIEWER,
+  },
   // Rocktopus: 80x64 body frames, 68x68 tentacle frames (assets-source/rocktopus/pack.py).
   ...(
     [

@@ -64,6 +64,8 @@ export const MAPS = {
   'test-boss': { tilesets: THORNROOT_TILESETS, defaultSpawn: 'start' },
   // Rocktopus before room 11 is built (assets-source/maps/test-boss-2.py).
   'test-boss-2': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
+  // The Gloom Knight before room 9 is built (assets-source/maps/test-boss-3.py).
+  'test-boss-3': { tilesets: ['tiles-tower'], defaultSpawn: 'start' },
   // Gloomstone Mines (Dungeon 2), drafted by assets-source/maps/gloomstone-srw.py.
   'gloomstone-gate': {
     tilesets: ['tiles-gloomstone'],

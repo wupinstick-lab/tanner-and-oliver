@@ -199,6 +199,7 @@ import {
 import { seenInLight } from '../systems/lighting';
 import { Bat } from '../entities/Bat';
 import { FogWisp } from '../entities/FogWisp';
+import { GloomKnight } from '../entities/GloomKnight';
 import { MistPuffs } from '../entities/MistPuffs';
 import { inBoyLight, type LightCircle } from '../systems/wispBrain';
 import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
@@ -1854,7 +1855,8 @@ export class WorldScene extends Phaser.Scene {
   /**
    * A boss is beaten (King Croakwart, dungeon-1.md §4.4; Rocktopus, dungeon-2.md §4.4): what
    * it called up poofs, it sits down hard and coughs up its Glow Stone, says its bit, flops
-   * into its water, and the way out opens with the heart container.
+   * into its water, and the way out opens with the heart container. The Gloom Knight
+   * (dungeon-3.md §4.2) has no stone: he falls apart, says sorry, and his fog drifts off.
    */
   private beatBoss(boss: Boss): void {
     this.enemies = this.enemies.filter((e) => e !== boss);
@@ -2587,19 +2589,25 @@ export class WorldScene extends Phaser.Scene {
     return glows;
   }
 
-  /** The faint violet light of fog wisps in the dark, seen even outside the boys' light. */
+  /**
+   * The faint violet light of fog wisps (and the Gloom Knight's fog) in the dark, seen even
+   * outside the boys' light. In his armour the knight lights himself up, so his sword going up
+   * is always seen.
+   */
   private glowingWisps(): LightSource[] {
     const glows: LightSource[] = [];
     for (const [i, enemy] of this.enemies.entries()) {
-      if (!(enemy instanceof FogWisp) || enemy.glowAmount <= 0) continue;
+      if (!(enemy instanceof FogWisp || enemy instanceof GloomKnight)) continue;
+      if (enemy.glowAmount <= 0) continue;
+      const lightsItself = enemy instanceof GloomKnight && enemy.inArmour;
       const { x, y, width, height } = enemy.hurtbox;
       glows.push({
         id: `wisp-${i}`,
-        kind: 'glow-small',
+        kind: lightsItself ? 'glow-large' : 'glow-small',
         x: x + width / 2,
         y: y + height / 2,
         glow: { color: GLOW_COLORS[enemy.def.glow], alpha: GLOW_ALPHA * enemy.glowAmount },
-        glowOnly: true,
+        glowOnly: !lightsItself,
       });
     }
     return glows;

@@ -133,7 +133,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Cloud floor (D3) | **done 2027-01-01**: `sprites/cloud-floor*` | no match - PixelLab texture (overworld / tileset_3 16-53 are small single clouds, not ground) |
 | King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
 | Rocktopus | none (new) | no match - made with PixelLab (`sprites/rocktopus-*`) |
-| Gloom Knight | none (new) | fire-dungeon / tileset_C 216-250 (horned knight statue) as a reference only; no match - make with PixelLab |
+| Gloom Knight | **done 2027-01-01**: `sprites/gloom-knight-*` | no match (fire-dungeon / tileset_C 216-250, a horned knight statue, is only one still tile); made with PixelLab |
 | Morty Muks | made | keep ours |
 | Training dummy (sword tutorial, optional) | none | hero / mz-characters 4-9 |
 
@@ -180,7 +180,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 
 ## Needs with no match (make with PixelLab)
 
-Still to make: Gloom Knight; map and compass icons, refill icons, shopkeeper hats; lighthouse interior, dusk-teal meadow
+Still to make: map and compass icons, refill icons, shopkeeper hats; lighthouse interior, dusk-teal meadow
 grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
 flower sway, hit and poof effects (or the PVFX pack).
 
