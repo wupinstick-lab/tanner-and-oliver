@@ -1896,7 +1896,7 @@ describe('Gloomstone Mines, room 11', () => {
   });
 });
 
-describe("Morty's Cloud Tower, rooms 1 to 10 and the pantry", () => {
+describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
   const T = TILE_SIZE;
   const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
   const boxOf = ({ x, y }: Point) => boxAtFeet(x, y, body.width, body.height);
@@ -2023,7 +2023,7 @@ describe("Morty's Cloud Tower, rooms 1 to 10 and the pantry", () => {
   const ALL = keys.filter((k) => k.startsWith('tower-'));
 
   it('greets the boys past the door and has a way on and back in every room', () => {
-    expect(ALL).toHaveLength(11);
+    expect(ALL).toHaveLength(14);
     for (const key of ALL) {
       const room = rooms[key];
       const greeting = room.objects.triggers.find((t) => t.flag.endsWith('_arrive'))!;
@@ -2066,6 +2066,12 @@ describe("Morty's Cloud Tower, rooms 1 to 10 and the pantry", () => {
         'landing knight',
         'landing gate',
         'gate landing',
+        'landing works',
+        'works landing',
+        'works attic',
+        'attic works',
+        'landing bedroom',
+        'bedroom landing',
       ].sort(),
     );
   });
@@ -2210,6 +2216,173 @@ describe("Morty's Cloud Tower, rooms 1 to 10 and the pantry", () => {
       opener: { kind: 'item', item: 'hat_key' },
       flag: ITEMS.hat_key.usedUpBy,
     });
+    const start = spawnOf('tower-landing', 'south-door');
+    const shut = boxAtFeet(locks[0]!.x, locks[0]!.y, 3 * T, 2 * T);
+    const bedroom = doorTo('tower-landing', 'tower-bedroom');
+    const spots = dashFrom('tower-landing', start, [shut]);
+    expect(reaches(spots, bedroom)).toBe(false);
+    expect(reaches(spots, doorTo('tower-landing', 'tower-works'))).toBe(true);
+    expect(reaches(dashFrom('tower-landing', start, []), bedroom)).toBe(true);
+  });
+
+  describe('the storm works', () => {
+    const room = rooms['tower-works'];
+    const { blocks, boulders, switches, gates, orbs, crumbles, liftables } = room.objects;
+    const start = spawnOf('tower-works', 'east-door');
+    const solid = fixtures('tower-works');
+    const gate = (what: string) => gates.find((g) => g.flag === `puzzle_tower_works_${what}`)!;
+    const [plate, lever, attic] = [gate('plate'), gate('lever'), gate('crystal')];
+    const boulder = foot(boulders[0]!, T, T);
+    const block: Rect = { ...blocks[0]!, width: T, height: T };
+    const middleBay = tile(8, 6, 4, 4);
+    const nearBay = tile(1, 3, 3, 7);
+
+    it('takes the block, the lever, the cloud and the crystal one after another', () => {
+      const shut = [...solid, block, boulder];
+      const first = dashFrom('tower-works', start, [...shut, plate, lever, attic]);
+      expect(reaches(first, middleBay)).toBe(false);
+      const second = dashFrom('tower-works', start, [...shut, lever, attic]);
+      expect(reaches(second, middleBay)).toBe(true);
+      expect(reaches(second, crumbles[0]!)).toBe(false);
+      const third = dashFrom('tower-works', start, [...shut, attic]);
+      expect(reaches(third, nearBay)).toBe(true);
+      const door = doorTo('tower-works', 'tower-attic');
+      expect(reaches(third, door)).toBe(false);
+      expect(reaches(dashFrom('tower-works', start, shut), door)).toBe(true);
+      const onFoot = walkFrom(room, start, [...shut, attic, ...pitsOf('tower-works')]);
+      expect(reaches(onFoot, nearBay)).toBe(false);
+      expect(crumbles.every((c) => c.look === 'cloud')).toBe(true);
+      // And home again from the attic, over the cloud.
+      const back = dashFrom('tower-works', spawnOf('tower-works', 'west-door'), shut);
+      expect(reaches(back, doorTo('tower-works', 'tower-landing'))).toBe(true);
+    });
+
+    it('keeps the block off its plate until the boulder is blasted, with a pot for bombs', () => {
+      const [spot] = switches;
+      expect(blocks[0]!.flag).toBe(spot!.flag);
+      const once = pushedTo(block, 'left', T);
+      expect(canSlideTo(once, room, [...solid, boulder])).toBe(false);
+      expect(canSlideTo(once, room, solid)).toBe(true);
+      const twice = pushedTo(once, 'left', T);
+      expect(canSlideTo(twice, room, [...solid, ...room.objects.gaps])).toBe(true);
+      expect({ x: twice.x, y: twice.y }).toEqual({ x: spot!.x, y: spot!.y });
+      const before = walkFrom(room, start, [...solid, plate, block, boulder, ...room.objects.gaps]);
+      const pots = liftables.filter((l) => reaches(before, grow(foot(l), 4)));
+      expect(pots.length).toBeGreaterThanOrEqual(2);
+      // A bomb goes in next to the boulder, and Tanner gets behind the block.
+      expect(reaches(before, grow(boulder, 4))).toBe(true);
+      expect(reaches(before, tile(17, 9))).toBe(true);
+    });
+
+    it('never shuts the boys in, wherever Tanner shoves the block', () => {
+      const facings = ['up', 'down', 'left', 'right'] as const;
+      const stops = [...solid, ...room.objects.gaps, plate];
+      const keyOf = (b: Rect) => `${b.x / T},${b.y / T}`;
+      const seen = new Map([[keyOf(block), block]]);
+      const solvable = new Map<string, string[]>();
+      for (const at of seen.values()) {
+        const spots = walkFrom(room, start, [...stops, at]);
+        // Whoever moved it can still get back to the door.
+        expect(reaches(spots, doorTo('tower-works', 'tower-landing')), keyOf(at)).toBe(true);
+        for (const way of facings) {
+          const to = pushedTo(at, way, T);
+          const from = { up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0] }[way];
+          const standing = { ...at, x: at.x + from[0]! * T, y: at.y + from[1]! * T };
+          if (
+            !reaches(spots, {
+              ...standing,
+              x: standing.x + 7,
+              y: standing.y + 7,
+              width: 2,
+              height: 2,
+            })
+          )
+            continue;
+          if (!canSlideTo(to, room, stops)) continue;
+          solvable.set(keyOf(to), [...(solvable.get(keyOf(to)) ?? []), keyOf(at)]);
+          if (!seen.has(keyOf(to))) seen.set(keyOf(to), to);
+        }
+      }
+      expect(seen.has(`${switches[0]!.x / T},${switches[0]!.y / T}`)).toBe(true);
+      // Stuck or not, it's back in its lane when the room loads: the start is the way in.
+      const woken = resolveStart(room.key, { x: 9 * T, y: 8 * T }, () => room, room.key);
+      expect(isWalkable(room, woken.x, woken.y)).toBe(true);
+    });
+
+    it('takes the boomerang for the lever, which no sword reaches', () => {
+      const orb = orbs.find((o) => o.look === 'lever')!;
+      expect(orb.flag).toBe(lever.flag);
+      const spots = dashFrom('tower-works', start, [...solid, lever, attic]);
+      const target = boxAtFeet(orb.x, orb.y, ORB_HIT_WIDTH, ORB_HIT_HEIGHT);
+      for (const { x, y } of spots) {
+        expect(rectsOverlap(grow(boxOf({ x, y }), SWORD_REACH), target), `${x},${y}`).toBe(false);
+      }
+      const thrown = spots.filter(
+        ({ x, y }) =>
+          y > orb.y &&
+          Array.from({ length: BOOMERANG_RANGE / 4 }, (_, i) => i * 4).some((d) =>
+            rectsOverlap(
+              flightHitbox({ x, y: y - BOOMERANG_HEIGHT - d }, BOOMERANG_HIT_SIZE),
+              target,
+            ),
+          ),
+      );
+      expect(thrown.length).toBeGreaterThan(5);
+    });
+
+    it('lights the crystal only from below it, over on the near side of the cloud', () => {
+      const crystal = orbs.find((o) => o.needsBolt)!;
+      expect(crystal.flag).toBe(attic.flag);
+      const spots = dashFrom('tower-works', start, [...solid, attic]);
+      const aims = aimingSpots('tower-works', spots, [attic]);
+      expect(aims.length).toBeGreaterThan(20);
+      for (const { x } of aims) expect(x).toBeLessThan(4 * T);
+    });
+  });
+
+  it('guards the Hat Key in the attic with a last fight', () => {
+    const { enemies, fogWalls, chests } = rooms['tower-attic'].objects;
+    expect(enemies.map((e) => e.enemyId).sort()).toEqual([
+      'fog_wisp',
+      'gloom_slime',
+      'storm_puff',
+      'storm_puff',
+    ]);
+    expect(fogWalls).toHaveLength(1);
+    expect(fogWalls[0]).toMatchObject({ clear: true, flag: 'gate_tower_attic_clear' });
+    expect(chests[0]!.contents).toMatchObject({ kind: 'item', item: 'hat_key' });
+    const start = spawnOf('tower-attic', 'east-door');
+    const box = grow(foot(chests[0]!, 28, 10), 4);
+    expect(reaches(dashFrom('tower-attic', start, fogWalls), box)).toBe(false);
+    expect(reaches(dashFrom('tower-attic', start, fixtures('tower-attic')), box)).toBe(true);
+  });
+
+  it("leaves Morty's room quiet, everything in it within reach and the roof fogged off", () => {
+    const { enemies, inspects, fogWalls, liftables } = rooms['tower-bedroom'].objects;
+    expect(enemies).toEqual([]);
+    expect(liftables.length).toBeGreaterThanOrEqual(4);
+    expect(fogWalls).toHaveLength(1);
+    expect(fogWalls[0]!.flag).toBeUndefined();
+    const spots = walkFrom(
+      rooms['tower-bedroom'],
+      spawnOf('tower-bedroom', 'south-door'),
+      fogWalls,
+    );
+    expect(inspects.map((i) => i.dialogueId).sort()).toEqual([
+      'tower_bed',
+      'tower_curtains',
+      'tower_poster',
+      'tower_roof_stairs',
+      'tower_table',
+    ]);
+    for (const thing of inspects) {
+      expect(reaches(spots, grow(thing, 6)), thing.dialogueId).toBe(true);
+    }
+    for (const key of ['tower-works', 'tower-attic'] as const) {
+      const near = walkFrom(rooms[key], spawnOf(key, 'east-door'), fixtures(key));
+      const [thing] = rooms[key].objects.inspects;
+      expect(reaches(near, grow(thing!, 6)), key).toBe(true);
+    }
   });
 
   describe('the bolt gallery', () => {

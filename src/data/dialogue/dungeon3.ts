@@ -150,6 +150,112 @@ export const TOWER_BIG_DOOR_LOCKED: Conversation = {
   ],
 };
 
+/** Room 11: the storm machine, and a bit of everything in the way. */
+export const TOWER_WORKS: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'So THIS is where the storms come from. He makes them in a jar!' },
+    { speaker: 'tanner', text: 'A boulder, a block, a lever, clouds AND a statue? All in one go?' },
+    { speaker: 'oliver', text: "He's run out of ideas, so he used all of them." },
+    { speaker: 'tanner', text: 'Good. We know all of them.' },
+  ],
+};
+
+/** Room 11: a closer look at the machine. */
+export const TOWER_MACHINE: Conversation = {
+  lines: [
+    {
+      speaker: 'oliver',
+      text: 'The dial says "Drizzle", "Grumpy", "Very Grumpy" and "Festival Day".',
+    },
+    {
+      byBoy: {
+        tanner: "It's set to Festival Day. That's the biggest one. Huh.",
+        oliver: 'He saved his biggest storm for Festival Day. Somebody is upset.',
+      },
+    },
+  ],
+};
+
+/** Room 12: hats, hats, hats. */
+export const TOWER_ATTIC: Conversation = {
+  lines: [
+    { speaker: 'tanner', text: 'How many heads has he GOT?' },
+    { speaker: 'oliver', text: "Shh! Something's guarding them. Lots of somethings." },
+    { speaker: 'tanner', text: 'Then the key must be in here. Mind the hats!' },
+  ],
+};
+
+/** Room 12: the hats on the wall, each with its label. */
+export const TOWER_HATS: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'They have labels. "For looming." "For glooming." "For Tuesdays."' },
+    { speaker: 'tanner', text: 'This one says "For the festival". It still has the tag on.' },
+    { speaker: 'oliver', text: 'So he bought a hat for it... and never wore it.' },
+  ],
+};
+
+/** Room 13: where Morty lives. Nobody wants to fight in here. */
+export const TOWER_BEDROOM: Conversation = {
+  lines: [
+    { speaker: 'tanner', text: "It's just... a bedroom." },
+    { speaker: 'oliver', text: "It's really quiet. I thought it would have more skulls." },
+    { speaker: 'tanner', text: "Let's look around. But politely." },
+  ],
+};
+
+/** Room 13: the festival poster, with someone added. */
+export const TOWER_POSTER: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: '"Pinebrook Harvest Festival. Everyone welcome!"' },
+    {
+      speaker: 'tanner',
+      text: 'Someone drew an extra person on it, in crayon. With a pointy hat.',
+    },
+    { speaker: 'oliver', text: "That's Morty. He drew himself in." },
+    { speaker: 'tanner', text: 'He could have just come. It says everyone.' },
+    { speaker: 'oliver', text: 'Maybe nobody ever told him he was part of everyone.' },
+  ],
+};
+
+/** Room 13: curtains against the lighthouse. */
+export const TOWER_CURTAINS: Conversation = {
+  lines: [
+    { speaker: 'tanner', text: 'Three curtains thick! What is he keeping out?' },
+    { speaker: 'oliver', text: 'You can see the lighthouse from here. Right at his pillow.' },
+    {
+      byBoy: {
+        tanner: 'All that glowing, all night long. I would be grumpy too.',
+        oliver: 'It must have kept him awake every night. He could have asked us to turn it.',
+      },
+    },
+  ],
+};
+
+/** Room 13: the bed. */
+export const TOWER_BED: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'There are earplugs, an eye mask and a second eye mask.' },
+    { speaker: 'tanner', text: 'And a teddy bear in a tiny pointy hat. We saw nothing.' },
+  ],
+};
+
+/** Room 13: one chair, one cup. */
+export const TOWER_TABLE: Conversation = {
+  lines: [
+    { speaker: 'tanner', text: 'One chair. One cup.' },
+    { speaker: 'oliver', text: 'The cup says "World\'s Best Wizard". He painted it himself.' },
+    { speaker: 'tanner', text: "I don't think he gets many visitors." },
+  ],
+};
+
+/** Room 13: the stairs up to the roof, full of storm fog. */
+export const TOWER_ROOF_STAIRS: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'These stairs go up to the roof. I can hear thunder.' },
+    { speaker: 'tanner', text: "And the fog's too thick to climb. He must be up there." },
+  ],
+};
+
 /** Room 9: the Gloom Knight falls to bits and his helmet says sorry. */
 export const GLOOM_KNIGHT_DEFEATED: Conversation = {
   lines: [

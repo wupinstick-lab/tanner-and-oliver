@@ -1156,11 +1156,23 @@ they're done, and keep this section in sync with it.
   `-knight` (the Gloom Knight, `until_flag` and two clear gates on `tower_knight_beaten`, which
   also lifts the fog off the great hall's back stairs) and the lit `-landing` (safe; the back
   stairs down to the hall, and the violet big door with nothing behind it until step 8). Rooms 7
-  to 9 are dark. Item `hat_key` (`has_hat_key`) is listed with its icon; its chest comes in step 8.
+  to 9 are dark. Item `hat_key` (`has_hat_key`) opens the landing's big door.
   Two rules changed in WorldScene for every room: a pushed or pulled block is stopped by anything
   solid standing there (`standingSpots`: torches, orbs, statues, pots), not only walls, and a
   knock back onto a door never counts as walking through it, its last push included
-  (`KNOCK_TAIL_FRAMES`). Next: step 8.
+  (`KNOCK_TAIL_FRAMES`).
+  Build step 8, rooms 11 to 13 (`assets-source/maps/tower-works-srw.py`, which imports
+  `tower-dark-srw.py`; edit the rooms in Tiled from now on): `tower-works` (through the landing's
+  new west doorway; right to left: a flagged boulder to bomb out of a lane, so Tanner can push the
+  block onto the plate; a lever over the sky for the boomerang; three tiles of cloud for Oliver's
+  dash; an aiming statue's bolt bounced up onto the storm crystal opens the gate west),
+  `-attic` (hats everywhere; two storm puffs, a fog wisp and a Gloom slime hold the clear fog in
+  front of the Hat Key's big chest) and `-bedroom` (behind the landing's big door, no enemies: his
+  poster, curtains, bed and one cup are `inspect`s that show why he did it; its stairs to the roof
+  are fogged until step 10). An `orb` may take `look` `lever`: the same rules, drawn as the mines'
+  lever. Art at the end of `tiles-tower`: the storm machine (PixelLab), hats, poster and blackout
+  curtains (`assets-source/objects/tower/make.py`), and furniture from the packs. Next: step 9,
+  Morty Muks.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

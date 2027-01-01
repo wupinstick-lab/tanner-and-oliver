@@ -102,6 +102,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Pantry: shelves, crates, tables, stove, snacks | done: Market, Interior and Exterior packs, at the end of `tiles-tower` |
 | Library: bookcases (one is the `bookcase` block), books, scrape marks on the floor | done: Interior and Market packs, the marks by `make.py`; at the end of `tiles-tower`, and `sprites/bookcase.png` |
 | Hat Key icon | done (`item-hat-key`, hand-painted by `assets-source/items/hat-key/paint.py`: Morty's floppy hat for the bow) |
+| Storm machine, Morty's hats, festival poster, blackout curtains | done (`tiles-tower`, by `assets-source/objects/tower/make.py`; the machine from a PixelLab Pixen draft) |
+| Morty's bed, chair, table, mug and candle | done (`tiles-tower`, Exterior and Interior packs) |
 | Gloom Knight mid-boss | done 2027-01-01: look B "horns and plume" (PixelLab; `assets-source/gloom-knight/`) |
 | Morty Muks, bolts and glows | done |
 | Four corner torches | done (`torch` art) |

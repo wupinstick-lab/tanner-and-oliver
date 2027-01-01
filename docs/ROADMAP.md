@@ -350,6 +350,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 7: rooms 7 to 10, the dark floor and the landing over it
     (`tower-dark-srw.py`), played through on PC by script 2027-01-01
     - [ ] Try them on a phone (pulling the bookcase, the knight in his own hall)
+  - [x] Build step 8: rooms 11 to 13, the storm works, the hat attic (Hat Key) and Morty's room
+    (`tower-works-srw.py`), played through on PC by script 2027-01-01
+    - [ ] Try them on a phone (the cloud dash and the bounced bolt in the works)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

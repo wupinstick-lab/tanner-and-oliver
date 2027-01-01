@@ -219,6 +219,8 @@ export interface OrbSpot {
   timerMs?: number;
   /** A storm crystal: only a bolt bounced off the shield lights it (docs/plans/dungeon-3.md 2.2). */
   needsBolt?: true;
+  /** Drawn as a lever, which swings over when it's hit (an orb without this is a glow bulb). */
+  look?: 'lever';
   x: number;
   y: number;
 }
@@ -643,6 +645,11 @@ function lockOpener(
 }
 
 /** What sort of thing opens a gate, so one flag never mixes two sorts. */
+/** The one other look an orb has. */
+function isLeverLook(look: string): look is 'lever' {
+  return look === 'lever';
+}
+
 function openerKind(opener: SwitchSpot | OrbSpot): string {
   if ('hidden' in opener) return 'switch';
   return opener.needsBolt ? 'storm crystal' : 'orb';
@@ -770,6 +777,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
           flag: requiredProp(obj, 'flag', where, isFlagName),
           timerMs: countProp(obj, 'timer_ms', where),
           ...(boolProp(obj, 'needs_bolt', where) ? { needsBolt: true as const } : {}),
+          ...(stringProp(obj, 'look', where, isLeverLook) ? { look: 'lever' as const } : {}),
           x,
           y,
         });
