@@ -134,6 +134,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
 | Rocktopus | none (new) | no match - made with PixelLab (`sprites/rocktopus-*`) |
 | Bookcase to pull (D3 library) | **done 2027-01-01**: `sprites/bookcase` and `tiles-tower` | used: interior / tileset_B 168-169, 184-185 (shelf of books), and market / tileset_B 216, 217, 220 (books). Also looked at: dungeon / tileset_1 34-37 (reads as an organ), interior / tileset_C shelves (empty or dishes) |
+| Storm machine, hats, poster, bedroom (D3) | **done 2027-01-01**: `tiles-tower` | used: exterior / tileset_4 blue bed, small table, mug; interior / tileset_B chair, candle on a stand; no match for the machine (PixelLab), wizard hats, poster or drawn curtains (hand-painted) |
 | Gloom Knight | **done 2027-01-01**: `sprites/gloom-knight-*` | no match (fire-dungeon / tileset_C 216-250, a horned knight statue, is only one still tile); made with PixelLab |
 | Morty Muks | made | keep ours |
 | Training dummy (sword tutorial, optional) | none | hero / mz-characters 4-9 |

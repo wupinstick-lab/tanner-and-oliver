@@ -135,6 +135,10 @@ export const MAPS = {
   'tower-library': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
   'tower-knight': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
   'tower-landing': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
+  // The storm works, the hat attic and Morty's room, by assets-source/maps/tower-works-srw.py.
+  'tower-works': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
+  'tower-attic': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
+  'tower-bedroom': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
   'thornroot-gate': {
     tilesets: THORNROOT_TILESETS,

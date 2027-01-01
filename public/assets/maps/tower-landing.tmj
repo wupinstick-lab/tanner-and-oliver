@@ -105,8 +105,8 @@
     1,
     33,
     15,
-    14,
-    9,
+    1,
+    1,
     1,
     1,
     1,
@@ -125,8 +125,8 @@
     1,
     1,
     15,
-    14,
-    9,
+    1,
+    1,
     1,
     1,
     1,
@@ -571,7 +571,6 @@
     27,
     27,
     27,
-    27,
     0,
     0,
     0,
@@ -588,10 +587,11 @@
     0,
     0,
     0,
-    27,
-    27,
+    0,
     27,
     27,
+    27,
+    0,
     0,
     0,
     0,
@@ -870,7 +870,7 @@
      "type": "liftable",
      "name": "pot",
      "x": 24,
-     "y": 112,
+     "y": 144,
      "width": 0,
      "height": 0,
      "point": true,
@@ -1021,6 +1021,92 @@
        "value": "tower_landing"
       }
      ]
+    },
+    {
+     "height": 32,
+     "id": 16,
+     "name": "west-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "tower-works"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "east-door"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 8,
+     "x": 0,
+     "y": 80
+    },
+    {
+     "height": 0,
+     "id": 17,
+     "name": "west-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "right"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 42,
+     "y": 104
+    },
+    {
+     "height": 8,
+     "id": 18,
+     "name": "north-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "tower-bedroom"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-door"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 48,
+     "x": 144,
+     "y": 16
+    },
+    {
+     "height": 0,
+     "id": 19,
+     "name": "north-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 168,
+     "y": 60
     }
    ],
    "opacity": 1,
@@ -1264,7 +1350,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 16,
+ "nextobjectid": 20,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

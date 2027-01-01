@@ -1014,6 +1014,9 @@ describe('dark rooms, torches and glows', () => {
     expect(read(aims).boltStatues[0]).toMatchObject({ aim: 'leader', flag: undefined });
     const crystal = put(3, 'orb', [flag, bool('needs_bolt', true)]);
     expect(read(crystal, gate).orbs[0]?.needsBolt).toBe(true);
+    const lever = put(3, 'orb', [flag, str('look', 'lever')]);
+    expect(read(lever, gate).orbs[0]?.look).toBe('lever');
+    expect(() => read(put(3, 'orb', [flag, str('look', 'bulb')]), gate)).toThrow(/unknown look/);
 
     expect(() => read(put(1, 'bolt_statue', [every]))).toThrow(/direction or aims/);
     expect(() =>
