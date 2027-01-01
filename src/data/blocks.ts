@@ -88,7 +88,7 @@ export interface GateLookDef {
  * `portcullis` is the Nature Dungeon pack's, in pale stone, seen from the front: for a north or
  * south doorway (assets-source/objects/portcullis/cut.py). `portcullis_<dungeon>` is the same in
  * a dungeon's colours, with `_e` and `_w` side views for doorways in those walls, two tiles tall
- * (dungeons.py there).
+ * (dungeons.py there; the Cloud Tower's gates and pegs: assets-source/objects/tower/objects.py).
  * Pegs (assets-source/objects/peg/paint.py, one shape in each dungeon's colours) wall off part
  * of a room, not a doorway.
  * `rope_bridge` works like pegs too: rolled up on the east bank of two tiles of water, it drops
@@ -101,6 +101,9 @@ export const GATE_LOOKS = {
   portcullis_mine: { texture: 'gate-portcullis-mine' },
   portcullis_mine_e: { texture: 'gate-portcullis-mine-e' },
   portcullis_mine_w: { texture: 'gate-portcullis-mine-w' },
+  portcullis_tower: { texture: 'gate-portcullis-tower' },
+  portcullis_tower_e: { texture: 'gate-portcullis-tower-e' },
+  portcullis_tower_w: { texture: 'gate-portcullis-tower-w' },
   portcullis_thornroot: { texture: 'gate-portcullis-thornroot' },
   portcullis_thornroot_e: { texture: 'gate-portcullis-thornroot-e' },
   portcullis_thornroot_w: { texture: 'gate-portcullis-thornroot-w' },
@@ -109,6 +112,7 @@ export const GATE_LOOKS = {
     texture: 'peg-thornroot-up',
     pegs: { mid: 'peg-thornroot-mid', down: 'peg-thornroot-down' },
   },
+  pegs_tower: { texture: 'peg-tower-up', pegs: { mid: 'peg-tower-mid', down: 'peg-tower-down' } },
   rope_bridge: {
     texture: 'rope-bridge-up',
     pegs: { mid: 'rope-bridge-mid', down: 'rope-bridge-down' },

@@ -50,7 +50,7 @@ export const MAPS = {
   /** Fog wisps in the dark (Foggy build step 2): only the lantern's light lets blows land. */
   'test-wisp': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** The shield, bolt statues and storm crystals (docs/plans/dungeon-3.md step 1); no door. */
-  'test-shield': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
+  'test-shield': { tilesets: ['tiles-tower'], defaultSpawn: 'start' },
   /** The storm puff (docs/plans/dungeon-3.md step 2); no door leads here. */
   'test-enemies-3': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** Cloud floor and the coming and going Gloom (docs/plans/dungeon-3.md step 3); no door. */

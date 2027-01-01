@@ -94,7 +94,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 |-------|--------|
 | The tower from outside, 6x7 tiles (`tiles-cloud-tower`) | done; it stands in `foggy-peak` (as part of `tiles-peak`), its door a look-at spot until the inside exists |
 | Tower tiles (inside) | done: `tiles-tower`, the Dungeon pack kit in Gloom purple (look A), with windows, stars, night sky and the roof's grey edge cloud drawn by `assets-source/objects/tower/make.py` |
-| Bolt statue (awake, warning, asleep) and storm crystal (off, on) | placeholder, drawn in code (`BOLT_THINGS` in `placeholderArt.ts`); real art in build step 4 |
+| Bolt statue (awake, warning, asleep) and storm crystal (off, on) | done: the Fire Dungeon pack's winged gargoyle (`sprites/bolt-statue*`) and the Market pack's gem on a stand (`sprites/storm-crystal-*`), by `assets-source/objects/tower/objects.py` |
+| Tower gates, pegs and chained doors | done (same script): `portcullis_tower` (north/south, `_e`, `_w`), `pegs_tower`, `chain_door_violet_n`, `_e`, `_big`; a south or west door is made if a room needs one |
 | Storm puff (24x24) | placeholder drawn in code (`STORM_PUFFS` in `placeholderArt.ts`: calm, swelling up, hit); real art in build step 4, PixelLab. Its zap is the magic bolt |
 | Cloud floor (whole, coming apart) | placeholder drawn in code (`CLOUD_FLOOR` in `placeholderArt.ts`); real art in build step 4, PixelLab, (the sky under it is done, in `tiles-tower`) |
 | Gloom Knight mid-boss | new |

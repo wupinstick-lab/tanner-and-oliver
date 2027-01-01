@@ -255,7 +255,7 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
   characters, `assets-source/rocktopus/`: body, three rock plates, tentacle, pebble and ink).
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
-- Step 19, Dungeon 3: the tower's gates, statue, crystal and cloud floor (its tiles are done,
+- Step 19, Dungeon 3: the tower's cloud floor (its tiles, gates, statue and crystal are done,
   `tiles-tower` inside and `tiles-cloud-tower` outside), storm puff, Gloom Knight.
 - Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
 - Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,
@@ -339,7 +339,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     - [ ] Try blocking on a phone: is turning to face a bolt with the joystick fair?
   - [ ] Build step 4: art
     - [x] The tower's look (A, "Gloom purple", grey edge cloud on the roof only) and `tiles-tower`
-    - [ ] Gates, bolt statue, storm crystal, storm puff, cloud floor
+    - [x] Gates, pegs, violet chained doors, bolt statue, storm crystal (`test-shield`)
+    - [ ] Storm puff, cloud floor
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

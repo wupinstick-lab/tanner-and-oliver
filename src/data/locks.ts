@@ -80,6 +80,10 @@ export const LOCK_LOOKS = {
   chain_door_n: wallDoor('chain-door-n', 32, 32),
   chain_door_s: wallDoor('chain-door-s', 32, 16),
   chain_door_e: wallDoor('chain-door-e', 16, 32),
+  /** The Cloud Tower's, with a violet gem; the big one takes the Hat Key. */
+  chain_door_violet_n: wallDoor('chain-door-violet-n', 32, 32),
+  chain_door_violet_e: wallDoor('chain-door-violet-e', 16, 32),
+  chain_door_violet_big: wallDoor('chain-door-violet-big', 48, 32),
   /** The big door to King Croakwart's pond, opened with the Croak Key (north wall). */
   big_door: wallDoor('big-door', 48, 32),
   /** The same big door in the dungeon kit: three panels under a gold chain cross. */
