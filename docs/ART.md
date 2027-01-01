@@ -48,7 +48,10 @@ Every dungeon is built from one kit, the Dungeon pack's sample dungeon rooms
 (`dungeon-pack-full_version/legacy/legacy_tiles/atlas_x16.png`), snapped by `build.py` to
 that dungeon's ramps: Thornroot Hollow (D1) in Wood, with iron in Stone; the Gloomstone Mines
 (D2) in Stone; the Hero's Shrine in Stone with its floor and statues a step lighter (into White
-feathers), a blue rug and blue flames; Dungeon 3 picks its own when it's built. A room is a box seen from 3/4 view: a bright floor sunk
+feathers), a blue rug and blue flames; Morty's Cloud Tower (D3) in Gloom purple, the
+walls a step darker than the floor, with cloud-white trim, gold stars, gold-framed windows on the
+night (`#1e1a36`) and purple rugs (grey edge cloud on the roof only: the white cloud is floor to
+walk on). A room is a box seen from 3/4 view: a bright floor sunk
 between darker walls, with near-black beyond. A one-screen room (20x11) keeps 3 rows for
 the north wall and 1 tile for each other side. Reference mock-up:
 `assets-source/maps/thornroot-hub-brown.png`; plan and tile ids: `docs/plans/dungeon-style.md`.

@@ -1102,8 +1102,15 @@ they're done, and keep this section in sync with it.
   once all burn (`tickGloom` in `systems/gloom.ts`, `GLOOM_FALL_MS`, `GLOOM_LIFT_MS`), and like a
   dark room it can't be entered without the lantern. A Tiled `gust` rectangle (optional `torches`
   "a,b", else all) blows them out each time the leader steps in. Placeholder art (`CLOUD_FLOOR`).
-  Test map: `test-cloud.tmj` (no door; `assets-source/maps/test-cloud.py`; deep water stands in
-  for the sky). Next: step 4, the art.
+  Test map: `test-cloud.tmj` (no door; `assets-source/maps/test-cloud.py`). Build step 4,
+  the art, is under way. The tower's look is A, "Gloom purple", with look C's grey edge cloud on the
+  roof only (`assets-source/maps/tower-options.png`; the white cloud is floor to walk on).
+  `tiles-tower` is made (`build.py` `tower()`): the Dungeon pack kit in Stone turned purple
+  (`TOWER_FLOOR`, `TOWER_WALL`), a rug, stairs (one row, repeats down) and a brazier column, plus
+  windows, a star brick, night sky, sky clouds and the `Edge cloud` corner terrain drawn by
+  `assets-source/objects/tower/make.py`. `assets-source/maps/tower-tiles.py` laid `test-cloud` with
+  it, and draws a hall and a roof to look at (`tower-tiles-check.png`). Next: gates, bolt statue,
+  storm crystal, storm puff, cloud floor.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
@@ -1172,7 +1179,7 @@ they're done, and keep this section in sync with it.
   `boomerang-spin.png` (128x16, 8 frames turning clockwise, made only by mirroring and quarter
   turns, with an atlas JSON; `BOOMERANG_FRAMES`, 24 fps) and a comparison board. No glow. The old PixelLab wood boomerang and `clean.py` are kept beside it.
   Later: a Zelda-style scroll at path edges instead of the fade. Tiles still
-  needed: dungeon tiles for D3 (`tiles-tower`, from the Dungeon pack kit), ambient flower animation. Art still to make: the other enemies in the STORY.md roster (storm
+  needed: ambient flower animation. Art still to make: the other enemies in the STORY.md roster (storm
   puff; pack picks or PixelLab), the Gloom Knight. Dungeon 2's
   enemies are drawn and in the game since build step 5 (PixelLab Custom characters, in ART.md
   colours; sheets packed by `assets-source/pack-d2-enemies.py`):
