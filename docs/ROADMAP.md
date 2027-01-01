@@ -347,6 +347,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 6: the Gloom Knight
     - [x] How he fights (`test-boss-3`)
     - [x] His art: look B, "horns and plume" (PixelLab)
+  - [x] Build step 7: rooms 7 to 10, the dark floor and the landing over it
+    (`tower-dark-srw.py`), played through on PC by script 2027-01-01
+    - [ ] Try them on a phone (pulling the bookcase, the knight in his own hall)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

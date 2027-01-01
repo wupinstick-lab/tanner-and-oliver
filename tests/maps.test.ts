@@ -1129,6 +1129,9 @@ describe('test-dark', () => {
       'test-dark',
       'test-enemies-2-dark',
       'test-wisp',
+      'tower-dark',
+      'tower-knight',
+      'tower-library',
     ]);
     const door = room.objects.doors[0]!;
     expect(isWalkable(room, door.x + door.width / 2, door.y + door.height / 2)).toBe(true);
@@ -1893,7 +1896,7 @@ describe('Gloomstone Mines, room 11', () => {
   });
 });
 
-describe("Morty's Cloud Tower, rooms 1 to 6 and the pantry", () => {
+describe("Morty's Cloud Tower, rooms 1 to 10 and the pantry", () => {
   const T = TILE_SIZE;
   const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
   const boxOf = ({ x, y }: Point) => boxAtFeet(x, y, body.width, body.height);
@@ -2019,11 +2022,10 @@ describe("Morty's Cloud Tower, rooms 1 to 6 and the pantry", () => {
 
   const ALL = keys.filter((k) => k.startsWith('tower-'));
 
-  it('is lit, greets the boys past the door and has a way on and back in every room', () => {
-    expect(ALL).toHaveLength(7);
+  it('greets the boys past the door and has a way on and back in every room', () => {
+    expect(ALL).toHaveLength(11);
     for (const key of ALL) {
       const room = rooms[key];
-      expect(room.dark, key).toBe(false);
       const greeting = room.objects.triggers.find((t) => t.flag.endsWith('_arrive'))!;
       const start = spawnOf(key, MAPS[key].defaultSpawn);
       expect(greeting.dialogueId, key).toBeDefined();
@@ -2053,7 +2055,17 @@ describe("Morty's Cloud Tower, rooms 1 to 6 and the pantry", () => {
         'terrace pantry',
         'cloudwalk terrace',
         'crossfire terrace',
+        'crossfire dark',
         'pantry terrace',
+        'dark crossfire',
+        'dark library',
+        'dark knight',
+        'library dark',
+        'knight dark',
+        'knight landing',
+        'landing knight',
+        'landing gate',
+        'gate landing',
       ].sort(),
     );
   });
@@ -2076,15 +2088,128 @@ describe("Morty's Cloud Tower, rooms 1 to 6 and the pantry", () => {
     }
   });
 
-  it('fogs the back stairs until the Gloom Knight is beaten, and the stairs to room 7 for now', () => {
+  it('fogs the back stairs up to room 10 until the Gloom Knight is beaten', () => {
     expect(rooms['tower-gate'].objects.fogWalls.map((w) => w.flag)).toEqual([
       'tower_knight_beaten',
     ]);
-    expect(rooms['tower-crossfire'].objects.fogWalls.map((w) => w.flag)).toEqual([undefined]);
-    for (const key of ['tower-gate', 'tower-crossfire'] as const) {
-      const look = rooms[key].objects.inspects.find((i) => i.dialogueId === 'tower_fog_stairs')!;
-      expect(rectsOverlap(look, rooms[key].objects.fogWalls[0]!), key).toBe(true);
+    const [fog] = rooms['tower-gate'].objects.fogWalls;
+    const look = rooms['tower-gate'].objects.inspects.find(
+      (i) => i.dialogueId === 'tower_fog_stairs',
+    )!;
+    expect(rectsOverlap(look, fog!)).toBe(true);
+    expect(look.untilFlag).toBe('tower_knight_beaten');
+    const door = doorTo('tower-gate', 'tower-landing');
+    const start = spawnOf('tower-gate', 'entrance');
+    const solid = fixtures('tower-gate');
+    expect(reaches(dashFrom('tower-gate', start, [...solid, fog!]), door)).toBe(false);
+    expect(reaches(dashFrom('tower-gate', start, solid), door)).toBe(true);
+  });
+
+  describe('the dark landing', () => {
+    const { torches, torchGates, locks } = rooms['tower-dark'].objects;
+    const start = spawnOf('tower-dark', 'south-door');
+    const lock = boxAtFeet(locks[0]!.x, locks[0]!.y, 32, 32);
+
+    it('opens the library once both torches are lit, and the knight with Small Key 3', () => {
+      expect(torchGates).toHaveLength(1);
+      expect([...torchGates[0]!.torches].sort()).toEqual(torches.map((t) => t.flag).sort());
+      expect(torches).toHaveLength(2);
+      expect(locks[0]).toMatchObject({
+        look: 'chain_door_violet_n',
+        opener: { kind: 'small_key' },
+      });
+      const first = dashFrom('tower-dark', start, [...torchGates, lock]);
+      for (const torch of torches) {
+        expect(reaches(first, grow(foot(torch), 4)), torch.name).toBe(true);
+      }
+      expect(reaches(first, doorTo('tower-dark', 'tower-library'))).toBe(false);
+      expect(reaches(first, doorTo('tower-dark', 'tower-knight'))).toBe(false);
+      const lit = dashFrom('tower-dark', start, [lock]);
+      expect(reaches(lit, doorTo('tower-dark', 'tower-library'))).toBe(true);
+      expect(reaches(lit, doorTo('tower-dark', 'tower-knight'))).toBe(false);
+      expect(rooms['tower-library'].objects.chests.map((c) => c.contents.kind)).toEqual([
+        'small_key',
+      ]);
+    });
+  });
+
+  describe('the library', () => {
+    const room = rooms['tower-library'];
+    const { torches, torchGates, cracked, blocks, chests } = room.objects;
+    const start = spawnOf('tower-library', 'east-door');
+    const torch = (name: string) => grow(foot(torches.find((t) => t.name === name)!), 4);
+    const size = BLOCK_LOOKS.bookcase.tiles * T;
+    const shelf: Rect = { x: blocks[0]!.x, y: blocks[0]!.y, width: size, height: size };
+    const shut = [...torchGates, ...cracked];
+    // What the game keeps a block out of besides walls.
+    const stops = [...shut, ...torches.map((t) => foot(t))];
+
+    it('keeps the key behind all four torches: two in plain sight, one behind a cracked wall', () => {
+      expect(torches).toHaveLength(4);
+      expect([...torchGates[0]!.torches].sort()).toEqual(torches.map((t) => t.flag).sort());
+      const first = dashFrom('tower-library', start, [...shut, shelf]);
+      const near = torches.filter((t) => reaches(first, torch(t.name)));
+      expect(near.map((t) => t.name).sort()).toEqual(['corner', 'door']);
+      const key = grow(foot(chests[0]!, 14, 10), 4);
+      expect(reaches(first, key)).toBe(false);
+      expect(reaches(dashFrom('tower-library', start, cracked), key)).toBe(true);
+      expect(cracked[0]!.look).toBe('tower_wall');
+      expect(reaches(dashFrom('tower-library', start, [...torchGates, shelf]), torch('wall'))).toBe(
+        true,
+      );
+      expect(room.objects.liftables.some((l) => l.look === 'pot')).toBe(true);
+    });
+
+    it('makes Tanner pull the loose bookcase out, two tiles, to get at the torch behind it', () => {
+      expect(blocks.map((b) => b.look)).toEqual(['bookcase']);
+      expect(blocks[0]!.flag).toBeUndefined();
+      // Stuck in its nook: it goes neither sideways nor further in.
+      for (const way of ['left', 'right', 'up'] as const) {
+        expect(canSlideTo(pushedTo(shelf, way, T), room, stops), way).toBe(false);
+      }
+      let at = shelf;
+      const behind = () =>
+        reaches(walkFrom(room, start, [...shut, ...fixtures('tower-library'), at]), {
+          ...torch('bookcase'),
+        });
+      expect(behind()).toBe(false);
+      for (const done of [false, true]) {
+        const feet = { x: at.x + size / 2, y: at.y + size + BOY_BODY_HEIGHT };
+        expect(canPull(at, feet, body, 'up', room, stops)).toBe(true);
+        at = pulledTo(at, 'up', T);
+        expect(behind()).toBe(done);
+      }
+    });
+  });
+
+  it("shuts the knight's hall both ways until he's beaten, and lights it again upstairs", () => {
+    const { enemies, clearGates } = rooms['tower-knight'].objects;
+    expect(enemies).toHaveLength(1);
+    expect(enemies[0]).toMatchObject({
+      enemyId: 'gloom_knight',
+      untilFlag: 'tower_knight_beaten',
+    });
+    expect(clearGates.map((g) => g.flag)).toEqual(['tower_knight_beaten', 'tower_knight_beaten']);
+    for (const target of ['tower-dark', 'tower-landing'] as const) {
+      const door = doorTo('tower-knight', target);
+      const start = spawnOf('tower-knight', 'south-door');
+      expect(reaches(dashFrom('tower-knight', start, clearGates), door), target).toBe(false);
+      expect(reaches(dashFrom('tower-knight', start, []), door), target).toBe(true);
     }
+    const dark = ALL.filter((key) => rooms[key].dark);
+    expect(dark).toEqual(['tower-dark', 'tower-library', 'tower-knight']);
+  });
+
+  it('makes the upper landing a safe room, its big door waiting for the Hat Key', () => {
+    const { enemies, locks, liftables } = rooms['tower-landing'].objects;
+    expect(enemies).toEqual([]);
+    expect(liftables.length).toBeGreaterThanOrEqual(4);
+    expect(locks).toHaveLength(1);
+    expect(locks[0]).toMatchObject({
+      look: 'chain_door_violet_big',
+      opener: { kind: 'item', item: 'hat_key' },
+      flag: ITEMS.hat_key.usedUpBy,
+    });
   });
 
   describe('the bolt gallery', () => {

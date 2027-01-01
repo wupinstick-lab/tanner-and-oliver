@@ -99,6 +99,14 @@ export const ITEMS = {
     icon: 'item-tentacle-key',
     usedUpBy: 'door_gloomstone_beetles_north',
   },
+  hat_key: {
+    id: 'hat_key',
+    name: 'Hat Key',
+    description: "Opens the big door in Morty's Cloud Tower. Even his key has a hat.",
+    flag: 'has_hat_key',
+    icon: 'item-hat-key',
+    usedUpBy: 'door_tower_landing_north',
+  },
   glow_stone_2: {
     id: 'glow_stone_2',
     name: 'Glow Stone',

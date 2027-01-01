@@ -25,11 +25,16 @@ import {
 } from './dungeon2';
 import { FIRST_WISP, FOGGY_PASS_ARRIVE, FOGGY_PEAK_ARRIVE, PEAK_FOG_LIFTED } from './foggy';
 import {
+  TOWER_BIG_DOOR_LOCKED,
   TOWER_CLOUDWALK,
   TOWER_CROSSFIRE,
+  TOWER_DARK,
   TOWER_FOG_STAIRS,
   TOWER_GALLERY,
   TOWER_GATE,
+  TOWER_KNIGHT,
+  TOWER_LANDING,
+  TOWER_LIBRARY,
   TOWER_PANTRY,
   GLOOM_KNIGHT_DEFEATED,
   TOWER_PORTRAIT,
@@ -201,6 +206,11 @@ export const DIALOGUES = {
   tower_cloudwalk: TOWER_CLOUDWALK,
   tower_crossfire: TOWER_CROSSFIRE,
   tower_pantry: TOWER_PANTRY,
+  tower_dark: TOWER_DARK,
+  tower_library: TOWER_LIBRARY,
+  tower_knight: TOWER_KNIGHT,
+  tower_landing: TOWER_LANDING,
+  tower_big_door_locked: TOWER_BIG_DOOR_LOCKED,
   gloom_knight_defeated: GLOOM_KNIGHT_DEFEATED,
   first_wisp: FIRST_WISP,
   peak_fog_lifted: PEAK_FOG_LIFTED,

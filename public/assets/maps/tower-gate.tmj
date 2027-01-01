@@ -1050,6 +1050,49 @@
        "value": "tower_gate"
       }
      ]
+    },
+    {
+     "height": 8,
+     "id": 17,
+     "name": "north-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "tower-landing"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "back-stairs"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 32,
+     "x": 240,
+     "y": 16
+    },
+    {
+     "height": 0,
+     "id": 18,
+     "name": "north-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 256,
+     "y": 60
     }
    ],
    "opacity": 1,
@@ -1293,7 +1336,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 17,
+ "nextobjectid": 19,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

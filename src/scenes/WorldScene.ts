@@ -297,6 +297,8 @@ const FIREFLY_DEPTH = GLOW_DEPTH + 0.1;
 const CHEST_BUBBLE_GAP = 2;
 /** Tiled leaves empty cells as index -1 in Phaser's layer data. */
 const EMPTY_TILE = -1;
+/** A knock back's last push still shows this many frames after its time is up. */
+const KNOCK_TAIL_FRAMES = 2;
 
 /** Passed to scene.restart() when the boys walk through a door, or by a cutscene. */
 export interface WorldSceneData {
@@ -379,6 +381,8 @@ export class WorldScene extends Phaser.Scene {
   private controls!: Controls;
   private boys!: Record<BoyId, Boy>;
   private enemies: Enemy[] = [];
+  /** Solid things standing in the room (torches, orbs, pots...), which also stop a pushed block. */
+  private standing: Phaser.GameObjects.GameObject[] = [];
   /** What enemies bump into: the walls, blockers and gaps (kept for slimes a boss croaks up). */
   private enemyWalls: Phaser.Types.Physics.Arcade.ArcadeColliderType[] = [];
   /** Pits stop walking enemies; flying ones (bats) pass over. */
@@ -458,6 +462,8 @@ export class WorldScene extends Phaser.Scene {
    * to) a doorway never bounces the boys straight back.
    */
   private doorsArmed = false;
+  /** Frames in which a knock back may still have moved the leader (see `checkDoors`). */
+  private knockedFrames = 0;
 
   constructor() {
     super('World');
@@ -476,6 +482,7 @@ export class WorldScene extends Phaser.Scene {
     this.teamInvulnerability = createInvulnerability();
     this.hitThisSwing.clear();
     this.doorsArmed = false;
+    this.knockedFrames = 0;
     this.lean = undefined;
     this.pullMs = 0;
     this.liftMs = 0;
@@ -552,6 +559,8 @@ export class WorldScene extends Phaser.Scene {
       objects.fogWalls.filter((wall) => fogStands(wall, has, enemySpots.length > 0)),
     );
     blockers.push(...this.fogWalls.solids);
+    const pushed = new Set<unknown>(this.puzzle.solids);
+    this.standing = blockers.filter((thing) => !pushed.has(thing));
     this.talkBubble = this.add
       .image(0, 0, 'talk-bubble')
       .setOrigin(0.5, 1)
@@ -1162,6 +1171,7 @@ export class WorldScene extends Phaser.Scene {
     return [
       ...doors,
       ...this.fogWalls.spots,
+      ...this.standingSpots(),
       ...boys.map((boy) => boxAtFeet(boy.sprite.x, boy.sprite.y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT)),
       ...this.enemies.map((enemy) => enemy.hurtbox),
       ...npcs.map((npc) => boxAtFeet(npc.x, npc.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT)),
@@ -1173,6 +1183,15 @@ export class WorldScene extends Phaser.Scene {
       ...this.carts.resting,
       ...this.carts.rolling.map(({ box }) => box),
     ];
+  }
+
+  /** Where the room's solid things stand now; a broken or lifted one has no body left. */
+  private standingSpots(): Rect[] {
+    return this.standing.flatMap((thing) => {
+      const body = thing.body as Phaser.Physics.Arcade.StaticBody | null | undefined;
+      if (!body?.enable) return [];
+      return [{ x: body.x, y: body.y, width: body.width, height: body.height }];
+    });
   }
 
   private tickTimers(delta: number): void {
@@ -1708,8 +1727,15 @@ export class WorldScene extends Phaser.Scene {
    */
   private checkDoors(): boolean {
     const { x, y } = this.leader.sprite;
-    const door = doorAt(this.room.objects.doors, x, y);
-    if (this.leader.knockbackMs > 0 && door) this.doorsArmed = false;
+    // Feet pressed against the map's far edge are on its last pixel, still in an edge door.
+    const { widthPx, heightPx, objects } = this.room;
+    const door = doorAt(objects.doors, Math.min(x, widthPx - 1), Math.min(y, heightPx - 1));
+    // The knock's last push moves him after its time is up, and shows a frame later still.
+    if (this.leader.knockbackMs > 0) this.knockedFrames = KNOCK_TAIL_FRAMES + 1;
+    if (this.knockedFrames > 0) {
+      this.knockedFrames--;
+      if (door) this.doorsArmed = false;
+    }
     if (!this.doorsArmed) {
       this.doorsArmed = door === undefined;
       return false;

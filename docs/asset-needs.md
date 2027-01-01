@@ -133,6 +133,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 | Cloud floor (D3) | **done 2027-01-01**: `sprites/cloud-floor*` | no match - PixelLab texture (overworld / tileset_3 16-53 are small single clouds, not ground) |
 | King Croakwart | made (`assets-source/king-croakwart/`) | keep ours |
 | Rocktopus | none (new) | no match - made with PixelLab (`sprites/rocktopus-*`) |
+| Bookcase to pull (D3 library) | **done 2027-01-01**: `sprites/bookcase` and `tiles-tower` | used: interior / tileset_B 168-169, 184-185 (shelf of books), and market / tileset_B 216, 217, 220 (books). Also looked at: dungeon / tileset_1 34-37 (reads as an organ), interior / tileset_C shelves (empty or dishes) |
 | Gloom Knight | **done 2027-01-01**: `sprites/gloom-knight-*` | no match (fire-dungeon / tileset_C 216-250, a horned knight statue, is only one still tile); made with PixelLab |
 | Morty Muks | made | keep ours |
 | Training dummy (sword tutorial, optional) | none | hero / mz-characters 4-9 |

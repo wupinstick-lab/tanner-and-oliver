@@ -34,6 +34,8 @@ export const BLOCK_LOOKS = {
   stump: { texture: 'stump', tiles: 1 },
   /** A sun-bleached stump washed up on Pebble Cove's sandbar. */
   driftwood: { texture: 'driftwood', tiles: 1 },
+  /** The loose bookcase in Morty's library (Dungeon 3), 2x2 tiles: Tanner pulls it out. */
+  bookcase: { texture: 'bookcase', tiles: 2 },
 } as const satisfies Record<string, BlockLookDef>;
 
 /** Floor switches and gates (painted in docs/ART.md colours; assets-source/objects/shrine). */

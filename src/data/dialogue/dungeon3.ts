@@ -28,7 +28,7 @@ export const TOWER_PORTRAIT: Conversation = {
   ],
 };
 
-/** Stairs full of Gloom fog: the hall's back stairs, and for now the ones on from room 6. */
+/** The great hall's back stairs, full of Gloom fog until the knight is beaten. */
 export const TOWER_FOG_STAIRS: Conversation = {
   lines: [
     {
@@ -96,6 +96,57 @@ export const TOWER_PANTRY: Conversation = {
       text: 'A secret snack room! Morty hides his snacks. From who? He lives alone.',
     },
     { speaker: 'tanner', text: 'We could leave him a thank-you note. After one drumstick.' },
+  ],
+};
+
+/** Room 7: up the stairs into the dark. */
+export const TOWER_DARK: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Morty turned all the lights off. Who lives like this?' },
+    { speaker: 'tanner', text: 'Maybe he walks into things and THAT is why he is grumpy.' },
+    { speaker: 'oliver', text: "I see two torches. Let's light them both. And mind the hole." },
+  ],
+};
+
+/** Room 8: Morty's library, and a bookcase that has been moved before. */
+export const TOWER_LIBRARY: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: '"How To Be Scary." "How To Be Scarier." "Making Friends."' },
+    { speaker: 'tanner', text: 'That last one still has the price on it.' },
+    { speaker: 'oliver', text: 'There are scrape marks on the floor by one of the bookcases.' },
+    { speaker: 'tanner', text: 'Somebody pulled it out. Somebody strong. Like me!' },
+  ],
+};
+
+/** Room 9: the armour in the hall turns its head. */
+export const TOWER_KNIGHT: Conversation = {
+  lines: [
+    { speaker: 'tanner', text: 'Cool armour! Do you think anybody is in it?' },
+    { speaker: 'gloom-knight', text: 'NOBODY... IS... IN... HERE.' },
+    { speaker: 'oliver', text: 'That is exactly what somebody would say!' },
+    { speaker: 'tanner', text: "That's a big sword. I bet it gets stuck if he misses." },
+  ],
+};
+
+/** Room 10: a light room at last, and the door to the roof. */
+export const TOWER_LANDING: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Light! Lovely, lovely light.' },
+    { speaker: 'tanner', text: 'And more stairs going down. I bet they go to the big hall.' },
+    { speaker: 'oliver', text: "So we don't have to do all that again? Best stairs ever." },
+  ],
+};
+
+/** Room 10: the big door, without the Hat Key. */
+export const TOWER_BIG_DOOR_LOCKED: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'The biggest door yet, and the keyhole is shaped like a hat.' },
+    {
+      byBoy: {
+        tanner: 'I tried my head. It does not fit.',
+        oliver: 'So somewhere there is a key wearing a hat. Of course there is.',
+      },
+    },
   ],
 };
 

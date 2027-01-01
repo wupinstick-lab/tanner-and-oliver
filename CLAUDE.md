@@ -1127,7 +1127,7 @@ they're done, and keep this section in sync with it.
   block plugs the one-tile neck over the sky, so only Tanner gets through, and it shields him
   from the statues; the timed storm crystal sinks the pegs over a gap Oliver dashes, and a
   trigger past them (`trigger_tower_crossfire_over`, the gate's `stays_open_flag`) keeps them down
-  so the way back from room 7 is never shut. Its stairs up are a fog wall until step 7. All lit,
+  so the way back from room 7 is never shut. Its stairs up lead to room 7. All lit,
   one sheet, dungeon `tower`, drafted by `assets-source/maps/tower-srw.py`; edit the rooms in
   Tiled from now on. New: cracked look `tower_wall`, the `shield` hint (done by blocking), the
   portrait and pantry furniture at the end of `tiles-tower`, lines in
@@ -1147,7 +1147,20 @@ they're done, and keep this section in sync with it.
   characters, the armour (walk and swing in four directions, 64x56 frames, feet on row 52) and the
   fog (a drift loop, 40x40), packed by `assets-source/gloom-knight/pack.py`, which also cuts the
   helmet, empty suit and heap. His sword is always its own picture (hand-painted, `paint.py`
-  there), so it can stay stuck in the floor. Step 6 is done. Next: step 7.
+  there), so it can stay stuck in the floor. Step 6 is done.
+  Build step 7, rooms 7 to 10 (`assets-source/maps/tower-dark-srw.py`, which imports
+  `tower-srw.py`; edit the rooms in Tiled from now on): `tower-dark` (up crossfire's stairs, two
+  fog wisps, two torches open the gate west, the small-key door north), `-library` (four torches
+  open Small Key 3's alcove: two in plain sight, one behind a cracked `tower_wall`, one in a nook
+  behind a loose bookcase, block look `bookcase`, 2x2, that only comes out by pulling it two tiles),
+  `-knight` (the Gloom Knight, `until_flag` and two clear gates on `tower_knight_beaten`, which
+  also lifts the fog off the great hall's back stairs) and the lit `-landing` (safe; the back
+  stairs down to the hall, and the violet big door with nothing behind it until step 8). Rooms 7
+  to 9 are dark. Item `hat_key` (`has_hat_key`) is listed with its icon; its chest comes in step 8.
+  Two rules changed in WorldScene for every room: a pushed or pulled block is stopped by anything
+  solid standing there (`standingSpots`: torches, orbs, statues, pots), not only walls, and a
+  knock back onto a door never counts as walking through it, its last push included
+  (`KNOCK_TAIL_FRAMES`). Next: step 8.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
