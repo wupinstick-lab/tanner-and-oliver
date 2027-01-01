@@ -31,6 +31,7 @@ import {
 import { isHintId, type HintId } from '../data/hints';
 import { LIFTABLE_LOOKS, type LiftableLook } from '../data/liftables';
 import { isTileAligned, tileAtBase } from './vines';
+import type { BoltStatueSpot } from './bolts';
 import { railProblem, type Rail, type RailPoints } from './rails';
 import { DEFAULT_VINE_LOOK, VINE_LOOKS, type VineLook } from '../data/vines';
 import { isUpDown, type LogLane } from './logs';
@@ -196,10 +197,6 @@ export interface SwitchSpot {
   y: number;
 }
 
-/**
- * A glow-bulb orb on a pedestal (placed by the middle of its base), switched on by a hit.
- * Without `timerMs` it sets its flag for good; with it, its gates open for that long.
- */
 /** A rail (a mine cart's path). `drawn` false when the map's own tiles show the rails. */
 export interface RailSpot extends Rail {
   drawn: boolean;
@@ -213,9 +210,15 @@ export interface LeverSpot {
   y: number;
 }
 
+/**
+ * A glow-bulb orb on a pedestal (placed by the middle of its base), switched on by a hit.
+ * Without `timerMs` it sets its flag for good; with it, its gates open for that long.
+ */
 export interface OrbSpot {
   flag: FlagName;
   timerMs?: number;
+  /** A storm crystal: only a bolt bounced off the shield lights it (docs/plans/dungeon-3.md 2.2). */
+  needsBolt?: true;
   x: number;
   y: number;
 }
@@ -385,6 +388,7 @@ export interface RoomObjects {
   blocks: BlockSpot[];
   switches: SwitchSpot[];
   orbs: OrbSpot[];
+  boltStatues: BoltStatueSpot[];
   gates: GateSpot[];
   clearGates: ClearGateSpot[];
   /** Walls of Gloom fog: gone once their flag is set, if they have one. */
@@ -566,6 +570,22 @@ function glowOf(obj: TiledObject, where: string): GlowSpot | undefined {
   return { color, size, ...middleOf(obj) };
 }
 
+/** A statue fires along its `direction`, or `aims` at the leader: one or the other. */
+function boltStatueOf(obj: TiledObject, where: string): BoltStatueSpot {
+  const lane = stringProp(obj, 'direction', where, isFacing);
+  const aims = boolProp(obj, 'aims', where) ?? false;
+  if ((lane !== undefined) === aims)
+    fail(where, 'a bolt_statue needs a direction or aims, not both');
+  return {
+    aim: lane ?? 'leader',
+    intervalMs: countProp(obj, 'interval_ms', where) ?? fail(where, 'needs interval_ms'),
+    offsetMs: countProp(obj, 'offset_ms', where),
+    flag: stringProp(obj, 'flag', where, isFlagName),
+    x: obj.x,
+    y: obj.y,
+  };
+}
+
 /** A chest holds an `item_id` or some `coins`, never both. */
 function chestContents(obj: TiledObject, where: string): ChestContents {
   const item = stringProp(obj, 'item_id', where, isItemId);
@@ -600,6 +620,12 @@ function lockOpener(
   };
 }
 
+/** What sort of thing opens a gate, so one flag never mixes two sorts. */
+function openerKind(opener: SwitchSpot | OrbSpot): string {
+  if ('hidden' in opener) return 'switch';
+  return opener.needsBolt ? 'storm crystal' : 'orb';
+}
+
 /**
  * Turns a map's Objects layer into typed spawns, doors, NPCs, enemies, pickups, chests,
  * gaps, blocks, switches, gates, torches, glows, triggers and things to look at. Throws
@@ -619,6 +645,7 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     blocks: [],
     switches: [],
     orbs: [],
+    boltStatues: [],
     gates: [],
     clearGates: [],
     fogWalls: [],
@@ -718,9 +745,13 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
         out.orbs.push({
           flag: requiredProp(obj, 'flag', where, isFlagName),
           timerMs: countProp(obj, 'timer_ms', where),
+          ...(boolProp(obj, 'needs_bolt', where) ? { needsBolt: true as const } : {}),
           x,
           y,
         });
+        break;
+      case 'bolt_statue':
+        out.boltStatues.push(boltStatueOf(obj, where));
         break;
       case 'trigger': {
         const dialogueId = stringProp(obj, 'dialogue_id', where, isDialogue);
@@ -1011,15 +1042,23 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   const torchNames = out.torches.map((t) => t.name);
   const twin = torchNames.find((n, i) => torchNames.indexOf(n) !== i);
   if (twin) fail(mapName, `two torches are called "${twin}"`);
+  const statueFlags = out.boltStatues.flatMap((s) => s.flag ?? []);
+  const sameStatue = statueFlags.find((f, i) => statueFlags.indexOf(f) !== i);
+  if (sameStatue) fail(mapName, `two statues use the flag "${sameStatue}"`);
   const openers = [...out.switches, ...out.orbs];
-  const unopenable = out.gates.find((g) => !openers.some((s) => s.flag === g.flag));
-  if (unopenable) fail(mapName, `no switch or orb opens the gate with flag "${unopenable.flag}"`);
+  const shared = openers.find((o) => statueFlags.includes(o.flag));
+  if (shared) fail(mapName, `"${shared.flag}" is a statue's flag, so no switch or orb can use it`);
+  const unopenable = out.gates.find(
+    (g) => !openers.some((s) => s.flag === g.flag) && !statueFlags.includes(g.flag),
+  );
+  if (unopenable)
+    fail(mapName, `no switch, orb or statue opens the gate with flag "${unopenable.flag}"`);
   // One flag is one kind of puzzle: blocks on switches, a timed switch or an orb.
   for (const flag of new Set(openers.map((o) => o.flag))) {
     const kinds = new Set(
       openers
         .filter((o) => o.flag === flag)
-        .map((o) => `${'hidden' in o ? 'switch' : 'orb'} ${o.timerMs ?? 'for good'}`),
+        .map((o) => `${openerKind(o)} ${o.timerMs ?? 'for good'}`),
     );
     if (kinds.size > 1) fail(mapName, `the switches and orbs of "${flag}" must all work alike`);
   }
@@ -1030,8 +1069,8 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   const sameTrigger = triggerFlags.find((f, i) => triggerFlags.indexOf(f) !== i);
   if (sameTrigger) fail(mapName, `two triggers use the flag "${sameTrigger}"`);
   const flags = out.chests.map((c) => c.flag);
-  const shared = flags.find((f, i) => flags.indexOf(f) !== i);
-  if (shared) fail(mapName, `two chests use the flag "${shared}"`);
+  const sameChest = flags.find((f, i) => flags.indexOf(f) !== i);
+  if (sameChest) fail(mapName, `two chests use the flag "${sameChest}"`);
   const network = { rails: out.rails, points: out.railPoints };
   const railTrouble = railProblem(network, out.carts, out.levers, map.tilewidth);
   if (railTrouble) fail(mapName, railTrouble);

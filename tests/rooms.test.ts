@@ -129,6 +129,7 @@ describe('parseRoomObjects', () => {
       blocks: [],
       switches: [],
       orbs: [],
+      boltStatues: [],
       gates: [],
       torches: [],
       torchGates: [],
@@ -957,6 +958,40 @@ describe('dark rooms, torches and glows', () => {
     expect(() =>
       parseRoomObjects(makeMap([sw([flag, timer, bool('hidden', true)]), gate]), 'm'),
     ).toThrow(/hidden/);
+  });
+
+  it('reads bolt statues and storm crystals', () => {
+    const flag = str('flag', 'puzzle_test_shield_statue');
+    const every = { name: 'interval_ms', type: 'int', value: 2000 } as TiledProperty;
+    const put = (id: number, type: string, properties: TiledProperty[]): TiledObject => ({
+      id,
+      name: '',
+      type,
+      x: 24,
+      y: 40,
+      point: true,
+      properties,
+    });
+    const read = (...objects: TiledObject[]) => parseRoomObjects(makeMap(objects), 'm');
+    const lane = put(1, 'bolt_statue', [str('direction', 'left'), every, flag]);
+    const gate = { ...put(2, 'gate', [flag]), point: false, x: 32, y: 0, width: 16, height: 16 };
+    expect(read(lane, gate).boltStatues).toEqual([
+      { aim: 'left', intervalMs: 2000, offsetMs: undefined, flag: flag.value, x: 24, y: 40 },
+    ]);
+    const aims = put(1, 'bolt_statue', [bool('aims', true), every]);
+    expect(read(aims).boltStatues[0]).toMatchObject({ aim: 'leader', flag: undefined });
+    const crystal = put(3, 'orb', [flag, bool('needs_bolt', true)]);
+    expect(read(crystal, gate).orbs[0]?.needsBolt).toBe(true);
+
+    expect(() => read(put(1, 'bolt_statue', [every]))).toThrow(/direction or aims/);
+    expect(() =>
+      read(put(1, 'bolt_statue', [str('direction', 'up'), bool('aims', true), every])),
+    ).toThrow(/direction or aims/);
+    expect(() => read(put(1, 'bolt_statue', [str('direction', 'up')]))).toThrow(/interval_ms/);
+    expect(() => read(lane, { ...lane, id: 4 })).toThrow(/two statues/);
+    expect(() => read(lane, crystal)).toThrow(/statue's flag/);
+    // The boomerang lights an orb but not a crystal, so one flag can't be both.
+    expect(() => read(crystal, put(5, 'orb', [flag]))).toThrow(/work alike/);
   });
 
   it('reads small keys in chests and lying about, and doors they open', () => {

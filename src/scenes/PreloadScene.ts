@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser';
+import { BOLT_LOOKS } from '../data/bolts';
 import { BUILD_ID, withVersion } from '../core/assetVersion';
 import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
@@ -58,7 +59,12 @@ export class PreloadScene extends Phaser.Scene {
       );
     }
     // Atlases whose frames the game picks itself (no animations made for them).
-    for (const key of [BOMB_TEXTURE, EXPLOSION.texture, MIST_PUFFS.texture]) {
+    for (const key of [
+      BOMB_TEXTURE,
+      EXPLOSION.texture,
+      MIST_PUFFS.texture,
+      ...Object.values(BOLT_LOOKS).map((look) => look.texture),
+    ]) {
       this.load.atlas(key, `assets/sprites/${key}.png`, `assets/sprites/${key}.json`);
     }
     for (const key of MAP_TILESETS) this.load.image(key, `assets/tilesets/${key}.png`);
@@ -92,6 +98,7 @@ export class PreloadScene extends Phaser.Scene {
     }
     const stills = [
       TORCH_UNLIT,
+      ...Object.values(BOLT_LOOKS).map((look) => look.glow),
       ...CRYSTAL_TEXTURES,
       CRUMBLE_LOOKS.floor.texture,
       CRUMBLE_LOOKS.floor.cracked,
