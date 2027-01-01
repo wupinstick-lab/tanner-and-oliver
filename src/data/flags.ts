@@ -85,6 +85,12 @@ export const FLAGS = [
   'chest_test_boomerang_coins',
   'chest_test_enemies_boomerang',
   'puzzle_test_boomerang_orb',
+  'puzzle_test_shield_statue',
+  'puzzle_test_shield_crystal',
+  'puzzle_test_shield_timed',
+  'chest_test_shield_statue',
+  'chest_test_shield_crystal',
+  'chest_test_shield_boomerang',
   'pickup_test_boomerang_key',
   'pickup_thornroot_island_key',
   // Thornroot Hollow (Dungeon 1).

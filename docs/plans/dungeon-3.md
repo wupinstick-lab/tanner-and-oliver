@@ -1,7 +1,9 @@
 # Plan: ROADMAP step 19, Dungeon 3: Morty's Cloud Tower
 
 The shield, the Gloom Knight, Morty Muks, Glow Stone 3. **Status: approved** 2026-12-31,
-with the recommended answers in §9. Nothing here is built yet; next is build step 1 (§8).
+with the recommended answers in §9. Done: build step 1 (the shield, bolts,
+statues and storm crystals, `test-shield`; the statue and crystal are placeholder art in code).
+Next: step 2, the storm puff.
 
 Sources: `docs/STORY.md` (Dungeon 3, enemy roster, gating rules), `docs/ART.md` (Cloud Tower
 mood: stormy and magical, Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`;
@@ -88,8 +90,9 @@ the Past*, **the shield works by facing**:
 - A bolt that reaches him from the front (within about 60° either side of the way he faces)
   bounces off, with a clink, a spark and a flash of his `shield-raise` frame. From the side or
   behind it costs half a heart, with the usual knockback.
-- **Where it goes:** back at whoever fired it, if that enemy is in front of him; otherwise
-  straight ahead, the way he faces. The first makes fights forgiving, the second makes
+- **Where it goes:** back at the enemy that fired it, if that's in front of him; otherwise
+  straight ahead, the way he faces. A statue's bolt always goes straight ahead, or it could
+  never be aimed at a crystal. The first makes fights forgiving, the second makes
   puzzles something you can aim.
 - Both boys have it. It stops only magic: slimes, charges and falling rocks work as they do
   now, so no earlier area changes.

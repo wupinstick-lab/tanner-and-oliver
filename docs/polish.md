@@ -7,6 +7,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 ## Open
 
+- [ ] [shield] Oliver's second `shield-raise-armed` frame shows the sword more than the shield, so his block reads less clearly than Tanner's. Try holding the first frame, or redrawing the second.
 - [ ] [morty-lookout] Oliver takes the heart piece right at the map's top edge, so the piece held over his head is cut off a little and the "Piece of Heart!" banner covers him. Try the banner lower down when he's near the top of the screen.
 - [ ] [gloomstone-cave, test-boss-2] Rocktopus's pool is the kit's dark pit; paint it as crystal water (the plan's crystal pool), and make the mine tunnel out look like a tunnel, not a plain alcove.
 - [ ] [gloomstone-carts, gloomstone-beetles] the key doors and the big door are Thornroot's green-gem `chain_door_s`, `chain_door_e` and `chain_door_big`; cut mine ones with a cyan gem (`assets-source/objects/chain-door/cut.py`).

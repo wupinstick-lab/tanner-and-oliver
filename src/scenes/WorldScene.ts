@@ -152,6 +152,22 @@ import {
   THROW_MS,
 } from '../data/boomerang';
 import { throwDirection } from '../systems/boomerang';
+import { Bolts, type Bolt } from '../entities/Bolts';
+import { BoltStatues } from '../entities/BoltStatues';
+import {
+  BLOCK_MS,
+  BLOCK_NUDGE_MS,
+  BLOCK_NUDGE_SPEED,
+  BOLT_BOY_DAMAGE,
+  BOLT_DAMAGE,
+  BOLT_HEIGHT,
+  BOLT_KNOCKBACK_SPEED,
+  BOLT_STEP_PX,
+  BOUNCE_REACH,
+  SHIELD_HALF_ANGLE,
+} from '../data/bolts';
+import { clearShot } from '../systems/bolts';
+import { FACING_STEP, blocksBolt, bounceDirection, isShieldUp } from '../systems/shield';
 import { LOG_DAMAGE } from '../data/logs';
 import {
   CARRY_SPEED_FACTOR,
@@ -298,6 +314,8 @@ interface Boy {
   swingMs: number;
   /** Time left in the boomerang throw; he stands still meanwhile. */
   throwMs: number;
+  /** Time left holding the shield up after a block; he can walk and act meanwhile. */
+  blockMs: number;
   /** Time left being pushed back after getting hurt; input is ignored meanwhile. */
   knockbackMs: number;
   /** Time left in the current dash; 0 when not dashing. */
@@ -413,6 +431,10 @@ export class WorldScene extends Phaser.Scene {
   private logs!: RollingLogs;
   private spores!: SporeClouds;
   private boomerang!: Boomerang;
+  private bolts!: Bolts;
+  private boltStatues!: BoltStatues;
+  /** Storm crystals this swing has already clinked off. */
+  private clinkedThisSwing = new Set<OrbSpot>();
   /** What the boomerang has hit this flight (each enemy and orb only once). */
   private struck = new Set<object>();
   /** Drops and pickups riding back on the boomerang: left alone until it's caught. */
@@ -482,6 +504,9 @@ export class WorldScene extends Phaser.Scene {
     this.logs = new RollingLogs(this, objects.logs);
     this.spores = new SporeClouds(this);
     this.boomerang = new Boomerang(this);
+    this.bolts = new Bolts(this);
+    this.boltStatues = new BoltStatues(this, objects.boltStatues, state);
+    blockers.push(...this.boltStatues.solids);
     this.struck = new Set();
     this.fetching = new Set();
     blockers.push(...this.orbs.solids);
@@ -728,6 +753,7 @@ export class WorldScene extends Phaser.Scene {
     this.logs.update(delta);
     this.spores.update(delta);
     this.updateBoomerang(delta);
+    this.updateBolts(delta, occupied || gripping);
     this.checkEnemyTouch();
     for (const chicken of this.chickens) chicken.update(delta, this.leader.sprite);
     this.critters.update(delta, this.leader.sprite);
@@ -833,6 +859,7 @@ export class WorldScene extends Phaser.Scene {
       facing,
       swingMs: 0,
       throwMs: 0,
+      blockMs: 0,
       knockbackMs: 0,
       dashMs: 0,
       dashCooldownMs: 0,
@@ -971,6 +998,12 @@ export class WorldScene extends Phaser.Scene {
     if (boy.knockbackMs > 0 || boy.dashMs > 0) return;
     if (boy.swingMs > 0) {
       boy.sprite.setVelocity(0, 0);
+      return;
+    }
+    // A blocked bolt nudges him back; he keeps facing it, so the next one is blocked too.
+    if (boy.blockMs > BLOCK_MS - BLOCK_NUDGE_MS) {
+      const { x, y } = FACING_STEP[boy.facing];
+      boy.sprite.setVelocity(-x * BLOCK_NUDGE_SPEED, -y * BLOCK_NUDGE_SPEED);
       return;
     }
     const input = this.controls.direction();
@@ -1134,6 +1167,7 @@ export class WorldScene extends Phaser.Scene {
     tickInvulnerability(this.teamInvulnerability, delta);
     for (const boy of Object.values(this.boys)) {
       boy.swingMs = Math.max(0, boy.swingMs - delta);
+      boy.blockMs = Math.max(0, boy.blockMs - delta);
       boy.knockbackMs = Math.max(0, boy.knockbackMs - delta);
       boy.dashCooldownMs = Math.max(0, boy.dashCooldownMs - delta);
       if (boy.dashMs > 0) this.tickDash(boy, delta);
@@ -1304,6 +1338,7 @@ export class WorldScene extends Phaser.Scene {
     boy.swingMs = SWING_MS;
     this.hitThisSwing.clear();
     this.leversThisSwing.clear();
+    this.clinkedThisSwing.clear();
     boy.sprite.setVelocity(0, 0);
     boy.sprite.play(animationKey(armed.swing, boy.facing));
     events.emit('ability_used', { ability: 'attack' });
@@ -1323,7 +1358,13 @@ export class WorldScene extends Phaser.Scene {
     const state = getState();
     // A flagged vine (e.g. the woods entrance) is gone for good: save straight away.
     if (this.vines.cut(blade, state).flagged) saves.save(state);
-    for (const orb of this.orbs.hitBy(blade)) this.switchOrb(orb);
+    for (const orb of this.orbs.hitBy(blade)) {
+      if (!orb.needsBolt) this.switchOrb(orb);
+      else if (!this.clinkedThisSwing.has(orb)) {
+        this.clinkedThisSwing.add(orb);
+        this.burst(orb.x, orb.y - ORB_GLOW_HEIGHT, CLINK);
+      }
+    }
     for (const lever of this.carts.hitBy(blade)) {
       if (this.leversThisSwing.has(lever)) continue;
       this.leversThisSwing.add(lever);
@@ -1623,6 +1664,7 @@ export class WorldScene extends Phaser.Scene {
       const covered = (bx: number, by: number) => this.spotCovered(bx, by);
       const { x, y } = clearSpotAhead(this.room, spawn.x, spawn.y, spawn.facing ?? 'down', covered);
       reviveTeam(state, { x, y });
+      this.bolts.clear();
       this.leader.sprite.setPosition(x, y);
       // Beside the leader (to his left), unless that's under a shut gate or a block.
       const beside = spotBehind(this.room, x, y, 'right', FOLLOW_DISTANCE, covered);
@@ -2040,7 +2082,8 @@ export class WorldScene extends Phaser.Scene {
     for (const orb of this.orbs.hitBy(hit)) {
       if (this.struck.has(orb)) continue;
       this.struck.add(orb);
-      this.switchOrb(orb);
+      if (orb.needsBolt) this.burst(orb.x, orb.y - ORB_GLOW_HEIGHT, CLINK);
+      else this.switchOrb(orb);
       this.boomerang.turnBack();
     }
     for (const lever of this.carts.hitBy(hit)) {
@@ -2050,6 +2093,128 @@ export class WorldScene extends Phaser.Scene {
       this.boomerang.turnBack();
     }
     this.fetchWith(hit);
+  }
+
+  /** Statues fire, bolts fly on, and the leader's shield bounces those he faces. */
+  private updateBolts(delta: number, handsFull: boolean): void {
+    const middle = this.middleOf(this.leader);
+    this.boltStatues.update(
+      delta,
+      middle,
+      (from) => clearShot(from, middle, BOLT_STEP_PX, (p) => this.boltCanPass(p)),
+      (from, dir, statue) => this.bolts.fire(from, dir, { statue }),
+    );
+    this.bolts.update(delta, (bolt, hitbox) => {
+      if (this.boltHits(bolt, hitbox, handsFull)) return true;
+      if (this.boltCanPass(bolt)) return false;
+      this.burst(bolt.x, bolt.y, CLINK);
+      return true;
+    });
+  }
+
+  /** What a bolt meets on its way. True if that puts it out. */
+  private boltHits(bolt: Bolt, hitbox: Rect, handsFull: boolean): boolean {
+    if (!bolt.bounced && this.boltReachesLeader(bolt, hitbox, handsFull)) return true;
+    if (bolt.bounced && this.boltHitsEnemy(bolt, hitbox)) return true;
+    const orb = this.orbs.hitBy(hitbox)[0];
+    if (orb) {
+      if (bolt.bounced) this.switchOrb(orb);
+      this.burst(bolt.x, bolt.y, CLINK);
+      return true;
+    }
+    const statue = this.boltStatues.hitBy(hitbox);
+    if (!statue) return false;
+    const own = 'statue' in bolt.shooter && bolt.shooter.statue === statue;
+    // It only just left the statue that fired it.
+    if (own && !bolt.bounced) return false;
+    this.burst(bolt.x, bolt.y, CLINK);
+    const { flag } = statue.spot;
+    if (own && flag && !statue.asleep) {
+      const state = getState();
+      this.boltStatues.putToSleep(statue);
+      this.poof(bolt.x, bolt.y);
+      for (const spot of this.puzzle.openForGood(flag, state)) this.poof(spot.x, spot.y);
+      saves.save(state);
+    }
+    return true;
+  }
+
+  /**
+   * A bolt at the leader: his shield sends it off if he faces it with his hands free, and
+   * otherwise it hurts. Dashing or flickering, he lets it by. True if it went out on him.
+   */
+  private boltReachesLeader(bolt: Bolt, hitbox: Rect, handsFull: boolean): boolean {
+    const boy = this.leader;
+    if (boy.dashMs > 0 || !rectsOverlap(hitbox, this.hurtboxOf(boy))) return false;
+    if (this.shieldUp(handsFull) && blocksBolt(boy.facing, bolt.dir, SHIELD_HALF_ANGLE)) {
+      this.blockBolt(boy, bolt);
+      return false;
+    }
+    if (isInvulnerable(this.teamInvulnerability)) return false;
+    this.hurtLeader(BOLT_BOY_DAMAGE, {
+      x: boy.sprite.x - bolt.dir.x,
+      y: boy.sprite.y - bolt.dir.y,
+    });
+    return true;
+  }
+
+  /** The leader's shield is up whenever his hands are free (docs/plans/dungeon-3.md 2.1). */
+  private shieldUp(handsFull: boolean): boolean {
+    const boy = this.leader;
+    return isShieldUp({
+      hasShield: hasFlag(getState(), 'has_shield'),
+      swinging: boy.swingMs > 0,
+      dashing: boy.dashMs > 0,
+      throwing: boy.throwMs > 0,
+      lifting: this.liftMs > 0,
+      carrying: this.carrying,
+      gripping: handsFull || this.pullMs > 0,
+      knockedBack: boy.knockbackMs > 0,
+    });
+  }
+
+  private blockBolt(boy: Boy, bolt: Bolt): void {
+    this.burst(bolt.x, bolt.y, CLINK);
+    const middle = this.middleOf(boy);
+    const enemy = 'enemy' in bolt.shooter ? bolt.shooter.enemy : undefined;
+    const back = enemy && !enemy.defeated ? this.middleOfEnemy(enemy) : undefined;
+    const dir = bounceDirection(boy.facing, middle, back, SHIELD_HALF_ANGLE);
+    const from = { x: middle.x + dir.x * BOUNCE_REACH, y: middle.y + dir.y * BOUNCE_REACH };
+    this.bolts.bounce(bolt, from, dir);
+    boy.blockMs = BLOCK_MS;
+    const sheet = boy.art.armed?.block;
+    if (sheet) boy.sprite.play(animationKey(sheet, boy.facing));
+  }
+
+  private boltHitsEnemy(bolt: Bolt, hitbox: Rect): boolean {
+    const enemy = this.enemies.find(
+      (e) => !e.defeated && !e.passesThrough && rectsOverlap(hitbox, e.hurtbox),
+    );
+    if (!enemy) return false;
+    const knockback = {
+      x: bolt.dir.x * BOLT_KNOCKBACK_SPEED,
+      y: bolt.dir.y * BOLT_KNOCKBACK_SPEED,
+    };
+    this.damageEnemy(enemy, { damage: BOLT_DAMAGE, knockback });
+    this.burst(bolt.x, bolt.y, CLINK);
+    return true;
+  }
+
+  /** What stops a thrown pot stops a bolt, and so does a clear gate; it flies over pits. */
+  private boltCanPass({ x, y }: Point): boolean {
+    const ground = { x, y: y + BOLT_HEIGHT };
+    return (
+      this.throwCanPass(ground) &&
+      !this.clearGates.covers({ x: x - 1, y: ground.y - 2, width: 2, height: 2 })
+    );
+  }
+
+  private middleOf(boy: Boy): Point {
+    return { x: boy.sprite.x, y: boy.sprite.y - BOY_BODY_CENTER_Y };
+  }
+
+  private middleOfEnemy({ hurtbox: { x, y, width, height } }: Enemy): Point {
+    return { x: x + width / 2, y: y + height / 2 };
   }
 
   /** Hearts, coins, pickups (keys) and high fireflies the boomerang touches ride back with it. */
@@ -2174,6 +2339,12 @@ export class WorldScene extends Phaser.Scene {
     const body = boy.sprite.body as Phaser.Physics.Arcade.Body;
     const moving = body.velocity.x !== 0 || body.velocity.y !== 0;
     if (this.animateCarry(boy, moving)) return;
+    if (boy.blockMs > 0 && armed) {
+      const key = animationKey(armed.block, boy.facing);
+      // Started again only if he turns, so its last frame is held.
+      if (boy.sprite.anims.currentAnim?.key !== key) boy.sprite.play(key);
+      return;
+    }
     const sheet = this.leanSheet(armed, boy) ?? (moving && walk ? walk : idle);
     boy.sprite.play(animationKey(sheet, boy.facing), true);
   }
@@ -2243,6 +2414,7 @@ export class WorldScene extends Phaser.Scene {
     for (const boy of Object.values(this.boys)) {
       boy.sprite.setVelocity(0, 0);
       boy.swingMs = 0;
+      boy.blockMs = 0;
       boy.knockbackMs = 0;
       boy.sprite.setVisible(true);
       this.animateBoy(boy);
@@ -2303,6 +2475,7 @@ export class WorldScene extends Phaser.Scene {
     lights.push(...this.fireflies.lights());
     lights.push(...this.glowingBats(lights));
     lights.push(...this.glowingWisps());
+    lights.push(...this.bolts.lights());
     lights.push(...this.mapGlows());
     this.darkness.update(delta, lights);
   }

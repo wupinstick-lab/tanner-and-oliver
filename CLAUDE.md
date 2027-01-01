@@ -1067,7 +1067,24 @@ they're done, and keep this section in sync with it.
   (`FogWalls.lift`). The peak's `tower-fog` in front of the tower door uses it
   (`peak_fog_cleared`, `peak_fog_lifted`).
   Played through (checklist in `docs/plans/foggy.md` §6). Next: step 19, Dungeon 3: plan
-  `docs/plans/dungeon-3.md`, approved 2026-12-31 with the recommended answers; not started.
+  `docs/plans/dungeon-3.md`, approved 2026-12-31 with the recommended answers.
+- Dungeon 3 (ROADMAP step 19, in progress; plan `docs/plans/dungeon-3.md`). Build step 1, the
+  shield: no button, it's up whenever the leader's hands are free (`isShieldUp`) and stops magic
+  bolts that come from within `SHIELD_HALF_ANGLE` of the way he faces (`shield-raise-armed` frames,
+  sparks, a small nudge back); nothing else, so older areas are unchanged. A bounced bolt goes
+  back at the enemy that fired it if that's in front of him, otherwise straight ahead the way he
+  faces, which is always so for a statue's (`bounceDirection`): that's how one is aimed. From the
+  side or behind a bolt costs half a heart; a dash or the flicker lets it by. Bolts fly at
+  `BOLT_SPEED` over pits and fizzle on what stops a thrown pot, clear gates, orbs and statues;
+  bounced, they hurt enemies (`BOLT_DAMAGE`). Tiled `bolt_statue` point (middle of its base;
+  `interval_ms`, optional `offset_ms`): solid, fires along its `direction` or, with bool `aims`,
+  at the leader while it can see him, with a glow at its muzzle for `STATUE_WARN_MS` first. With a
+  `flag` (its own; no switch or orb may share it) its own bolt sent back puts it to sleep for good
+  and opens that flag's gates. A storm crystal is an `orb` with bool `needs_bolt`: only a bounced
+  bolt lights it, the sword and boomerang clink off. Pure logic in `systems/shield.ts` and
+  `systems/bolts.ts`, drawing in `entities/Bolts.ts` and `entities/BoltStatues.ts`, numbers in
+  `src/data/bolts.ts`; the statue and crystal are placeholders in `placeholderArt.ts`. Test map:
+  `test-shield.tmj` (no door; `assets-source/maps/test-shield.py`). Next: step 2, the storm puff.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

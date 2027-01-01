@@ -7,6 +7,7 @@ import {
   ORB_OFF,
   ORB_ON,
 } from '../data/blocks';
+import { STORM_CRYSTAL_OFF, STORM_CRYSTAL_ON } from '../data/bolts';
 import type { FlagName } from '../data/flags';
 import { boxAtFeet, rectsOverlap, type Rect } from '../systems/combat';
 import type { OrbSpot } from '../systems/rooms';
@@ -17,7 +18,8 @@ interface Orb {
 }
 
 /**
- * A room's glow-bulb orbs (docs/plans/dungeon-1.md 2.4): solid pedestals a hit switches on.
+ * A room's glow-bulb orbs (docs/plans/dungeon-1.md 2.4) and storm crystals, which only a
+ * bounced bolt lights (docs/plans/dungeon-3.md 2.2): solid pedestals a hit switches on.
  * What switching on does (for good, or for a while) is up to the World scene and
  * `PushPuzzle`; here they are drawn lit while their flag is on.
  */
@@ -28,7 +30,10 @@ export class Orbs {
 
   constructor(scene: Phaser.Scene, spots: readonly OrbSpot[]) {
     for (const spot of spots) {
-      const image = scene.add.image(spot.x, spot.y, ORB_OFF).setOrigin(0.5, 1).setDepth(spot.y);
+      const image = scene.add
+        .image(spot.x, spot.y, textureOf(spot, false))
+        .setOrigin(0.5, 1)
+        .setDepth(spot.y);
       const body = boxAtFeet(spot.x, spot.y, ORB_BODY_WIDTH, ORB_BODY_HEIGHT);
       const zone = scene.add.zone(
         body.x + body.width / 2,
@@ -42,7 +47,7 @@ export class Orbs {
     }
   }
 
-  /** The orbs a blow (a sword's blade, later the boomerang) lands on. */
+  /** The orbs a blow (a sword's blade, the boomerang, a bolt) lands on. */
   hitBy(blow: Rect): OrbSpot[] {
     return this.orbs
       .filter(({ spot }) =>
@@ -53,6 +58,13 @@ export class Orbs {
 
   /** Lights the orbs whose flag is on and dims the rest. */
   show(isOn: (flag: FlagName) => boolean): void {
-    for (const { spot, image } of this.orbs) image.setTexture(isOn(spot.flag) ? ORB_ON : ORB_OFF);
+    for (const { spot, image } of this.orbs) {
+      image.setTexture(textureOf(spot, isOn(spot.flag)));
+    }
   }
+}
+
+function textureOf({ needsBolt }: OrbSpot, on: boolean): string {
+  if (needsBolt) return on ? STORM_CRYSTAL_ON : STORM_CRYSTAL_OFF;
+  return on ? ORB_ON : ORB_OFF;
 }

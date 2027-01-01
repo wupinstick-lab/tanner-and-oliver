@@ -8,6 +8,7 @@ import { TORCH_FPS, TORCH_LIT } from './torches';
 import { FIREFLY_FPS, FIREFLY_SHEET } from './fireflies';
 import { LOG_FPS, LOG_TEXTURE } from './logs';
 import { DOOR_ROOTS_FPS, DOOR_ROOTS_SHEET, THORN_BUSH_FPS, THORN_BUSH_SHEET } from './vines';
+import { BLOCK_FPS } from './bolts';
 import { BOOMERANG_FPS, BOOMERANG_FRAMES, BOOMERANG_TEXTURE, THROW_FPS } from './boomerang';
 import { SPORE_FRAMES, SPORE_TEXTURE } from './spores';
 import { CHICKEN_FEET_Y, CHICKEN_FPS, CHICKEN_SHEETS } from './chicken';
@@ -75,6 +76,13 @@ function armedSheets(boy: string): SpriteSheetDef[] {
       animation: 'throw-armed',
       frames: 3,
       fps: THROW_FPS,
+      once: true,
+    },
+    {
+      key: `${boy}-shield-raise-armed`,
+      animation: 'shield-raise-armed',
+      frames: 2,
+      fps: BLOCK_FPS,
       once: true,
     },
   ];
@@ -418,6 +426,8 @@ export interface ArmedSprites {
   hurt: string;
   /** Throwing the boomerang. */
   throw: string;
+  /** Blocking a magic bolt. */
+  block: string;
   dash?: string;
   push?: string;
   /** Gripping and pulling a block (Dungeon 1, where the boys always have the sword). */
@@ -450,6 +460,7 @@ function armed(boy: string): ArmedSprites {
     swing: `${boy}-sword-swing-armed`,
     hurt: `${boy}-hurt-armed`,
     throw: `${boy}-throw-armed`,
+    block: `${boy}-shield-raise-armed`,
   };
 }
 
