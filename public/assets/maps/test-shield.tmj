@@ -12,77 +12,17 @@
  "version": "1.10",
  "tilesets": [
   {
-   "name": "tiles-thornroot",
-   "image": "../tilesets/tiles-thornroot.png",
+   "name": "tiles-tower",
+   "image": "../tilesets/tiles-tower.png",
    "imagewidth": 256,
-   "imageheight": 448,
+   "imageheight": 192,
    "tilewidth": 16,
    "tileheight": 16,
-   "tilecount": 448,
+   "tilecount": 192,
    "columns": 16,
    "margin": 0,
    "spacing": 0,
    "tiles": [
-    {
-     "id": 4,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 5,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 6,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 7,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 8,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 9,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
     {
      "id": 10,
      "properties": [
@@ -124,7 +64,7 @@
      ]
     },
     {
-     "id": 20,
+     "id": 14,
      "properties": [
       {
        "name": "solid",
@@ -134,47 +74,7 @@
      ]
     },
     {
-     "id": 21,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 22,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 23,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 24,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 25,
+     "id": 26,
      "properties": [
       {
        "name": "solid",
@@ -204,67 +104,7 @@
      ]
     },
     {
-     "id": 29,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 36,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 37,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 38,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 39,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 40,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 41,
+     "id": 42,
      "properties": [
       {
        "name": "solid",
@@ -294,747 +134,7 @@
      ]
     },
     {
-     "id": 45,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 59,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 60,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 61,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 64,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 66,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 80,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 82,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 125,
-     "properties": [
-      {
-       "name": "above",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 126,
-     "properties": [
-      {
-       "name": "above",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 141,
-     "properties": [
-      {
-       "name": "above",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 142,
-     "properties": [
-      {
-       "name": "above",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 157,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 158,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 205,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 207,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 304,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 305,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 306,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 307,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 308,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 309,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 310,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 311,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 312,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 313,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 314,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 315,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 316,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 317,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 318,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 319,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 320,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 321,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 322,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 323,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 324,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 325,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 326,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 327,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 328,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 329,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 330,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 331,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 332,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 333,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 334,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 335,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 336,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 337,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 338,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 339,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 340,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 341,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 342,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 343,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 344,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 345,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 346,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 347,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 348,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 349,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 350,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 365,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 366,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 367,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 381,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 382,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 383,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 397,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 398,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 399,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 400,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 401,
-     "properties": [
-      {
-       "name": "solid",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 402,
+     "id": 48,
      "properties": [
       {
        "name": "solid",
@@ -1049,7 +149,7 @@
      ]
     },
     {
-     "id": 403,
+     "id": 49,
      "properties": [
       {
        "name": "solid",
@@ -1064,27 +164,7 @@
      ]
     },
     {
-     "id": 411,
-     "properties": [
-      {
-       "name": "above",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 412,
-     "properties": [
-      {
-       "name": "above",
-       "type": "bool",
-       "value": true
-      }
-     ]
-    },
-    {
-     "id": 427,
+     "id": 51,
      "properties": [
       {
        "name": "solid",
@@ -1094,7 +174,7 @@
      ]
     },
     {
-     "id": 428,
+     "id": 52,
      "properties": [
       {
        "name": "solid",
@@ -1104,7 +184,7 @@
      ]
     },
     {
-     "id": 443,
+     "id": 53,
      "properties": [
       {
        "name": "solid",
@@ -1114,7 +194,87 @@
      ]
     },
     {
-     "id": 444,
+     "id": 54,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 55,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 67,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 68,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 69,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 70,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 92,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 108,
+     "properties": [
+      {
+       "name": "solid",
+       "type": "bool",
+       "value": true
+      }
+     ]
+    },
+    {
+     "id": 124,
      "properties": [
       {
        "name": "solid",
@@ -1126,20 +286,20 @@
    ],
    "wangsets": [
     {
-     "name": "Pit",
+     "name": "Edge cloud",
      "type": "corner",
      "tile": -1,
      "colors": [
       {
-       "name": "Pit",
-       "color": "#2a1e2e",
-       "tile": 18,
+       "name": "Edge cloud",
+       "color": "#b0b0c8",
+       "tile": 146,
        "probability": 1
       }
      ],
      "wangtiles": [
       {
-       "tileid": 0,
+       "tileid": 128,
        "wangid": [
         0,
         0,
@@ -1152,7 +312,7 @@
        ]
       },
       {
-       "tileid": 1,
+       "tileid": 129,
        "wangid": [
         0,
         1,
@@ -1165,7 +325,7 @@
        ]
       },
       {
-       "tileid": 2,
+       "tileid": 130,
        "wangid": [
         0,
         0,
@@ -1178,7 +338,7 @@
        ]
       },
       {
-       "tileid": 3,
+       "tileid": 131,
        "wangid": [
         0,
         0,
@@ -1191,7 +351,7 @@
        ]
       },
       {
-       "tileid": 16,
+       "tileid": 144,
        "wangid": [
         0,
         0,
@@ -1204,7 +364,7 @@
        ]
       },
       {
-       "tileid": 17,
+       "tileid": 145,
        "wangid": [
         0,
         1,
@@ -1217,7 +377,7 @@
        ]
       },
       {
-       "tileid": 18,
+       "tileid": 146,
        "wangid": [
         0,
         1,
@@ -1230,7 +390,7 @@
        ]
       },
       {
-       "tileid": 19,
+       "tileid": 147,
        "wangid": [
         0,
         1,
@@ -1243,7 +403,7 @@
        ]
       },
       {
-       "tileid": 32,
+       "tileid": 160,
        "wangid": [
         0,
         1,
@@ -1256,7 +416,7 @@
        ]
       },
       {
-       "tileid": 33,
+       "tileid": 161,
        "wangid": [
         0,
         1,
@@ -1269,7 +429,7 @@
        ]
       },
       {
-       "tileid": 34,
+       "tileid": 162,
        "wangid": [
         0,
         1,
@@ -1282,7 +442,7 @@
        ]
       },
       {
-       "tileid": 35,
+       "tileid": 163,
        "wangid": [
         0,
         0,
@@ -1295,7 +455,7 @@
        ]
       },
       {
-       "tileid": 49,
+       "tileid": 177,
        "wangid": [
         0,
         0,
@@ -1308,7 +468,7 @@
        ]
       },
       {
-       "tileid": 50,
+       "tileid": 178,
        "wangid": [
         0,
         1,
@@ -1321,7 +481,7 @@
        ]
       },
       {
-       "tileid": 51,
+       "tileid": 179,
        "wangid": [
         0,
         0,
@@ -1351,226 +511,226 @@
    "opacity": 1,
    "visible": true,
    "data": [
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71,
-    71
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    27,
+    52,
+    27,
+    8,
+    8,
+    8,
+    27,
+    56,
+    52,
+    27,
+    52,
+    27,
+    56,
+    27,
+    8,
+    8,
+    27,
+    52,
+    27,
+    27,
+    43,
+    68,
+    43,
+    1,
+    1,
+    1,
+    43,
+    43,
+    68,
+    43,
+    68,
+    43,
+    43,
+    43,
+    1,
+    33,
+    43,
+    68,
+    43,
+    43,
+    14,
+    10,
+    8,
+    1,
+    1,
+    33,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    1,
+    1,
+    8,
+    8,
+    8,
+    15,
+    14,
+    9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    15,
+    14,
+    9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    5,
+    1,
+    1,
+    1,
+    15,
+    14,
+    9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    6,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    15,
+    14,
+    9,
+    1,
+    1,
+    1,
+    1,
+    1,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    15,
+    14,
+    9,
+    7,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    4,
+    1,
+    1,
+    1,
+    15,
+    14,
+    9,
+    1,
+    2,
+    1,
+    1,
+    1,
+    33,
+    1,
+    1,
+    1,
+    1,
+    33,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    15,
+    0,
+    9,
+    1,
+    33,
+    1,
+    6,
+    1,
+    1,
+    33,
+    1,
+    33,
+    1,
+    1,
+    33,
+    33,
+    33,
+    33,
+    1,
+    3,
+    0
    ]
   },
   {
@@ -1584,67 +744,6 @@
    "opacity": 1,
    "visible": true,
    "data": [
-    5,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    7,
-    21,
-    25,
-    25,
-    66,
-    66,
-    66,
-    25,
-    25,
-    25,
-    25,
-    25,
-    25,
-    25,
-    25,
-    66,
-    66,
-    25,
-    25,
-    25,
-    23,
-    21,
-    11,
-    11,
-    82,
-    82,
-    82,
-    11,
-    11,
-    11,
-    11,
-    11,
-    11,
-    11,
-    11,
-    82,
-    82,
-    11,
-    11,
-    11,
-    23,
-    21,
     0,
     0,
     0,
@@ -1663,8 +762,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1683,8 +780,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1703,8 +798,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1723,8 +816,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1743,8 +834,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1763,8 +852,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1783,27 +870,100 @@
     0,
     0,
     0,
-    23,
-    37,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    39
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
    ]
   },
   {
@@ -1817,52 +977,6 @@
    "opacity": 1,
    "visible": false,
    "data": [
-    5,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    6,
-    7,
-    21,
-    25,
-    25,
-    0,
-    0,
-    0,
-    25,
-    25,
-    25,
-    25,
-    25,
-    25,
-    25,
-    25,
-    0,
-    0,
-    25,
-    25,
-    25,
-    23,
-    21,
-    11,
-    11,
-    0,
-    0,
-    0,
     11,
     11,
     11,
@@ -1871,23 +985,59 @@
     11,
     11,
     11,
-    0,
-    0,
     11,
     11,
     11,
-    23,
-    21,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    11,
+    27,
+    52,
+    27,
     0,
     0,
     0,
+    27,
+    56,
+    52,
+    27,
+    52,
+    27,
+    56,
+    27,
     0,
     0,
+    27,
+    52,
+    27,
+    27,
+    43,
+    68,
+    43,
     0,
     0,
     0,
+    43,
+    43,
+    68,
+    43,
+    68,
+    43,
+    43,
+    43,
     0,
     0,
+    43,
+    68,
+    43,
+    43,
+    14,
     0,
     0,
     0,
@@ -1896,8 +1046,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1908,6 +1056,8 @@
     0,
     0,
     0,
+    15,
+    14,
     0,
     0,
     0,
@@ -1916,8 +1066,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1928,6 +1076,8 @@
     0,
     0,
     0,
+    15,
+    14,
     0,
     0,
     0,
@@ -1936,8 +1086,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1948,6 +1096,8 @@
     0,
     0,
     0,
+    15,
+    14,
     0,
     0,
     0,
@@ -1956,8 +1106,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1968,6 +1116,8 @@
     0,
     0,
     0,
+    15,
+    14,
     0,
     0,
     0,
@@ -1976,8 +1126,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -1988,6 +1136,8 @@
     0,
     0,
     0,
+    15,
+    14,
     0,
     0,
     0,
@@ -1996,8 +1146,6 @@
     0,
     0,
     0,
-    23,
-    21,
     0,
     0,
     0,
@@ -2008,6 +1156,8 @@
     0,
     0,
     0,
+    15,
+    14,
     0,
     0,
     0,
@@ -2016,27 +1166,37 @@
     0,
     0,
     0,
-    23,
-    37,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    38,
-    39
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    15,
+    49,
+    9,
+    1,
+    33,
+    1,
+    6,
+    1,
+    1,
+    33,
+    1,
+    33,
+    1,
+    1,
+    33,
+    33,
+    33,
+    33,
+    1,
+    3,
+    50
    ]
   },
   {
@@ -2243,6 +1403,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_test_shield_crystal"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "portcullis_tower"
       }
      ]
     },
@@ -2262,6 +1427,11 @@
        "name": "flag",
        "type": "string",
        "value": "puzzle_test_shield_statue"
+      },
+      {
+       "name": "look",
+       "type": "string",
+       "value": "pegs_tower"
       }
      ]
     },
@@ -2545,26 +1715,26 @@
     0,
     0,
     0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0
+    49,
+    50,
+    49,
+    50,
+    49,
+    50,
+    49,
+    50,
+    49,
+    50,
+    49,
+    50,
+    49,
+    50,
+    49,
+    50,
+    49,
+    50,
+    49,
+    50
    ]
   }
  ],

@@ -1083,7 +1083,7 @@ they're done, and keep this section in sync with it.
   and opens that flag's gates. A storm crystal is an `orb` with bool `needs_bolt`: only a bounced
   bolt lights it, the sword and boomerang clink off. Pure logic in `systems/shield.ts` and
   `systems/bolts.ts`, drawing in `entities/Bolts.ts` and `entities/BoltStatues.ts`, numbers in
-  `src/data/bolts.ts`; the statue and crystal are placeholders in `placeholderArt.ts`. Test map:
+  `src/data/bolts.ts`. Test map:
   `test-shield.tmj` (no door; `assets-source/maps/test-shield.py`). Build step 2, the
   storm puff (`zapper` brain, `storm_puff`, 2 HP; `systems/zapperBrain.ts`, `entities/StormPuff.ts`):
   hovers within `roamRadius` of where it was placed, so it may be placed over a pit, keeping its
@@ -1109,8 +1109,12 @@ they're done, and keep this section in sync with it.
   (`TOWER_FLOOR`, `TOWER_WALL`), a rug, stairs (one row, repeats down) and a brazier column, plus
   windows, a star brick, night sky, sky clouds and the `Edge cloud` corner terrain drawn by
   `assets-source/objects/tower/make.py`. `assets-source/maps/tower-tiles.py` laid `test-cloud` with
-  it, and draws a hall and a roof to look at (`tower-tiles-check.png`). Next: gates, bolt statue,
-  storm crystal, storm puff, cloud floor.
+  it, and draws a hall and a roof to look at (`tower-tiles-check.png`). The
+  tower's own things are in too (`assets-source/objects/tower/objects.py`): gate looks
+  `portcullis_tower` (`_e`, `_w`) and `pegs_tower`, lock looks `chain_door_violet_n`, `_e` and
+  `_big`, the bolt statue (the Fire Dungeon pack's gargoyle: violet eyes, white before a shot,
+  darker asleep) and the storm crystal (the Market pack's gem on a stand, gold once lit).
+  `test-shield` is laid with the tower tiles and shows them. Next: storm puff, cloud floor.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

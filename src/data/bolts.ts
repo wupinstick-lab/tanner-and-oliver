@@ -1,7 +1,8 @@
 /**
  * Magic bolts, the statues that fire them and the shield that bounces them back
- * (docs/plans/dungeon-3.md 2.1 and 2.2). The bolt pictures are Morty's; the statue and the
- * storm crystal are still drawn in code (src/data/placeholderArt.ts).
+ * (docs/plans/dungeon-3.md 2.1 and 2.2). The bolt pictures are Morty's; the statue (the
+ * Fire Dungeon pack's gargoyle) and the storm crystal (the Market pack's gem on a stand) are made
+ * by assets-source/objects/tower/objects.py.
  */
 
 /** A bolt's look: an atlas of frames the game picks itself, and the glow added round it. */

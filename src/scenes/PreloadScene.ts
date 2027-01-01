@@ -1,5 +1,5 @@
 import * as Phaser from 'phaser';
-import { BOLT_LOOKS } from '../data/bolts';
+import { BOLT_LOOKS, STATUE_TEXTURES, STORM_CRYSTAL_OFF, STORM_CRYSTAL_ON } from '../data/bolts';
 import { BUILD_ID, withVersion } from '../core/assetVersion';
 import { PLACEHOLDER_TEXTURES } from '../data/placeholderArt';
 import { SHEET_DIRECTIONS, SPRITE_SHEETS, animationKey } from '../data/sprites';
@@ -114,6 +114,9 @@ export class PreloadScene extends Phaser.Scene {
       TIMED_SWITCH_DOWN,
       ORB_ON,
       ORB_OFF,
+      ...Object.values(STATUE_TEXTURES),
+      STORM_CRYSTAL_ON,
+      STORM_CRYSTAL_OFF,
       ...GATE_TEXTURES,
       PEDESTAL.full,
       PEDESTAL.empty,

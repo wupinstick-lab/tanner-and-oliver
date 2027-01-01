@@ -1,4 +1,4 @@
-import { STORM_PUFF_TEXTURES, STATUE_TEXTURES, STORM_CRYSTAL_OFF, STORM_CRYSTAL_ON } from './bolts';
+import { STORM_PUFF_TEXTURES } from './bolts';
 
 /**
  * Placeholder textures drawn in code until real sprites exist.
@@ -110,85 +110,6 @@ const TOUCH_ICONS: PlaceholderTexture[] = [
     UI_CREAM,
   ),
   pattern('touch-icon-pause', ['##.##', '##.##', '##.##', '##.##', '##.##'], UI_CREAM),
-];
-
-/** A squat stone statue: `e` its eyes, `g` the gem on its chest (Stone ramp). */
-const BOLT_STATUE = [
-  '....oooooooo....',
-  '...ohhhhhhhho...',
-  '..ohmmmmmmmmdo..',
-  '..ohmmmmmmmmdo..',
-  '..omddmmmmddmo..',
-  '..omeemmmmeemo..',
-  '..omeemmmmeemo..',
-  '..ommmmddmmmmo..',
-  '..odmmmmmmmmdo..',
-  '...odmkkkkmdo...',
-  '...ohdmmmmdho...',
-  '..ohhmddddmhmo..',
-  '.ohmmmmmmmmmmdo.',
-  '.ohmmmmggmmmmdo.',
-  '.ohmmmggggmmmdo.',
-  '.ohmmmmggmmmmdo.',
-  '.odmmmmmmmmmmdo.',
-  '.oommmmmmmmmdoo.',
-  '..ohmmmmmmmmdo..',
-  '..ohmmmmmmmmdo..',
-  '..ohmmmmmmmmdo..',
-  '..odmmmmmmmddo..',
-  '.ohhhhhhhhhhhho.',
-  '.ommmmmmmmmmmmo.',
-  '.oddddddddddddo.',
-  '.oooooooooooooo.',
-];
-const STATUE_STONE = { o: OUTLINE, h: 0xb4b4cc, m: 0x8282a0, d: 0x5a5a72, k: OUTLINE };
-
-/** Three shards of crystal on a stone foot: `w`, `v`, `u` light to dark. */
-const STORM_CRYSTAL = [
-  '.......oo.......',
-  '......owwo......',
-  '......owvo......',
-  '.....owwvuo.....',
-  '.....owvvuo.....',
-  '.oo..owvvuo..oo.',
-  'owvo.owvvuo.owuo',
-  'owvo.owvvuo.owuo',
-  'owvuoowvvuoowvuo',
-  '.owvuowvvuowvuo.',
-  '.owvuowvvuowvuo.',
-  '..owvowvvuovuo..',
-  '..owvvwvvuvvuo..',
-  '...owvvvvvuuo...',
-  '...oovvvvuuoo...',
-  '..ohhoooooohho..',
-  '..ohmmmmmmmmdo..',
-  '...odmmmmmmdo...',
-  '....ohmmmmdo....',
-  '....ohmmmmdo....',
-  '...ohmmmmmmdo...',
-  '..ohhhhhhhhhho..',
-  '..oddddddddddo..',
-  '..oooooooooooo..',
-];
-const CRYSTAL_FOOT = { o: OUTLINE, h: 0xb4b4cc, m: 0x8282a0, d: 0x5a5a72 };
-
-/** Bolt statues and storm crystals (docs/plans/dungeon-3.md 2.2) until build step 4's art. */
-const BOLT_THINGS: PlaceholderTexture[] = [
-  pixels(STATUE_TEXTURES.awake, BOLT_STATUE, { ...STATUE_STONE, e: OUTLINE, g: 0x8a6ac0 }),
-  pixels(STATUE_TEXTURES.warning, BOLT_STATUE, { ...STATUE_STONE, e: 0xeef0ff, g: 0xeef0ff }),
-  pixels(STATUE_TEXTURES.asleep, BOLT_STATUE, { ...STATUE_STONE, e: 0x5a5a72, g: 0x5a5a72 }),
-  pixels(STORM_CRYSTAL_OFF, STORM_CRYSTAL, {
-    ...CRYSTAL_FOOT,
-    w: 0x8a6ac0,
-    v: 0x5a3e8a,
-    u: 0x3c2a5a,
-  }),
-  pixels(STORM_CRYSTAL_ON, STORM_CRYSTAL, {
-    ...CRYSTAL_FOOT,
-    w: 0xeef0ff,
-    v: 0xf8f08a,
-    u: 0xf0c850,
-  }),
 ];
 
 /** A small grumpy cloud: `w`, `l`, `d` light to dark, `k` its frown and eyes. */
@@ -403,7 +324,6 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   ),
   // White so the rubble can be tinted (RUBBLE.tints in src/data/bombs.ts).
   pattern('rubble', ['##', '##'], 0xffffff),
-  ...BOLT_THINGS,
   ...STORM_PUFFS,
   ...CLOUD_FLOOR,
   ...TOUCH_ICONS,
