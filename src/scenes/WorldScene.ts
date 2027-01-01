@@ -118,7 +118,7 @@ import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
 import { Bombs, type LitBomb } from '../entities/Bombs';
 import { Breakables } from '../entities/Breakables';
-import { CRUMBLE_LOOKS, type CrumbleLookDef } from '../data/crumble';
+import { CLOUD_WISPS, CRUMBLE_LOOKS, type CrumbleLookDef } from '../data/crumble';
 import { CrumbleFloor } from '../entities/CrumbleFloor';
 import { MineCarts, type Cart } from '../entities/MineCarts';
 import { CART_BOY_DAMAGE, CART_DAMAGE, CART_KNOCKBACK_SPEED } from '../data/carts';
@@ -210,6 +210,7 @@ import {
   type EntryBlock,
 } from '../systems/darkness';
 import { allTorchesLit } from '../systems/torches';
+import { tickGloom } from '../systems/gloom';
 import { ORB_GLOW_HEIGHT, PUSH_BOY, PUSH_SLIDE_MS } from '../data/blocks';
 import { isPulling, pushDirection } from '../systems/blocks';
 import {
@@ -253,6 +254,7 @@ import {
   type ChestSpot,
   type Door,
   type GapSpot,
+  type GustSpot,
   type InspectSpot,
   type OrbSpot,
   type LeverSpot,
@@ -408,8 +410,12 @@ export class WorldScene extends Phaser.Scene {
   }
   private puzzle!: PushPuzzle;
   private torches!: TorchPuzzle;
-  /** Only in dark, dusk and mist rooms. */
+  /** Only in dark, dusk, mist and gloom rooms. */
   private darkness?: Darkness;
+  /** How far the Gloom has closed in on a gloom room (0 lit, 1 dark). */
+  private gloom = 0;
+  /** The gusts the leader is standing in: each blows once as he steps in. */
+  private inGusts = new Set<GustSpot>();
   /** The map's `glow` objects in any other room, which has no darkness to light up. */
   private litRoomGlows?: Glows;
   /** What Tanner is doing with a block, for his push or pull animation. */
@@ -527,6 +533,8 @@ export class WorldScene extends Phaser.Scene {
     this.crumble = new CrumbleFloor(this, objects.crumbles, this.room.tileSize, CRUMBLE_DEPTH);
     this.carts = new MineCarts(this, this.room, RAIL_DEPTH);
     blockers.push(...this.carts.solids);
+    this.gloom = 0;
+    this.inGusts = new Set();
     this.torches = new TorchPuzzle(this, this.room, state);
     blockers.push(...this.torches.solids);
     this.locks = objects.locks.map((spot) => new LockedDoor(this, spot, state));
@@ -622,7 +630,8 @@ export class WorldScene extends Phaser.Scene {
       if (this.pickupThere(spot)) this.createPickup(spot);
     }
 
-    this.darkness = this.room.dark
+    const goesDark = this.room.dark || this.room.gloom;
+    this.darkness = goesDark
       ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH)
       : this.room.dusk
         ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, DUSK_ALPHA, DUSK_COLOR)
@@ -749,6 +758,7 @@ export class WorldScene extends Phaser.Scene {
     this.updateThrows(delta);
     this.updateBombs(delta);
     this.updateCrumble(delta);
+    this.updateGusts();
     this.lightEnemies();
     for (const enemy of this.enemies) enemy.update(delta, this.leader.sprite, this.enemies);
     this.logs.update(delta);
@@ -1241,8 +1251,10 @@ export class WorldScene extends Phaser.Scene {
     }
     for (const tile of this.crumble.update(delta)) {
       this.openPit(tile, CRUMBLE_LOOKS[tile.look]);
-      if (this.overWater({ x: tile.x + tile.width / 2, y: tile.y + tile.height / 2 }))
-        this.burst(tile.x + tile.width / 2, tile.y + tile.height / 2, SPLASH);
+      const middle = { x: tile.x + tile.width / 2, y: tile.y + tile.height / 2 };
+      const look: CrumbleLookDef = CRUMBLE_LOOKS[tile.look];
+      if (look.sky) this.burst(middle.x, middle.y, CLOUD_WISPS);
+      else if (this.overWater(middle)) this.burst(middle.x, middle.y, SPLASH);
       this.bombs.sinkIn(tile);
       // A heart or coin lying there goes down with the floor.
       const over = (d: Drop) => rectsOverlap(tile, { x: d.x - 1, y: d.y - 1, width: 2, height: 2 });
@@ -1259,10 +1271,10 @@ export class WorldScene extends Phaser.Scene {
 
   /**
    * A fallen tile turns into a pit, and walking stops at it as at any other. It's drawn,
-   * unless the map shows the water under it.
+   * unless the map shows the water or the sky under it.
    */
-  private openPit({ x, y, width, height }: Rect, { water }: CrumbleLookDef): void {
-    const pit: GapSpot = { x, y, width, height, drawn: !water, ...(water && { water }) };
+  private openPit({ x, y, width, height }: Rect, { water, sky }: CrumbleLookDef): void {
+    const pit: GapSpot = { x, y, width, height, drawn: !water && !sky, ...(water && { water }) };
     this.fallenPits.push(pit);
     const zone = this.createGap(pit);
     for (const boy of Object.values(this.boys)) {
@@ -2308,7 +2320,11 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /** A one-off burst of sparkles (a poof, a splash, a clink off a shell). */
-  private burst(x: number, y: number, spec: typeof POOF | typeof SPLASH | typeof CLINK): void {
+  private burst(
+    x: number,
+    y: number,
+    spec: typeof POOF | typeof SPLASH | typeof CLINK | typeof CLOUD_WISPS,
+  ): void {
     const emitter = this.add.particles(x, y, 'sparkle', {
       speed: { min: spec.speedMin, max: spec.speedMax },
       lifespan: spec.lifespanMs,
@@ -2443,7 +2459,30 @@ export class WorldScene extends Phaser.Scene {
     return { x: torch.spot.x, y: torch.spot.y, height: TORCH_BUBBLE_HEIGHT };
   }
 
-  /** The lantern lights the torch for good, which may open gates and reveal chests. */
+  /** A gust blows its torches out as the leader steps into it, and again the next time. */
+  private updateGusts(): void {
+    const { x, y } = this.leader.sprite;
+    const feet = boxAtFeet(x, y, BOY_BODY_WIDTH, BOY_BODY_HEIGHT);
+    for (const gust of this.room.objects.gusts) {
+      if (!rectsOverlap(feet, gust)) this.inGusts.delete(gust);
+      else if (!this.inGusts.has(gust)) {
+        this.inGusts.add(gust);
+        this.blowOutTorches(gust.torches);
+      }
+    }
+  }
+
+  private blowOutTorches(names: readonly string[]): void {
+    for (const torch of this.torches.blowOut(names)) {
+      const flame = this.torches.flameOf(torch);
+      this.burst(flame.x, flame.y, CLOUD_WISPS);
+    }
+  }
+
+  /**
+   * The lantern lights the torch: for good, which may open gates and reveal chests, or until
+   * something blows it out again.
+   */
   private lightTorchInFront(torch: Torch): void {
     const state = getState();
     const opened = this.torches.light(torch, state);
@@ -2452,8 +2491,9 @@ export class WorldScene extends Phaser.Scene {
     const flame = this.torches.flameOf(torch);
     this.poof(flame.x, flame.y);
     for (const { x, y } of opened) this.poof(x, y);
+    if (!torch.flag) return;
     this.revealChests();
-    events.emit('torch_lit', { flag: torch.spot.flag });
+    events.emit('torch_lit', { flag: torch.flag });
     saves.save(state);
   }
 
@@ -2467,26 +2507,37 @@ export class WorldScene extends Phaser.Scene {
       this.litRoomGlows?.update(delta, this.mapGlows());
       return;
     }
+    if (this.room.gloom) {
+      this.gloom = tickGloom(this.gloom, this.torches.allRelit, delta);
+      // Lit, it's like any lit room, but for its torches.
+      if (this.gloom === 0) {
+        for (const enemy of this.enemies) if (enemy instanceof Bat) enemy.setSeen(1);
+        this.darkness.update(delta, [...this.torches.lights(), ...this.mapGlows()], 0);
+        return;
+      }
+    }
+    const amount = this.room.gloom ? this.gloom : 1;
+    const darkRoom = this.room.dark || this.room.gloom;
     const state = getState();
     const lights: LightSource[] = [];
     // At dusk the boys can see without the lantern, so it gives no light there. In the mist it
     // clears a circle (where blows land on a fog wisp), with no warm glow: it's daytime.
-    if ((this.room.dark || this.room.mist) && boysGiveLight(state)) {
-      const lantern = this.room.dark
-        ? { color: GLOW_COLORS.firefly, alpha: LANTERN_GLOW_ALPHA }
+    if ((darkRoom || this.room.mist) && boysGiveLight(state)) {
+      const lantern = darkRoom
+        ? { color: GLOW_COLORS.firefly, alpha: LANTERN_GLOW_ALPHA * amount }
         : undefined;
       const at = (boy: Boy) => ({ x: boy.sprite.x, y: boy.sprite.y - LANTERN_HEIGHT });
       const kind = this.inkedMs > 0 ? 'inked' : 'leader';
       lights.push({ id: 'leader', kind, ...at(this.leader), glow: lantern });
       lights.push({ id: 'follower', kind: 'follower', ...at(this.follower) });
     }
-    lights.push(...this.torches.lights(state));
+    lights.push(...this.torches.lights());
     lights.push(...this.fireflies.lights());
-    lights.push(...this.glowingBats(lights));
+    lights.push(...this.glowingBats(lights, 1 - amount));
     lights.push(...this.glowingWisps());
     lights.push(...this.bolts.lights());
     lights.push(...this.mapGlows());
-    this.darkness.update(delta, lights);
+    this.darkness.update(delta, lights, amount);
   }
 
   /** The room's `glow` objects (and crystals) as lights. */
@@ -2502,9 +2553,10 @@ export class WorldScene extends Phaser.Scene {
 
   /**
    * Crystal bats in the dark show only where the boys' light reaches, fading out beyond it,
-   * with a small glow from their gems that doesn't light the floor.
+   * with a small glow from their gems that doesn't light the floor. `daylight` (0–1) is how much
+   * of them shows anyway, while the Gloom is still closing in.
    */
-  private glowingBats(lights: readonly LightSource[]): LightSource[] {
+  private glowingBats(lights: readonly LightSource[], daylight: number): LightSource[] {
     const boyLights = lights.filter((l) => l.kind === 'leader' || l.kind === 'follower');
     const glows: LightSource[] = [];
     for (const [i, enemy] of this.enemies.entries()) {
@@ -2512,7 +2564,7 @@ export class WorldScene extends Phaser.Scene {
       const { x, y, width, height } = enemy.hurtbox;
       const middle = { x: x + width / 2, y: y + height / 2 };
       const seen = Math.max(
-        0,
+        daylight,
         ...boyLights.map((l) =>
           seenInLight(
             Math.hypot(l.x - middle.x, l.y - middle.y),

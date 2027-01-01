@@ -3,7 +3,9 @@
 The shield, the Gloom Knight, Morty Muks, Glow Stone 3. **Status: approved** 2026-12-31,
 with the recommended answers in §9. Done: build step 1 (the shield, bolts,
 statues and storm crystals, `test-shield`; the statue and crystal are placeholder art in code).
-Step 2 (the storm puff, `test-enemies-3`; placeholder art in code). Next: step 3.
+Step 2 (the storm puff, `test-enemies-3`; placeholder art in code). Step 3
+(cloud floor, relightable torches, the Gloom coming and going, `test-cloud`; cloud is placeholder
+art in code). Next: step 4, the art.
 
 Sources: `docs/STORY.md` (Dungeon 3, enemy roster, gating rules), `docs/ART.md` (Cloud Tower
 mood: stormy and magical, Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`;
@@ -124,6 +126,10 @@ Morty's last phase needs two things the game can't do yet:
 - Torches are lit for good today, each with its own saved flag. A torch with bool `relight` has
   no flag: it starts lit, the fight can blow it out, and nothing is saved.
 - Darkness is fixed when a room loads. The fight has to bring the Gloom in and lift it again.
+
+As built: the darkness follows the torches. A lit room with `relight` torches goes dark while any
+of them is out and clears once they all burn. A Tiled `gust` rectangle blows them out as the
+leader steps in (made for the test room; free to use in the tower).
 
 ### 2.5 Small things
 

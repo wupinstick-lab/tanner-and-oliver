@@ -96,6 +96,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Tower tiles (inside) | new: `tiles-tower`, from the Dungeon pack kit; the look is picked from three mock-ups (`docs/plans/dungeon-3.md` §7) |
 | Bolt statue (awake, warning, asleep) and storm crystal (off, on) | placeholder, drawn in code (`BOLT_THINGS` in `placeholderArt.ts`); real art in build step 4 |
 | Storm puff (24x24) | placeholder drawn in code (`STORM_PUFFS` in `placeholderArt.ts`: calm, swelling up, hit); real art in build step 4, PixelLab. Its zap is the magic bolt |
+| Cloud floor (whole, coming apart) | placeholder drawn in code (`CLOUD_FLOOR` in `placeholderArt.ts`); real art in build step 4, PixelLab, with the cloud ground and the sky under it |
 | Gloom Knight mid-boss | new |
 | Morty Muks, bolts and glows | done |
 | Four corner torches | done (`torch` art) |

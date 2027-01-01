@@ -236,6 +236,55 @@ const STORM_PUFFS: PlaceholderTexture[] = [
   }),
 ];
 
+/** Cloud to walk on: billows that join from tile to tile; stepped on, it comes apart. */
+const CLOUD_COLORS = { w: 0xeef0ff, l: 0xdcdcec, s: 0xb0b0c8 };
+const CLOUD_FLOOR: PlaceholderTexture[] = [
+  pixels(
+    'cloud-floor',
+    [
+      'wwwwwwllwwwwwwww',
+      'wwwwwwwlwwwwwwww',
+      'wwwwwwwlwwwwwwww',
+      'lwwwwwlllwwwwwwl',
+      'llwwwllwwllwwlll',
+      'wlllllwwwwlllllw',
+      'wwwslwwwwwwlswww',
+      'wwwwlwwwwwwlwwww',
+      'wwwwlwwwwwwlwwww',
+      'wwwwllwwwwllwwww',
+      'wwwlllllllllwwww',
+      'wwllwwlsslwwllww',
+      'lllwwwwllwwwwlll',
+      'slwwwwwlwwwwwwls',
+      'lwwwwwwlwwwwwwwl',
+      'wwwwwwllwwwwwwww',
+    ],
+    CLOUD_COLORS,
+  ),
+  pixels(
+    'cloud-floor-cracked',
+    [
+      '..wwww....wwww..',
+      '.wwwwww..wwwwww.',
+      '.wwwwwl..wwwwwl.',
+      '.lwwwll..lwwwll.',
+      '..llls....llls..',
+      '.....wwwww......',
+      'ww..wwwwwww..www',
+      'www.wwwwwwl.wwww',
+      'wwl.lwwwwll.lwww',
+      'lls..lllls...lll',
+      '.......ss.......',
+      '..www.....wwww..',
+      '.wwwww...wwwwww.',
+      '.lwwwl...lwwwwl.',
+      '..lls.....llls..',
+      '................',
+    ],
+    CLOUD_COLORS,
+  ),
+];
+
 export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   {
     key: 'tile-grass-a',
@@ -356,5 +405,6 @@ export const PLACEHOLDER_TEXTURES: PlaceholderTexture[] = [
   pattern('rubble', ['##', '##'], 0xffffff),
   ...BOLT_THINGS,
   ...STORM_PUFFS,
+  ...CLOUD_FLOOR,
   ...TOUCH_ICONS,
 ];

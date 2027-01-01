@@ -15,10 +15,11 @@ import {
 } from '../data/torches';
 import { animationKey } from '../data/sprites';
 import type { GameState } from '../core/GameState';
+import type { FlagName } from '../data/flags';
 import { boxAtFeet, rectsOverlap, type Rect, type SwordShape } from '../systems/combat';
 import type { Point } from '../systems/dash';
 import { frontTarget } from '../systems/interaction';
-import type { Room, TorchGateSpot, TorchSpot } from '../systems/rooms';
+import type { RelightTorchSpot, Room, TorchGateSpot } from '../systems/rooms';
 import { allTorchesLit, canLightTorches, isTorchLit, lightTorch } from '../systems/torches';
 import type { LightSource } from './Darkness';
 
@@ -26,7 +27,10 @@ import type { LightSource } from './Darkness';
 const TORCH_FRAME_HEIGHT = 32;
 
 export interface Torch {
-  spot: TorchSpot;
+  spot: RelightTorchSpot;
+  /** Its world flag; a torch without one can be blown out and lit again, and isn't saved. */
+  flag?: FlagName;
+  lit: boolean;
   sprite: Phaser.GameObjects.Sprite;
 }
 
@@ -38,7 +42,8 @@ interface TorchGate {
 
 /**
  * A room's torches and the gates they open. The lantern lights a torch for good (its world
- * flag); a gate is gone once every torch it lists is lit.
+ * flag); a gate is gone once every torch it lists is lit. Relightable torches start lit, can be
+ * blown out, and open nothing.
  */
 export class TorchPuzzle {
   /** Everything the boys and slimes bump into. */
@@ -51,7 +56,9 @@ export class TorchPuzzle {
     room: Room,
     state: GameState,
   ) {
-    for (const spot of room.objects.torches) this.addTorch(spot, isTorchLit(state, spot.flag));
+    for (const spot of room.objects.torches)
+      this.addTorch(spot, isTorchLit(state, spot.flag), spot.flag);
+    for (const spot of room.objects.relightTorches) this.addTorch(spot, true);
     for (const spot of room.objects.torchGates) {
       if (!allTorchesLit(state, spot.torches)) this.addGate(spot);
     }
@@ -66,7 +73,7 @@ export class TorchPuzzle {
   ): Torch | undefined {
     if (!canLightTorches(state)) return undefined;
     const unlit = this.torches
-      .filter((t) => !isTorchLit(state, t.spot.flag))
+      .filter((t) => !t.lit)
       .map((torch) => ({ x: torch.spot.x, y: torch.spot.y, torch }));
     const size = { width: TORCH_REACH_WIDTH, height: TORCH_REACH_HEIGHT };
     return frontTarget(feet.x, feet.y, facing, unlit, front, () => size)?.torch;
@@ -77,7 +84,9 @@ export class TorchPuzzle {
    * opened gates were (for sparkles), or undefined if nothing happened.
    */
   light(torch: Torch, state: GameState): Point[] | undefined {
-    if (!lightTorch(state, torch.spot.flag)) return undefined;
+    if (torch.lit || !canLightTorches(state)) return undefined;
+    if (torch.flag) lightTorch(state, torch.flag);
+    torch.lit = true;
     torch.sprite.play(animationKey(TORCH_LIT, 'down'));
     const opened: Point[] = [];
     for (const gate of this.gates.filter((g) => allTorchesLit(state, g.spot.torches))) {
@@ -90,15 +99,30 @@ export class TorchPuzzle {
     return opened;
   }
 
+  /** Blows out the relightable torches with these names. Returns the ones that were burning. */
+  blowOut(names: readonly string[]): Torch[] {
+    const out = this.torches.filter((t) => !t.flag && t.lit && names.includes(t.spot.name));
+    for (const torch of out) {
+      torch.lit = false;
+      torch.sprite.stop().setTexture(TORCH_UNLIT);
+    }
+    return out;
+  }
+
+  /** True while every relightable torch burns (so the Gloom stays away). */
+  get allRelit(): boolean {
+    return this.torches.every((t) => t.flag !== undefined || t.lit);
+  }
+
   /** Where a torch's flame is: sparkles and light come from here. */
   flameOf(torch: Torch): Point {
     return { x: torch.spot.x, y: torch.spot.y - TORCH_FLAME_HEIGHT };
   }
 
   /** The light of every lit torch, with a warm glow. */
-  lights(state: GameState): LightSource[] {
+  lights(): LightSource[] {
     return this.torches
-      .filter((t) => isTorchLit(state, t.spot.flag))
+      .filter((t) => t.lit)
       .map((torch) => ({
         id: `torch-${torch.spot.name}`,
         kind: 'torch',
@@ -117,7 +141,7 @@ export class TorchPuzzle {
     return boxAtFeet(x, y, TORCH_BODY_WIDTH, TORCH_BODY_HEIGHT);
   }
 
-  private addTorch(spot: TorchSpot, lit: boolean): void {
+  private addTorch(spot: RelightTorchSpot, lit: boolean, flag?: FlagName): void {
     const { x, y } = spot;
     this.scene.add
       .image(x, y - 1, 'shadow')
@@ -128,7 +152,7 @@ export class TorchPuzzle {
       .setOrigin(0.5, TORCH_GROUND_Y / TORCH_FRAME_HEIGHT)
       .setDepth(y);
     if (lit) sprite.play(animationKey(TORCH_LIT, 'down'));
-    this.torches.push({ spot, sprite });
+    this.torches.push({ spot, flag, lit, sprite });
     this.addBlocker(this.bodyOf(spot));
   }
 

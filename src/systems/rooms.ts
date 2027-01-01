@@ -356,6 +356,21 @@ export interface TorchSpot {
 }
 
 /**
+ * A torch that can go out: it burns when the room loads, a gust (or Morty) blows it out, and the
+ * lantern lights it again. Nothing is saved.
+ */
+export interface RelightTorchSpot {
+  name: string;
+  x: number;
+  y: number;
+}
+
+/** A gust of wind: the leader stepping into it blows out these relightable torches, by name. */
+export interface GustSpot extends Rect {
+  torches: string[];
+}
+
+/**
  * A Quest 2 firefly. A `fast` one roams `area` (a Tiled rectangle) and starts in its middle;
  * a `rock` one hides under the rock at its point; a `high` one hovers over its point.
  */
@@ -394,6 +409,8 @@ export interface RoomObjects {
   /** Walls of Gloom fog: gone once their flag is set, if they have one. */
   fogWalls: FogWallSpot[];
   torches: TorchSpot[];
+  relightTorches: RelightTorchSpot[];
+  gusts: GustSpot[];
   torchGates: TorchGateSpot[];
   glows: GlowSpot[];
   /** Crystal clusters, placed by the middle of their base. Their glows are in `glows`. */
@@ -451,6 +468,11 @@ export interface Room {
    * clears a circle in, so it shows where blows can land on a fog wisp.
    */
   mist: boolean;
+  /**
+   * A lit room with relightable torches: the Gloom comes in while any of them is out, and lifts
+   * once they all burn again. Like a dark room, it needs the Lantern.
+   */
+  gloom: boolean;
   objects: RoomObjects;
   defaultSpawn: Spawn;
 }
@@ -650,6 +672,8 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
     clearGates: [],
     fogWalls: [],
     torches: [],
+    relightTorches: [],
+    gusts: [],
     torchGates: [],
     glows: [],
     crystals: [],
@@ -819,9 +843,18 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
       }
       case 'torch': {
         if (!obj.name) fail(where, 'a torch needs a name (its id in the room)');
+        if (boolProp(obj, 'relight', where)) {
+          out.relightTorches.push({ name: obj.name, x, y });
+          break;
+        }
         const flag = torchFlagName(mapName, obj.name);
         if (!isFlagName(flag)) fail(where, `add the flag "${flag}" to FLAGS`);
         out.torches.push({ name: obj.name, flag, x, y });
+        break;
+      }
+      case 'gust': {
+        const torches = parseTorchList(stringProp(obj, 'torches', where) ?? '');
+        out.gusts.push({ ...rectOf(obj, where), torches });
         break;
       }
       case 'crystal': {
@@ -1034,12 +1067,23 @@ export function parseRoomObjects(map: TiledMap, mapName: string): RoomObjects {
   }
   for (const need of torchNeeds) {
     for (const name of need.names) {
+      if (out.relightTorches.some((t) => t.name === name))
+        fail(need.where, `torch "${name}" can go out again, so nothing can need it lit`);
       const torch = out.torches.find((t) => t.name === name);
       if (!torch) fail(need.where, `needs_torches names a torch "${name}" that isn't in the room`);
       need.flags.push(torch.flag);
     }
   }
-  const torchNames = out.torches.map((t) => t.name);
+  const relightable = out.relightTorches.map((t) => t.name);
+  if (out.gusts.length > 0 && relightable.length === 0)
+    fail(mapName, 'a gust needs a torch with relight to blow out');
+  for (const gust of out.gusts) {
+    const stray = gust.torches.find((name) => !relightable.includes(name));
+    if (stray) fail(mapName, `a gust names "${stray}", which isn't a torch with relight here`);
+    // None listed: it blows them all out.
+    if (gust.torches.length === 0) gust.torches = relightable;
+  }
+  const torchNames = [...out.torches.map((t) => t.name), ...relightable];
   const twin = torchNames.find((n, i) => torchNames.indexOf(n) !== i);
   if (twin) fail(mapName, `two torches are called "${twin}"`);
   const statueFlags = out.boltStatues.flatMap((s) => s.flag ?? []);
@@ -1123,15 +1167,21 @@ export function parseRoom(key: MapKey, map: TiledMap): Room {
   const defaultSpawn =
     objects.spawns.find((s) => s.name === spawnName) ??
     fail(key, `default spawn "${spawnName}" is missing`);
+  const dark = isDarkMap(map, key);
+  const dusk = mapFlag(map, key, 'dusk');
+  const mist = mapFlag(map, key, 'mist');
+  const canRelight = objects.relightTorches.length > 0;
+  if (canRelight && (dusk || mist)) fail(key, 'torches with relight need a lit or a dark room');
   return {
     key,
     tileSize: map.tilewidth,
     widthPx: map.width * map.tilewidth,
     heightPx: map.height * map.tileheight,
     collision: collisionGrid(map, key),
-    dark: isDarkMap(map, key),
-    dusk: mapFlag(map, key, 'dusk'),
-    mist: mapFlag(map, key, 'mist'),
+    dark,
+    dusk,
+    mist,
+    gloom: canRelight && !dark,
     objects,
     defaultSpawn,
   };
