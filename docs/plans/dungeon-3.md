@@ -56,7 +56,7 @@ Knight**) → 10 → 11 → 12 (**Hat Key**) → 11 → 10 → 13 → 14 (**Mort
 | 3 | `tower-puffs` | **Teaches the storm puff.** Two hover over a pit where no sword reaches, zapping; bounce the zaps back. A Gloom slime on the floor. A clear gate shuts the stairs up. | Shield, Key 1 | — |
 | 4 | `tower-terrace` | Outside air: a terrace of cloud with the sky below. West open, east a small-key door, a cracked wall to the pantry. Pots. | Key 2 (east) | — |
 | 5 | `tower-cloudwalk` | A path of **cloud floor** that puffs away underfoot: **Oliver dashes** from solid patch to solid patch. An orb on a far cloud (boomerang) opens the pegs round the chest. One storm puff. | Oliver, Boomerang | **Small Key 2** |
-| 6 | `tower-crossfire` | **Combo.** Two statues fire across the room. **Tanner pushes** a block into the first lane and walks up behind it. From there an aiming statue's bolt goes to a **timed** storm crystal, which opens the pegs across a gap: swap, and **Oliver** dashes the gap before they rise. Stairs up. | Tanner + Oliver, Shield | — |
+| 6 | `tower-crossfire` | **Combo.** Two statues fire across the room. A block plugs a one-tile path over the sky (bolts alone would stop nobody): **Tanner pushes** it along, behind it, and into the first lane. Past it an aiming statue's bolt goes to a **timed** storm crystal, which opens the pegs across a gap: swap, and **Oliver** dashes the gap before they rise. Once over, they stay down. Stairs up. | Tanner + Oliver, Shield | — |
 | 7 | `tower-dark` | First dark floor. Two fog wisps, two torches; lighting both opens the west gate. North: small-key door. | Lantern | — |
 | 8 | `tower-library` | Dark library, crystal bats. Four torches open the chest's alcove: two in plain sight, one behind a bookcase **Tanner pulls** out, one behind a cracked wall. | Lantern, Tanner, Bombs | **Small Key 3** |
 | 9 | `tower-knight` | Mid-boss: the **Gloom Knight** (§4.2). Clear gates both ways. Beaten, the stairs up open and the fog leaves the back stairs in room 1. | Lantern | Shortcut |
@@ -292,7 +292,8 @@ one branch and PR.
 3. Cloud floor, relightable torches, and darkness that comes and goes. `test-cloud`.
 4. Art: the three mock-ups (Q4, done), then `tiles-tower` (done), gates, statue, crystal,
    storm puff, cloud floor (all done).
-5. The peak's door, and rooms 1 to 6 (floors 1 and 2) with the pantry.
+5. The peak's door, and rooms 1 to 6 (floors 1 and 2) with the pantry (done 2027-01-01,
+   `assets-source/maps/tower-srw.py`).
 6. The Gloom Knight: brain, art, `test-boss-3`.
 7. Rooms 7 to 10 (the dark floor, the knight, the back stairs).
 8. Rooms 11 to 13 (to the Hat Key and Morty's room).

@@ -32,7 +32,7 @@ import { CROAKWART_DEFEAT, ROCKTOPUS, ROCKTOPUS_DEFEAT } from '../src/data/bosse
 import { ENEMIES } from '../src/data/enemies';
 import { bossArena } from '../src/systems/croakwartBrain';
 import { landingSpot, type Point } from '../src/systems/dash';
-import { SWORD_REACH } from '../src/data/combat';
+import { BOY_BODY_CENTER_Y, SWORD_REACH } from '../src/data/combat';
 import {
   BOOMERANG_HEIGHT,
   BOOMERANG_HIT_SIZE,
@@ -41,6 +41,17 @@ import {
   BOOMERANG_SPEED,
   THROW_MS,
 } from '../src/data/boomerang';
+import {
+  BOLT_HEIGHT,
+  BOLT_HIT_SIZE,
+  BOLT_STEP_PX,
+  SHIELD_HALF_ANGLE,
+  STATUE_BODY,
+  STATUE_HIT,
+  STATUE_MUZZLE_HEIGHT,
+} from '../src/data/bolts';
+import { aimAt, boltHitbox, clearShot } from '../src/systems/bolts';
+import { blocksBolt, bounceDirection } from '../src/systems/shield';
 import { CART_SPEED } from '../src/data/carts';
 import { OLIVER_SPEED } from '../src/data/constants';
 import { FIREFLY_HEIGHT } from '../src/data/fireflies';
@@ -609,14 +620,12 @@ describe('Foggy Pass and Foggy Peak', () => {
     expect(reaches(spots, doorOf(pass, 'north-edge'))).toBe(true);
   });
 
-  it('has a sign on the tower door, and no door in, until Dungeon 3 is built', () => {
-    expect(peak.objects.doors.map((d) => d.name)).toEqual(['south-edge']);
-    const sign = peak.objects.inspects.find((i) => i.dialogueId === 'tower_door')!;
-    expect(sign).toBeDefined();
-    expect(isWalkable(peak, sign.x + sign.width / 2, sign.y + sign.height / 2)).toBe(false);
-    const spots = walkFrom(peak, spawnOf(peak, 'south-edge'), []);
-    const below = { x: sign.x, y: sign.y + sign.height, width: sign.width, height: 4 };
-    expect(reaches(spots, below)).toBe(true);
+  it('leads in through the tower door, once its fog is gone', () => {
+    expect(peak.objects.inspects).toEqual([]);
+    const door = doorOf(peak, 'tower-door');
+    expect(door).toMatchObject({ targetMap: 'tower-gate', targetSpawn: 'entrance' });
+    expect(doorOf(rooms['tower-gate'], 'entrance').targetSpawn).toBe('tower-door');
+    expect(reaches(walkFrom(peak, spawnOf(peak, 'south-edge'), []), door)).toBe(true);
   });
 
   it('has the plan enemies: Gloom slimes, a rock beetle and fog wisps', () => {
@@ -632,10 +641,8 @@ describe('Foggy Pass and Foggy Peak', () => {
   it("fogs the tower door until the peak's enemies are beaten, then says so", () => {
     const fog = peak.objects.fogWalls.find((wall) => wall.flag === 'peak_fog_cleared')!;
     expect(fog).toMatchObject({ clear: true, dialogueId: 'peak_fog_lifted' });
-    const sign = peak.objects.inspects.find((i) => i.dialogueId === 'tower_door')!;
-    const below = { x: sign.x, y: sign.y + sign.height, width: sign.width, height: 4 };
     const start = spawnOf(peak, 'south-edge');
-    expect(reaches(walkFrom(peak, start, [fog]), below)).toBe(false);
+    expect(reaches(walkFrom(peak, start, [fog]), doorOf(peak, 'tower-door'))).toBe(false);
     // The plateau, where the enemies are, is still open with the fog up.
     const spots = walkFrom(peak, start, [fog]);
     for (const enemy of peak.objects.enemies.filter((e) => e.enemyId === 'gloom_slime')) {
@@ -1274,7 +1281,9 @@ describe('Gloomstone Mines, rooms 6 to 10', () => {
         ? 'mine'
         : key.startsWith('thornroot-')
           ? 'thornroot'
-          : undefined;
+          : key.startsWith('tower-')
+            ? 'tower'
+            : undefined;
       if (!name) continue;
       const { gates, clearGates, torchGates } = room.objects;
       for (const gate of [...gates, ...clearGates, ...torchGates]) {
@@ -1880,6 +1889,427 @@ describe('Gloomstone Mines, room 11', () => {
     );
     const back = cave.objects.doors.find((d) => d.targetMap === 'gloomstone-beetles')!;
     expect(back.targetSpawn).toBe(door.name);
+  });
+});
+
+describe("Morty's Cloud Tower, rooms 1 to 6 and the pantry", () => {
+  const T = TILE_SIZE;
+  const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
+  const boxOf = ({ x, y }: Point) => boxAtFeet(x, y, body.width, body.height);
+  const tile = (c: number, r: number, w = 1, h = 1): Rect => ({
+    x: c * T,
+    y: r * T,
+    width: w * T,
+    height: h * T,
+  });
+  const spawnOf = (key: MapKey, name: string) =>
+    rooms[key].objects.spawns.find((s) => s.name === name)!;
+  const doorTo = (key: MapKey, target: MapKey) =>
+    rooms[key].objects.doors.find((d) => d.targetMap === target)!;
+  const reaches = (spots: readonly Point[], area: Rect) =>
+    spots.some((p) => rectsOverlap(boxOf(p), area));
+  const grow = (r: Rect, by: number): Rect => ({
+    x: r.x - by,
+    y: r.y - by,
+    width: r.width + 2 * by,
+    height: r.height + 2 * by,
+  });
+  /** The solid foot of a statue, orb or chest (by the middle of its base). */
+  const foot = ({ x, y }: Point, width = 12, height = 8): Rect => boxAtFeet(x, y, width, height);
+  /** Everything solid in a room that isn't a door, a gate or a block. */
+  const fixtures = (key: MapKey): Rect[] => {
+    const { boltStatues, orbs, chests } = rooms[key].objects;
+    return [
+      ...boltStatues.map((s) => foot(s, STATUE_BODY.width, STATUE_BODY.height)),
+      ...orbs.map((o) => foot(o)),
+      ...chests.map((c) => foot(c, 14, 10)),
+    ];
+  };
+  const pitsOf = (key: MapKey): Rect[] => [
+    ...rooms[key].objects.gaps,
+    ...rooms[key].objects.crumbles,
+  ];
+
+  /**
+   * Everywhere Oliver gets to on foot and by dashing (all 8 ways, sliding along what's solid, a
+   * little further than he really goes), where `solid` stops him and `pits` only stop feet.
+   */
+  function dashFrom(
+    key: MapKey,
+    start: Point,
+    solid: readonly Rect[],
+    pits: readonly Rect[] = pitsOf(key),
+  ): Point[] {
+    const room = rooms[key];
+    const range = (DASH_SPEED * DASH_MS) / 1000 + 4;
+    const free = (p: Point) => {
+      const b = boxOf(p);
+      return (
+        [b.x, b.x + b.width - 0.01].every((x) =>
+          [b.y, b.y + b.height - 0.01].every((y) => isWalkable(room, x, y)),
+        ) && !solid.some((r) => rectsOverlap(b, r))
+      );
+    };
+    const found = new Map<string, Point>();
+    const snap = (n: number) => Math.round(n / (T / 4)) * (T / 4);
+    const walk = (from: Point) => {
+      if (found.has(`${snap(from.x)},${snap(from.y)}`)) return [];
+      const fresh = walkFrom(room, from, [...solid, ...pits]);
+      for (const p of fresh) found.set(`${p.x},${p.y}`, p);
+      return fresh;
+    };
+    const todo = walk(start);
+    while (todo.length > 0) {
+      const from = todo.pop()!;
+      // A dash only gets him somewhere new if there's a pit or an edge of one in its reach.
+      if (!pits.some((pit) => rectsOverlap(boxOf(from), grow(pit, range)))) continue;
+      for (const dx of [-1, 0, 1]) {
+        for (const dy of [-1, 0, 1]) {
+          const long = Math.hypot(dx, dy);
+          if (long === 0) continue;
+          let at = { x: from.x, y: from.y };
+          for (let gone = 0; gone < range; gone += 2) {
+            const sideways = { x: at.x + (dx / long) * 2, y: at.y };
+            if (free(sideways)) at = sideways;
+            const along = { x: at.x, y: at.y + (dy / long) * 2 };
+            if (free(along)) at = along;
+          }
+          const landed = landingSpot(at, body, pits);
+          if (landed && free(landed)) todo.push(...walk(landed));
+        }
+      }
+    }
+    return [...found.values()];
+  }
+
+  /** The way a statue at `from` shoots at a boy standing at `feet`. */
+  const middle = ({ x, y }: Point): Point => ({ x, y: y - BOY_BODY_CENTER_Y });
+  const muzzle = ({ x, y }: Point): Point => ({ x, y: y - STATUE_MUZZLE_HEIGHT });
+  /** Standing spots from which a bolt off the shield gets to the room's storm crystal. */
+  function aimingSpots(key: MapKey, spots: readonly Point[], shut: readonly Rect[]): Point[] {
+    const room = rooms[key];
+    const crystal = room.objects.orbs.find((o) => o.needsBolt)!;
+    const statue = room.objects.boltStatues.find((s) => s.aim === 'leader')!;
+    const target = boxAtFeet(crystal.x, crystal.y, ORB_HIT_WIDTH, ORB_HIT_HEIGHT);
+    const statues = room.objects.boltStatues.map((s) =>
+      boxAtFeet(s.x, s.y, STATUE_HIT.width, STATUE_HIT.height),
+    );
+    const passes = (p: Point) => {
+      const ground = { x: p.x, y: p.y + BOLT_HEIGHT };
+      const spot = { x: ground.x - 1, y: ground.y - 2, width: 2, height: 2 };
+      return isWalkable(room, ground.x, ground.y - 1) && !shut.some((r) => rectsOverlap(r, spot));
+    };
+    return spots.filter((feet) => {
+      const me = middle(feet);
+      if (!clearShot(muzzle(statue), me, BOLT_STEP_PX, passes)) return false;
+      return (['up', 'down', 'left', 'right'] as const).some((facing) => {
+        if (!blocksBolt(facing, aimAt(muzzle(statue), me), SHIELD_HALF_ANGLE)) return false;
+        const dir = bounceDirection(facing, me, undefined, SHIELD_HALF_ANGLE);
+        for (let d = 10; d < 20 * T; d += BOLT_STEP_PX) {
+          const at = { x: me.x + dir.x * d, y: me.y + dir.y * d };
+          if (rectsOverlap(boltHitbox(at, BOLT_HIT_SIZE), target)) return true;
+          const box = boltHitbox(at, BOLT_HIT_SIZE);
+          if (!passes(at) || statues.some((s) => rectsOverlap(s, box))) return false;
+        }
+        return false;
+      });
+    });
+  }
+
+  const ALL = keys.filter((k) => k.startsWith('tower-'));
+
+  it('is lit, greets the boys past the door and has a way on and back in every room', () => {
+    expect(ALL).toHaveLength(7);
+    for (const key of ALL) {
+      const room = rooms[key];
+      expect(room.dark, key).toBe(false);
+      const greeting = room.objects.triggers.find((t) => t.flag.endsWith('_arrive'))!;
+      const start = spawnOf(key, MAPS[key].defaultSpawn);
+      expect(greeting.dialogueId, key).toBeDefined();
+      expect(rectsOverlap(greeting, { x: start.x, y: start.y, width: 1, height: 1 }), key).toBe(
+        false,
+      );
+      const spots = walkFrom(room, start, [...pitsOf(key), ...fixtures(key)]);
+      expect(reaches(spots, greeting), key).toBe(true);
+    }
+  });
+
+  it('leads from the peak into the great hall, and up floor by floor', () => {
+    const ways = ALL.flatMap((key) =>
+      rooms[key].objects.doors.map((d) => `${key.slice(6)} ${d.targetMap.replace('tower-', '')}`),
+    );
+    expect(ways.sort()).toEqual(
+      [
+        'gate foggy-peak',
+        'gate gallery',
+        'gate puffs',
+        'gallery gate',
+        'puffs gate',
+        'puffs terrace',
+        'terrace puffs',
+        'terrace cloudwalk',
+        'terrace crossfire',
+        'terrace pantry',
+        'cloudwalk terrace',
+        'crossfire terrace',
+        'pantry terrace',
+      ].sort(),
+    );
+  });
+
+  it('keeps rooms 3 and 6 behind key doors whose keys lie before them', () => {
+    for (const [key, target] of [
+      ['tower-gate', 'tower-puffs'],
+      ['tower-terrace', 'tower-crossfire'],
+    ] as const) {
+      const [lock] = rooms[key].objects.locks;
+      expect(lock).toMatchObject({ look: 'chain_door_violet_e', opener: { kind: 'small_key' } });
+      const shut = boxAtFeet(lock!.x, lock!.y, 16, 32);
+      const start = spawnOf(key, MAPS[key].defaultSpawn);
+      const door = doorTo(key, target);
+      expect(reaches(dashFrom(key, start, [...fixtures(key), shut]), door), key).toBe(false);
+      expect(reaches(dashFrom(key, start, fixtures(key)), door), key).toBe(true);
+    }
+    for (const key of ['tower-gallery', 'tower-cloudwalk'] as const) {
+      expect(rooms[key].objects.chests.map((c) => c.contents.kind)).toEqual(['small_key']);
+    }
+  });
+
+  it('fogs the back stairs until the Gloom Knight is beaten, and the stairs to room 7 for now', () => {
+    expect(rooms['tower-gate'].objects.fogWalls.map((w) => w.flag)).toEqual([
+      'tower_knight_beaten',
+    ]);
+    expect(rooms['tower-crossfire'].objects.fogWalls.map((w) => w.flag)).toEqual([undefined]);
+    for (const key of ['tower-gate', 'tower-crossfire'] as const) {
+      const look = rooms[key].objects.inspects.find((i) => i.dialogueId === 'tower_fog_stairs')!;
+      expect(rectsOverlap(look, rooms[key].objects.fogWalls[0]!), key).toBe(true);
+    }
+  });
+
+  describe('the bolt gallery', () => {
+    const { boltStatues, gates, chests, orbs, triggers } = rooms['tower-gallery'].objects;
+    const start = spawnOf('tower-gallery', 'east-door');
+    const lane = boltStatues.find((s) => s.aim !== 'leader')!;
+    const pegs = gates.find((g) => g.flag === lane.flag)!;
+    const alcove = gates.find((g) => g.flag === orbs[0]!.flag)!;
+    const solid = fixtures('tower-gallery');
+    const west = tile(1, 3, 7, 7);
+
+    it('shows the shield hint with its first statue', () => {
+      expect(triggers[0]!.hints).toEqual(['shield']);
+      expect(lane.aim).toBe('right');
+    });
+
+    it('is shut off by pegs until that statue gets its own bolt back', () => {
+      expect(reaches(dashFrom('tower-gallery', start, [...solid, pegs, alcove]), west)).toBe(false);
+      const spots = walkFrom(rooms['tower-gallery'], start, [
+        ...solid,
+        pegs,
+        ...pitsOf('tower-gallery'),
+      ]);
+      // Somewhere in its lane, facing it.
+      const laneY = lane.y - STATUE_MUZZLE_HEIGHT;
+      expect(spots.some((p) => p.x > lane.x && Math.abs(middle(p).y - laneY) < 4)).toBe(true);
+    });
+
+    it('opens the key alcove only from a spot level with the storm crystal', () => {
+      const shut = [...solid, alcove];
+      const box = grow(foot(chests[0]!, 14, 10), 4);
+      const all = dashFrom('tower-gallery', start, shut);
+      expect(reaches(all, box)).toBe(false);
+      expect(reaches(dashFrom('tower-gallery', start, solid), box)).toBe(true);
+      const spots = aimingSpots('tower-gallery', all, [alcove]);
+      expect(spots.length).toBeGreaterThan(20);
+      for (const { y } of spots) expect(Math.abs(y - orbs[0]!.y)).toBeLessThan(1.5 * T);
+    });
+  });
+
+  it('keeps the storm puffs over the hole, and the stairs shut until they are beaten', () => {
+    const { enemies, gaps, clearGates } = rooms['tower-puffs'].objects;
+    expect(enemies.map((e) => e.enemyId).sort()).toEqual([
+      'gloom_slime',
+      'storm_puff',
+      'storm_puff',
+    ]);
+    for (const puff of enemies.filter((e) => e.enemyId === 'storm_puff')) {
+      expect(gaps.some((g) => rectsOverlap(g, { x: puff.x, y: puff.y, width: 1, height: 1 }))).toBe(
+        true,
+      );
+    }
+    const start = spawnOf('tower-puffs', 'west-door');
+    const door = doorTo('tower-puffs', 'tower-terrace');
+    expect(reaches(dashFrom('tower-puffs', start, clearGates), door)).toBe(false);
+    expect(reaches(dashFrom('tower-puffs', start, []), door)).toBe(true);
+  });
+
+  it('puts the pantry and its piece of heart behind a cracked wall, and coins over the cloud', () => {
+    const { cracked, chests, crumbles } = rooms['tower-terrace'].objects;
+    const start = spawnOf('tower-terrace', 'south-door');
+    const door = doorTo('tower-terrace', 'tower-pantry');
+    expect(cracked[0]!.look).toBe('tower_wall');
+    const solid = fixtures('tower-terrace');
+    expect(reaches(dashFrom('tower-terrace', start, [...solid, ...cracked]), door)).toBe(false);
+    expect(reaches(dashFrom('tower-terrace', start, solid), door)).toBe(true);
+    const box = grow(foot(chests[0]!, 14, 10), 4);
+    expect(crumbles.every((c) => c.look === 'cloud')).toBe(true);
+    const onFoot = walkFrom(rooms['tower-terrace'], start, [...solid, ...pitsOf('tower-terrace')]);
+    expect(reaches(onFoot, box)).toBe(false);
+    expect(reaches(dashFrom('tower-terrace', start, solid), box)).toBe(true);
+    const [heart] = rooms['tower-pantry'].objects.pickups;
+    expect(heart).toMatchObject({
+      pickupId: 'heart-piece',
+      flag: 'heart_piece_tower_pantry_shelf',
+    });
+    const inside = walkFrom(rooms['tower-pantry'], spawnOf('tower-pantry', 'south-door'), []);
+    expect(inside.some((p) => Math.hypot(p.x - heart!.x, p.y - heart!.y) < 8)).toBe(true);
+  });
+
+  describe('the cloud walk', () => {
+    const room = rooms['tower-cloudwalk'];
+    const start = spawnOf('tower-cloudwalk', 'east-door');
+    const solid = fixtures('tower-cloudwalk');
+    const [pegs] = room.objects.gates;
+    const [orb] = room.objects.orbs;
+    const box = grow(foot(room.objects.chests[0]!, 14, 10), 4);
+
+    it('is crossed only by dashing from stone to stone, and back', () => {
+      const onFoot = walkFrom(room, start, [...solid, ...pitsOf('tower-cloudwalk')]);
+      expect(Math.min(...onFoot.map((p) => p.x))).toBeGreaterThan(13 * T);
+      const landing = tile(1, 6, 4, 4);
+      const there = dashFrom('tower-cloudwalk', start, [...solid, pegs!]);
+      expect(reaches(there, landing)).toBe(true);
+      const back = dashFrom('tower-cloudwalk', { x: 2.5 * T, y: 8 * T }, [...solid, pegs!]);
+      expect(reaches(back, doorTo('tower-cloudwalk', 'tower-terrace'))).toBe(true);
+    });
+
+    it('keeps Small Key 2 behind the pegs until the orb is lit', () => {
+      expect(reaches(dashFrom('tower-cloudwalk', start, [...solid, pegs!]), box)).toBe(false);
+      expect(reaches(dashFrom('tower-cloudwalk', start, solid), box)).toBe(true);
+      expect(orb).toMatchObject({ flag: pegs!.flag });
+      expect(orb!.needsBolt).toBeUndefined();
+    });
+
+    it('takes the boomerang for the orb, which no sword reaches', () => {
+      const spots = dashFrom('tower-cloudwalk', start, [...solid, pegs!]);
+      const target = boxAtFeet(orb!.x, orb!.y, ORB_HIT_WIDTH, ORB_HIT_HEIGHT);
+      for (const { x, y } of spots) {
+        expect(rectsOverlap(grow(boxOf({ x, y }), SWORD_REACH), target), `${x},${y}`).toBe(false);
+      }
+      const thrown = spots.filter(({ x, y }) =>
+        [-1, 1].some((dx) =>
+          Array.from({ length: BOOMERANG_RANGE / 4 }, (_, i) => i * 4).some((d) =>
+            rectsOverlap(
+              flightHitbox({ x: x + dx * d, y: y - BOOMERANG_HEIGHT }, BOOMERANG_HIT_SIZE),
+              target,
+            ),
+          ),
+        ),
+      );
+      expect(thrown.length).toBeGreaterThan(5);
+    });
+  });
+
+  describe('crossfire', () => {
+    const room = rooms['tower-crossfire'];
+    const start = spawnOf('tower-crossfire', 'west-door');
+    const solid = fixtures('tower-crossfire');
+    const { gates, gaps, orbs, triggers } = room.objects;
+    const [pegs] = gates;
+    const block: Rect = { ...room.objects.blocks[0]!, width: T, height: T };
+    const over = triggers.find((t) => t.flag === 'trigger_tower_crossfire_over')!;
+    const ledge = tile(10, 7, 9, 3);
+
+    it('stops Oliver at the block, and Tanner at the gap', () => {
+      const oliver = dashFrom('tower-crossfire', start, [...solid, block]);
+      expect(reaches(oliver, ledge)).toBe(false);
+      expect(reaches(oliver, over)).toBe(false);
+      const tanner = walkFrom(room, start, [...solid, ...gaps]);
+      expect(reaches(tanner, ledge)).toBe(true);
+      expect(reaches(tanner, over)).toBe(false);
+    });
+
+    it('lets Oliver over the gap only while the pegs are down', () => {
+      const from = { x: 14 * T, y: 8 * T };
+      expect(reaches(dashFrom('tower-crossfire', from, [...solid, pegs!]), over)).toBe(false);
+      expect(reaches(dashFrom('tower-crossfire', from, solid), over)).toBe(true);
+      // And back down again, from the stairs.
+      const back = dashFrom('tower-crossfire', { x: 16 * T, y: 4 * T - 4 }, solid);
+      expect(reaches(back, ledge)).toBe(true);
+    });
+
+    it('lights the crystal from beside the gap, with time to run and dash', () => {
+      const [crystal] = orbs;
+      expect(crystal).toMatchObject({ flag: pegs!.flag, needsBolt: true });
+      expect(pegs!.staysOpenFlag).toBe(over.flag);
+      const spots = walkFrom(room, { x: 14 * T, y: 8 * T }, [...solid, ...gaps]);
+      const aims = aimingSpots('tower-crossfire', spots, gates).filter((p) => p.x > 12 * T);
+      expect(aims.length).toBeGreaterThan(10);
+      // Up to the gap's edge at a walk, and the dash; three times over for small hands.
+      const far = Math.max(...aims.map((p) => p.y - (7 * T + BOY_BODY_HEIGHT)));
+      const fastest = (far / OLIVER_SPEED) * 1000 + DASH_MS;
+      expect(crystal!.timerMs!).toBeGreaterThanOrEqual(3 * fastest);
+    });
+
+    it('hides Tanner from the far statue while the block is ahead of him in the neck', () => {
+      const far = room.objects.boltStatues.find((s) => s.aim === 'leader')!;
+      const feet = { x: block.x - 6, y: block.y + T - 4 };
+      const passes = (p: Point) =>
+        !rectsOverlap(block, { x: p.x - 1, y: p.y + BOLT_HEIGHT - 2, width: 2, height: 2 });
+      expect(clearShot(muzzle(far), middle(feet), BOLT_STEP_PX, passes)).toBe(false);
+    });
+
+    it('never shuts the boys in, wherever Tanner shoves the block', () => {
+      const facings = ['up', 'down', 'left', 'right'] as const;
+      const step = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] } as const;
+      const tileKey = (r: Pick<Rect, 'x' | 'y'>) => `${r.x / T},${r.y / T}`;
+      type State = { at: Rect; block?: Rect };
+      const key = (s: State) => `${tileKey(s.at)} ${s.block ? tileKey(s.block) : 'sunk'}`;
+      const stops = [...solid, ...gaps, pegs!];
+      const open = (r: Rect, b?: Rect) =>
+        isWalkable(room, r.x + 8, r.y + 8) &&
+        ![...stops, ...(b ? [b] : [])].some((o) => rectsOverlap(o, r));
+      const next = ({ at, block: b }: State): State[] =>
+        facings.flatMap((f): State[] => {
+          const ahead = pushedTo(at, f, T);
+          if (open(ahead, b)) return [{ at: ahead, block: b }];
+          if (!b || tileKey(b) !== tileKey(ahead)) return [];
+          const moves: State[] = [];
+          const target = pushedTo(b, f, T);
+          if (fallsInto(target, gaps, T)) moves.push({ at });
+          else if (canSlideTo(target, room, stops)) moves.push({ at, block: target });
+          const [dx, dy] = step[f];
+          const feet = { x: at.x + 8, y: at.y + 11 };
+          if (canPull(b, feet, body, f, room, stops))
+            moves.push({ at: { ...at, x: at.x - dx * T, y: at.y - dy * T }, block: at });
+          return moves;
+        });
+      const homeTile = tile(1, 6);
+      const farTile = tile(14, 8);
+      // From the west door, and from the stairs side with the block back in the neck.
+      const states = new Map<string, State>();
+      for (const at of [homeTile, farTile]) states.set(key({ at, block }), { at, block });
+      const before = new Map<string, string[]>();
+      for (const state of states.values()) {
+        for (const n of next(state)) {
+          before.set(key(n), [...(before.get(key(n)) ?? []), key(state)]);
+          if (!states.has(key(n))) states.set(key(n), n);
+        }
+      }
+      for (const goal of [homeTile, farTile]) {
+        const safe = new Set(
+          [...states].filter(([, s]) => tileKey(s.at) === tileKey(goal)).map(([k]) => k),
+        );
+        for (const k of safe) for (const b of before.get(k) ?? []) safe.add(b);
+        expect([...states.keys()].filter((k) => !safe.has(k))).toEqual([]);
+      }
+      expect(states.size).toBeGreaterThan(200);
+    });
+
+    it('starts the boys at the west door after a reload, as the block goes back', () => {
+      const at = { x: 14 * T, y: 8 * T };
+      const woken = resolveStart(room.key, at, () => room, room.key);
+      expect({ x: woken.x, y: woken.y }).toEqual({ x: start.x, y: start.y });
+    });
   });
 });
 

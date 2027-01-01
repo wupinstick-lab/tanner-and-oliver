@@ -5,6 +5,7 @@
 export const DUNGEONS = {
   thornroot: { name: 'Thornroot Hollow' },
   gloomstone: { name: 'Gloomstone Mines' },
+  tower: { name: "Morty's Cloud Tower" },
 } as const satisfies Record<string, { name: string }>;
 
 export type DungeonId = keyof typeof DUNGEONS;

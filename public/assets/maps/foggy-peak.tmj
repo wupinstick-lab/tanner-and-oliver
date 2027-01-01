@@ -1168,7 +1168,7 @@
     1,
     1,
     1,
-    1,
+    0,
     1,
     1,
     1,
@@ -1432,25 +1432,6 @@
      "y": 134.4
     },
     {
-     "height": 16,
-     "id": 4,
-     "name": "tower-door",
-     "opacity": 1,
-     "properties": [
-      {
-       "name": "dialogue_id",
-       "type": "string",
-       "value": "tower_door"
-      }
-     ],
-     "rotation": 0,
-     "type": "inspect",
-     "visible": true,
-     "width": 32,
-     "x": 264.0,
-     "y": 96
-    },
-    {
      "height": 0,
      "id": 5,
      "name": "tower-eyes",
@@ -1629,6 +1610,30 @@
      "width": 48,
      "x": 256,
      "y": 112
+    },
+    {
+     "height": 8.0,
+     "id": 14,
+     "name": "tower-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "tower-gate"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "entrance"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 16,
+     "x": 272,
+     "y": 96
     }
    ],
    "opacity": 1,
@@ -2092,7 +2097,7 @@
   }
  ],
  "nextlayerid": 7,
- "nextobjectid": 14,
+ "nextobjectid": 15,
  "orientation": "orthogonal",
  "properties": [
   {

@@ -23,13 +23,18 @@ import {
   PIP_AFTER_D2,
   ROCKTOPUS_DEFEATED,
 } from './dungeon2';
+import { FIRST_WISP, FOGGY_PASS_ARRIVE, FOGGY_PEAK_ARRIVE, PEAK_FOG_LIFTED } from './foggy';
 import {
-  FIRST_WISP,
-  FOGGY_PASS_ARRIVE,
-  FOGGY_PEAK_ARRIVE,
-  PEAK_FOG_LIFTED,
-  TOWER_DOOR,
-} from './foggy';
+  TOWER_CLOUDWALK,
+  TOWER_CROSSFIRE,
+  TOWER_FOG_STAIRS,
+  TOWER_GALLERY,
+  TOWER_GATE,
+  TOWER_PANTRY,
+  TOWER_PORTRAIT,
+  TOWER_PUFFS,
+  TOWER_TERRACE,
+} from './dungeon3';
 import {
   COVE_BOTTLE,
   COVE_CRACK,
@@ -186,7 +191,15 @@ export const DIALOGUES = {
   lookout_book: LOOKOUT_BOOK,
   foggy_pass_arrive: FOGGY_PASS_ARRIVE,
   foggy_peak_arrive: FOGGY_PEAK_ARRIVE,
-  tower_door: TOWER_DOOR,
+  tower_gate: TOWER_GATE,
+  tower_portrait: TOWER_PORTRAIT,
+  tower_fog_stairs: TOWER_FOG_STAIRS,
+  tower_gallery: TOWER_GALLERY,
+  tower_puffs: TOWER_PUFFS,
+  tower_terrace: TOWER_TERRACE,
+  tower_cloudwalk: TOWER_CLOUDWALK,
+  tower_crossfire: TOWER_CROSSFIRE,
+  tower_pantry: TOWER_PANTRY,
   first_wisp: FIRST_WISP,
   peak_fog_lifted: PEAK_FOG_LIFTED,
 } as const satisfies Record<string, Conversation>;

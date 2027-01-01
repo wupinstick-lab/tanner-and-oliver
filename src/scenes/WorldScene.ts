@@ -2201,6 +2201,7 @@ export class WorldScene extends Phaser.Scene {
     const from = { x: middle.x + dir.x * BOUNCE_REACH, y: middle.y + dir.y * BOUNCE_REACH };
     this.bolts.bounce(bolt, from, dir, returns ? enemy : undefined);
     boy.blockMs = BLOCK_MS;
+    events.emit('ability_used', { ability: 'block' });
     const sheet = boy.art.armed?.block;
     if (sheet) boy.sprite.play(animationKey(sheet, boy.facing));
   }

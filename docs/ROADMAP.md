@@ -255,8 +255,8 @@ using PixelLab, record the pick in `docs/asset-needs.md`, snap picks with `build
   characters, `assets-source/rocktopus/`: body, three rock plates, tentacle, pebble and ink).
 - Step 18, Foggy Pass and Foggy Peak: trail tiles (the cliffs are done: slate and earth kits in
   `tiles-outdoors`), fog wisp, drifting fog.
-- Step 19, Dungeon 3: Gloom Knight (the tower's tiles, gates, statue, crystal, cloud floor and
-  storm puff are done: `tiles-tower` inside and `tiles-cloud-tower` outside).
+- Step 19, Dungeon 3: Gloom Knight (the tower's tiles, gates, statue, crystal, cloud floor,
+  storm puff, portrait and pantry are done: `tiles-tower` inside and `tiles-cloud-tower` outside).
 - Step 20, Ending: festival decorations, fireworks, the pirate ship and compass piece, credits.
 - Steps 21-23, Polish: title art and logo, pause menu, HUD item box, music, sound effects,
   ambient flower and grass sway, additive glow sprites.
@@ -323,7 +323,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - Maps: `foggy-pass` (2x1, bomb boulders and fog wall on its south crossing) and the dark
     `foggy-peak` (2x1, with `tower-door`)
   - [x] Build step 1: both maps in (`import-foggy.py`), the trail's fog lifts with `d2_cleared`,
-    the tower door is a sign until step 19, arrival lines
+    the tower door is a sign until step 19 (a door since 2027-01-01), arrival lines
   - [x] Build step 2: fog wisp (`test-wisp`; placeholder art drawn in code)
   - [x] Build step 3: mist on the pass (look B, Gloom haze)
   - [x] Build step 4: art (the wisp, a PixelLab mist swirl; the drifting fog, pack clouds in Gloom purple at 2x)
@@ -341,6 +341,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     - [x] The tower's look (A, "Gloom purple", grey edge cloud on the roof only) and `tiles-tower`
     - [x] Gates, pegs, violet chained doors, bolt statue, storm crystal (`test-shield`)
     - [x] Storm puff (look B, "bolt tail") and cloud floor
+  - [x] Build step 5: the peak's door, rooms 1 to 6 and the pantry (`tower-srw.py`), played
+    through on PC 2027-01-01
+    - [ ] Try them on a phone (blocking, the cloud dashes, the crossfire's timer)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)
