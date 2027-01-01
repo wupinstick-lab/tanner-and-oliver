@@ -100,6 +100,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Cloud floor (whole, coming apart) | done: a seamless PixelLab texture with puffy edges (`sprites/cloud-floor*`, `assets-source/objects/tower/cloud.py`) |
 | Morty's portrait, the cracked tower wall | done: drawn by `assets-source/objects/tower/make.py` (Morty from his own `happy` frame; `sprites/cracked-tower-wall.png`) |
 | Pantry: shelves, crates, tables, stove, snacks | done: Market, Interior and Exterior packs, at the end of `tiles-tower` |
+| Library: bookcases (one is the `bookcase` block), books, scrape marks on the floor | done: Interior and Market packs, the marks by `make.py`; at the end of `tiles-tower`, and `sprites/bookcase.png` |
+| Hat Key icon | done (`item-hat-key`, hand-painted by `assets-source/items/hat-key/paint.py`: Morty's floppy hat for the bow) |
 | Gloom Knight mid-boss | done 2027-01-01: look B "horns and plume" (PixelLab; `assets-source/gloom-knight/`) |
 | Morty Muks, bolts and glows | done |
 | Four corner torches | done (`torch` art) |

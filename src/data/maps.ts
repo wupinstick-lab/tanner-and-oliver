@@ -130,6 +130,11 @@ export const MAPS = {
   'tower-cloudwalk': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
   'tower-crossfire': { tilesets: ['tiles-tower'], defaultSpawn: 'west-door', dungeon: 'tower' },
   'tower-pantry': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
+  // Its dark floor and the landing over it, by assets-source/maps/tower-dark-srw.py.
+  'tower-dark': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
+  'tower-library': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
+  'tower-knight': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
+  'tower-landing': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
   'thornroot-gate': {
     tilesets: THORNROOT_TILESETS,

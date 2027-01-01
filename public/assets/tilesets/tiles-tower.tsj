@@ -5,10 +5,10 @@
  "name": "tiles-tower",
  "image": "tiles-tower.png",
  "imagewidth": 256,
- "imageheight": 224,
+ "imageheight": 240,
  "tilewidth": 16,
  "tileheight": 16,
- "tilecount": 224,
+ "tilecount": 240,
  "columns": 16,
  "margin": 0,
  "spacing": 0,
@@ -634,6 +634,26 @@
    ]
   },
   {
+   "id": 204,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 205,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
    "id": 208,
    "properties": [
     {
@@ -708,6 +728,56 @@
    "properties": [
     {
      "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 220,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 221,
+   "properties": [
+    {
+     "name": "solid",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 224,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 225,
+   "properties": [
+    {
+     "name": "above",
+     "type": "bool",
+     "value": true
+    }
+   ]
+  },
+  {
+   "id": 226,
+   "properties": [
+    {
+     "name": "above",
      "type": "bool",
      "value": true
     }

@@ -1003,44 +1003,6 @@
      ]
     },
     {
-     "id": 15,
-     "type": "gate",
-     "name": "stairs",
-     "x": 240,
-     "y": 16,
-     "width": 32,
-     "height": 32,
-     "point": false,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "look",
-       "type": "string",
-       "value": "fog"
-      }
-     ]
-    },
-    {
-     "id": 16,
-     "type": "inspect",
-     "name": "stairs",
-     "x": 240,
-     "y": 32,
-     "width": 32,
-     "height": 16,
-     "point": false,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "dialogue_id",
-       "type": "string",
-       "value": "tower_fog_stairs"
-      }
-     ]
-    },
-    {
      "id": 17,
      "type": "glow",
      "name": "brazier",
@@ -1158,6 +1120,49 @@
        "value": "tower_crossfire"
       }
      ]
+    },
+    {
+     "height": 8,
+     "id": 23,
+     "name": "north-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "tower-dark"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-door"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 32,
+     "x": 240,
+     "y": 16
+    },
+    {
+     "height": 0,
+     "id": 24,
+     "name": "north-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 256,
+     "y": 60
     }
    ],
    "opacity": 1,
@@ -1401,7 +1406,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 23,
+ "nextobjectid": 25,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",
