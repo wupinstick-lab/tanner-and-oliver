@@ -5,7 +5,9 @@ with the recommended answers in §9. Done: build step 1 (the shield, bolts,
 statues and storm crystals, `test-shield`; the statue and crystal are placeholder art in code).
 Step 2 (the storm puff, `test-enemies-3`; placeholder art in code). Step 3
 (cloud floor, relightable torches, the Gloom coming and going, `test-cloud`; cloud is placeholder
-art in code). Next: step 4, the art.
+art in code). Step 4, the
+art, is under way: the look is picked (A, "Gloom purple", with C's edge cloud on the roof only)
+and `tiles-tower` is made.
 
 Sources: `docs/STORY.md` (Dungeon 3, enemy roster, gating rules), `docs/ART.md` (Cloud Tower
 mood: stormy and magical, Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`;
@@ -258,6 +260,9 @@ with `build.py`, PixelLab only when no pack fits.
 dungeon (ART.md "Dungeon rooms"), not from Buch's tileset as first planned (Q4). Three mock-ups
 of one room come first, for you to pick from:
 
+Picked 2027-01-01 from `assets-source/maps/tower-options.png`: **A, with C's grey edge cloud on
+the roof only** (everywhere else grey cloud could be taken for the white cloud you walk on).
+
 - **A, "Gloom purple":** the kit in Gloom purple, cloud-white trim, gold stars, tall windows.
 - **B, "pale tower":** the kit in pale Stone with purple rugs and curtains, closer to the
   shrine; the floor reads most clearly.
@@ -287,7 +292,8 @@ one branch and PR.
 1. The shield, bolts, statues and storm crystals. `test-shield`. Placeholder art in code.
 2. Storm puff. `test-enemies-3`.
 3. Cloud floor, relightable torches, and darkness that comes and goes. `test-cloud`.
-4. Art: the three mock-ups (Q4), then `tiles-tower`, gates, statue, crystal, storm puff.
+4. Art: the three mock-ups (Q4, done), then `tiles-tower` (done), gates, statue, crystal, storm
+   puff, cloud floor.
 5. The peak's door, and rooms 1 to 6 (floors 1 and 2) with the pantry.
 6. The Gloom Knight: brain, art, `test-boss-3`.
 7. Rooms 7 to 10 (the dark floor, the knight, the back stairs).

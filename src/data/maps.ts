@@ -54,7 +54,7 @@ export const MAPS = {
   /** The storm puff (docs/plans/dungeon-3.md step 2); no door leads here. */
   'test-enemies-3': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** Cloud floor and the coming and going Gloom (docs/plans/dungeon-3.md step 3); no door. */
-  'test-cloud': { tilesets: ['tiles-thornroot', 'tiles-outdoors'], defaultSpawn: 'start' },
+  'test-cloud': { tilesets: ['tiles-tower'], defaultSpawn: 'start' },
   /** Pieces of heart (docs/plans/coast.md step 2); no door leads here. */
   'test-heart': { tilesets: ['tiles-thornroot'], defaultSpawn: 'start' },
   /** Every crystal look in a dark room of tiles-gloomstone (build step 6); no door leads here. */
