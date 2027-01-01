@@ -40,6 +40,10 @@ export function boxAtFeet(x: number, y: number, width: number, height: number): 
   return { x: x - width / 2, y: y - height, width, height };
 }
 
+export function middleOf({ x, y, width, height }: Rect): { x: number; y: number } {
+  return { x: x + width / 2, y: y + height / 2 };
+}
+
 export function rectsOverlap(a: Rect, b: Rect): boolean {
   return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
 }

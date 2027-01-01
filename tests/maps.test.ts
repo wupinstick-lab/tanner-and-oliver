@@ -146,7 +146,9 @@ describe('map files', () => {
 
   it.each(keys)('%s puts nothing in a gap', (key) => {
     const { spawns, npcs, enemies, pickups, chests, gaps } = rooms[key].objects;
-    for (const { x, y } of [...spawns, ...npcs, ...enemies, ...pickups, ...chests]) {
+    // A storm puff hovers, so it may be placed over a pit, out of the sword's reach.
+    const grounded = enemies.filter((e) => ENEMIES[e.enemyId].brain !== 'zapper');
+    for (const { x, y } of [...spawns, ...npcs, ...grounded, ...pickups, ...chests]) {
       const inGap = gaps.some(
         (g) => x >= g.x && x < g.x + g.width && y >= g.y && y < g.y + g.height,
       );

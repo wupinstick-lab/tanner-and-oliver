@@ -334,6 +334,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [ ] 19. Dungeon 3: Morty's Cloud Tower, Gloom Knight, Morty Muks (3 phases)
   - Plan: `docs/plans/dungeon-3.md` (approved 2026-12-31; build order in §8)
   - [x] Build step 1: the shield, magic bolts, bolt statues, storm crystals (`test-shield`)
+  - [x] Build step 2: storm puff (`test-enemies-3`; placeholder art drawn in code)
     - [ ] Try blocking on a phone: is turning to face a bolt with the joystick fair?
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`

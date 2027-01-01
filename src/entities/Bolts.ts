@@ -11,8 +11,8 @@ import {
   type BoltLook,
 } from '../data/bolts';
 import { GLOW_ALPHA, GLOW_COLORS } from '../data/lighting';
-import { boltHitbox, boltSteps } from '../systems/bolts';
-import type { Rect } from '../systems/combat';
+import { aimAt, boltHitbox, boltSteps } from '../systems/bolts';
+import { middleOf, type Rect } from '../systems/combat';
 import type { Point } from '../systems/dash';
 import type { LightSource } from './Darkness';
 import type { Enemy } from './Enemy';
@@ -27,6 +27,8 @@ export interface Bolt extends Point {
   shooter: Shooter;
   /** Off the shield: it hurts enemies and wakes storm crystals, and leaves the boys alone. */
   bounced: boolean;
+  /** Sent back at this enemy: it follows it, so a good block never misses. */
+  homesOn?: Enemy;
 }
 
 interface Drawn {
@@ -58,9 +60,9 @@ export class Bolts {
     this.draw(drawn);
   }
 
-  /** Sends a bolt off the shield along `dir`, from where the shield is. */
-  bounce(bolt: Bolt, from: Point, dir: Point): void {
-    Object.assign(bolt, { x: from.x, y: from.y, dir, bounced: true });
+  /** Sends a bolt off the shield along `dir`, from where the shield is (at `homesOn`, if any). */
+  bounce(bolt: Bolt, from: Point, dir: Point, homesOn?: Enemy): void {
+    Object.assign(bolt, { x: from.x, y: from.y, dir, bounced: true, homesOn });
   }
 
   /**
@@ -71,6 +73,9 @@ export class Bolts {
     this.clockMs += deltaMs;
     for (const drawn of [...this.drawn]) {
       const { bolt } = drawn;
+      if (bolt.homesOn && !bolt.homesOn.defeated) {
+        bolt.dir = aimAt(bolt, middleOf(bolt.homesOn.hurtbox));
+      }
       for (const step of boltSteps(deltaMs, BOLT_SPEED, BOLT_STEP_PX)) {
         bolt.x += bolt.dir.x * step;
         bolt.y += bolt.dir.y * step;

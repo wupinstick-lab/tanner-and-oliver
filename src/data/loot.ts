@@ -17,6 +17,7 @@ export const LOOT_TABLES = {
   rock_beetle: { heart: 0.25, coin: 0.35, bomb: 0.2 },
   bat: { heart: 0.15, coin: 0.3 },
   fog_wisp: { heart: 0.2, coin: 0.3 },
+  storm_puff: { heart: 0.25, coin: 0.3 },
   /** King Croakwart leaves nothing lying about: his Glow Stone is the defeat scene's. */
   none: { heart: 0, coin: 0 },
   pot: { heart: 0.15, coin: 0.25, bomb: 0.15 },

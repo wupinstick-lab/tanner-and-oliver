@@ -14,9 +14,9 @@ import { hasFlag, type GameState } from '../core/GameState';
 import {
   startStatueClock,
   statueAim,
-  tickStatue,
+  tickShot,
   type BoltStatueSpot,
-  type StatueClock,
+  type ShotClock,
 } from '../systems/bolts';
 import { boxAtFeet, rectsOverlap, type Rect } from '../systems/combat';
 import type { Point } from '../systems/dash';
@@ -27,7 +27,7 @@ export interface BoltStatue {
 }
 
 interface Drawn extends BoltStatue {
-  clock: StatueClock;
+  clock: ShotClock;
   image: Phaser.GameObjects.Image;
   /** The bolt gathering at its muzzle: a warning, and it shows which way it will fly. */
   charge: Phaser.GameObjects.Image;
@@ -79,7 +79,7 @@ export class BoltStatues {
         y: middle.y + dir.y * STATUE_MUZZLE_REACH,
       };
       const ready = spot.aim !== 'leader' || sees(muzzle);
-      const { warning, fires } = tickStatue(clock, deltaMs, spot.intervalMs, STATUE_WARN_MS, ready);
+      const { warning, fires } = tickShot(clock, deltaMs, spot.intervalMs, STATUE_WARN_MS, ready);
       image.setTexture(warning ? STATUE_TEXTURES.warning : STATUE_TEXTURES.awake);
       charge.setVisible(warning).setPosition(Math.round(muzzle.x), Math.round(muzzle.y));
       if (fires) fire(muzzle, dir, statue);

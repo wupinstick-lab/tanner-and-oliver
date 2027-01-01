@@ -74,6 +74,7 @@ import {
   boxAtFeet,
   harmfulTouch,
   knockbackVelocity,
+  middleOf,
   rectsOverlap,
   reviveTeam,
   swordHitbox,
@@ -167,7 +168,7 @@ import {
   SHIELD_HALF_ANGLE,
 } from '../data/bolts';
 import { clearShot } from '../systems/bolts';
-import { FACING_STEP, blocksBolt, bounceDirection, isShieldUp } from '../systems/shield';
+import { FACING_STEP, blocksBolt, bounceDirection, isInFront, isShieldUp } from '../systems/shield';
 import { LOG_DAMAGE } from '../data/logs';
 import {
   CARRY_SPEED_FACTOR,
@@ -1419,6 +1420,10 @@ export class WorldScene extends Phaser.Scene {
     const walls = enemy.flies ? this.enemyWalls : [...this.enemyWalls, ...this.enemyPits];
     for (const wall of walls) this.physics.add.collider(enemy.sprite, wall);
     enemy.setGround?.((x, y) => isWalkable(this.room, x, y));
+    enemy.setGun?.({
+      sees: (from) => this.boltReaches(from),
+      fire: (from, dir) => this.bolts.fire(from, dir, { enemy }),
+    });
     if (enemy instanceof Rocktopus) enemy.setHoles(this.room.objects.tentacleHoles);
     this.enemies.push(enemy);
     return enemy;
@@ -2097,11 +2102,10 @@ export class WorldScene extends Phaser.Scene {
 
   /** Statues fire, bolts fly on, and the leader's shield bounces those he faces. */
   private updateBolts(delta: number, handsFull: boolean): void {
-    const middle = this.middleOf(this.leader);
     this.boltStatues.update(
       delta,
-      middle,
-      (from) => clearShot(from, middle, BOLT_STEP_PX, (p) => this.boltCanPass(p)),
+      this.middleOf(this.leader),
+      (from) => this.boltReaches(from),
       (from, dir, statue) => this.bolts.fire(from, dir, { statue }),
     );
     this.bolts.update(delta, (bolt, hitbox) => {
@@ -2177,10 +2181,13 @@ export class WorldScene extends Phaser.Scene {
     this.burst(bolt.x, bolt.y, CLINK);
     const middle = this.middleOf(boy);
     const enemy = 'enemy' in bolt.shooter ? bolt.shooter.enemy : undefined;
-    const back = enemy && !enemy.defeated ? this.middleOfEnemy(enemy) : undefined;
+    const back = enemy && !enemy.defeated ? middleOf(enemy.hurtbox) : undefined;
     const dir = bounceDirection(boy.facing, middle, back, SHIELD_HALF_ANGLE);
+    const returns =
+      back !== undefined &&
+      isInFront(boy.facing, { x: back.x - middle.x, y: back.y - middle.y }, SHIELD_HALF_ANGLE);
     const from = { x: middle.x + dir.x * BOUNCE_REACH, y: middle.y + dir.y * BOUNCE_REACH };
-    this.bolts.bounce(bolt, from, dir);
+    this.bolts.bounce(bolt, from, dir, returns ? enemy : undefined);
     boy.blockMs = BLOCK_MS;
     const sheet = boy.art.armed?.block;
     if (sheet) boy.sprite.play(animationKey(sheet, boy.facing));
@@ -2200,6 +2207,12 @@ export class WorldScene extends Phaser.Scene {
     return true;
   }
 
+  /** Whether nothing stands between a point and the leader that would stop a bolt. */
+  private boltReaches(from: Point): boolean {
+    const to = this.middleOf(this.leader);
+    return clearShot(from, to, BOLT_STEP_PX, (p) => this.boltCanPass(p));
+  }
+
   /** What stops a thrown pot stops a bolt, and so does a clear gate; it flies over pits. */
   private boltCanPass({ x, y }: Point): boolean {
     const ground = { x, y: y + BOLT_HEIGHT };
@@ -2211,10 +2224,6 @@ export class WorldScene extends Phaser.Scene {
 
   private middleOf(boy: Boy): Point {
     return { x: boy.sprite.x, y: boy.sprite.y - BOY_BODY_CENTER_Y };
-  }
-
-  private middleOfEnemy({ hurtbox: { x, y, width, height } }: Enemy): Point {
-    return { x: x + width / 2, y: y + height / 2 };
   }
 
   /** Hearts, coins, pickups (keys) and high fireflies the boomerang touches ride back with it. */

@@ -1,6 +1,8 @@
 import type { LootId } from './loot';
 import { KING_CROAKWART, ROCKTOPUS } from './bosses';
 import type { GlowColor } from './lighting';
+import type { HoverNumbers } from '../systems/zapperBrain';
+import { STORM_PUFF_TEXTURES } from './bolts';
 
 /**
  * How an enemy behaves; each brain has its own entity class (src/entities/enemyFactory.ts)
@@ -15,6 +17,7 @@ export const ENEMY_BRAINS = [
   'swooper',
   'rocktopus',
   'drifter',
+  'zapper',
 ] as const;
 export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 
@@ -211,6 +214,23 @@ export interface DrifterDef extends EnemyBaseDef {
 }
 
 /**
+ * A hovering shooter (the storm puff): floats about its spot, over pits, keeping its distance,
+ * and swells up to zap the leader with a magic bolt, which the shield sends back at it
+ * (docs/plans/dungeon-3.md §4.1).
+ */
+export interface ZapperDef extends EnemyBaseDef, HoverNumbers {
+  brain: 'zapper';
+  sheets: EnemyBaseDef['sheets'] & { charge: string; hurt: string };
+  /** Time from one zap to the next, and how long it swells up as a warning before each. */
+  zapEveryMs: number;
+  warnMs: number;
+  /** How high it floats (px) and how much it bobs, every bobPeriodMs. */
+  flyHeight: number;
+  bobPx: number;
+  bobPeriodMs: number;
+}
+
+/**
  * Rocktopus, Dungeon 2's boss: his fight's numbers are in src/data/bosses.ts and its rules in
  * src/systems/rocktopusBrain.ts. His body frames are 80x64, his tentacles' 68x68.
  */
@@ -239,7 +259,8 @@ export type EnemyDef =
   | ChargerDef
   | SwooperDef
   | RocktopusEnemyDef
-  | DrifterDef;
+  | DrifterDef
+  | ZapperDef;
 
 const GLOOM_SLIME_BASE = {
   brain: 'hopper',
@@ -489,6 +510,29 @@ export const ENEMIES = {
     fadedMs: 1400,
     unlitAlpha: 0.45,
     glow: 'violet',
+  },
+  storm_puff: {
+    id: 'storm_puff',
+    brain: 'zapper',
+    loot: 'storm_puff',
+    // Still pictures drawn in code until build step 4's art.
+    sheets: { ...STORM_PUFF_TEXTURES, move: STORM_PUFF_TEXTURES.idle },
+    feetY: 20,
+    maxHp: 2,
+    contactDamage: 1,
+    body: { width: 10, height: 5 },
+    hurtbox: { width: 20, height: 14 },
+    hurtMs: 350,
+    hoverSpeed: 20,
+    keepAway: 52,
+    comeWithin: 96,
+    noticeRadius: 152,
+    roamRadius: 20,
+    zapEveryMs: 2800,
+    warnMs: 700,
+    flyHeight: 6,
+    bobPx: 2,
+    bobPeriodMs: 1300,
   },
 } as const satisfies Record<string, EnemyDef>;
 
