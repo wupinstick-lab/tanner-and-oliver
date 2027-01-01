@@ -9,6 +9,8 @@ import {
   torchFlagName,
 } from '../src/systems/torches';
 import { boysGiveLight, entryBlock, ENTRY_BLOCKED_DIALOGUE } from '../src/systems/darkness';
+import { GLOOM_FALL_MS, GLOOM_LIFT_MS } from '../src/data/lighting';
+import { tickGloom } from '../src/systems/gloom';
 import { DIALOGUES } from '../src/data/dialogue';
 
 describe('torches', () => {
@@ -46,6 +48,28 @@ describe('torches', () => {
   });
 });
 
+describe('the Gloom coming and going', () => {
+  /** Runs it for `ms` in frames of `step`. */
+  const run = (amount: number, allLit: boolean, ms: number, step: number) => {
+    for (let t = 0; t < ms; t += step) amount = tickGloom(amount, allLit, step);
+    return amount;
+  };
+
+  it('closes in while a torch is out and lifts once all burn, at any frame rate', () => {
+    for (const step of [10, 50]) {
+      expect(run(0, false, GLOOM_FALL_MS / 2, step)).toBeCloseTo(0.5);
+      expect(run(0, false, GLOOM_FALL_MS * 2, step)).toBe(1);
+      expect(run(1, true, GLOOM_LIFT_MS * 2, step)).toBe(0);
+    }
+  });
+
+  it('turns round from where it is', () => {
+    const half = run(0, false, GLOOM_FALL_MS / 2, 10);
+    expect(tickGloom(half, true, 10)).toBeLessThan(half);
+    expect(tickGloom(half, true, 10)).toBeGreaterThan(0);
+  });
+});
+
 describe('dark rooms', () => {
   it('keeps the boys out of a dark room until they own the lantern', () => {
     const state = createNewGameState();
@@ -53,6 +77,13 @@ describe('dark rooms', () => {
     expect(entryBlock({ dark: false }, state)).toBeUndefined();
     setFlag(state, 'has_lantern');
     expect(entryBlock({ dark: true }, state)).toBeUndefined();
+  });
+
+  it('keeps them out of one that may go dark, too: only the lantern relights its torches', () => {
+    const state = createNewGameState();
+    expect(entryBlock({ dark: false, gloom: true }, state)).toBe('dark');
+    setFlag(state, 'has_lantern');
+    expect(entryBlock({ dark: false, gloom: true }, state)).toBeUndefined();
   });
 
   it('lights the boys up only with the lantern', () => {

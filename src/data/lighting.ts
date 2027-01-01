@@ -26,6 +26,13 @@ export const DUSK_ALPHA = 0.38;
 export const MIST_COLOR = 0x3c2a5a;
 export const MIST_ALPHA = 0.5;
 
+/**
+ * How long the Gloom takes to close in on a lit room once its torches are blown out, and to lift
+ * once they all burn again (docs/plans/dungeon-3.md §2.4).
+ */
+export const GLOOM_FALL_MS = 700;
+export const GLOOM_LIFT_MS = 900;
+
 /** How many brightness steps a light has, counting "no light". More steps, smoother fade. */
 export const LIGHT_LEVELS = 8;
 /**

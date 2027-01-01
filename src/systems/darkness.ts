@@ -11,10 +11,15 @@ export const ENTRY_BLOCKED_DIALOGUE: Record<EntryBlock, DialogueId> = {
 
 /**
  * docs/STORY.md dark-area rule: a dark room can't be entered without the Lantern.
- * Returns why the boys stay out, or undefined if they may go in.
+ * So can't one that
+ * may go dark (`gloom`): only the Lantern relights its torches. Returns why the boys stay out, or
+ * undefined if they may go in.
  */
-export function entryBlock(room: { dark: boolean }, state: GameState): EntryBlock | undefined {
-  if (room.dark && !hasFlag(state, 'has_lantern')) return 'dark';
+export function entryBlock(
+  room: { dark: boolean; gloom?: boolean },
+  state: GameState,
+): EntryBlock | undefined {
+  if ((room.dark || room.gloom) && !hasFlag(state, 'has_lantern')) return 'dark';
   return undefined;
 }
 

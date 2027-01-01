@@ -1093,7 +1093,17 @@ they're done, and keep this section in sync with it.
   the enemy that fired it follows it (`Bolt.homesOn`), so a good block never misses. A hit or the
   boomerang's stun makes it swell up again from the start. Its pictures are placeholders in
   `placeholderArt.ts`. Test map: `test-enemies-3.tmj` (no door;
-  `assets-source/maps/test-enemies-3.py`). Next: step 3.
+  `assets-source/maps/test-enemies-3.py`). Build step 3: cloud floor is the `crumble` look `cloud`
+  (`sky` in `CRUMBLE_LOOKS`: a fallen tile goes in `CLOUD_WISPS` and shows the map's sky, not a
+  pit; same rules and timing). A `torch` with bool `relight` has no flag and saves nothing: it
+  burns when the room loads, can be blown out (`TorchPuzzle.blowOut`) and lit again with the
+  lantern; nothing may list it in `needs_torches`. A lit room with such torches is a `gloom` room
+  (`Room.gloom`, worked out from its torches): the darkness closes in while any is out and lifts
+  once all burn (`tickGloom` in `systems/gloom.ts`, `GLOOM_FALL_MS`, `GLOOM_LIFT_MS`), and like a
+  dark room it can't be entered without the lantern. A Tiled `gust` rectangle (optional `torches`
+  "a,b", else all) blows them out each time the leader steps in. Placeholder art (`CLOUD_FLOOR`).
+  Test map: `test-cloud.tmj` (no door; `assets-source/maps/test-cloud.py`; deep water stands in
+  for the sky). Next: step 4, the art.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

@@ -23,6 +23,8 @@ export interface CrumbleLookDef {
   sheet?: { across: number; down: number; above: number };
   /** Over water: the map shows the sea where it fell, and falling in splashes. */
   water?: true;
+  /** Over the sky: the map shows it where the tile was, which goes in a puff of wisps. */
+  sky?: true;
 }
 
 export const CRUMBLE_LOOKS = {
@@ -35,6 +37,19 @@ export const CRUMBLE_LOOKS = {
     sheet: { across: 2, down: 2, above: 10 },
     water: true,
   },
+  /** Cloud, in Morty's Cloud Tower (docs/plans/dungeon-3.md §2.3). Placeholder art in code. */
+  cloud: { texture: 'cloud-floor', cracked: 'cloud-floor-cracked', sky: true },
 } as const satisfies Record<string, CrumbleLookDef>;
+
+/** The wisps a tile of cloud leaves as it goes, or a boy who drops through one. */
+export const CLOUD_WISPS = {
+  count: 12,
+  speedMin: 12,
+  speedMax: 42,
+  lifespanMs: 450,
+  /** Cloud white and the two lightest of ART.md's Stone ramp. */
+  tints: [0xeef0ff, 0xdcdcec, 0xb0b0c8],
+} as const;
+
 export type CrumbleLook = keyof typeof CRUMBLE_LOOKS;
 export const DEFAULT_CRUMBLE_LOOK: CrumbleLook = 'floor';

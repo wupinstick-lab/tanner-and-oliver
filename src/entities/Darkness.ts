@@ -81,15 +81,18 @@ export class Darkness {
     scene.add.image(0, 0, OVERLAY_KEY).setOrigin(0).setScrollFactor(0).setDepth(depth);
   }
 
-  /** Redraws the darkness with the given lights. Call every frame, even while frozen. */
-  update(delta: number, lights: readonly LightSource[]): void {
+  /**
+   * Redraws the darkness with the given lights. Call every frame, even while frozen. `amount`
+   * (0–1) is how much of it there is, while it comes in or lifts.
+   */
+  update(delta: number, lights: readonly LightSource[], amount = 1): void {
     const camera = this.scene.cameras.main;
     // The camera snaps to whole pixels (roundPixels), so the holes must too.
     const left = Math.round(camera.scrollX);
     const top = Math.round(camera.scrollY);
     const texture = this.texture;
     texture.clear();
-    texture.fill(this.color, this.alpha);
+    texture.fill(this.color, this.alpha * amount);
     this.glows.update(delta, lights, (light, key, x, y) => {
       if (!light.glowOnly) texture.erase(key, x - left, y - top, 1, 0xffffff);
     });

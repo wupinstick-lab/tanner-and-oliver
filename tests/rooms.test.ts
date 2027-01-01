@@ -132,6 +132,8 @@ describe('parseRoomObjects', () => {
       boltStatues: [],
       gates: [],
       torches: [],
+      relightTorches: [],
+      gusts: [],
       torchGates: [],
       glows: [],
       crystals: [],
@@ -779,6 +781,36 @@ describe('dark rooms, torches and glows', () => {
     );
   });
 
+  it('reads torches that can go out, and the gusts that blow them out', () => {
+    const relight = (id: number, name: string): TiledObject => ({
+      ...torch(id, name),
+      properties: [{ name: 'relight', type: 'bool', value: true }],
+    });
+    const gust = (id: number, ...props: NonNullable<TiledObject['properties']>): TiledObject => ({
+      id,
+      name: '',
+      type: 'gust',
+      x: 0,
+      y: 16,
+      width: 16,
+      height: 16,
+      properties: props,
+    });
+    const parse = (...objects: TiledObject[]) => parseRoomObjects(makeMap(objects), 'test-dark');
+    // No flag, so the name needn't be in FLAGS.
+    const objects = parse(gust(1), relight(2, 'x'), relight(3, 'y'), gust(4, str('torches', 'y')));
+    expect(objects.torches).toEqual([]);
+    expect(objects.relightTorches.map((t) => t.name)).toEqual(['x', 'y']);
+    expect(objects.gusts.map((g) => g.torches)).toEqual([['x', 'y'], ['y']]);
+
+    expect(() => parse(gust(1))).toThrow('needs a torch with relight');
+    expect(() => parse(relight(1, 'x'), gust(2, str('torches', 'q')))).toThrow('names "q"');
+    expect(() => parse(relight(1, 'x'), gate(2, [str('needs_torches', 'x')]))).toThrow(
+      'can go out again',
+    );
+    expect(() => parse(relight(1, 'a'), torch(2, 'a'))).toThrow('two torches are called "a"');
+  });
+
   it('reads gates and chests that need torches, even ones placed before the torches', () => {
     const map = makeMap([
       gate(1, [str('needs_torches', 'a, b')]),
@@ -1252,6 +1284,7 @@ describe('dark rooms, torches and glows', () => {
     const look = (value: string) =>
       one({ type: 'crumble', width: 16, height: 16, properties: [str('look', value)] });
     expect(parseRoomObjects(look('planks'), 'm').crumbles[0]!.look).toBe('planks');
+    expect(parseRoomObjects(look('cloud'), 'm').crumbles[0]!.look).toBe('cloud');
     expect(() => parseRoomObjects(look('jelly'), 'm')).toThrow('jelly');
     const offGrid = one({ type: 'crumble', x: 32, y: 20, width: 16, height: 16 });
     expect(() => parseRoomObjects(offGrid, 'm')).toThrow(/line up/);
