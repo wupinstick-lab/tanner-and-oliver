@@ -1132,7 +1132,19 @@ they're done, and keep this section in sync with it.
   Tiled from now on. New: cracked look `tower_wall`, the `shield` hint (done by blocking), the
   portrait and pantry furniture at the end of `tiles-tower`, lines in
   `src/data/dialogue/dungeon3.ts`. `maps.test.ts` also tries every dash, so no puzzle can be
-  skipped that way. Next: step 6, the Gloom Knight.
+  skipped that way. Build step 6, the Gloom Knight (`gloom_knight`, 10 HP; pure brain
+  `systems/gloomKnightBrain.ts`, `entities/GloomKnight.ts`, numbers `GLOOM_KNIGHT` in
+  `src/data/bosses.ts`): in his armour he walks after the leader and brings his sword down on a
+  shaded strip of floor; blows clink off except while it's stuck (2 s) or a bomb has him
+  staggering. Every 2 HP he loses, his helmet pops off and the fog pours out: it slips away
+  first, then drifts after the boys and can only be hit in the lantern light (`setLit`,
+  `passesThrough`; the boomerang holds it, a blast always lands), then goes back in and he's
+  faster. He's a `Boss` with no stone (`BossDefeat.coughs` is optional): he falls in a heap, the
+  helmet rolls over and says `gloom_knight_defeated` (speaker `gloom-knight`), the fog drifts off.
+  `entities/BossBar.ts` is the health bar (the two older bosses still draw their own). In the
+  dark he lights himself. His pictures are placeholders in `placeholderArt.ts`
+  (`GLOOM_KNIGHT_TEXTURES`). Test map: `test-boss-3.tmj` (dark, no door;
+  `assets-source/maps/test-boss-3.py`). Next: his real art, then step 7.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

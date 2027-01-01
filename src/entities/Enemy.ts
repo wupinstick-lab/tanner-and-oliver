@@ -83,7 +83,8 @@ export interface Enemy {
 
 /**
  * A boss beaten in a scene of its own (WorldScene `beatBoss`): it sulks and coughs up what it
- * swallowed, says its bit, then flops back into its water and sinks out of sight.
+ * swallowed, says its bit, then flops back into its water and sinks out of sight. The Gloom
+ * Knight has neither: he falls apart (`sulk`) and the last of his fog drifts away (`flop`).
  */
 export interface Boss extends Enemy {
   readonly defeat: BossDefeat;

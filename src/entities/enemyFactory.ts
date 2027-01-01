@@ -4,6 +4,7 @@ import type { Enemy } from './Enemy';
 import { KingCroakwart } from './KingCroakwart';
 import { Bat } from './Bat';
 import { FogWisp } from './FogWisp';
+import { GloomKnight } from './GloomKnight';
 import { Puffshroom } from './Puffshroom';
 import { RockBeetle } from './RockBeetle';
 import { Rocktopus } from './Rocktopus';
@@ -35,5 +36,7 @@ export function createEnemy(scene: Phaser.Scene, def: EnemyDef, x: number, y: nu
       return new FogWisp(scene, def, x, y);
     case 'zapper':
       return new StormPuff(scene, def, x, y);
+    case 'gloom_knight':
+      return new GloomKnight(scene, def, x, y);
   }
 }

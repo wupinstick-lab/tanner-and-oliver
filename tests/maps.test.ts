@@ -1124,6 +1124,7 @@ describe('test-dark', () => {
       'gloomstone-switchback',
       'mines-trail',
       'test-boss-2',
+      'test-boss-3',
       'test-crystals',
       'test-dark',
       'test-enemies-2-dark',

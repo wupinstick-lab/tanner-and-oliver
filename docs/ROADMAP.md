@@ -344,6 +344,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 5: the peak's door, rooms 1 to 6 and the pantry (`tower-srw.py`), played
     through on PC 2027-01-01
     - [ ] Try them on a phone (blocking, the cloud dashes, the crossfire's timer)
+  - [ ] Build step 6: the Gloom Knight
+    - [x] How he fights (`test-boss-3`; placeholder art drawn in code)
+    - [ ] His art: pick a look, then PixelLab
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

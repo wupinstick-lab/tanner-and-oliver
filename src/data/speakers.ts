@@ -1,3 +1,5 @@
+import { GLOOM_KNIGHT_TEXTURES } from './bosses';
+
 /**
  * Who can talk in a dialogue box: the name shown on the box and the portrait beside it.
  * No portrait art exists yet, so each portrait is a crop of the face from the character's
@@ -44,7 +46,8 @@ export type SpeakerId =
   | 'pip'
   | 'morty'
   | 'croakwart'
-  | 'rocktopus';
+  | 'rocktopus'
+  | 'gloom-knight';
 
 /** A 16x16 face cut from a character's south idle frame, shown at 2x. */
 function faceCrop(sheet: string, x: number, y: number): PortraitCrop {
@@ -134,6 +137,11 @@ export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
       height: 32,
       scale: 1,
     },
+  },
+  // Nobody's in there: just his helmet.
+  'gloom-knight': {
+    name: 'Gloom Knight',
+    portrait: { texture: GLOOM_KNIGHT_TEXTURES.portrait },
   },
 };
 
