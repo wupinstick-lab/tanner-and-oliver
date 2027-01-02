@@ -1,7 +1,7 @@
 # The ending: plan (ROADMAP step 20)
 
 The lamp, the Harvest Festival, the credits and the post-credits scene. **Status: approved**
-2027-01-01 with the recommended answers to Q1, Q2, Q3 and Q5 (Q4, your credit, waits for step 4). What happens is fixed by STORY.md
+2027-01-01 with the recommended answers to Q1, Q2, Q3 and Q5; Q4 answered 2027-01-02: "A game by wupinstick". What happens is fixed by STORY.md
 ("Ending" and "Post-credits scene"); this plan is how.
 
 ---
@@ -148,9 +148,8 @@ No sound: music and effects are step 22.
    Pip's check, the beam, the fog rolling back. Until step 2 the scene ends back beside Pip.
 2. (Done 2027-01-01) Cutscenes that lead on (`then`) and **the festival map:** the "One week later..." caption and
    Pip's warning, mock-ups, the map, everybody's lines.
-3. (Done 2027-01-01) **Fireworks** and the scene with the boys' argument. Until step 4 "The End"
-   goes back to the village.
-4. **Credits**, with the licence test.
+3. (Done 2027-01-01) **Fireworks** and the scene with the boys' argument.
+4. (Done 2027-01-02) **Credits**, with the licence test. Until step 5 they lead back to the village.
 5. **Post-credits:** the ship, the compass piece, the eyes.
 6. **Afterwards:** the finished save, the new lines, Morty in the village, Grandpa's painting (Q5).
 7. Docs, and a playthrough of the ending on PC and a phone.

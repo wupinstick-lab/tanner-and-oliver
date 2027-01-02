@@ -378,7 +378,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Plan step 1: Pip takes the stones and the lamp is lit (cutscene `lamp_lit`)
   - [x] Plan step 2: the festival map and everybody's lines (look C, lantern night)
   - [x] Plan step 3: fireworks and the boys' argument
-  - [ ] Plan step 4: credits
+  - [x] Plan step 4: credits
   - [ ] Plan step 5: after the credits (ship, compass piece)
   - [ ] Plan step 6: the valley afterwards
   - [ ] Plan step 7: a playthrough of the ending on PC and a phone

@@ -39,7 +39,7 @@ export const FIREWORKS: CutsceneDef = {
   camera: 'show-camera',
   evening: true,
   setsFlag: 'game_complete',
-  then: { room: 'pinebrook-village', spawn: 'grandpa-door' },
+  then: { credits: true },
   actors: [
     { id: 'tanner', look: { character: 'tanner' }, at: 'show-tanner' },
     { id: 'oliver', look: { character: 'oliver' }, at: 'show-oliver' },

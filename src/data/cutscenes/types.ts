@@ -88,6 +88,7 @@ export interface CutsceneLight {
 /** Where the game goes when a cutscene ends or is skipped. */
 export type CutsceneNext =
   | { cutscene: CutsceneId }
+  | { credits: true }
   /** The boys arrive at a spawn point of another room. */
   | { room: MapKey; spawn: string };
 

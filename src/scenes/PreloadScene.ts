@@ -33,6 +33,7 @@ import { LOCK_LOOKS, type LockLookDef } from '../data/locks';
 import { LIFTABLE_LOOKS } from '../data/liftables';
 import { VINE_TEXTURE } from '../data/vines';
 import { PEDESTAL } from '../data/pedestal';
+import { CREDITS_TEXTURES } from '../data/credits';
 import { CUTSCENE_TEXTURES } from '../data/cutscenes/effects';
 import { MIST_PUFFS } from '../data/fog';
 
@@ -125,6 +126,7 @@ export class PreloadScene extends Phaser.Scene {
       ...locks,
       ...liftables,
       ...CUTSCENE_TEXTURES,
+      ...Object.values(CREDITS_TEXTURES),
       ...CROAKWART_TONGUE,
       ...ROCKTOPUS_TEXTURES.plates,
       ROCKTOPUS_TEXTURES.pebble,

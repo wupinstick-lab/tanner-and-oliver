@@ -16,6 +16,8 @@ interface FireworkBase {
   light: number;
   /** Lights up the ground only if it's a proper burst. */
   lit: boolean;
+  /** Seen from far away: every spark, and its rocket, is a single pixel. */
+  far?: boolean;
 }
 
 /** Sparks flying out from the middle: filling a ball, or on a ring. */
@@ -47,6 +49,27 @@ const BLUE: FireworkColors = [0xeef0ff, 0x7cc0f0, 0x4a90d9, 0x2f64b0];
 const PINK: FireworkColors = [0xeef0ff, 0xf8c8dc, 0xf090b8, 0x8e3a5e];
 const GREEN: FireworkColors = [WHITE, 0xb8e07a, 0x86c95a, 0x3f7d34];
 const VIOLET: FireworkColors = [0xeef0ff, 0xa070e0, 0x8a6ac0, 0x5a3e8a];
+
+/** The same burst a long way off, behind the credits. */
+function farBurst(
+  shape: FireworkBurst['shape'],
+  colors: FireworkColors,
+  radius: number,
+): FireworkBurst {
+  const sparks = shape === 'ring' ? 18 : 40;
+  return {
+    shape,
+    sparks,
+    radius,
+    colors,
+    trail: 1,
+    ms: 2200,
+    fall: 8,
+    light: colors[2],
+    lit: false,
+    far: true,
+  };
+}
 
 export const FIREWORKS_SHOW = {
   /** The first one: a puff of grey smoke. */
@@ -158,6 +181,12 @@ export const FIREWORKS_SHOW = {
     light: 0xf8f2e4,
     lit: true,
   },
+  far_gold: farBurst('ball', GOLD, 24),
+  far_red: farBurst('ball', RED, 18),
+  far_green: farBurst('ball', GREEN, 18),
+  far_violet: farBurst('ball', VIOLET, 20),
+  far_blue: farBurst('ring', BLUE, 18),
+  far_pink: farBurst('ring', PINK, 15),
 } as const satisfies Record<string, FireworkDef>;
 
 export type FireworkId = keyof typeof FIREWORKS_SHOW;

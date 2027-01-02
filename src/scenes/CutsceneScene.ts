@@ -9,7 +9,6 @@ import {
   type CutsceneActor,
   type CutsceneDef,
   type CutsceneId,
-  type CutsceneNext,
   type CutsceneStep,
 } from '../data/cutscenes';
 import {
@@ -38,8 +37,9 @@ import { CutsceneRunner } from '../systems/cutscene';
 import { beamCone, beamPastTower } from '../systems/lighthouseBeam';
 import { parseRoom, type Room, type Spawn, type TiledMap } from '../systems/rooms';
 import { SharpText } from '../ui/SharpText';
+import { addSkipLabel } from '../ui/skipLabel';
 import { UI_NAVY } from '../ui/textStyles';
-import type { WorldSceneData } from './WorldScene';
+import { goToNext } from './storyNext';
 
 /** Passed to scene.start('Cutscene', ...). */
 export interface CutsceneSceneData {
@@ -64,7 +64,6 @@ const CAPTION_DEPTH = ABOVE_DEPTH + 7;
 const SKIP_DEPTH = ABOVE_DEPTH + 8;
 const RAIN_TEXTURE = 'raindrop';
 const FOG_TEXTURE = 'gloom-fog';
-const SKIP_MARGIN = 4;
 
 interface Actor {
   def: CutsceneActor;
@@ -141,7 +140,9 @@ export class CutsceneScene extends Phaser.Scene {
     if (this.def.rain) this.startRain();
     this.createOverlays();
     if (this.def.foggy) this.startFoggy();
-    this.createSkipButton();
+    addSkipLabel(this, () => {
+      if (this.elapsedMs >= SKIP_ARM_MS) this.skip();
+    }).setDepth(SKIP_DEPTH);
 
     const offs = [events.on('dialogue_finished', () => this.runner.talkFinished())];
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => offs.forEach((off) => off()));
@@ -363,19 +364,6 @@ export class CutsceneScene extends Phaser.Scene {
       .setAlpha(0);
   }
 
-  /** "Skip >>" in the top-right corner: tap it, or press Pause (Esc/Enter). */
-  private createSkipButton(): void {
-    const label = new SharpText(this, this.scale.width - SKIP_MARGIN, SKIP_MARGIN, 'Skip >>')
-      .setOrigin(1, 0)
-      .setScrollFactor(0)
-      .setDepth(SKIP_DEPTH)
-      .setAlpha(0.7)
-      .setInteractive({ useHandCursor: true });
-    label.on(Phaser.Input.Events.POINTER_DOWN, () => {
-      if (this.elapsedMs >= SKIP_ARM_MS) this.skip();
-    });
-  }
-
   private lightning(ms: number): void {
     this.flash.setAlpha(LIGHTNING.alpha);
     this.tweens.add({ targets: this.flash, alpha: 0, duration: ms, ease: 'Quad.easeOut' });
@@ -560,21 +548,12 @@ export class CutsceneScene extends Phaser.Scene {
     this.goOn();
   }
 
-  /** On to the next cutscene, or the world fades in where the boys are, then play begins. */
+  /** On to what follows: another cutscene, the credits, or back to the world. */
   private goOn(): void {
     if (this.def.setsFlag) {
       setFlag(getState(), this.def.setsFlag);
       saves.save(getState());
     }
-    const next: CutsceneNext | undefined = this.def.then;
-    if (next && 'cutscene' in next) {
-      this.scene.restart({ id: next.cutscene } satisfies CutsceneSceneData);
-      return;
-    }
-    modes.transition('Transition');
-    // The world saves once the boys have arrived, so the room and position always match.
-    if (next) getState().room = next.room;
-    const arrival: WorldSceneData = next ? { arriveAt: next.spawn } : { fadeIn: true };
-    this.scene.start('World', arrival);
+    goToNext(this, this.def.then);
   }
 }

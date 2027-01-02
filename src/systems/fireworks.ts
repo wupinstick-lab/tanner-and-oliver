@@ -36,7 +36,7 @@ export interface Spark extends Point {
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 /** The same "random" number (0-1) for the same spark every time. */
-function chance(seed: number): number {
+export function chance(seed: number): number {
   const n = Math.sin(seed * 127.1 + 311.7) * 43758.5453;
   return n - Math.floor(n);
 }
@@ -77,6 +77,7 @@ function burstSparks(def: FireworkBurst, age: number): Spark[] {
   const sparks: Spark[] = [];
   const life = age / def.ms;
   const stage = stageAt(life);
+  const size = def.far ? 1 : SPARK_SIZES[stage];
   for (let i = 0; i < def.sparks; i++) {
     if (isOut(i, age, life)) continue;
     const spot = burstSpot(def, i);
@@ -88,7 +89,7 @@ function burstSparks(def: FireworkBurst, age: number): Spark[] {
       sparks.push({
         x: Math.round(spot.x * out),
         y: Math.round(spot.y * out + def.fall * (then / def.ms) ** 2),
-        size: back === 0 ? SPARK_SIZES[stage] : Math.max(1, SPARK_SIZES[stage] - back),
+        size: Math.max(1, size - back),
         color: back === 0 ? def.colors[stage] : def.colors[back === 1 ? 2 : 3],
       });
     }
@@ -137,7 +138,7 @@ export function rocketAt(from: Point, to: Point, age: number): Point {
 }
 
 /** The rocket and the sparks under it, in the same places as `from` and `to`. */
-export function rocketSparks(from: Point, to: Point, age: number): Spark[] {
+export function rocketSparks(from: Point, to: Point, age: number, far = false): Spark[] {
   if (age < 0 || age >= ROCKET_MS) return [];
   const sparks: Spark[] = [];
   for (let i = ROCKET_TAIL.sparks; i >= 1; i--) {
@@ -146,7 +147,7 @@ export function rocketSparks(from: Point, to: Point, age: number): Spark[] {
     const color = ROCKET_COLORS[i > ROCKET_TAIL.sparks / 2 ? 3 : 2];
     sparks.push({ ...rocketAt(from, to, then), size: 1, color });
   }
-  sparks.push({ ...rocketAt(from, to, age), size: ROCKET_SIZE, color: ROCKET_COLORS[0] });
+  sparks.push({ ...rocketAt(from, to, age), size: far ? 1 : ROCKET_SIZE, color: ROCKET_COLORS[0] });
   return sparks;
 }
 
