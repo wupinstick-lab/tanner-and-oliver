@@ -73,6 +73,7 @@ export const ITEMS = {
     description: 'The first of the three. King Croakwart says it kept him up all night.',
     flag: 'glowstone_1',
     icon: 'item-glow-stone',
+    usedUpBy: 'lamp_lit',
   },
   lantern: {
     id: 'lantern',
@@ -113,6 +114,7 @@ export const ITEMS = {
     description: 'The second of the three. Rocktopus was using it as a night light.',
     flag: 'glowstone_2',
     icon: 'item-glow-stone-2',
+    usedUpBy: 'lamp_lit',
   },
   glow_stone_3: {
     id: 'glow_stone_3',
@@ -120,6 +122,7 @@ export const ITEMS = {
     description: 'The last of the three. Morty handed it over himself. He even dusted it.',
     flag: 'glowstone_3',
     icon: 'item-glow-stone-3',
+    usedUpBy: 'lamp_lit',
   },
 } as const satisfies Record<string, ItemDef>;
 

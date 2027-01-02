@@ -7,6 +7,7 @@ Tick it off (x) when fixed. Never fix an item here as part of an unrelated chang
 
 ## Open
 
+- [ ] [prologue-storm] the fourth window light (`window-4`, in the storm and the lamp scene) shines on the flag post right of the shop, not on the shop's door lamp. Move it in `WINDOWS` in `assets-source/maps/storm/build_storm.py` (about 1 tile left, 1 up).
 - [ ] [tower-knight, boss rooms] the HUD plate (hearts, coins, keys) covers the left end of a boss's health bar in dungeon rooms. Try the bar lower down, or starting right of the plate.
 - [ ] [shield] Oliver's second `shield-raise-armed` frame shows the sword more than the shield, so his block reads less clearly than Tanner's. Try holding the first frame, or redrawing the second.
 - [ ] [morty-lookout] Oliver takes the heart piece right at the map's top edge, so the piece held over his head is cut off a little and the "Piece of Heart!" banner covers him. Try the banner lower down when he's near the top of the screen.

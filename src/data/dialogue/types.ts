@@ -1,4 +1,5 @@
 import type { BoyId } from '../../core/GameState';
+import type { CutsceneId } from '../cutscenes';
 import type { FlagName } from '../flags';
 import type { ItemId } from '../items';
 import type { SpeakerId } from '../speakers';
@@ -25,4 +26,6 @@ export interface Conversation {
    * holds it up with the "You got" banner, as from a chest.
    */
   givesItem?: ItemId;
+  /** A cutscene that starts once the conversation ends (Pip putting the Glow Stones back). */
+  startsCutscene?: CutsceneId;
 }

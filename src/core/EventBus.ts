@@ -1,6 +1,7 @@
 import type { BoyId } from './GameState';
 import type { GameMode } from './GameStateMachine';
 import type { ItemId } from '../data/items';
+import type { CutsceneId } from '../data/cutscenes';
 import type { DialogueId } from '../data/dialogue';
 import type { SpeakerId } from '../data/speakers';
 import type { ChestContents } from '../data/chests';
@@ -42,8 +43,11 @@ export interface GameEvents {
   };
   /** Who is talking right now (their line is typing out), or null when nobody is. */
   dialogue_speaking: { speaker: SpeakerId | null };
-  /** `gave` is an item the conversation just handed over (to be held up). */
-  dialogue_finished: { dialogueId: DialogueId; gave?: ItemId };
+  /**
+   * `gave` is an item the conversation just handed over (to be held up); `cutscene` is one that
+   * starts now.
+   */
+  dialogue_finished: { dialogueId: DialogueId; gave?: ItemId; cutscene?: CutsceneId };
   /** Close the dialogue box without finishing the conversation (a skipped cutscene). */
   dialogue_cancelled: undefined;
   boy_swapped: { active: BoyId };

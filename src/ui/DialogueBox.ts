@@ -145,7 +145,8 @@ export class DialogueBox {
     }
     if (gave) events.emit('item_collected', { id: gave });
     modes.transition(this.returnTo);
-    if (dialogueId) events.emit('dialogue_finished', { dialogueId, gave });
+    const cutscene = runner.conversation.startsCutscene;
+    if (dialogueId) events.emit('dialogue_finished', { dialogueId, gave, cutscene });
   }
 
   /** Closes the box mid-conversation: no flag is set and nobody hears it finished. */

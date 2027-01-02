@@ -333,14 +333,3 @@ export const GRANDPA_AFTER_D3: Conversation = {
     { speaker: 'tanner', text: 'Can we have OUR pie first?' },
   ],
 };
-
-/** Pip, once the boys have all three stones (the lamp itself is lit in the ending, step 20). */
-export const PIP_AFTER_D3: Conversation = {
-  lines: [
-    { speaker: 'pip', text: 'Is that... all THREE? Oh my. Oh my goodness. I need to sit down.' },
-    { speaker: 'tanner', text: 'You are sitting down in your voice.' },
-    { speaker: 'pip', text: 'The lamp must be perfect first. I am polishing it as fast as I can!' },
-    { speaker: 'oliver', text: "Could it shine a bit away from Morty's window? He can't sleep." },
-    { speaker: 'pip', text: 'Was THAT all it was? Of course! I only had to turn it a little.' },
-  ],
-};
