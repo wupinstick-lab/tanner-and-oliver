@@ -73,7 +73,7 @@ export class Bolts {
     this.clockMs += deltaMs;
     for (const drawn of [...this.drawn]) {
       const { bolt } = drawn;
-      if (bolt.homesOn && !bolt.homesOn.defeated) {
+      if (bolt.homesOn && !bolt.homesOn.defeated && !bolt.homesOn.passesThrough) {
         bolt.dir = aimAt(bolt, middleOf(bolt.homesOn.hurtbox));
       }
       for (const step of boltSteps(deltaMs, BOLT_SPEED, BOLT_STEP_PX)) {

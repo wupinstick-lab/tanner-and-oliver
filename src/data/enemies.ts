@@ -1,5 +1,5 @@
 import type { LootId } from './loot';
-import { GLOOM_KNIGHT, KING_CROAKWART, ROCKTOPUS } from './bosses';
+import { GLOOM_KNIGHT, KING_CROAKWART, MORTY, ROCKTOPUS } from './bosses';
 import type { GlowColor } from './lighting';
 import type { HoverNumbers } from '../systems/zapperBrain';
 
@@ -18,6 +18,7 @@ export const ENEMY_BRAINS = [
   'drifter',
   'zapper',
   'gloom_knight',
+  'wizard',
 ] as const;
 export type EnemyBrain = (typeof ENEMY_BRAINS)[number];
 
@@ -273,6 +274,23 @@ export interface GloomKnightEnemyDef extends EnemyBaseDef {
   glow: GlowColor;
 }
 
+/** Morty Muks; his fight's numbers are in MORTY (src/data/bosses.ts). */
+export interface WizardDef extends EnemyBaseDef {
+  brain: 'wizard';
+  sheets: EnemyBaseDef['sheets'] & {
+    cast: string;
+    hurt: string;
+    stomp: string;
+    summon: string;
+    poof: string;
+    defeated: string;
+  };
+  /** Spinning over his head while he's dizzy. */
+  stars: string;
+  /** His faint light in the dark he makes. */
+  glow: GlowColor;
+}
+
 /** Everything that makes one kind of enemy; adding an enemy should only need a new entry. */
 export type EnemyDef =
   | HopperDef
@@ -284,7 +302,8 @@ export type EnemyDef =
   | RocktopusEnemyDef
   | DrifterDef
   | ZapperDef
-  | GloomKnightEnemyDef;
+  | GloomKnightEnemyDef
+  | WizardDef;
 
 const GLOOM_SLIME_BASE = {
   brain: 'hopper',
@@ -584,6 +603,29 @@ export const ENEMIES = {
     hurtbox: { width: 28, height: 30 },
     fogHurtbox: { width: 26, height: 22 },
     hurtMs: GLOOM_KNIGHT.flinchMs,
+    glow: 'violet',
+  },
+  morty_muks: {
+    id: 'morty_muks',
+    brain: 'wizard',
+    loot: 'none',
+    sheets: {
+      idle: 'morty-float-idle',
+      move: 'morty-float',
+      cast: 'morty-cast-spell',
+      hurt: 'morty-hurt',
+      stomp: 'morty-grumpy-stomp',
+      summon: 'morty-summon-gloom',
+      poof: 'morty-poof',
+      defeated: 'morty-defeated',
+    },
+    stars: 'dizzy-stars',
+    feetY: 31,
+    maxHp: MORTY.maxHp,
+    contactDamage: 1,
+    body: { width: 12, height: 8 },
+    hurtbox: { width: 18, height: 22 },
+    hurtMs: 0,
     glow: 'violet',
   },
 } as const satisfies Record<string, EnemyDef>;

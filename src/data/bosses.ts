@@ -398,3 +398,126 @@ export const GLOOM_KNIGHT_TEXTURES = {
   sword: 'gloom-knight-sword',
   portrait: 'gloom-knight-portrait',
 } as const;
+
+/**
+ * Morty Muks, the final boss (docs/plans/dungeon-3.md §4.3): the rules are in
+ * src/systems/mortyBrain.ts. Times in ms, distances in px, damage in half-hearts, angles in
+ * degrees.
+ */
+export interface MortyDef {
+  maxHp: number;
+  /** He changes what he does at each of these, and no blow takes him past the next one. */
+  phaseFloors: readonly number[];
+  /** A moment to look at each other before he starts. */
+  introMs: number;
+  /** He floats this high, bobbing a little. */
+  floatHeight: number;
+  /** Where he floats about, from where he was placed. */
+  spots: readonly { x: number; y: number }[];
+  driftMs: number;
+  /** His hands light up before he fires. */
+  castMs: number;
+  restMs: number;
+  /** His volleys, one after another: each bolt's angle off the leader and how late it comes. */
+  volleys: readonly (readonly { angle: number; afterMs: number }[])[];
+  /** Knocked out of the air: the sword hurts him now. */
+  dizzyMs: number;
+  /** Having lost this much in one dizzy spell he gets away. */
+  upAfterDamage: number;
+  /** A stamp of the foot each time he tries something new. */
+  tantrumMs: number;
+  /** Poof: gone, and back somewhere else. */
+  vanishMs: number;
+  ring: {
+    /** Him and his copies, round where he was placed. */
+    places: readonly { x: number; y: number }[];
+    /** They take turns; each lights up for `castMs` and fires one bolt. */
+    everyMs: number;
+    /** Turns round the ring before they poof and mix themselves up again. */
+    rounds: number;
+    /** A copy popped by the sword leaves a bolt, this much later. */
+    revengeMs: number;
+    /** After this many rings nobody has seen through, Oliver spots the shadow. */
+    hintAfter: number;
+  };
+  gloom: {
+    /** Arms up: then the torches go out. */
+    summonMs: number;
+    /** How many he blows out again after the first time (all of them then). */
+    againCount: number;
+    /** All lit again: the sword hurts him for this long. */
+    dazzledMs: number;
+    /** A small Gloom slime creeps in this often, while there are fewer than `maxSlimes`. */
+    slimeEveryMs: number;
+    maxSlimes: number;
+    /** Where they creep in, from where he was placed: the one furthest from the leader. */
+    slimeSpots: readonly { x: number; y: number }[];
+  };
+}
+
+export const MORTY: MortyDef = {
+  maxHp: 15,
+  phaseFloors: [10, 5, 0],
+  introMs: 900,
+  floatHeight: 10,
+  spots: [
+    { x: 0, y: -16 },
+    { x: -80, y: -8 },
+    { x: 80, y: -8 },
+    { x: -72, y: 32 },
+    { x: 72, y: 32 },
+    { x: 0, y: 40 },
+  ],
+  driftMs: 1000,
+  castMs: 700,
+  restMs: 900,
+  volleys: [
+    [{ angle: 0, afterMs: 0 }],
+    [
+      { angle: 0, afterMs: 0 },
+      { angle: 0, afterMs: 500 },
+    ],
+    [
+      { angle: -22, afterMs: 0 },
+      { angle: 0, afterMs: 0 },
+      { angle: 22, afterMs: 0 },
+    ],
+  ],
+  dizzyMs: 3500,
+  upAfterDamage: 4,
+  tantrumMs: 1000,
+  vanishMs: 600,
+  ring: {
+    places: [
+      { x: -72, y: -20 },
+      { x: 72, y: -20 },
+      { x: 72, y: 36 },
+      { x: -72, y: 36 },
+    ],
+    everyMs: 1300,
+    rounds: 2,
+    revengeMs: 500,
+    hintAfter: 2,
+  },
+  gloom: {
+    summonMs: 1100,
+    againCount: 2,
+    dazzledMs: 4500,
+    slimeEveryMs: 5000,
+    maxSlimes: 2,
+    slimeSpots: [
+      { x: -112, y: 8 },
+      { x: 112, y: 8 },
+    ],
+  },
+};
+
+/** Beaten, he sits down in a heap and says why he did it; then he poofs away. */
+export const MORTY_DEFEAT = {
+  dialogueId: 'morty_defeated',
+  dizzyMs: 1100,
+  stoneFlightMs: 0,
+  stoneArc: 0,
+  flopMs: 500,
+  sinkMs: 200,
+} as const;

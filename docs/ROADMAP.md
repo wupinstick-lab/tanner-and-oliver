@@ -353,6 +353,8 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Build step 8: rooms 11 to 13, the storm works, the hat attic (Hat Key) and Morty's room
     (`tower-works-srw.py`), played through on PC by script 2027-01-01
     - [ ] Try them on a phone (the cloud dash and the bounced bolt in the works)
+  - [x] Build step 9: Morty Muks, how he fights (`test-boss-4`), and the `heart` pickup
+    - [ ] Try him on a phone (the dark third most of all: torches and slimes)
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

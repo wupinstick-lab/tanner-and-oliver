@@ -49,6 +49,11 @@ export interface PickupDef {
    * it comes back that long after it's taken.
    */
   bombs?: number;
+  /**
+   * Half-hearts it fills (`items` is empty); left lying while the team is at full health.
+   * Placed like bombs, with no flag.
+   */
+  heals?: number;
 }
 
 /** How long one shine takes to play: 4 frames. */
@@ -133,6 +138,8 @@ export const PICKUPS = {
     groundY: 8,
     bombs: 5,
   },
+  /** A heart lying ready in a boss's room (Morty's roof). */
+  heart: { name: 'Heart', items: [], icon: 'heart-full', size: 14, groundY: 6, heals: 2 },
 } as const satisfies Record<string, PickupDef>;
 
 export type PickupId = keyof typeof PICKUPS;

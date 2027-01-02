@@ -452,12 +452,22 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     directions: FACES_VIEWER,
     once,
   })),
-  // Morty Muks (the Prologue's storm cutscene for now; his boss fight later).
+  // Morty Muks (the Prologue's storm cutscene and his boss fight).
   { key: 'morty-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
   { key: 'morty-float', animation: 'float', frames: 6, fps: WALK_FPS },
   { key: 'morty-cast-spell', animation: 'cast-spell', frames: 5, fps: TALK_FPS, once: true },
   { key: 'morty-grumpy-stomp', animation: 'grumpy-stomp', frames: 4, fps: TALK_FPS },
   { key: 'morty-summon-gloom', animation: 'summon-gloom', frames: 5, fps: TALK_FPS, once: true },
+  { key: 'morty-hurt', animation: 'hurt', frames: 2, fps: IDLE_FPS },
+  { key: 'morty-poof', animation: 'poof', frames: 4, fps: TALK_FPS, once: true },
+  {
+    key: 'morty-defeated',
+    animation: 'defeated',
+    frames: 3,
+    fps: IDLE_FPS,
+    directions: FACES_VIEWER,
+    once: true,
+  },
 ];
 
 /** Sheets a boy switches to once he has the sword (`has_sword`). */

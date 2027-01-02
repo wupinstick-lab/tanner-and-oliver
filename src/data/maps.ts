@@ -66,6 +66,8 @@ export const MAPS = {
   'test-boss-2': { tilesets: ['tiles-gloomstone'], defaultSpawn: 'start' },
   // The Gloom Knight before room 9 is built (assets-source/maps/test-boss-3.py).
   'test-boss-3': { tilesets: ['tiles-tower'], defaultSpawn: 'start' },
+  // Morty Muks before the roof, room 14, is built (assets-source/maps/test-boss-4.py).
+  'test-boss-4': { tilesets: ['tiles-tower'], defaultSpawn: 'start' },
   // Gloomstone Mines (Dungeon 2), drafted by assets-source/maps/gloomstone-srw.py.
   'gloomstone-gate': {
     tilesets: ['tiles-gloomstone'],
