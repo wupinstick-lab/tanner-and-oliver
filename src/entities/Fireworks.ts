@@ -45,7 +45,7 @@ export class Fireworks {
     this.flying = this.flying.filter(({ def, age }) => age < fireworkMs(def));
     this.graphics.clear();
     for (const { def, from, to, age } of this.flying) {
-      for (const spark of rocketSparks(from, to, age)) this.draw(spark, 0, 0);
+      for (const spark of rocketSparks(from, to, age, def.far)) this.draw(spark, 0, 0);
       for (const spark of sparksAt(def, age - ROCKET_MS)) this.draw(spark, to.x, to.y);
     }
   }

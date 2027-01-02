@@ -27,6 +27,7 @@ Record every third-party asset pack here before using it (see `docs/ART.md`).
 | The Gloom Knight (`sprites/gloom-knight-*.png`) | PixelLab (generated for this project), finished by `assets-source/gloom-knight/pack.py`; the sword is hand-painted | Covered by PixelLab's Terms of Service, as above |
 | The fog wisp (`sprites/fog-wisp-drift.png`) | PixelLab (generated for this project), packed by `assets-source/fog-wisp/pack.py` | Covered by PixelLab's Terms of Service, as above |
 | The title painting (`sprites/title-art.jpg`) | Supplied by the author of this game | Includes the game logo |
+| The night behind the credits (`sprites/credits-sky.png`, `credits-hills.png`, `credits-ground.png`) | Painted for this game (`assets-source/objects/credits/paint.py`) | Our own art |
 | The pine clusters (`tilesets/tiles-pines.png`) | Drawn by the author of this game | Our own art |
 | The buildings, the Thornroot Hollow entrance and the Hero's Shrine (`tilesets/tiles-buildings.png`) | Supplied by the author of this game, packed by `assets-source/buildings/pack.py` | |
 | The Hero's Shrine, locked and open, with its glowing windows (`sprites/hero-shrine-locked.png`, `sprites/hero-shrine-open.png`) | Supplied by the author of this game, packed by `assets-source/buildings/shrine_sheets.py` | |

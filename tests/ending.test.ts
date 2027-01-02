@@ -6,6 +6,7 @@ import {
   type CutsceneId,
   type CutsceneNext,
 } from '../src/data/cutscenes';
+import { AFTER_CREDITS } from '../src/data/credits';
 import { BEAM } from '../src/data/cutscenes/effects';
 import { DIALOGUES, DIALOGUE_VARIANTS } from '../src/data/dialogue';
 import { resolveDialogue } from '../src/systems/dialogue';
@@ -62,9 +63,10 @@ describe('the way to the festival and back', () => {
     expect(DIALOGUES.pip_after_lamp).not.toHaveProperty('startsCutscene');
   });
 
-  it("ends the evening through Morty's talk, back in the village", () => {
+  it("ends the evening through Morty's talk, by way of the credits, in the village", () => {
     expect(DIALOGUES.festival_morty).toMatchObject({ startsCutscene: 'fireworks' });
-    expect(next('fireworks')).toEqual({ room: 'pinebrook-village', spawn: 'grandpa-door' });
+    expect(next('fireworks')).toEqual({ credits: true });
+    expect(AFTER_CREDITS).toEqual({ room: 'pinebrook-village', spawn: 'grandpa-door' });
   });
 });
 

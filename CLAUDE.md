@@ -1221,8 +1221,15 @@ they're done, and keep this section in sync with it.
   of letters). Every spark is worked out from its age alone (`systems/fireworks.ts`), drawn by
   `entities/Fireworks.ts` over the dark, and its colour falls on the ground (light kind `firework`);
   no full-screen flashes. `hop` makes actors jump for joy, and `night` above 1 darkens the ground
-  while rockets fly. Then the boys' argument, `game_complete` and "The End"; for now the boys are
-  back in the village after it. Next: step 4, the credits (needs the user's own credit text, Q4).
+  while rockets fly. Then the boys' argument, `game_complete` and "The End". Build step 4, the
+  credits (`scenes/CreditsScene.ts`, a `then` of `{ credits: true }`): the words in
+  `src/data/credits.ts` climb a night sky over Pinebrook (pictures by
+  `assets-source/objects/credits/paint.py`), with small far-off fireworks (`far_*`), the boys
+  walking along the bottom and the chicken running past; holding Interact or a finger hurries
+  them, Pause or "Skip" ends them. Pure layout and climb in `systems/credits.ts`. Whoever
+  LICENSES.md names for something we ship must be in there (`tests/credits.test.ts`).
+  `scenes/storyNext.ts` (`goToNext`) moves on from a cutscene or the credits; for now the boys are
+  back in the village after them. Next: step 5, the post-credits scene.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
