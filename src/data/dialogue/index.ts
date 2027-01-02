@@ -39,7 +39,9 @@ import {
   TOWER_CURTAINS,
   TOWER_BED,
   TOWER_TABLE,
-  TOWER_ROOF_STAIRS,
+  TOWER_ROOF,
+  GRANDPA_AFTER_D3,
+  PIP_AFTER_D3,
   TOWER_CLOUDWALK,
   TOWER_CROSSFIRE,
   TOWER_DARK,
@@ -234,7 +236,9 @@ export const DIALOGUES = {
   tower_curtains: TOWER_CURTAINS,
   tower_bed: TOWER_BED,
   tower_table: TOWER_TABLE,
-  tower_roof_stairs: TOWER_ROOF_STAIRS,
+  tower_roof: TOWER_ROOF,
+  grandpa_after_d3: GRANDPA_AFTER_D3,
+  pip_after_d3: PIP_AFTER_D3,
   gloom_knight_defeated: GLOOM_KNIGHT_DEFEATED,
   morty_copies: MORTY_COPIES,
   morty_shadow: MORTY_SHADOW,
@@ -259,6 +263,7 @@ export interface DialogueVariant {
  */
 export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVariant[]>> = {
   grandpa: [
+    { when: 'd3_cleared', use: 'grandpa_after_d3' },
     { when: 'd2_cleared', use: 'grandpa_after_d2' },
     { when: 'has_lantern', use: 'grandpa_after_lantern' },
     { when: 'd1_cleared', use: 'grandpa_after_d1' },
@@ -271,6 +276,7 @@ export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVari
   lookout_telescope: [{ when: 'heart_piece_morty_lookout_rock', use: 'lookout_telescope_ship' }],
   sign_lighthouse_hill: [{ when: 'd1_cleared', use: 'sign_lighthouse_hill_open' }],
   pip: [
+    { when: 'd3_cleared', use: 'pip_after_d3' },
     { when: 'd2_cleared', use: 'pip_after_d2' },
     { when: 'has_lantern', use: 'pip_after' },
     { when: 'fireflies_all_caught', use: 'pip_lantern' },

@@ -8,7 +8,7 @@ import {
 } from '../src/data/constants';
 import { MAPS, MAP_TILESETS, START_MAP, dungeonOf, type MapKey } from '../src/data/maps';
 import { PICKUPS } from '../src/data/pickups';
-import { DIALOGUE_VARIANTS } from '../src/data/dialogue';
+import { DIALOGUES, DIALOGUE_VARIANTS } from '../src/data/dialogue';
 import { resolveDialogue } from '../src/systems/dialogue';
 import { ITEMS, type ItemDef } from '../src/data/items';
 import {
@@ -214,8 +214,12 @@ describe('map files', () => {
   });
 
   it('gives every door a way back', () => {
-    // The pond's exit tunnel is a one-way way out of Thornroot Hollow (dungeon-1.md §5).
-    const oneWay = new Set(['thornroot-pond north-door', 'gloomstone-cave north-door']);
+    // Each boss's room has a one-way way out of its dungeon (dungeon-1.md §5).
+    const oneWay = new Set([
+      'thornroot-pond north-door',
+      'gloomstone-cave north-door',
+      'tower-roof cloud',
+    ]);
     for (const key of keys) {
       for (const door of rooms[key].objects.doors) {
         if (oneWay.has(`${key} ${door.name}`)) continue;
@@ -1896,7 +1900,7 @@ describe('Gloomstone Mines, room 11', () => {
   });
 });
 
-describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
+describe("Morty's Cloud Tower, rooms 1 to 14 and the pantry", () => {
   const T = TILE_SIZE;
   const body = { width: BOY_BODY_WIDTH, height: BOY_BODY_HEIGHT };
   const boxOf = ({ x, y }: Point) => boxAtFeet(x, y, body.width, body.height);
@@ -2023,14 +2027,15 @@ describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
   const ALL = keys.filter((k) => k.startsWith('tower-'));
 
   it('greets the boys past the door and has a way on and back in every room', () => {
-    expect(ALL).toHaveLength(14);
+    expect(ALL).toHaveLength(15);
     for (const key of ALL) {
       const room = rooms[key];
       const greeting = room.objects.triggers.find((t) => t.flag.endsWith('_arrive'))!;
       const start = spawnOf(key, MAPS[key].defaultSpawn);
       expect(greeting.dialogueId, key).toBeDefined();
+      // Morty starts his speech at once, before he starts the fight.
       expect(rectsOverlap(greeting, { x: start.x, y: start.y, width: 1, height: 1 }), key).toBe(
-        false,
+        key === 'tower-roof',
       );
       const spots = walkFrom(room, start, [...pitsOf(key), ...fixtures(key)]);
       expect(reaches(spots, greeting), key).toBe(true);
@@ -2072,6 +2077,9 @@ describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
         'attic works',
         'landing bedroom',
         'bedroom landing',
+        'bedroom roof',
+        'roof bedroom',
+        'roof foggy-peak',
       ].sort(),
     );
   });
@@ -2357,22 +2365,17 @@ describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
     expect(reaches(dashFrom('tower-attic', start, fixtures('tower-attic')), box)).toBe(true);
   });
 
-  it("leaves Morty's room quiet, everything in it within reach and the roof fogged off", () => {
+  it("leaves Morty's room quiet, with everything in it and the roof stairs within reach", () => {
     const { enemies, inspects, fogWalls, liftables } = rooms['tower-bedroom'].objects;
     expect(enemies).toEqual([]);
     expect(liftables.length).toBeGreaterThanOrEqual(4);
-    expect(fogWalls).toHaveLength(1);
-    expect(fogWalls[0]!.flag).toBeUndefined();
-    const spots = walkFrom(
-      rooms['tower-bedroom'],
-      spawnOf('tower-bedroom', 'south-door'),
-      fogWalls,
-    );
+    expect(fogWalls).toEqual([]);
+    const spots = walkFrom(rooms['tower-bedroom'], spawnOf('tower-bedroom', 'south-door'), []);
+    expect(reaches(spots, doorTo('tower-bedroom', 'tower-roof'))).toBe(true);
     expect(inspects.map((i) => i.dialogueId).sort()).toEqual([
       'tower_bed',
       'tower_curtains',
       'tower_poster',
-      'tower_roof_stairs',
       'tower_table',
     ]);
     for (const thing of inspects) {
@@ -2383,6 +2386,31 @@ describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
       const [thing] = rooms[key].objects.inspects;
       expect(reaches(near, grow(thing!, 6)), key).toBe(true);
     }
+  });
+
+  it('shuts the boys in with Morty on the roof, and then sends them down on his cloud', () => {
+    const { enemies, fogWalls, doors, spawns } = rooms['tower-roof'].objects;
+    expect(enemies).toMatchObject([{ enemyId: 'morty_muks', untilFlag: 'd3_cleared' }]);
+    expect(fogWalls).toHaveLength(2);
+    for (const wall of fogWalls) expect(wall).toMatchObject({ flag: 'd3_cleared', clear: true });
+    const start = spawns.find((s) => s.name === 'south-door')!;
+    const shut = dashFrom('tower-roof', start, fogWalls);
+    const open = dashFrom('tower-roof', start, []);
+    expect(doors).toHaveLength(2);
+    for (const door of doors) {
+      expect(reaches(shut, door), door.name).toBe(false);
+      expect(reaches(open, door), door.name).toBe(true);
+    }
+  });
+
+  it('has Morty hand over the last stone, and then Grandpa and Pip know', () => {
+    expect(DIALOGUES.morty_defeated).toMatchObject({
+      setsFlag: 'd3_cleared',
+      givesItem: 'glow_stone_3',
+    });
+    const all = () => true;
+    expect(resolveDialogue('grandpa', DIALOGUE_VARIANTS, all)).toBe('grandpa_after_d3');
+    expect(resolveDialogue('pip', DIALOGUE_VARIANTS, all)).toBe('pip_after_d3');
   });
 
   describe('the bolt gallery', () => {
@@ -2612,8 +2640,8 @@ describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
   });
 });
 
-describe("Morty's test hall", () => {
-  const room = rooms['test-boss-4'];
+describe.each(['test-boss-4', 'tower-roof'] as const)('the hall for Morty, %s', (key) => {
+  const room = rooms[key];
   const { enemies, relightTorches, pickups } = room.objects;
   const home = enemies.find((e) => e.enemyId === 'morty_muks')!;
   const at = (s: Point): Point => ({ x: home.x + s.x, y: home.y + s.y });

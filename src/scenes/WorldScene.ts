@@ -928,6 +928,7 @@ export class WorldScene extends Phaser.Scene {
 
   /** Whether a pickup spot is in the room now: not taken yet, and its `needs_flag` set. */
   private pickupThere(spot: PickupSpot): boolean {
+    if (this.pickups.some((pickup) => pickup.spot === spot)) return false;
     const state = getState();
     const def: PickupDef = PICKUPS[spot.pickupId];
     const shows = spotShows(spot, (flag) => hasFlag(state, flag));
@@ -1935,21 +1936,36 @@ export class WorldScene extends Phaser.Scene {
     const off = events.on('dialogue_finished', (done) => {
       if (done.dialogueId !== dialogueId) return;
       off();
-      boss.flop((at) => this.poof(at.x, at.y));
-      this.time.delayedCall(flopMs + sinkMs, () => {
-        boss.destroy();
-        this.openClearGates();
-        for (const spot of this.room.objects.pickups) {
-          if (spot === coughed || !this.pickupThere(spot)) continue;
-          this.createPickup(spot);
-          this.poof(spot.x, spot.y);
-        }
-        modes.transition('Playing');
-      });
+      const leave = () => {
+        boss.flop((at) => this.poof(at.x, at.y));
+        this.time.delayedCall(flopMs + sinkMs, () => this.bossGone(boss, coughed));
+      };
+      // Morty hands his stone over himself.
+      if (done.gave) this.holdUpFromBoss(done.gave, leave);
+      else leave();
     });
     if (modes.transition('Dialogue')) {
       events.emit('dialogue_started', { dialogueId, returnTo: 'Cutscene' });
     }
+  }
+
+  /** What a beaten boss hands over is held up before it leaves; the scene isn't over yet. */
+  private holdUpFromBoss(id: ItemId, then: () => void): void {
+    const item: ItemDef = ITEMS[id];
+    events.emit('treasure_got', { message: gotMessage(item.name) });
+    this.holdUpTreasure(item.icon, undefined, [], then);
+  }
+
+  /** The boss has left: the ways out open and what it leaves behind appears. */
+  private bossGone(boss: Boss, coughed: PickupSpot | undefined): void {
+    boss.destroy();
+    this.openClearGates();
+    for (const spot of this.room.objects.pickups) {
+      if (spot === coughed || !this.pickupThere(spot)) continue;
+      this.createPickup(spot);
+      this.poof(spot.x, spot.y);
+    }
+    modes.transition('Playing');
   }
 
   /** A coughed-up pickup arcs from `from` onto its spot, then lies there to be taken. */
@@ -2759,6 +2775,7 @@ export class WorldScene extends Phaser.Scene {
     icon: string | undefined,
     thenDialogue?: DialogueId,
     thenHints: HintId[] = [],
+    then?: () => void,
   ): void {
     const boy = this.leader;
     boy.facing = 'down';
@@ -2773,6 +2790,10 @@ export class WorldScene extends Phaser.Scene {
     this.time.delayedCall(ITEM_GET_MS, () => {
       held?.destroy();
       this.animateBoy(boy);
+      if (then) {
+        then();
+        return;
+      }
       if (thenDialogue && modes.transition('Dialogue')) {
         events.emit('dialogue_started', { dialogueId: thenDialogue });
         return;

@@ -355,6 +355,9 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
     - [ ] Try them on a phone (the cloud dash and the bounced bolt in the works)
   - [x] Build step 9: Morty Muks, how he fights (`test-boss-4`), and the `heart` pickup
     - [ ] Try him on a phone (the dark third most of all: torches and slimes)
+  - [x] Build step 10: the roof (`tower-roof`), his ending, Glow Stone 3, Grandpa's and Pip's
+    lines, played through on PC by script 2027-01-01
+  - [ ] Build step 11: play the whole tower through on PC and on a phone
 - [ ] 19b. Optional areas (after step 17, so the cove's bomb secret works): `pebble-cove`
   (1x2: Grandpa's rowboat, crabs, tide-pool puzzle, `sea-cave-door`) and `morty-lookout`
   (1x2: telescope, unsent invitations)

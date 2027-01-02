@@ -284,6 +284,7 @@ export interface WizardDef extends EnemyBaseDef {
     summon: string;
     poof: string;
     defeated: string;
+    happy: string;
   };
   /** Spinning over his head while he's dizzy. */
   stars: string;
@@ -618,6 +619,7 @@ export const ENEMIES = {
       summon: 'morty-summon-gloom',
       poof: 'morty-poof',
       defeated: 'morty-defeated',
+      happy: 'morty-happy',
     },
     stars: 'dizzy-stars',
     feetY: 31,
