@@ -183,7 +183,7 @@ code. **old pack** = from the ArMM1998 / Ninja Adventure tilesets; only `tiles-o
 ## Needs with no match (make with PixelLab)
 
 Still to make: map and compass icons, refill icons, shopkeeper hats; lighthouse interior, dusk-teal meadow
-grass (recolour), fireworks; dialogue portraits, title art and logo, additive glow sprites, ambient
+grass (recolour), fireworks (done 2027-01-01, drawn in code); dialogue portraits, title art and logo, additive glow sprites, ambient
 flower sway, hit and poof effects (or the PVFX pack).
 
 Made since this list was first written (our own art, in the game): boomerang icon and spin, small

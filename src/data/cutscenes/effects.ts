@@ -48,6 +48,9 @@ export const BEAM = {
   tower: { heading: 0, dark: 14, fade: 16 },
 } as const;
 
+/** Actors jumping for joy: how high (px), and how long one hop takes. */
+export const HOP = { height: 5, ms: 260, stagger: 70 } as const;
+
 /** Captions like "The next morning..." stay on screen this long before fading. */
 export const CAPTION_FADE_MS = 400;
 

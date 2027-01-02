@@ -17,6 +17,7 @@ import {
   CAPTION_FADE_MS,
   FOG,
   FOG_LIFT_STAGGER,
+  HOP,
   LIGHTNING,
   RAIN,
   SKIP_ARM_MS,
@@ -32,6 +33,7 @@ import {
 import { MAPS } from '../data/maps';
 import { CHARACTER_SPRITES, animationKey, type CharacterSprite } from '../data/sprites';
 import { Darkness, type LightSource } from '../entities/Darkness';
+import { Fireworks } from '../entities/Fireworks';
 import { CutsceneRunner } from '../systems/cutscene';
 import { beamCone, beamPastTower } from '../systems/lighthouseBeam';
 import { parseRoom, type Room, type Spawn, type TiledMap } from '../systems/rooms';
@@ -52,6 +54,8 @@ const DARK_DEPTH = ABOVE_DEPTH + 1;
 const GLOW_DEPTH = ABOVE_DEPTH + 2;
 /** Just under the fog, so the fog drifts in front of it. */
 const BEAM_DEPTH = ABOVE_DEPTH + 2.5;
+/** Over the lanterns and the dark: they're up in the sky. */
+const FIREWORK_DEPTH = ABOVE_DEPTH + 2.7;
 const FOG_DEPTH = ABOVE_DEPTH + 3;
 const RAIN_DEPTH = ABOVE_DEPTH + 4;
 const FLASH_DEPTH = ABOVE_DEPTH + 5;
@@ -90,9 +94,10 @@ export class CutsceneScene extends Phaser.Scene {
   private actors = new Map<string, Actor>();
   private lightsOn = new Map<string, boolean>();
   private darkness?: Darkness;
-  /** How much of the night there is (0-1), eased by `night` steps. */
+  /** How much of the night there is (1 = as it began), eased by `night` steps. */
   private night = { amount: 1 };
   private beam?: Phaser.GameObjects.Graphics;
+  private fireworks!: Fireworks;
   private rain: Phaser.GameObjects.Image[] = [];
   private fog: FogPuff[] = [];
   private fogOverlay!: Phaser.GameObjects.Rectangle;
@@ -132,6 +137,7 @@ export class CutsceneScene extends Phaser.Scene {
     } else {
       this.darkness = undefined;
     }
+    this.fireworks = new Fireworks(this, FIREWORK_DEPTH);
     if (this.def.rain) this.startRain();
     this.createOverlays();
     if (this.def.foggy) this.startFoggy();
@@ -155,6 +161,7 @@ export class CutsceneScene extends Phaser.Scene {
     this.moveFollowers();
     this.updateRain(delta);
     this.updateFog(delta);
+    this.fireworks.update(delta);
     this.updateLights(delta);
   }
 
@@ -276,6 +283,15 @@ export class CutsceneScene extends Phaser.Scene {
       case 'beam':
         this.turnBeam(step);
         return;
+      case 'firework': {
+        const from = this.spawn(step.from);
+        const to = { x: from.x + (step.drift ?? 0), y: from.y - step.rise };
+        this.fireworks.launch(step.firework, from, to);
+        return;
+      }
+      case 'hop':
+        this.hop(step.actors, step.ms);
+        return;
       case 'caption':
         this.showCaption(step.text, step.ms);
         return;
@@ -297,6 +313,23 @@ export class CutsceneScene extends Phaser.Scene {
       onComplete: () => {
         if (art) object.play(animationKey(art.idle, actor.facing));
       },
+    });
+  }
+
+  /** Jumps for joy, each a little out of step with the last. */
+  private hop(actors: readonly string[], ms: number): void {
+    actors.forEach((id, i) => {
+      const { object } = this.actor(id);
+      const delay = (i * HOP.stagger) % HOP.ms;
+      this.tweens.add({
+        targets: object,
+        y: object.y - HOP.height,
+        duration: HOP.ms / 2,
+        ease: 'Quad.easeOut',
+        yoyo: true,
+        delay,
+        repeat: Math.max(0, Math.floor((ms - delay) / HOP.ms) - 1),
+      });
     });
   }
 
@@ -487,6 +520,7 @@ export class CutsceneScene extends Phaser.Scene {
         glow: { color: GLOW_COLORS[light.glow], alpha: GLOW_ALPHA },
       });
     }
+    lights.push(...this.fireworks.lights());
     if (this.def.evening) {
       for (const [i, { x, y, size, color }] of this.room.objects.glows.entries()) {
         const glow = { color: GLOW_COLORS[color], alpha: GLOW_ALPHA };

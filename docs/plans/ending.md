@@ -147,9 +147,9 @@ No sound: music and effects are step 22.
 1. (Done 2027-01-01) Talks that start a cutscene, variants on several flags, and **the lamp**:
    Pip's check, the beam, the fog rolling back. Until step 2 the scene ends back beside Pip.
 2. (Done 2027-01-01) Cutscenes that lead on (`then`) and **the festival map:** the "One week later..." caption and
-   Pip's warning, mock-ups, the map, everybody's lines. Until step 3 Morty's talk only brings him onto the stage,
-   then the boys are back in the village, and Pip can take them to the festival again.
-3. **Fireworks** and the scene with the boys' argument.
+   Pip's warning, mock-ups, the map, everybody's lines.
+3. (Done 2027-01-01) **Fireworks** and the scene with the boys' argument. Until step 4 "The End"
+   goes back to the village.
 4. **Credits**, with the licence test.
 5. **Post-credits:** the ship, the compass piece, the eyes.
 6. **Afterwards:** the finished save, the new lines, Morty in the village, Grandpa's painting (Q5).

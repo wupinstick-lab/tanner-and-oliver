@@ -126,7 +126,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Asset | Status |
 |-------|--------|
 | Festival decorations (lanterns, banners, stalls) | done (`tiles-festival`, by `assets-source/maps/festival-srw.py`; Morty's hat by `assets-source/objects/festival/hat.py`) |
-| Fireworks effects | new |
+| Fireworks effects | done (drawn in code: `src/data/fireworks.ts`) |
 | Tattered pirate ship far out at sea, wave-shaped compass piece | new |
 | Credits screen (naming the CC-BY authors) | new |
 

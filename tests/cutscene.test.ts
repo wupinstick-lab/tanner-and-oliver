@@ -113,6 +113,8 @@ describe('cutscene data', () => {
       for (const step of def.steps) {
         if ('actor' in step) expect(actors, step.kind).toContain(step.actor);
         if (step.kind === 'move' || step.kind === 'pan') expect(spawns).toContain(step.to);
+        if (step.kind === 'firework') expect(spawns).toContain(step.from);
+        if (step.kind === 'hop') for (const who of step.actors) expect(actors).toContain(who);
         if (step.kind === 'attach') expect(actors).toContain(step.to);
         if (step.kind === 'play') expect(sheets).toContain(step.sheet);
         if (step.kind === 'light') expect(lights).toContain(step.light);

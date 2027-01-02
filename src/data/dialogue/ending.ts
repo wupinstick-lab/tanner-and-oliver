@@ -272,3 +272,60 @@ export const FESTIVAL_SHOW: Conversation = {
     { speaker: 'morty-festival', text: 'Now stand back. This is the only thing I am good at.' },
   ],
 };
+
+/** The first rocket goes pfft. */
+export const FESTIVAL_FIZZLE: Conversation = {
+  lines: [
+    { speaker: 'morty-festival', text: '...That one was shy.' },
+    { speaker: 'tanner', text: 'It went PFFT! Do that one again!' },
+    { speaker: 'morty-festival', text: 'It is not SUPPOSED to go pfft. Right. Everybody look up.' },
+  ],
+};
+
+/** After the grand finale. */
+export const FESTIVAL_CHICKEN_SKY: Conversation = {
+  lines: [
+    { speaker: 'morty-festival', text: 'That was meant to be a DRAGON.' },
+    { speaker: 'farmer', text: "It's my CHICKEN! In the SKY! I have never been so proud." },
+    { speaker: 'baker', text: 'Three cheers for Morty!' },
+    { speaker: 'morty-festival', text: 'They are all clapping. What do I do with my HANDS?' },
+    { speaker: 'pip', text: 'You wave them about. I think. I have never been sure either.' },
+  ],
+};
+
+/** The last words of the story: who did the most saving? */
+export const FESTIVAL_ARGUMENT: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Well, we saved the whole valley. Mostly me.' },
+    {
+      speaker: 'tanner',
+      text: 'Mostly YOU? I pushed every single block! Do you know how HEAVY they are?',
+    },
+    {
+      speaker: 'oliver',
+      text: 'And I dashed over every single hole. It took me four seconds. I counted.',
+    },
+    { speaker: 'tanner', text: 'I carried pots on my HEAD, Oliver.' },
+    { speaker: 'oliver', text: 'Morty! You were there. Who did the most saving?' },
+    { speaker: 'morty-festival', text: 'ME. I did the most surrendering.' },
+    { speaker: 'tanner', text: "...That's actually fair." },
+    { speaker: 'oliver', text: 'Race you to the pie?' },
+    { speaker: 'tanner', text: "For PIE? You've already lost." },
+  ],
+};
+
+/** Grandpa Bramble, once the festival is over. */
+export const GRANDPA_AFTER_FESTIVAL: Conversation = {
+  lines: [
+    {
+      speaker: 'grandpa-bramble',
+      text: 'What a night! A chicken the size of a house. In the sky!',
+    },
+    {
+      byBoy: {
+        tanner: 'Is there any pie left? I only had six slices.',
+        oliver: 'I won the race to the pie. Tanner says it was a draw.',
+      },
+    },
+  ],
+};

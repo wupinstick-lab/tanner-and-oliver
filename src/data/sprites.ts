@@ -187,6 +187,21 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
   // Morty in the hat he saved for the festival (assets-source/objects/festival/hat.py).
   { key: 'morty-festival-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
   { key: 'morty-festival-float', animation: 'float', frames: 6, fps: WALK_FPS },
+  {
+    key: 'morty-festival-cast-spell',
+    animation: 'cast-spell',
+    frames: 5,
+    fps: TALK_FPS,
+    directions: FACES_VIEWER,
+    once: true,
+  },
+  {
+    key: 'morty-festival-happy',
+    animation: 'happy',
+    frames: 3,
+    fps: IDLE_FPS,
+    directions: FACES_VIEWER,
+  },
   { key: 'chicken-brown-idle', animation: 'idle', frames: 4, fps: CHICKEN_FPS.idle },
   {
     key: 'slime-idle',
