@@ -5,8 +5,9 @@ import { SPRITE_SHEETS } from '../src/data/sprites';
 
 describe('pickups', () => {
   it.each(Object.entries(PICKUPS))('%s gives known items and has a sensible size', (_, def) => {
-    // A small key, a heart container, a piece of heart or bombs give no items; everything else gives at least one.
-    const noItems = ['smallKey', 'heartContainer', 'heartPiece', 'bombs'].some((k) => k in def);
+    // Keys, hearts of any kind and bombs give no items; everything else gives at least one.
+    const kinds = ['smallKey', 'heartContainer', 'heartPiece', 'bombs', 'heals'];
+    const noItems = kinds.some((k) => k in def);
     expect(def.items.length > 0).toBe(!noItems);
     for (const item of def.items) expect(Object.keys(ITEMS)).toContain(item);
     expect(def.size).toBeGreaterThan(0);

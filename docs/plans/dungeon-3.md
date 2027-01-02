@@ -305,7 +305,7 @@ one branch and PR.
    `assets-source/maps/tower-works-srw.py`). Room 11's lever is an orb drawn as a lever, since
    real levers only work cart points; fog, not pegs, guards the Hat Key until the fight is won;
    fog fills the bedroom's stairs until room 14 is built (step 10).
-9. Morty: brain, copies, the Gloom, `test-boss-4`.
+9. Morty: brain, copies, the Gloom, `test-boss-4` (done 2027-01-01).
 10. Room 14, his ending scene, Glow Stone 3, Grandpa's and Pip's lines.
 11. Docs, then a playthrough on PC and a phone. On the phone, watch the shield (turning to face
     a bolt with the joystick), room 6's timer and Morty's third phase.

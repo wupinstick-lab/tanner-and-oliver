@@ -256,6 +256,49 @@ export const TOWER_ROOF_STAIRS: Conversation = {
   ],
 };
 
+/** Morty's fight: a third of the way through, he tries his copies. */
+export const MORTY_COPIES: Conversation = {
+  lines: [
+    { speaker: 'morty', text: 'OW! That was MY bolt! You cannot throw a wizard his own bolt!' },
+    { speaker: 'morty', text: "Let's see how you like FOUR of me. Four times the terror! Four..." },
+    { speaker: 'tanner', text: 'Four times the hats!' },
+    { speaker: 'oliver', text: 'Only one of them is real. Try the boomerang!' },
+  ],
+};
+
+/** ...and if nobody finds the real one for a while. */
+export const MORTY_SHADOW: Conversation = {
+  lines: [
+    { speaker: 'oliver', text: 'Look at the floor! Only one of them has a shadow!' },
+    { speaker: 'morty', text: 'No I have not! I mean... they all do! Stop looking!' },
+  ],
+};
+
+/** ...and then the Gloom. */
+export const MORTY_GLOOM: Conversation = {
+  lines: [
+    { speaker: 'morty', text: 'Enough! No more light! No more glow! Just lovely, quiet GLOOM!' },
+    { speaker: 'tanner', text: "He's going to blow the torches out!" },
+    { speaker: 'oliver', text: "Then we light them all again. He can't stand the light!" },
+  ],
+};
+
+/** Beaten, he tells the boys why. */
+export const MORTY_DEFEATED: Conversation = {
+  lines: [
+    { speaker: 'morty', text: 'Fine. FINE. You win. Go on, laugh. Everybody else is down there.' },
+    { speaker: 'oliver', text: 'Down where?' },
+    { speaker: 'morty', text: 'At the festival! Every year! Music, and pie, and nobody asks ME.' },
+    {
+      speaker: 'morty',
+      text: 'And then that light shines in my window ALL night, and I lie there.',
+    },
+    { speaker: 'tanner', text: 'You could have just... come.' },
+    { speaker: 'morty', text: '...I could?' },
+    { speaker: 'oliver', text: "It says everyone's welcome. It's on your poster." },
+  ],
+};
+
 /** Room 9: the Gloom Knight falls to bits and his helmet says sorry. */
 export const GLOOM_KNIGHT_DEFEATED: Conversation = {
   lines: [

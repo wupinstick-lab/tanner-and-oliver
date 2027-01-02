@@ -21,6 +21,12 @@ export interface GameEvents {
   boss_rock_landed: { x: number; y: number; bomb: boolean };
   /** Rocktopus's ink splatted on the leader: the lantern light shrinks for `ms`. */
   boss_inked: { ms: number };
+  /** Morty blew out this many of the room's torches (all of them if it isn't given). */
+  boss_blew_out: { count?: number };
+  /** A small Gloom slime creeps into Morty's dark here. */
+  boss_called_slime: { x: number; y: number };
+  /** A boss stops the fight for a line. */
+  boss_says: { dialogueId: DialogueId };
   /** A hit puffshroom puffed a spore cloud out at its feet. */
   spores_released: { x: number; y: number };
   /** The lantern lit a torch (its world flag is now set). */

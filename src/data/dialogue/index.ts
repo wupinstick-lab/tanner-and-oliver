@@ -25,6 +25,10 @@ import {
 } from './dungeon2';
 import { FIRST_WISP, FOGGY_PASS_ARRIVE, FOGGY_PEAK_ARRIVE, PEAK_FOG_LIFTED } from './foggy';
 import {
+  MORTY_COPIES,
+  MORTY_DEFEATED,
+  MORTY_GLOOM,
+  MORTY_SHADOW,
   TOWER_BIG_DOOR_LOCKED,
   TOWER_WORKS,
   TOWER_MACHINE,
@@ -232,6 +236,10 @@ export const DIALOGUES = {
   tower_table: TOWER_TABLE,
   tower_roof_stairs: TOWER_ROOF_STAIRS,
   gloom_knight_defeated: GLOOM_KNIGHT_DEFEATED,
+  morty_copies: MORTY_COPIES,
+  morty_shadow: MORTY_SHADOW,
+  morty_gloom: MORTY_GLOOM,
+  morty_defeated: MORTY_DEFEATED,
   first_wisp: FIRST_WISP,
   peak_fog_lifted: PEAK_FOG_LIFTED,
 } as const satisfies Record<string, Conversation>;

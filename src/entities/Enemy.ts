@@ -11,6 +11,8 @@ export interface HitSource {
   knockback: Point;
   /** A bomb's blast (it gets through a rock beetle's shell, and breaks it). */
   blast?: boolean;
+  /** A magic bolt off the shield (it knocks Morty out of the air). */
+  bolt?: boolean;
 }
 
 /** Something an enemy reaches the leader with beyond its body (a boss's tongue, a shockwave). */
@@ -25,8 +27,11 @@ export interface EnemyReach {
 export interface BoltGun {
   /** Whether a bolt from this point would get to the leader. */
   sees(from: Point): boolean;
-  /** Fires from a point along a unit vector; the shield can send it back at the enemy. */
-  fire(from: Point, dir: Point): void;
+  /**
+   * Fires from a point along a unit vector; the shield can send it back at the enemy, or at
+   * the `part` of it that fired.
+   */
+  fire(from: Point, dir: Point, part?: Enemy): void;
 }
 
 /** What a blow did: hurt it, beat it, or clinked off (a thorn snapper's shell). */
@@ -53,6 +58,10 @@ export interface Enemy {
    * faded, or out of the boys' lantern light). A bomb's blast still reaches it (`takeHit`).
    */
   readonly passesThrough?: boolean;
+  /** More of it that's hit on its own (Morty's copies), in the room as long as it is. */
+  readonly copies?: readonly Enemy[];
+  /** Told each frame whether all the room's relightable torches burn (Morty). */
+  setTorchesLit?(lit: boolean): void;
   /** Told each frame whether the boys' lantern light is on it (the fog wisp). */
   setLit?(lit: boolean): void;
   /** Is given the room's walkable test, for enemies that need to see past walls. */

@@ -200,6 +200,7 @@ import { seenInLight } from '../systems/lighting';
 import { Bat } from '../entities/Bat';
 import { FogWisp } from '../entities/FogWisp';
 import { GloomKnight } from '../entities/GloomKnight';
+import { MortyMuks } from '../entities/MortyMuks';
 import { MistPuffs } from '../entities/MistPuffs';
 import { inBoyLight, type LightCircle } from '../systems/wispBrain';
 import { TORCH_BUBBLE_HEIGHT } from '../data/torches';
@@ -212,6 +213,7 @@ import {
 } from '../systems/darkness';
 import { allTorchesLit } from '../systems/torches';
 import { tickGloom } from '../systems/gloom';
+import { torchesToBlow } from '../systems/mortyBrain';
 import { ORB_GLOW_HEIGHT, PUSH_BOY, PUSH_SLIDE_MS } from '../data/blocks';
 import { isPulling, pushDirection } from '../systems/blocks';
 import {
@@ -572,6 +574,9 @@ export class WorldScene extends Phaser.Scene {
       events.on('spores_released', (at) => this.spores.puff(at)),
       events.on('boss_croaked', (at) => this.croakSlimes(at)),
       events.on('boss_rock_landed', (at) => this.rockLanded(at)),
+      events.on('boss_blew_out', ({ count }) => this.blowOutForBoss(count)),
+      events.on('boss_called_slime', (at) => this.callSlime(at)),
+      events.on('boss_says', ({ dialogueId }) => this.sayInFight(dialogueId)),
       events.on('boss_inked', ({ ms }) => (this.inkedMs = ms)),
       events.on('dialogue_finished', ({ gave }) => {
         this.talkEndedFrame = this.game.loop.frame;
@@ -927,6 +932,7 @@ export class WorldScene extends Phaser.Scene {
     const def: PickupDef = PICKUPS[spot.pickupId];
     const shows = spotShows(spot, (flag) => hasFlag(state, flag));
     if (def.bombs) return shows && hasFlag(state, 'has_bombs');
+    if (def.heals) return shows;
     return isPickupThere(state, def.items, spot.flag) && shows;
   }
 
@@ -1449,16 +1455,31 @@ export class WorldScene extends Phaser.Scene {
 
   private addEnemy(def: EnemyDef, x: number, y: number): Enemy {
     const enemy = createEnemy(this, def, x, y);
+    const { copies = [] } = enemy;
     const walls = enemy.flies ? this.enemyWalls : [...this.enemyWalls, ...this.enemyPits];
     for (const wall of walls) this.physics.add.collider(enemy.sprite, wall);
     enemy.setGround?.((x, y) => isWalkable(this.room, x, y));
     enemy.setGun?.({
       sees: (from) => this.boltReaches(from),
-      fire: (from, dir) => this.bolts.fire(from, dir, { enemy }),
+      fire: (from, dir, part = enemy) => this.bolts.fire(from, dir, { enemy: part }),
     });
     if (enemy instanceof Rocktopus) enemy.setHoles(this.room.objects.tentacleHoles);
-    this.enemies.push(enemy);
+    this.enemies.push(enemy, ...copies);
     return enemy;
+  }
+
+  /** Morty blows out the torches: all of them, or those furthest from the leader. */
+  private blowOutForBoss(count?: number): void {
+    const torches = this.room.objects.relightTorches;
+    const chosen = torchesToBlow(torches, this.leader.sprite, count);
+    this.blowOutTorches(chosen.map((torch) => torch.name));
+  }
+
+  /** A small Gloom slime creeps into Morty's dark. */
+  private callSlime({ x, y }: Point): void {
+    if (!isWalkable(this.room, x, y)) return;
+    this.addEnemy(ENEMIES.gloom_slime_small, x, y);
+    this.poof(x, y - CROAK_SLIME_DROP);
   }
 
   /** King Croakwart croaked: slimes pop out on open floor either side of him. */
@@ -1629,11 +1650,11 @@ export class WorldScene extends Phaser.Scene {
     for (const { x, y } of opened) this.poof(x, y);
     saves.save(state);
     const says = lifted.find((wall) => wall.dialogueId)?.dialogueId;
-    if (says) this.time.delayedCall(FOG_WALL.liftMs, () => this.sayAfterFight(says));
+    if (says) this.time.delayedCall(FOG_WALL.liftMs, () => this.sayInFight(says));
   }
 
-  /** Lines once a fight is over (e.g. the fog lifting from a door), if nothing else is on. */
-  private sayAfterFight(dialogueId: DialogueId): void {
+  /** Lines in or after a fight (the fog lifting from a door), if nothing else is on. */
+  private sayInFight(dialogueId: DialogueId): void {
     if (!modes.transition('Dialogue')) return;
     this.freezeAction();
     this.talkBubble.setVisible(false);
@@ -1823,7 +1844,12 @@ export class WorldScene extends Phaser.Scene {
       this.fetching.delete(pickup);
       return;
     }
+    if (def.heals && state.hp >= state.maxHp) {
+      this.fetching.delete(pickup);
+      return;
+    }
     if (def.bombs) addBombs(state, def.bombs);
+    if (def.heals) state.hp = Math.min(state.maxHp, state.hp + def.heals);
     for (const item of missingItems(state, items)) {
       addItem(state, item);
       events.emit('item_collected', { id: item });
@@ -1891,7 +1917,7 @@ export class WorldScene extends Phaser.Scene {
     this.freezeAction();
     this.talkBubble.setVisible(false);
     for (const slime of this.enemies) {
-      this.poof(slime.feet.x, slime.feet.y - slime.def.hurtbox.height / 2);
+      if (!slime.defeated) this.poof(slime.feet.x, slime.feet.y - slime.def.hurtbox.height / 2);
       slime.destroy();
     }
     this.enemies = [];
@@ -2243,7 +2269,7 @@ export class WorldScene extends Phaser.Scene {
       x: bolt.dir.x * BOLT_KNOCKBACK_SPEED,
       y: bolt.dir.y * BOLT_KNOCKBACK_SPEED,
     };
-    this.damageEnemy(enemy, { damage: BOLT_DAMAGE, knockback });
+    this.damageEnemy(enemy, { damage: BOLT_DAMAGE, knockback, bolt: true });
     this.burst(bolt.x, bolt.y, CLINK);
     return true;
   }
@@ -2616,14 +2642,15 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /**
-   * The faint violet light of fog wisps (and the Gloom Knight's fog) in the dark, seen even
+   * The faint violet light of fog wisps (and the Gloom Knight's fog, and Morty) in the dark, seen even
    * outside the boys' light. In his armour the knight lights himself up, so his sword going up
    * is always seen.
    */
   private glowingWisps(): LightSource[] {
     const glows: LightSource[] = [];
     for (const [i, enemy] of this.enemies.entries()) {
-      if (!(enemy instanceof FogWisp || enemy instanceof GloomKnight)) continue;
+      const isWisp = enemy instanceof FogWisp || enemy instanceof GloomKnight;
+      if (!(isWisp || enemy instanceof MortyMuks)) continue;
       if (enemy.glowAmount <= 0) continue;
       const lightsItself = enemy instanceof GloomKnight && enemy.inArmour;
       const { x, y, width, height } = enemy.hurtbox;
@@ -2656,10 +2683,11 @@ export class WorldScene extends Phaser.Scene {
     ];
   }
 
-  /** Tells each enemy that cares (fog wisps) whether the lantern light is on it. */
+  /** Tells each enemy that cares whether the lantern light is on it, or the torches all burn. */
   private lightEnemies(): void {
     const circles = this.lanternCircles();
     for (const enemy of this.enemies) {
+      enemy.setTorchesLit?.(this.torches.allRelit);
       if (!enemy.setLit) continue;
       const { x, y, width, height } = enemy.hurtbox;
       enemy.setLit(inBoyLight({ x: x + width / 2, y: y + height / 2 }, circles));

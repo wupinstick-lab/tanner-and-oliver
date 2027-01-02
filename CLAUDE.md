@@ -1171,8 +1171,21 @@ they're done, and keep this section in sync with it.
   poster, curtains, bed and one cup are `inspect`s that show why he did it; its stairs to the roof
   are fogged until step 10). An `orb` may take `look` `lever`: the same rules, drawn as the mines'
   lever. Art at the end of `tiles-tower`: the storm machine (PixelLab), hats, poster and blackout
-  curtains (`assets-source/objects/tower/make.py`), and furniture from the packs. Next: step 9,
-  Morty Muks.
+  curtains (`assets-source/objects/tower/make.py`), and furniture from the packs.
+  Build step 9, Morty Muks (`morty_muks`, 15 HP; pure brain `systems/mortyBrain.ts`,
+  `entities/MortyMuks.ts`, numbers `MORTY` in `src/data/bosses.ts`), a third of his health each:
+  bolts (one, two, then a fan of three; only a bounced one knocks him down, dizzy, and only then
+  does the sword hurt him), copies (a ring of four who fire in a mixed-up turn; only he has a
+  shadow; the boomerang or a bounced bolt pops a copy or brings him down, a sword pops one but a
+  bolt comes back; Oliver points out the shadow after two rings) and the Gloom (he blows out every
+  `relight` torch; nothing hurts him in the dark, at most two small Gloom slimes creep in; all lit
+  again he's dazzled, and getting up he blows out two). No blow takes him past the next third. His
+  copies are enemies of their own (`Enemy.copies`), `HitSource.bolt` marks a bounced bolt, and he
+  talks to the room through `boss_blew_out`, `boss_called_slime` and `boss_says`. The `heart`
+  pickup (`heals` in PICKUPS) lies there at full health like the bombs; give it `respawn_ms`.
+  Beaten he says `morty_defeated` and poofs away for now: step 10 gives him his real ending. Test
+  map: `test-boss-4.tmj` (no door; `assets-source/maps/test-boss-4.py`). Next: step 10, the roof
+  (room 14) and the ending.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

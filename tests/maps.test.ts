@@ -28,7 +28,7 @@ import { BLOCK_LOOKS, ORB_HIT_HEIGHT, ORB_HIT_WIDTH } from '../src/data/blocks';
 import { inBlast } from '../src/systems/bombs';
 import { flightHitbox } from '../src/systems/boomerang';
 import { DASH_MS, DASH_SPEED } from '../src/data/dash';
-import { CROAKWART_DEFEAT, ROCKTOPUS, ROCKTOPUS_DEFEAT } from '../src/data/bosses';
+import { CROAKWART_DEFEAT, MORTY, ROCKTOPUS, ROCKTOPUS_DEFEAT } from '../src/data/bosses';
 import { ENEMIES } from '../src/data/enemies';
 import { bossArena } from '../src/systems/croakwartBrain';
 import { landingSpot, type Point } from '../src/systems/dash';
@@ -2609,6 +2609,29 @@ describe("Morty's Cloud Tower, rooms 1 to 13 and the pantry", () => {
       const woken = resolveStart(room.key, at, () => room, room.key);
       expect({ x: woken.x, y: woken.y }).toEqual({ x: start.x, y: start.y });
     });
+  });
+});
+
+describe("Morty's test hall", () => {
+  const room = rooms['test-boss-4'];
+  const { enemies, relightTorches, pickups } = room.objects;
+  const home = enemies.find((e) => e.enemyId === 'morty_muks')!;
+  const at = (s: Point): Point => ({ x: home.x + s.x, y: home.y + s.y });
+
+  it('has open floor under every place Morty, his copies and his slimes may be', () => {
+    for (const spot of [...MORTY.spots, ...MORTY.ring.places, ...MORTY.gloom.slimeSpots]) {
+      const { x, y } = at(spot);
+      expect(isWalkable(room, x, y), `${x},${y}`).toBe(true);
+      for (const t of relightTorches) expect(Math.hypot(t.x - x, t.y - y)).toBeGreaterThan(16);
+    }
+  });
+
+  it('goes dark with its four torches, and keeps a heart by each side wall', () => {
+    expect(room.gloom).toBe(true);
+    expect(relightTorches).toHaveLength(4);
+    const hearts = pickups.filter((p) => p.pickupId === 'heart');
+    expect(hearts).toHaveLength(2);
+    for (const heart of hearts) expect(heart.respawnMs).toBeGreaterThan(0);
   });
 });
 
