@@ -250,9 +250,10 @@ export class MortyMuks implements Boss {
     this.scene.time.delayedCall(MORTY_DEFEAT.dizzyMs, () => coughed(this.feet));
   }
 
-  /** Away in a puff. */
+  /** Cheers up, for the first time in years, and then he's away in a puff. */
   flop(splashed: (at: Point) => void): void {
-    this.body.pose('poof', 'down');
+    this.body.pose('happy', 'down');
+    this.scene.time.delayedCall(MORTY_DEFEAT.cheerMs, () => this.body.pose('poof', 'down'));
     this.scene.time.delayedCall(MORTY_DEFEAT.flopMs, () => {
       this.sprite.setVisible(false);
       this.shadow.setVisible(false);

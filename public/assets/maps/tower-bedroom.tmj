@@ -751,44 +751,6 @@
      ]
     },
     {
-     "id": 3,
-     "type": "gate",
-     "name": "roof stairs",
-     "x": 240,
-     "y": 16,
-     "width": 32,
-     "height": 32,
-     "point": false,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "look",
-       "type": "string",
-       "value": "fog"
-      }
-     ]
-    },
-    {
-     "id": 4,
-     "type": "inspect",
-     "name": "roof stairs",
-     "x": 240,
-     "y": 32,
-     "width": 32,
-     "height": 16,
-     "point": false,
-     "rotation": 0,
-     "visible": true,
-     "properties": [
-      {
-       "name": "dialogue_id",
-       "type": "string",
-       "value": "tower_roof_stairs"
-      }
-     ]
-    },
-    {
      "id": 5,
      "type": "inspect",
      "name": "curtains",
@@ -1001,6 +963,49 @@
        "value": "tower_bedroom"
       }
      ]
+    },
+    {
+     "height": 8.0,
+     "id": 16,
+     "name": "north-door",
+     "point": false,
+     "properties": [
+      {
+       "name": "target_map",
+       "type": "string",
+       "value": "tower-roof"
+      },
+      {
+       "name": "target_spawn",
+       "type": "string",
+       "value": "south-door"
+      }
+     ],
+     "rotation": 0,
+     "type": "door",
+     "visible": true,
+     "width": 32,
+     "x": 240,
+     "y": 16
+    },
+    {
+     "height": 0,
+     "id": 17,
+     "name": "north-door",
+     "point": true,
+     "properties": [
+      {
+       "name": "facing",
+       "type": "string",
+       "value": "down"
+      }
+     ],
+     "rotation": 0,
+     "type": "spawn",
+     "visible": true,
+     "width": 0,
+     "x": 256,
+     "y": 60.0
     }
    ],
    "opacity": 1,
@@ -1244,7 +1249,7 @@
   }
  ],
  "nextlayerid": 6,
- "nextobjectid": 16,
+ "nextobjectid": 18,
  "orientation": "orthogonal",
  "renderorder": "right-down",
  "tiledversion": "1.11.2",

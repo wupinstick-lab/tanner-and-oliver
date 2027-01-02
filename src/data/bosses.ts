@@ -512,12 +512,16 @@ export const MORTY: MortyDef = {
   },
 };
 
-/** Beaten, he sits down in a heap and says why he did it; then he poofs away. */
+/**
+ * Beaten, he sits down in a heap, says why he did it and hands over Glow Stone 3 (his lines'
+ * `givesItem`); then he cheers up for `cheerMs`, and poofs away.
+ */
 export const MORTY_DEFEAT = {
   dialogueId: 'morty_defeated',
   dizzyMs: 1100,
   stoneFlightMs: 0,
   stoneArc: 0,
-  flopMs: 500,
-  sinkMs: 200,
+  cheerMs: 1400,
+  flopMs: 1900,
+  sinkMs: 400,
 } as const;

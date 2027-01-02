@@ -1183,9 +1183,17 @@ they're done, and keep this section in sync with it.
   copies are enemies of their own (`Enemy.copies`), `HitSource.bolt` marks a bounced bolt, and he
   talks to the room through `boss_blew_out`, `boss_called_slime` and `boss_says`. The `heart`
   pickup (`heals` in PICKUPS) lies there at full health like the bombs; give it `respawn_ms`.
-  Beaten he says `morty_defeated` and poofs away for now: step 10 gives him his real ending. Test
-  map: `test-boss-4.tmj` (no door; `assets-source/maps/test-boss-4.py`). Next: step 10, the roof
-  (room 14) and the ending.
+  Test map: `test-boss-4.tmj` (no door; `assets-source/maps/test-boss-4.py`).
+  Build step 10, the roof and his ending: `tower-roof` (room 14, `assets-source/maps/tower-roof-srw.py`;
+  edit it in Tiled from now on), up the bedroom's stairs (the fog there is gone). No walls: grey
+  edge cloud laps over the floor. Clear fog (`d3_cleared`) shuts the stairs and, at the north
+  edge, Morty's parked storm cloud (`parked cloud`, the end of `tiles-tower`, in Above), whose
+  `cloud` door is the one-way way down to the peak. Beaten, he sits in a heap and says
+  `morty_defeated`, which sets `d3_cleared` and gives `glow_stone_3` (an item only, never a
+  pickup): when a beaten boss's lines give an item, `bossSays` has the leader hold it up first.
+  Then he cheers up (`morty-happy`) and poofs away. Grandpa (`grandpa_after_d3`) and Pip
+  (`pip_after_d3`) know; lighting the lamp, the festival and `game_complete` are ROADMAP step 20.
+  Next: step 11, the playthroughs of the whole tower on PC and a phone.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

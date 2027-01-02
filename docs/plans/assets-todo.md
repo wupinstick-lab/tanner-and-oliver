@@ -106,6 +106,8 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 | Morty's bed, chair, table, mug and candle | done (`tiles-tower`, Exterior and Interior packs) |
 | Gloom Knight mid-boss | done 2027-01-01: look B "horns and plume" (PixelLab; `assets-source/gloom-knight/`) |
 | Morty Muks, bolts and glows | done |
+| Glow Stone 3 | done: its icon only, the violet gem (`crystals.py 3`); Morty hands it over, so it never lies on the ground |
+| Morty's cloud parked at the roof's edge | done: his Prologue cloud as a tile, at the end of `tiles-tower` |
 | Four corner torches | done (`torch` art) |
 
 ## Step 19b: Pebble Cove and Morty's lookout

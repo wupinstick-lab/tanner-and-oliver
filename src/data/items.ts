@@ -114,6 +114,13 @@ export const ITEMS = {
     flag: 'glowstone_2',
     icon: 'item-glow-stone-2',
   },
+  glow_stone_3: {
+    id: 'glow_stone_3',
+    name: 'Glow Stone',
+    description: 'The last of the three. Morty handed it over himself. He even dusted it.',
+    flag: 'glowstone_3',
+    icon: 'item-glow-stone-3',
+  },
 } as const satisfies Record<string, ItemDef>;
 
 export type ItemId = keyof typeof ITEMS;

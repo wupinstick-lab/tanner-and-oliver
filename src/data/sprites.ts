@@ -468,6 +468,13 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     directions: FACES_VIEWER,
     once: true,
   },
+  {
+    key: 'morty-happy',
+    animation: 'happy',
+    frames: 3,
+    fps: IDLE_FPS,
+    directions: FACES_VIEWER,
+  },
 ];
 
 /** Sheets a boy switches to once he has the sword (`has_sword`). */

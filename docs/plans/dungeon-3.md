@@ -306,7 +306,9 @@ one branch and PR.
    real levers only work cart points; fog, not pegs, guards the Hat Key until the fight is won;
    fog fills the bedroom's stairs until room 14 is built (step 10).
 9. Morty: brain, copies, the Gloom, `test-boss-4` (done 2027-01-01).
-10. Room 14, his ending scene, Glow Stone 3, Grandpa's and Pip's lines.
+10. Room 14, his ending scene, Glow Stone 3, Grandpa's and Pip's lines (done 2027-01-01,
+    `assets-source/maps/tower-roof-srw.py`). He gives the stone in his lines, so it's an item
+    with no pickup; the way out is his own storm cloud, parked at the roof's edge.
 11. Docs, then a playthrough on PC and a phone. On the phone, watch the shield (turning to face
     a bolt with the joystick), room 6's timer and Morty's third phase.
 

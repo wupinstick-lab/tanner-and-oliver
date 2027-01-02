@@ -248,11 +248,14 @@ export const TOWER_TABLE: Conversation = {
   ],
 };
 
-/** Room 13: the stairs up to the roof, full of storm fog. */
-export const TOWER_ROOF_STAIRS: Conversation = {
+/** Room 14: up on the roof, where he has been waiting with a speech. */
+export const TOWER_ROOF: Conversation = {
   lines: [
-    { speaker: 'oliver', text: 'These stairs go up to the roof. I can hear thunder.' },
-    { speaker: 'tanner', text: "And the fog's too thick to climb. He must be up there." },
+    { speaker: 'morty', text: 'So! You have climbed my tower! Trembled at my traps! And now...' },
+    { speaker: 'tanner', text: 'We found your snacks. They were really good.' },
+    { speaker: 'morty', text: 'Not my crackers! I mean... SILENCE! And now you shall face...' },
+    { speaker: 'oliver', text: 'Your hats are great too.' },
+    { speaker: 'morty', text: 'Thank y... NO! I had a whole speech! That does it. BOLTS!' },
   ],
 };
 
@@ -283,7 +286,7 @@ export const MORTY_GLOOM: Conversation = {
   ],
 };
 
-/** Beaten, he tells the boys why. */
+/** Beaten, he tells the boys why, and hands the last Glow Stone over himself. */
 export const MORTY_DEFEATED: Conversation = {
   lines: [
     { speaker: 'morty', text: 'Fine. FINE. You win. Go on, laugh. Everybody else is down there.' },
@@ -296,7 +299,12 @@ export const MORTY_DEFEATED: Conversation = {
     { speaker: 'tanner', text: 'You could have just... come.' },
     { speaker: 'morty', text: '...I could?' },
     { speaker: 'oliver', text: "It says everyone's welcome. It's on your poster." },
+    { speaker: 'morty', text: 'Oh. Then I shall need a better hat. A PARTY hat!' },
+    { speaker: 'morty', text: 'Here. Your last Glow Stone. I dusted it. Do not tell anyone.' },
+    { speaker: 'morty', text: 'And take my cloud down. It knows the way. Wipe your feet!' },
   ],
+  setsFlag: 'd3_cleared',
+  givesItem: 'glow_stone_3',
 };
 
 /** Room 9: the Gloom Knight falls to bits and his helmet says sorry. */
@@ -306,5 +314,33 @@ export const GLOOM_KNIGHT_DEFEATED: Conversation = {
     { speaker: 'oliver', text: "It's just a helmet! There was nobody in there at all!" },
     { speaker: 'gloom-knight', text: 'I used to hold coats in the hall. I was very good at it.' },
     { speaker: 'tanner', text: "Don't worry. Once we beat Morty, you can hold my coat." },
+  ],
+};
+
+/** Grandpa, once Morty is beaten. */
+export const GRANDPA_AFTER_D3: Conversation = {
+  lines: [
+    { speaker: 'grandpa-bramble', text: 'All three Glow Stones! I knew it. I told the hens so.' },
+    { speaker: 'oliver', text: "Morty isn't even that bad, Grandpa. He was just left out." },
+    {
+      speaker: 'grandpa-bramble',
+      text: 'Was he, now? Then we had better save him a slice of pie.',
+    },
+    {
+      speaker: 'grandpa-bramble',
+      text: 'Take the stones up to Pip at the lighthouse. That lamp has been dark too long.',
+    },
+    { speaker: 'tanner', text: 'Can we have OUR pie first?' },
+  ],
+};
+
+/** Pip, once the boys have all three stones (the lamp itself is lit in the ending, step 20). */
+export const PIP_AFTER_D3: Conversation = {
+  lines: [
+    { speaker: 'pip', text: 'Is that... all THREE? Oh my. Oh my goodness. I need to sit down.' },
+    { speaker: 'tanner', text: 'You are sitting down in your voice.' },
+    { speaker: 'pip', text: 'The lamp must be perfect first. I am polishing it as fast as I can!' },
+    { speaker: 'oliver', text: "Could it shine a bit away from Morty's window? He can't sleep." },
+    { speaker: 'pip', text: 'Was THAT all it was? Of course! I only had to turn it a little.' },
   ],
 };

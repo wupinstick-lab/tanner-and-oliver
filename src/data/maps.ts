@@ -141,6 +141,7 @@ export const MAPS = {
   'tower-works': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
   'tower-attic': { tilesets: ['tiles-tower'], defaultSpawn: 'east-door', dungeon: 'tower' },
   'tower-bedroom': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
+  'tower-roof': { tilesets: ['tiles-tower'], defaultSpawn: 'south-door', dungeon: 'tower' },
   // Thornroot Hollow (Dungeon 1), drafted by assets-source/maps/thornroot-srw.py.
   'thornroot-gate': {
     tilesets: THORNROOT_TILESETS,

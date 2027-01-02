@@ -196,6 +196,7 @@ export const FLAGS = [
   'trigger_tower_works_arrive',
   'trigger_tower_attic_arrive',
   'trigger_tower_bedroom_arrive',
+  'trigger_tower_roof_arrive',
   // Set once the boys are over the crossfire room's gap: its pegs stay down from then on.
   'trigger_tower_crossfire_over',
   'trigger_thornroot_pond_arrive',
