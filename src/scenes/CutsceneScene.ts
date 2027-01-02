@@ -9,6 +9,7 @@ import {
   type CutsceneActor,
   type CutsceneDef,
   type CutsceneId,
+  type CutsceneNext,
   type CutsceneStep,
 } from '../data/cutscenes';
 import {
@@ -21,7 +22,13 @@ import {
   SKIP_ARM_MS,
   SKIP_FADE_MS,
 } from '../data/cutscenes/effects';
-import { GLOW_ALPHA, GLOW_COLORS, NIGHT_ALPHA } from '../data/lighting';
+import {
+  EVENING_ALPHA,
+  EVENING_COLOR,
+  GLOW_ALPHA,
+  GLOW_COLORS,
+  NIGHT_ALPHA,
+} from '../data/lighting';
 import { MAPS } from '../data/maps';
 import { CHARACTER_SPRITES, animationKey, type CharacterSprite } from '../data/sprites';
 import { Darkness, type LightSource } from '../entities/Darkness';
@@ -120,6 +127,8 @@ export class CutsceneScene extends Phaser.Scene {
     for (const actor of this.def.actors) this.addActor(actor);
     if (this.def.night) {
       this.darkness = new Darkness(this, DARK_DEPTH, GLOW_DEPTH, NIGHT_ALPHA);
+    } else if (this.def.evening) {
+      this.darkness = new Darkness(this, DARK_DEPTH, GLOW_DEPTH, EVENING_ALPHA, EVENING_COLOR);
     } else {
       this.darkness = undefined;
     }
@@ -478,6 +487,12 @@ export class CutsceneScene extends Phaser.Scene {
         glow: { color: GLOW_COLORS[light.glow], alpha: GLOW_ALPHA },
       });
     }
+    if (this.def.evening) {
+      for (const [i, { x, y, size, color }] of this.room.objects.glows.entries()) {
+        const glow = { color: GLOW_COLORS[color], alpha: GLOW_ALPHA };
+        lights.push({ id: `glow-${i}`, kind: `glow-${size}`, x, y, glow });
+      }
+    }
     this.darkness.update(delta, lights, this.night.amount);
   }
 
@@ -511,13 +526,21 @@ export class CutsceneScene extends Phaser.Scene {
     this.goOn();
   }
 
-  /** The world fades in where the game state says the boys are, then play begins. */
+  /** On to the next cutscene, or the world fades in where the boys are, then play begins. */
   private goOn(): void {
     if (this.def.setsFlag) {
       setFlag(getState(), this.def.setsFlag);
       saves.save(getState());
     }
+    const next: CutsceneNext | undefined = this.def.then;
+    if (next && 'cutscene' in next) {
+      this.scene.restart({ id: next.cutscene } satisfies CutsceneSceneData);
+      return;
+    }
     modes.transition('Transition');
-    this.scene.start('World', { fadeIn: true } satisfies WorldSceneData);
+    // The world saves once the boys have arrived, so the room and position always match.
+    if (next) getState().room = next.room;
+    const arrival: WorldSceneData = next ? { arriveAt: next.spawn } : { fadeIn: true };
+    this.scene.start('World', arrival);
   }
 }

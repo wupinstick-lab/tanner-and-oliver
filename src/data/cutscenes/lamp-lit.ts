@@ -13,6 +13,7 @@ export const LAMP_LIT: CutsceneDef = {
   foggy: true,
   beamAt: 'lamp',
   setsFlag: 'lamp_lit',
+  then: { cutscene: 'one_week_later' },
   actors: [
     { id: 'pip', look: { character: 'pip' }, at: 'lamp-pip', facing: 'left' },
     { id: 'tanner', look: { character: 'tanner' }, at: 'lamp-tanner', facing: 'right' },

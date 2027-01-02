@@ -189,6 +189,8 @@ import {
   BAT_SEEN_FADE_PX,
   DUSK_ALPHA,
   DUSK_COLOR,
+  EVENING_ALPHA,
+  EVENING_COLOR,
   MIST_ALPHA,
   MIST_COLOR,
   GLOW_ALPHA,
@@ -655,7 +657,9 @@ export class WorldScene extends Phaser.Scene {
         ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, DUSK_ALPHA, DUSK_COLOR)
         : this.room.mist
           ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, MIST_ALPHA, MIST_COLOR)
-          : undefined;
+          : this.room.evening
+            ? new Darkness(this, DARK_DEPTH, GLOW_DEPTH, EVENING_ALPHA, EVENING_COLOR)
+            : undefined;
     this.litRoomGlows = this.darkness ? undefined : new Glows(this, GLOW_DEPTH);
     this.mistPuffs = this.room.mist
       ? new MistPuffs(this, this.room.widthPx, this.room.heightPx, MIST_PUFF_DEPTH)

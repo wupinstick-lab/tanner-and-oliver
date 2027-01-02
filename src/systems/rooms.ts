@@ -470,6 +470,8 @@ export interface Room {
    * clears a circle in, so it shows where blows can land on a fog wisp.
    */
   mist: boolean;
+  /** A festival night: a deep blue shade that the map's glows light up. Needs no lantern. */
+  evening: boolean;
   /**
    * A lit room with relightable torches: the Gloom comes in while any of them is out, and lifts
    * once they all burn again. Like a dark room, it needs the Lantern.
@@ -1148,7 +1150,11 @@ export function isDarkMap(map: TiledMap, mapName: string): boolean {
 }
 
 /** A bool map property (Map > Map Properties in Tiled); false when the map hasn't got it. */
-function mapFlag(map: TiledMap, mapName: string, name: 'dark' | 'dusk' | 'mist'): boolean {
+function mapFlag(
+  map: TiledMap,
+  mapName: string,
+  name: 'dark' | 'dusk' | 'mist' | 'evening',
+): boolean {
   const value = map.properties?.find((p) => p.name === name)?.value;
   if (value === undefined) return false;
   if (typeof value !== 'boolean') fail(mapName, `the ${name} property must be a bool`);
@@ -1178,8 +1184,10 @@ export function parseRoom(key: MapKey, map: TiledMap): Room {
   const dark = isDarkMap(map, key);
   const dusk = mapFlag(map, key, 'dusk');
   const mist = mapFlag(map, key, 'mist');
+  const evening = mapFlag(map, key, 'evening');
   const canRelight = objects.relightTorches.length > 0;
-  if (canRelight && (dusk || mist)) fail(key, 'torches with relight need a lit or a dark room');
+  if (canRelight && (dusk || mist || evening))
+    fail(key, 'torches with relight need a lit or a dark room');
   return {
     key,
     tileSize: map.tilewidth,
@@ -1189,6 +1197,7 @@ export function parseRoom(key: MapKey, map: TiledMap): Room {
     dark,
     dusk,
     mist,
+    evening,
     gloom: canRelight && !dark,
     objects,
     defaultSpawn,

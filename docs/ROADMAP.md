@@ -376,7 +376,7 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
 - [ ] 20. Ending: festival cutscene and credits
   - [ ] Plan: `docs/plans/ending.md` (approved 2027-01-01)
   - [x] Plan step 1: Pip takes the stones and the lamp is lit (cutscene `lamp_lit`)
-  - [ ] Plan step 2: the festival map and everybody's lines
+  - [x] Plan step 2: the festival map and everybody's lines (look C, lantern night)
   - [ ] Plan step 3: fireworks and the boys' argument
   - [ ] Plan step 4: credits
   - [ ] Plan step 5: after the credits (ship, compass piece)

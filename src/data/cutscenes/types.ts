@@ -1,3 +1,4 @@
+import type { CutsceneId } from '.';
 import type { Facing } from '../../components/movement';
 import type { DialogueId } from '../dialogue';
 import type { FlagName } from '../flags';
@@ -68,6 +69,12 @@ export interface CutsceneLight {
   on: boolean;
 }
 
+/** Where the game goes when a cutscene ends or is skipped. */
+export type CutsceneNext =
+  | { cutscene: CutsceneId }
+  /** The boys arrive at a spawn point of another room. */
+  | { room: MapKey; spawn: string };
+
 export interface CutsceneDef {
   /** Drawn from its Tiled map; only spawn points are read from its Objects layer. */
   map: MapKey;
@@ -75,6 +82,8 @@ export interface CutsceneDef {
   camera: string;
   /** Darkened like a night outdoors, lit by the cutscene's lights. */
   night?: boolean;
+  /** A festival night: the map's own `glow` objects light it up, with the cutscene's lights. */
+  evening?: boolean;
   rain?: boolean;
   /** The Gloom fog is already there when it opens. */
   foggy?: boolean;
@@ -82,6 +91,8 @@ export interface CutsceneDef {
   beamAt?: string;
   /** World flag set, and saved, when the cutscene ends or is skipped. */
   setsFlag?: FlagName;
+  /** Without it, the boys are back where they stood when it started. */
+  then?: CutsceneNext;
   actors: readonly CutsceneActor[];
   lights: readonly CutsceneLight[];
   steps: readonly CutsceneStep[];

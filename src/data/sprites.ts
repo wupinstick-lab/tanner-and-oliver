@@ -184,6 +184,9 @@ export const SPRITE_SHEETS: readonly SpriteSheetDef[] = [
     fps: CRITTER_FPS.gullFly,
     directions: FACES_SIDEWAYS,
   },
+  // Morty in the hat he saved for the festival (assets-source/objects/festival/hat.py).
+  { key: 'morty-festival-float-idle', animation: 'float-idle', frames: 4, fps: IDLE_FPS },
+  { key: 'morty-festival-float', animation: 'float', frames: 6, fps: WALK_FPS },
   { key: 'chicken-brown-idle', animation: 'idle', frames: 4, fps: CHICKEN_FPS.idle },
   {
     key: 'slime-idle',
@@ -549,9 +552,16 @@ export const CHARACTER_SPRITES = {
   shopkeeper: { idle: 'shopkeeper-idle', talk: 'shopkeeper-talk', feetY: 30 },
   pip: { idle: 'pip-nervous-idle', talk: 'pip-talk', feetY: 31 },
   // A calm hen pecking in the coop; she only stands about.
+  /** The farmer's runaway chicken, standing still for once (the festival). */
+  chicken: { idle: CHICKEN_SHEETS.idle, feetY: CHICKEN_FEET_Y },
   'chicken-brown': { idle: 'chicken-brown-idle', feetY: CHICKEN_FEET_Y },
   // Morty's huge hat fills the frame; he floats, so his "feet" are the bottom of his cape.
   morty: { idle: 'morty-float-idle', walk: 'morty-float', feetY: 31 },
+  'morty-festival': {
+    idle: 'morty-festival-float-idle',
+    walk: 'morty-festival-float',
+    feetY: 31,
+  },
 } as const satisfies Record<string, CharacterSprite>;
 
 export type CharacterId = keyof typeof CHARACTER_SPRITES;

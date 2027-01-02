@@ -2,11 +2,14 @@ import { describe, expect, it } from 'vitest';
 import {
   BOY_BODY_HEIGHT,
   BOY_BODY_WIDTH,
+  NPC_BODY_HEIGHT,
+  NPC_BODY_WIDTH,
   SCREEN_HEIGHT_TILES,
   SCREEN_WIDTH_TILES,
   TILE_SIZE,
 } from '../src/data/constants';
 import { MAPS, MAP_TILESETS, START_MAP, dungeonOf, type MapKey } from '../src/data/maps';
+import { CUTSCENES, type CutsceneDef } from '../src/data/cutscenes';
 import { PICKUPS } from '../src/data/pickups';
 import { DIALOGUES, DIALOGUE_VARIANTS } from '../src/data/dialogue';
 import { resolveDialogue } from '../src/systems/dialogue';
@@ -2408,7 +2411,7 @@ describe("Morty's Cloud Tower, rooms 1 to 14 and the pantry", () => {
       setsFlag: 'd3_cleared',
       givesItem: 'glow_stone_3',
     });
-    const all = (flag: string) => flag !== 'lamp_lit';
+    const all = (flag: string) => flag !== 'lamp_lit' && flag !== 'game_complete';
     expect(resolveDialogue('grandpa', DIALOGUE_VARIANTS, all)).toBe('grandpa_after_d3');
     expect(resolveDialogue('pip', DIALOGUE_VARIANTS, all)).toBe('pip_all_stones');
   });
@@ -2678,4 +2681,66 @@ describe('used-up keys', () => {
       expect(opens.map((l) => l.flag)).toEqual([item.usedUpBy]);
     },
   );
+});
+
+describe('the Harvest Festival', () => {
+  const festival = rooms['pinebrook-festival'];
+  const { npcs, inspects, doors, enemies, spawns, glows } = festival.objects;
+  const arrive = spawns.find((s) => s.name === 'arrive')!;
+  const people = npcs.map((n) => boxAtFeet(n.x, n.y, NPC_BODY_WIDTH, NPC_BODY_HEIGHT));
+  const ground = walkFrom(festival, arrive, people);
+
+  it('is the only map lit as a festival night, with no enemies and no way to wander off', () => {
+    expect(keys.filter((k) => rooms[k].evening)).toEqual(['pinebrook-festival']);
+    expect(enemies).toEqual([]);
+    expect(doors).toEqual([]);
+    expect(glows.length).toBeGreaterThan(50);
+    const edge = TILE_SIZE / 2;
+    for (const { x, y } of ground) {
+      expect(x).toBeGreaterThan(edge);
+      expect(x).toBeLessThan(festival.widthPx - edge);
+      expect(y).toBeGreaterThan(edge);
+      expect(y).toBeLessThan(festival.heightPx - edge);
+    }
+  });
+
+  it('has everybody there, each with something to say and within reach', () => {
+    expect(npcs.map((n) => n.character).sort()).toEqual([
+      'baker',
+      'chicken',
+      'chicken-brown',
+      'farmer',
+      'grandpa-bramble',
+      'morty-festival',
+      'pip',
+      'shopkeeper',
+    ]);
+    for (const npc of npcs) {
+      expect(npc.dialogueId).toMatch(/^festival_/);
+      const near = ground.some((p) => Math.hypot(p.x - npc.x, p.y - npc.y) < TILE_SIZE * 1.25);
+      expect(near, npc.character).toBe(true);
+    }
+  });
+
+  it('lets the boys up to everything there is to look at', () => {
+    for (const { dialogueId, ...box } of inspects) {
+      const near = ground.some((p) =>
+        rectsOverlap(boxAtFeet(p.x, p.y, TILE_SIZE, TILE_SIZE + BOY_BODY_HEIGHT), {
+          x: box.x - TILE_SIZE / 4,
+          y: box.y,
+          width: box.width + TILE_SIZE / 2,
+          height: box.height + TILE_SIZE / 2,
+        }),
+      );
+      expect(near, dialogueId).toBe(true);
+    }
+  });
+
+  it('puts Morty at the far edge, and has a mark for everyone in his show', () => {
+    const morty = npcs.find((n) => n.character === 'morty-festival')!;
+    expect(Math.max(...npcs.map((n) => n.x))).toBe(morty.x);
+    const def: CutsceneDef = CUTSCENES.fireworks;
+    const marks = [def.camera, ...def.actors.map((a) => a.at)];
+    for (const mark of marks) expect(spawns.map((s) => s.name)).toContain(mark);
+  });
 });

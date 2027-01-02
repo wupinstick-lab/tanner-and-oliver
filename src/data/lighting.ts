@@ -25,6 +25,13 @@ export const DUSK_ALPHA = 0.38;
  */
 export const MIST_COLOR = 0x3c2a5a;
 export const MIST_ALPHA = 0.5;
+/**
+ * A festival night (a map's `evening` property, the Harvest Festival): a clear deep blue, darker
+ * than dusk, so the strings of lanterns shine. Look C, picked from
+ * `assets-source/maps/festival-options.png`.
+ */
+export const EVENING_COLOR = 0x1e1e46;
+export const EVENING_ALPHA = 0.56;
 
 /**
  * How long the Gloom takes to close in on a lit room once its torches are blown out, and to lift
@@ -84,6 +91,8 @@ export const GLOW_COLORS = {
   violet: 0xa070e0,
   gold: 0xf0c850,
   torch: 0xe06a3a,
+  pink: 0xf07aa8,
+  green: 0x6cc24a,
 } as const satisfies Record<string, number>;
 
 export type GlowColor = keyof typeof GLOW_COLORS;

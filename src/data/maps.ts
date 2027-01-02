@@ -341,6 +341,21 @@ export const MAPS = {
     ],
     defaultSpawn: 'treehouse-ladder',
   },
+  /** The Harvest Festival (the ending): no doors; Morty's talk ends the evening. */
+  'pinebrook-festival': {
+    tilesets: [
+      'tiles-exterior',
+      'tiles-ranch',
+      'tiles-overworld',
+      'tiles-outdoors',
+      'tiles-slope-cliff',
+      'tiles-pines',
+      'tiles-village-coast',
+      'tiles-buildings',
+      'tiles-festival',
+    ],
+    defaultSpawn: 'arrive',
+  },
   'prologue-storm': {
     tilesets: [
       'tiles-exterior',

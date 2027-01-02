@@ -45,6 +45,7 @@ export type SpeakerId =
   | 'shopkeeper'
   | 'pip'
   | 'morty'
+  | 'morty-festival'
   | 'croakwart'
   | 'rocktopus'
   | 'gloom-knight';
@@ -110,6 +111,14 @@ export const SPEAKERS: Record<SpeakerId, SpeakerDef> = {
       width: 16,
       height: 16,
       scale: 2,
+    },
+  },
+  // In his festival hat.
+  'morty-festival': {
+    name: 'Morty Muks',
+    portrait: {
+      ...faceCrop('morty-festival-float-idle', 8, 10),
+      frame: 'float-idle-down-0',
     },
   },
   // His frames are 64x64, so his face and crown fill the portrait at 1x.
