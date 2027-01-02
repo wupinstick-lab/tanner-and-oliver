@@ -2,6 +2,7 @@ import * as Phaser from 'phaser';
 import {
   DARKNESS_ALPHA,
   DARKNESS_COLOR,
+  FLICKER_PX,
   LIGHT_DITHER_WIDTH,
   LIGHT_KINDS,
   LIGHT_LEVELS,
@@ -94,7 +95,13 @@ export class Darkness {
     texture.clear();
     texture.fill(this.color, this.alpha * amount);
     this.glows.update(delta, lights, (light, key, x, y) => {
-      if (!light.glowOnly) texture.erase(key, x - left, y - top, 1, 0xffffff);
+      if (light.glowOnly) return;
+      // A festival has dozens of lanterns: only the ones in view are worth a stamp.
+      const reach = lightSize(LIGHT_KINDS[light.kind].radius + FLICKER_PX);
+      const inView =
+        Math.abs(x - left - camera.width / 2) < camera.width / 2 + reach &&
+        Math.abs(y - top - camera.height / 2) < camera.height / 2 + reach;
+      if (inView) texture.erase(key, x - left, y - top, 1, 0xffffff);
     });
     texture.render();
   }

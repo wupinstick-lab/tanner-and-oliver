@@ -91,7 +91,7 @@ Not for this game (tags marked skip are on each pack page). The main groups:
 
 - **Wrong size / scale:** the Overworld pack (world-map scale houses, trees and mountains); 48x48 MZ ballons and world-map icons.
 - **Anime-style characters:** the Character pack, Hero pack heroes, ARPG heroes and action characters, the Ranch farmers (chibi, black outlines; our characters are PixelLab).
-- **Unused themes:** desert (whole pack), winter and snow (whole pack, Ranch snow tiles, Exterior snow autotiles), oriental (most of Odyssey D and E: pagodas, lanterns, bamboo, torii), lava and fire (Fire Dungeon floors and bridges, lavafalls), sci-fi and modern bits.
+- **Unused themes:** desert (all but the festival's stage and flags), winter and snow (whole pack, Ranch snow tiles, Exterior snow autotiles), oriental (most of Odyssey D and E: pagodas, lanterns, bamboo, torii), lava and fire (Fire Dungeon floors and bridges, lavafalls), sci-fi and modern bits.
 - **Farm-only extras:** Ranch crops, wool icons, mine kart, construction site (keep in mind for the farm, not needed now).
 - **Labels and blanks:** palette swatches, baked "Floor management" style labels, blank tileset_D in Desert.
 

@@ -43,8 +43,9 @@ straight in at Morty's window, far to the east, and he shouts; from then on it s
 
 ### 2.3 The festival (Q1)
 
-`pinebrook-festival`: two screens wide, one tall (40x11), made from the village square, at dusk:
-lantern strings, bunting, stalls, pumpkins, a pie table, a small stage. Its edges are closed off by
+`pinebrook-festival`: two screens wide, two tall (40x22, so the whole square and the beach fit),
+made from the village square, at night (look C, "lantern night", with look B's supper table):
+lantern strings, tents, pumpkins, a pie table, a small stage, lanterns afloat on the sea. Its edges are closed off by
 tables and people, so nobody wanders out. No enemies.
 
 - **Grandpa**, by the pies, tells a story that wanders off and nearly mentions Old Squall.
@@ -125,10 +126,11 @@ Morty's `happy` and `cast-spell`, the three gems, the fog, the wizard hats.
 
 | Asset | Source |
 |-------|--------|
-| Lantern strings | Market pack `tileset_B` 198-199 (hanging lantern on a rope), lit glow in code |
-| Bunting, stage, race banner | no good match (the Odyssey strings are oriental): hand-painted |
+| Lantern strings, floating lanterns | no good match (the Odyssey strings are oriental): hand-painted, lit by `glow` objects |
+| Stage, flags | Desert pack `tileset_C` (plank stage) and `tileset_B` (flag banners) |
+| Tents, supper table, benches, lamp posts, notice board | Market pack `tileset_B` and `C` |
 | Pumpkins, crates, pies | Ranch (pumpkin), Exterior `tileset_1` 189, and the pantry's Market and Exterior pieces |
-| Morty's party hat | hand-painted, a small picture over his hat |
+| Morty's party hat | his own hat in harvest orange (the one in his attic with the tag on), `assets-source/objects/festival/hat.py` |
 | The beam, fireworks | code |
 | Tattered pirate ship | no match (only a motor boat): PixelLab, a dark shape about 64x48 |
 | Compass piece | PixelLab or hand-painted, 16x16, with a glow |
@@ -144,8 +146,9 @@ No sound: music and effects are step 22.
 
 1. (Done 2027-01-01) Talks that start a cutscene, variants on several flags, and **the lamp**:
    Pip's check, the beam, the fog rolling back. Until step 2 the scene ends back beside Pip.
-2. Cutscenes that lead on (`then`) and **the festival map:** the "One week later..." caption and
-   Pip's warning, mock-ups, the map, everybody's lines.
+2. (Done 2027-01-01) Cutscenes that lead on (`then`) and **the festival map:** the "One week later..." caption and
+   Pip's warning, mock-ups, the map, everybody's lines. Until step 3 Morty's talk only brings him onto the stage,
+   then the boys are back in the village, and Pip can take them to the festival again.
 3. **Fireworks** and the scene with the boys' argument.
 4. **Credits**, with the licence test.
 5. **Post-credits:** the ship, the compass piece, the eyes.

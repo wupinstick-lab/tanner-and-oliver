@@ -239,6 +239,7 @@ in Tiled.
 | Foggy Peak / Cloud Tower (D3)    | Stormy, magical   | Gloom purple `#3c2a5a` `#5a3e8a` `#8a6ac0`, cloud white `#eef0ff`  |
 | The Gloom (everywhere)           | Creeping fog      | Purple-gray overlay `#3c2a5a` at low opacity, drifting fog sprites |
 | Night (Prologue storm)           | Dark, rainy       | Darkness `#1e1a36` at 70% (lighter than caves), rain `#7cc0f0`     |
+| Evening (Harvest Festival)       | Festive, cozy     | Darkness `#1e1e46` at 56%, lit by strings of coloured lanterns     |
 
 ---
 

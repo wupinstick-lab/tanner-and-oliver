@@ -1203,8 +1203,20 @@ they're done, and keep this section in sync with it.
   left) and `beam` (the lighthouse beam turning, `BEAM` in `src/data/cutscenes/effects.ts`,
   `systems/lighthouseBeam.ts`; `sparesTower` keeps it dark towards Morty's tower, due east). A
   cutscene's `setsFlag` (`lamp_lit`) is set and saved when it ends or is skipped, and takes the
-  stones off the Pause list (`usedUpBy`). Lines in `src/data/dialogue/ending.ts`. Next: step 2, the
-  festival.
+  stones off the Pause list (`usedUpBy`). Lines in `src/data/dialogue/ending.ts`. Build step 2,
+  the festival: a `CutsceneDef`'s `then` says what follows (another cutscene, or a room and spawn;
+  none = back where the boys stood). `lamp_lit` leads to `one_week_later` (the caption), which
+  brings the boys into `pinebrook-festival` (40x22, no doors, no enemies), look C "lantern night"
+  with look B's supper table, from `assets-source/maps/festival-options.png`. Drafted from the real
+  village's columns 15-54 by `assets-source/maps/festival-srw.py` (edit it in Tiled from now on; its
+  own sheet `tiles-festival` joins the strings of lanterns to what they hang over). A map with the
+  bool property `evening` gets a deep blue Darkness (`EVENING_COLOR`, `EVENING_ALPHA`) lit by its
+  `glow` objects (new colours `pink`, `green`); a cutscene with `evening` lights its map the same
+  way. Everybody has a line (`festival_*`); Morty stands at the east edge in the hat from his attic
+  (character and speaker `morty-festival`, recoloured by `assets-source/objects/festival/hat.py`),
+  and his talk starts the cutscene `fireworks`, which so far only brings him onto the stage and then
+  the boys home to the village. Until `game_complete` is set (step 3) Pip takes the boys to the
+  festival again (`pip_festival`). Next: step 3, the fireworks.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New

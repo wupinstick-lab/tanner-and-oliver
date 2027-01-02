@@ -125,7 +125,7 @@ from old sheets. Replace each with pack art (search every pack first, CLAUDE.md)
 ## Step 20: Ending
 | Asset | Status |
 |-------|--------|
-| Festival decorations (lanterns, banners, stalls) | new |
+| Festival decorations (lanterns, banners, stalls) | done (`tiles-festival`, by `assets-source/maps/festival-srw.py`; Morty's hat by `assets-source/objects/festival/hat.py`) |
 | Fireworks effects | new |
 | Tattered pirate ship far out at sea, wave-shaped compass piece | new |
 | Credits screen (naming the CC-BY authors) | new |

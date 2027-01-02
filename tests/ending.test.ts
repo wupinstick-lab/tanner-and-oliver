@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { addItem, createNewGameState, listedItems, setFlag } from '../src/core/GameState';
-import { CUTSCENES } from '../src/data/cutscenes';
+import {
+  CUTSCENES,
+  type CutsceneDef,
+  type CutsceneId,
+  type CutsceneNext,
+} from '../src/data/cutscenes';
 import { BEAM } from '../src/data/cutscenes/effects';
 import { DIALOGUES, DIALOGUE_VARIANTS } from '../src/data/dialogue';
 import { resolveDialogue } from '../src/systems/dialogue';
@@ -30,13 +35,36 @@ describe('bringing the Glow Stones to Pip', () => {
 
   it('never plays the scene twice, and takes the stones off the Pause list', () => {
     expect(CUTSCENES.lamp_lit.setsFlag).toBe('lamp_lit');
-    expect(pip('d3_cleared', 'glowstone_1', 'glowstone_2', 'lamp_lit')).toBe('pip_after_lamp');
+    expect(pip('d3_cleared', 'glowstone_1', 'glowstone_2', 'lamp_lit')).toBe('pip_festival');
+    expect(pip('d3_cleared', 'lamp_lit', 'game_complete')).toBe('pip_after_lamp');
     const state = createNewGameState();
     for (const id of ['glow_stone_1', 'glow_stone_2', 'glow_stone_3'] as const) addItem(state, id);
     expect(listedItems(state)).toHaveLength(3);
     setFlag(state, 'lamp_lit');
     expect(listedItems(state)).toHaveLength(0);
     expect(state.inventory).toHaveLength(3);
+  });
+});
+
+describe('the way to the festival and back', () => {
+  const next = (id: CutsceneId): CutsceneNext | undefined => {
+    const def: CutsceneDef = CUTSCENES[id];
+    return def.then;
+  };
+
+  it('leads from the lamp, by way of the words, into the festival', () => {
+    expect(next('lamp_lit')).toEqual({ cutscene: 'one_week_later' });
+    expect(next('one_week_later')).toEqual({ room: 'pinebrook-festival', spawn: 'arrive' });
+  });
+
+  it('lets Pip take the boys there again until the game is finished', () => {
+    expect(DIALOGUES.pip_festival).toMatchObject({ startsCutscene: 'one_week_later' });
+    expect(DIALOGUES.pip_after_lamp).not.toHaveProperty('startsCutscene');
+  });
+
+  it("ends the evening through Morty's talk, back in the village", () => {
+    expect(DIALOGUES.festival_morty).toMatchObject({ startsCutscene: 'fireworks' });
+    expect(next('fireworks')).toEqual({ room: 'pinebrook-village', spawn: 'grandpa-door' });
   });
 });
 
