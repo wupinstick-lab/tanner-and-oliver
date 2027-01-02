@@ -1,6 +1,7 @@
 import type { CutsceneId } from '.';
 import type { Facing } from '../../components/movement';
 import type { DialogueId } from '../dialogue';
+import type { FireworkId } from '../fireworks';
 import type { FlagName } from '../flags';
 import type { GlowColor, LightKind } from '../lighting';
 import type { MapKey } from '../maps';
@@ -32,7 +33,7 @@ export type CutsceneStep =
   | { kind: 'fog'; ms: number; async?: boolean }
   /** The Gloom fog blows away again, faster and faster. */
   | { kind: 'fog-lift'; ms: number; async?: boolean }
-  /** How much of the night there is from now on (0-1), while the lamp drives it back. */
+  /** How dark it is from now on: 0 is day, 1 as it began, more while fireworks fly. */
   | { kind: 'night'; amount: number; ms: number; async?: boolean }
   /**
    * The lighthouse beam turns from one heading to another (degrees: 0 east, 90 towards us,
@@ -40,6 +41,21 @@ export type CutsceneStep =
    * while it points at Morty's tower.
    */
   | { kind: 'beam'; from: number; to: number; ms: number; sparesTower?: boolean; async?: boolean }
+  /**
+   * Morty sends a rocket up from a spawn point; it bursts `rise` px above and `drift` px to the
+   * side of it. `ms` is only how long the next step waits.
+   */
+  | {
+      kind: 'firework';
+      firework: FireworkId;
+      from: string;
+      rise: number;
+      drift?: number;
+      ms: number;
+      async?: boolean;
+    }
+  /** They all jump for joy, again and again until the time is up. */
+  | { kind: 'hop'; actors: readonly string[]; ms: number; async?: boolean }
   /** White words on a dark screen (after a fade-out), e.g. "The next morning...". */
   | { kind: 'caption'; text: string; ms: number };
 

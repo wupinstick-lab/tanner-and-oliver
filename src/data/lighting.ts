@@ -66,6 +66,8 @@ export const LIGHT_KINDS = {
   'glow-small': { radius: 10, strength: 0.6 },
   'glow-medium': { radius: 18, strength: 0.75 },
   'glow-large': { radius: 34, strength: 0.75 },
+  /** What a firework throws on the ground below it. */
+  firework: { radius: 110, strength: 0.75 },
 } as const satisfies Record<string, LightLook>;
 
 export type LightKind = keyof typeof LIGHT_KINDS;
@@ -91,8 +93,8 @@ export const GLOW_COLORS = {
   violet: 0xa070e0,
   gold: 0xf0c850,
   torch: 0xe06a3a,
-  pink: 0xf07aa8,
-  green: 0x6cc24a,
+  pink: 0xf090b8,
+  green: 0x86c95a,
 } as const satisfies Record<string, number>;
 
 export type GlowColor = keyof typeof GLOW_COLORS;

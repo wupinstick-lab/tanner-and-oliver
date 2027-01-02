@@ -31,6 +31,10 @@ import {
   PIP_AFTER_LAMP,
   PIP_FESTIVAL,
   FESTIVAL_ARRIVE,
+  FESTIVAL_FIZZLE,
+  FESTIVAL_CHICKEN_SKY,
+  FESTIVAL_ARGUMENT,
+  GRANDPA_AFTER_FESTIVAL,
   FESTIVAL_GRANDPA,
   FESTIVAL_BAKER,
   FESTIVAL_FARMER,
@@ -281,6 +285,10 @@ export const DIALOGUES = {
   grandpa_after_lamp: GRANDPA_AFTER_LAMP,
   pip_festival: PIP_FESTIVAL,
   festival_arrive: FESTIVAL_ARRIVE,
+  festival_fizzle: FESTIVAL_FIZZLE,
+  festival_chicken_sky: FESTIVAL_CHICKEN_SKY,
+  festival_argument: FESTIVAL_ARGUMENT,
+  grandpa_after_festival: GRANDPA_AFTER_FESTIVAL,
   festival_grandpa: FESTIVAL_GRANDPA,
   festival_baker: FESTIVAL_BAKER,
   festival_farmer: FESTIVAL_FARMER,
@@ -311,6 +319,7 @@ export interface DialogueVariant {
  */
 export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVariant[]>> = {
   grandpa: [
+    { when: 'game_complete', use: 'grandpa_after_festival' },
     { when: 'lamp_lit', use: 'grandpa_after_lamp' },
     { when: 'd3_cleared', use: 'grandpa_after_d3' },
     { when: 'd2_cleared', use: 'grandpa_after_d2' },
