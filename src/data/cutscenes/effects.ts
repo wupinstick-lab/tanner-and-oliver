@@ -24,6 +24,30 @@ export const FOG = {
   overlayAlpha: 0.25,
 } as const;
 
+/** Fog blowing away: each puff starts up to this share of the time late, then speeds off. */
+export const FOG_LIFT_STAGGER = 0.4;
+
+/**
+ * The lighthouse beam: see-through cones of lamp gold laid over each other, so it is
+ * brightest near the lamp and steps down further out (no blur, docs/ART.md "Glow"). Seen from
+ * above at a slant, so it is squashed up and down.
+ */
+export const BEAM = {
+  color: 0xf0c850,
+  squash: 0.6,
+  /** The lamp's middle, this far above the `lamp` mark (px). */
+  lampHeight: 4,
+  /** The long ones reach the village square from the hill. */
+  cones: [
+    { length: 1000, halfAngle: 9, alpha: 0.14 },
+    { length: 300, halfAngle: 8, alpha: 0.08 },
+    { length: 130, halfAngle: 7, alpha: 0.08 },
+    { length: 1000, halfAngle: 4, alpha: 0.14 },
+  ],
+  /** Morty's tower is due east; the beam is dark this close to it (degrees) and fades in after. */
+  tower: { heading: 0, dark: 14, fade: 16 },
+} as const;
+
 /** Captions like "The next morning..." stay on screen this long before fading. */
 export const CAPTION_FADE_MS = 400;
 

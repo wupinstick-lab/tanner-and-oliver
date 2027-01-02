@@ -23,6 +23,17 @@ import {
   PIP_AFTER_D2,
   ROCKTOPUS_DEFEATED,
 } from './dungeon2';
+import {
+  GRANDPA_AFTER_LAMP,
+  LAMP_MORTY,
+  LAMP_NOTHING,
+  LAMP_READY,
+  PIP_AFTER_LAMP,
+  PIP_ALL_STONES,
+  PIP_NEEDS_BOTH_STONES,
+  PIP_NEEDS_STONE_1,
+  PIP_NEEDS_STONE_2,
+} from './ending';
 import { FIRST_WISP, FOGGY_PASS_ARRIVE, FOGGY_PEAK_ARRIVE, PEAK_FOG_LIFTED } from './foggy';
 import {
   MORTY_COPIES,
@@ -41,7 +52,6 @@ import {
   TOWER_TABLE,
   TOWER_ROOF,
   GRANDPA_AFTER_D3,
-  PIP_AFTER_D3,
   TOWER_CLOUDWALK,
   TOWER_CROSSFIRE,
   TOWER_DARK,
@@ -238,7 +248,6 @@ export const DIALOGUES = {
   tower_table: TOWER_TABLE,
   tower_roof: TOWER_ROOF,
   grandpa_after_d3: GRANDPA_AFTER_D3,
-  pip_after_d3: PIP_AFTER_D3,
   gloom_knight_defeated: GLOOM_KNIGHT_DEFEATED,
   morty_copies: MORTY_COPIES,
   morty_shadow: MORTY_SHADOW,
@@ -246,13 +255,22 @@ export const DIALOGUES = {
   morty_defeated: MORTY_DEFEATED,
   first_wisp: FIRST_WISP,
   peak_fog_lifted: PEAK_FOG_LIFTED,
+  pip_all_stones: PIP_ALL_STONES,
+  pip_needs_stone_1: PIP_NEEDS_STONE_1,
+  pip_needs_stone_2: PIP_NEEDS_STONE_2,
+  pip_needs_both_stones: PIP_NEEDS_BOTH_STONES,
+  lamp_ready: LAMP_READY,
+  lamp_nothing: LAMP_NOTHING,
+  lamp_morty: LAMP_MORTY,
+  pip_after_lamp: PIP_AFTER_LAMP,
+  grandpa_after_lamp: GRANDPA_AFTER_LAMP,
 } as const satisfies Record<string, Conversation>;
 
 export type DialogueId = keyof typeof DIALOGUES;
 
-/** Says something else once a flag is set. */
+/** Says something else once a flag is set (or every flag of a list). */
 export interface DialogueVariant {
-  when: FlagName;
+  when: FlagName | readonly FlagName[];
   use: DialogueId;
 }
 
@@ -263,6 +281,7 @@ export interface DialogueVariant {
  */
 export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVariant[]>> = {
   grandpa: [
+    { when: 'lamp_lit', use: 'grandpa_after_lamp' },
     { when: 'd3_cleared', use: 'grandpa_after_d3' },
     { when: 'd2_cleared', use: 'grandpa_after_d2' },
     { when: 'has_lantern', use: 'grandpa_after_lantern' },
@@ -276,7 +295,12 @@ export const DIALOGUE_VARIANTS: Partial<Record<DialogueId, readonly DialogueVari
   lookout_telescope: [{ when: 'heart_piece_morty_lookout_rock', use: 'lookout_telescope_ship' }],
   sign_lighthouse_hill: [{ when: 'd1_cleared', use: 'sign_lighthouse_hill_open' }],
   pip: [
-    { when: 'd3_cleared', use: 'pip_after_d3' },
+    { when: 'lamp_lit', use: 'pip_after_lamp' },
+    // A stone can be left lying in its dungeon, so he only starts with all three.
+    { when: ['d3_cleared', 'glowstone_1', 'glowstone_2'], use: 'pip_all_stones' },
+    { when: ['d3_cleared', 'glowstone_1'], use: 'pip_needs_stone_2' },
+    { when: ['d3_cleared', 'glowstone_2'], use: 'pip_needs_stone_1' },
+    { when: 'd3_cleared', use: 'pip_needs_both_stones' },
     { when: 'd2_cleared', use: 'pip_after_d2' },
     { when: 'has_lantern', use: 'pip_after' },
     { when: 'fireflies_all_caught', use: 'pip_lantern' },

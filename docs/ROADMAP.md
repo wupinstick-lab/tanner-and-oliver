@@ -374,6 +374,14 @@ the names of every door, spawn and gate between areas, are fixed in `docs/plans/
   - [x] Plan step 6: a playthrough on PC (2026-12-31, with a team that had bombs)
   - [ ] Plan step 6: a playthrough on a phone (dashes over the water and the planks with touch)
 - [ ] 20. Ending: festival cutscene and credits
+  - [ ] Plan: `docs/plans/ending.md` (approved 2027-01-01)
+  - [x] Plan step 1: Pip takes the stones and the lamp is lit (cutscene `lamp_lit`)
+  - [ ] Plan step 2: the festival map and everybody's lines
+  - [ ] Plan step 3: fireworks and the boys' argument
+  - [ ] Plan step 4: credits
+  - [ ] Plan step 5: after the credits (ship, compass piece)
+  - [ ] Plan step 6: the valley afterwards
+  - [ ] Plan step 7: a playthrough of the ending on PC and a phone
 
 Prompt pattern: "Build [part] following docs/STORY.md and docs/ART.md. Show me the plan
 first, then build it in small steps."

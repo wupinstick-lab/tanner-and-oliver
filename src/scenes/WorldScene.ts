@@ -118,6 +118,8 @@ import { throwKnockback } from '../systems/lifting';
 import { Vines } from '../entities/Vines';
 import { Bombs, type LitBomb } from '../entities/Bombs';
 import { Breakables } from '../entities/Breakables';
+import type { CutsceneId } from '../data/cutscenes';
+import type { CutsceneSceneData } from './CutsceneScene';
 import { CLOUD_WISPS, CRUMBLE_LOOKS, type CrumbleLookDef } from '../data/crumble';
 import { CrumbleFloor } from '../entities/CrumbleFloor';
 import { MineCarts, type Cart } from '../entities/MineCarts';
@@ -578,9 +580,10 @@ export class WorldScene extends Phaser.Scene {
       events.on('boss_called_slime', (at) => this.callSlime(at)),
       events.on('boss_says', ({ dialogueId }) => this.sayInFight(dialogueId)),
       events.on('boss_inked', ({ ms }) => (this.inkedMs = ms)),
-      events.on('dialogue_finished', ({ gave }) => {
+      events.on('dialogue_finished', ({ gave, cutscene }) => {
         this.talkEndedFrame = this.game.loop.frame;
-        if (gave) this.holdUpGift(gave);
+        if (cutscene) this.startCutscene(cutscene);
+        else if (gave) this.holdUpGift(gave);
         else this.showHintsAfterTalk();
       }),
     ];
@@ -1811,6 +1814,19 @@ export class WorldScene extends Phaser.Scene {
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       getState().room = door.targetMap;
       this.scene.restart({ arriveAt: door.targetSpawn, arriveAlong } satisfies WorldSceneData);
+    });
+    camera.fadeOut(ROOM_FADE_MS);
+  }
+
+  /** Fades out into a cutscene, which comes back here to where the boys are standing. */
+  private startCutscene(id: CutsceneId): void {
+    if (!modes.transition('Transition')) return;
+    this.freezeAction();
+    this.talkBubble.setVisible(false);
+    const camera = this.cameras.main;
+    camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      modes.transition('Cutscene');
+      this.scene.start('Cutscene', { id } satisfies CutsceneSceneData);
     });
     camera.fadeOut(ROOM_FADE_MS);
   }

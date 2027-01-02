@@ -1,6 +1,7 @@
 import { addItem, setFlag, type BoyId, type GameState } from '../core/GameState';
 import type { ItemId } from '../data/items';
 import type { Conversation, DialogueId, DialogueLine, DialogueVariant } from '../data/dialogue';
+import type { FlagName } from '../data/flags';
 import type { SpeakerId } from '../data/speakers';
 import { textWidth } from './textWidth';
 
@@ -69,15 +70,17 @@ export function resolveLine(
 }
 
 /**
- * The conversation actually said for a `dialogue_id`: the first of its variants whose flag
- * is set, or the id itself (see DIALOGUE_VARIANTS).
+ * The conversation actually said for a `dialogue_id`: the first of its variants whose flags
+ * are all set, or the id itself (see DIALOGUE_VARIANTS).
  */
 export function resolveDialogue(
   id: DialogueId,
   variants: Partial<Record<DialogueId, readonly DialogueVariant[]>>,
-  hasFlag: (flag: DialogueVariant['when']) => boolean,
+  hasFlag: (flag: FlagName) => boolean,
 ): DialogueId {
-  return variants[id]?.find((v) => hasFlag(v.when))?.use ?? id;
+  const applies = ({ when }: DialogueVariant) =>
+    typeof when === 'string' ? hasFlag(when) : when.every((flag) => hasFlag(flag));
+  return variants[id]?.find(applies)?.use ?? id;
 }
 
 /**

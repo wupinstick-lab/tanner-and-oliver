@@ -1,5 +1,6 @@
 import type { Facing } from '../../components/movement';
 import type { DialogueId } from '../dialogue';
+import type { FlagName } from '../flags';
 import type { GlowColor, LightKind } from '../lighting';
 import type { MapKey } from '../maps';
 import type { CharacterId } from '../sprites';
@@ -28,6 +29,16 @@ export type CutsceneStep =
   | { kind: 'pan'; to: string; ms: number; async?: boolean }
   /** Gloom fog drifts in across the screen and stays. */
   | { kind: 'fog'; ms: number; async?: boolean }
+  /** The Gloom fog blows away again, faster and faster. */
+  | { kind: 'fog-lift'; ms: number; async?: boolean }
+  /** How much of the night there is from now on (0-1), while the lamp drives it back. */
+  | { kind: 'night'; amount: number; ms: number; async?: boolean }
+  /**
+   * The lighthouse beam turns from one heading to another (degrees: 0 east, 90 towards us,
+   * 270 out to sea; past 360 to go round again) and stays on. With `sparesTower` it dims
+   * while it points at Morty's tower.
+   */
+  | { kind: 'beam'; from: number; to: number; ms: number; sparesTower?: boolean; async?: boolean }
   /** White words on a dark screen (after a fade-out), e.g. "The next morning...". */
   | { kind: 'caption'; text: string; ms: number };
 
@@ -65,6 +76,12 @@ export interface CutsceneDef {
   /** Darkened like a night outdoors, lit by the cutscene's lights. */
   night?: boolean;
   rain?: boolean;
+  /** The Gloom fog is already there when it opens. */
+  foggy?: boolean;
+  /** Where the lighthouse beam shines from: a spawn point. Needed by `beam` steps. */
+  beamAt?: string;
+  /** World flag set, and saved, when the cutscene ends or is skipped. */
+  setsFlag?: FlagName;
   actors: readonly CutsceneActor[];
   lights: readonly CutsceneLight[];
   steps: readonly CutsceneStep[];

@@ -45,6 +45,8 @@ export const FLAGS = [
   'tower_knight_beaten',
   'd3_cleared',
   'glowstone_3',
+  // The Glow Stones are back in the lighthouse and the Gloom has lifted (the ending).
+  'lamp_lit',
   'game_complete',
   // Chests stay open once opened: one flag per chest, named chest_<map>_<what>.
   'chest_test_room_key',

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { CutsceneRunner } from '../src/systems/cutscene';
 import { CUTSCENES, type CutsceneStep } from '../src/data/cutscenes';
 import { CUTSCENE_TEXTURES } from '../src/data/cutscenes/effects';
+import { ITEMS, type ItemDef } from '../src/data/items';
 import { DIALOGUES } from '../src/data/dialogue';
 import { CHARACTER_SPRITES, SPRITE_SHEETS } from '../src/data/sprites';
 import { MAPS } from '../src/data/maps';
@@ -87,6 +88,8 @@ describe('CutsceneRunner', () => {
 
 describe('cutscene data', () => {
   const sheets = new Set(SPRITE_SHEETS.map((s) => s.key));
+  const icons = Object.values(ITEMS as Record<string, ItemDef>).map((i) => i.icon);
+  const textures = [...CUTSCENE_TEXTURES, ...icons];
 
   for (const [id, def] of Object.entries(CUTSCENES)) {
     it(`${id} only names things that exist`, () => {
@@ -100,7 +103,7 @@ describe('cutscene data', () => {
         expect(spawns, `${actor.id} at`).toContain(actor.at);
         if ('character' in actor.look)
           expect(CHARACTER_SPRITES).toHaveProperty(actor.look.character);
-        else expect(CUTSCENE_TEXTURES).toContain(actor.look.texture);
+        else expect(textures).toContain(actor.look.texture);
         if (actor.follows) expect(actors).toContain(actor.follows.actor);
       }
       for (const light of def.lights) {
@@ -113,6 +116,7 @@ describe('cutscene data', () => {
         if (step.kind === 'attach') expect(actors).toContain(step.to);
         if (step.kind === 'play') expect(sheets).toContain(step.sheet);
         if (step.kind === 'light') expect(lights).toContain(step.light);
+        if (step.kind === 'beam') expect(spawns).toContain(def.beamAt);
         if (step.kind === 'say') expect(DIALOGUES).toHaveProperty(step.dialogueId);
       }
     });

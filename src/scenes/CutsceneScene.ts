@@ -1,7 +1,8 @@
 import * as Phaser from 'phaser';
 import { CHARACTER_FRAME_SIZE } from '../data/constants';
 import { Controls } from '../core/Controls';
-import { events, modes } from '../core/GameContext';
+import { events, getState, modes, saves } from '../core/GameContext';
+import { setFlag } from '../core/GameState';
 import { facingFromVelocity, type Facing } from '../components/movement';
 import {
   CUTSCENES,
@@ -11,8 +12,10 @@ import {
   type CutsceneStep,
 } from '../data/cutscenes';
 import {
+  BEAM,
   CAPTION_FADE_MS,
   FOG,
+  FOG_LIFT_STAGGER,
   LIGHTNING,
   RAIN,
   SKIP_ARM_MS,
@@ -23,6 +26,7 @@ import { MAPS } from '../data/maps';
 import { CHARACTER_SPRITES, animationKey, type CharacterSprite } from '../data/sprites';
 import { Darkness, type LightSource } from '../entities/Darkness';
 import { CutsceneRunner } from '../systems/cutscene';
+import { beamCone, beamPastTower } from '../systems/lighthouseBeam';
 import { parseRoom, type Room, type Spawn, type TiledMap } from '../systems/rooms';
 import { SharpText } from '../ui/SharpText';
 import { UI_NAVY } from '../ui/textStyles';
@@ -39,6 +43,8 @@ const DECOR_DEPTH = -1;
 const ABOVE_DEPTH = 10_000;
 const DARK_DEPTH = ABOVE_DEPTH + 1;
 const GLOW_DEPTH = ABOVE_DEPTH + 2;
+/** Just under the fog, so the fog drifts in front of it. */
+const BEAM_DEPTH = ABOVE_DEPTH + 2.5;
 const FOG_DEPTH = ABOVE_DEPTH + 3;
 const RAIN_DEPTH = ABOVE_DEPTH + 4;
 const FLASH_DEPTH = ABOVE_DEPTH + 5;
@@ -77,6 +83,9 @@ export class CutsceneScene extends Phaser.Scene {
   private actors = new Map<string, Actor>();
   private lightsOn = new Map<string, boolean>();
   private darkness?: Darkness;
+  /** How much of the night there is (0-1), eased by `night` steps. */
+  private night = { amount: 1 };
+  private beam?: Phaser.GameObjects.Graphics;
   private rain: Phaser.GameObjects.Image[] = [];
   private fog: FogPuff[] = [];
   private fogOverlay!: Phaser.GameObjects.Rectangle;
@@ -99,6 +108,8 @@ export class CutsceneScene extends Phaser.Scene {
     this.fog = [];
     this.elapsedMs = 0;
     this.ending = false;
+    this.night = { amount: 1 };
+    this.beam = undefined;
     this.lightsOn = new Map(this.def.lights.map((l) => [l.id, l.on]));
 
     this.room = this.buildMap();
@@ -114,6 +125,7 @@ export class CutsceneScene extends Phaser.Scene {
     }
     if (this.def.rain) this.startRain();
     this.createOverlays();
+    if (this.def.foggy) this.startFoggy();
     this.createSkipButton();
 
     const offs = [events.on('dialogue_finished', () => this.runner.talkFinished())];
@@ -246,6 +258,15 @@ export class CutsceneScene extends Phaser.Scene {
       case 'fog':
         this.rollInFog(step.ms);
         return;
+      case 'fog-lift':
+        this.liftFog(step.ms);
+        return;
+      case 'night':
+        this.tweens.add({ targets: this.night, amount: step.amount, duration: step.ms });
+        return;
+      case 'beam':
+        this.turnBeam(step);
+        return;
       case 'caption':
         this.showCaption(step.text, step.ms);
         return;
@@ -359,20 +380,77 @@ export class CutsceneScene extends Phaser.Scene {
     const { width, height } = this.scale;
     this.tweens.add({ targets: this.fogOverlay, alpha: FOG.overlayAlpha, duration: ms });
     for (let i = 0; i < FOG.puffs; i++) {
-      const image = this.add
-        .image(width + 30 + i * 12, height * (0.25 + 0.65 * Math.random()), FOG_TEXTURE)
-        .setScrollFactor(0)
-        .setDepth(FOG_DEPTH)
-        .setAlpha(FOG.puffAlpha);
-      const puff: FogPuff = { image, settled: false };
-      this.fog.push(puff);
+      const puff = this.addPuff(width + 30 + i * 12, height, false);
       this.tweens.add({
-        targets: image,
-        x: ((i + 0.5) * width) / FOG.puffs + (Math.random() - 0.5) * 20,
+        targets: puff.image,
+        x: this.puffPlace(i),
         duration: ms * (0.6 + 0.4 * Math.random()),
         ease: 'Sine.easeOut',
         onComplete: () => (puff.settled = true),
       });
+    }
+  }
+
+  private addPuff(x: number, height: number, settled: boolean): FogPuff {
+    const image = this.add
+      .image(x, height * (0.25 + 0.65 * Math.random()), FOG_TEXTURE)
+      .setScrollFactor(0)
+      .setDepth(FOG_DEPTH)
+      .setAlpha(FOG.puffAlpha);
+    const puff: FogPuff = { image, settled };
+    this.fog.push(puff);
+    return puff;
+  }
+
+  /** Where the puffs hang once they're in: spread over the screen, not quite evenly. */
+  private puffPlace(i: number): number {
+    return ((i + 0.5) * this.scale.width) / FOG.puffs + (Math.random() - 0.5) * 20;
+  }
+
+  /** The fog has been here all along. */
+  private startFoggy(): void {
+    this.fogOverlay.setAlpha(FOG.overlayAlpha);
+    for (let i = 0; i < FOG.puffs; i++) this.addPuff(this.puffPlace(i), this.scale.height, true);
+  }
+
+  /** The puffs blow off to the left, one after another, and the air clears. */
+  private liftFog(ms: number): void {
+    this.tweens.add({ targets: this.fogOverlay, alpha: 0, duration: ms });
+    for (const puff of this.fog) {
+      puff.settled = false;
+      const delay = ms * FOG_LIFT_STAGGER * Math.random();
+      this.tweens.add({
+        targets: puff.image,
+        x: -puff.image.width,
+        alpha: 0,
+        delay,
+        duration: ms - delay,
+        ease: 'Quad.easeIn',
+      });
+    }
+  }
+
+  /** Sweeps the lighthouse beam round; it stays on, where it stopped. */
+  private turnBeam({ from, to, ms, sparesTower }: Extract<CutsceneStep, { kind: 'beam' }>): void {
+    const at = this.spawn(this.def.beamAt ?? '');
+    this.beam ??= this.add
+      .graphics({ x: at.x, y: at.y - BEAM.lampHeight })
+      .setDepth(BEAM_DEPTH)
+      .setBlendMode(Phaser.BlendModes.ADD);
+    const beam = this.beam;
+    const turn = { heading: from };
+    const draw = () => this.drawBeam(beam, turn.heading, sparesTower === true);
+    this.tweens.add({ targets: turn, heading: to, duration: ms, onUpdate: draw });
+    draw();
+  }
+
+  private drawBeam(beam: Phaser.GameObjects.Graphics, heading: number, spares: boolean): void {
+    const strength = spares ? beamPastTower(heading) : 1;
+    beam.clear();
+    if (strength === 0) return;
+    for (const cone of BEAM.cones) {
+      const [a, b] = beamCone(heading, cone);
+      beam.fillStyle(BEAM.color, cone.alpha * strength).fillTriangle(0, 0, a.x, a.y, b.x, b.y);
     }
   }
 
@@ -400,7 +478,7 @@ export class CutsceneScene extends Phaser.Scene {
         glow: { color: GLOW_COLORS[light.glow], alpha: GLOW_ALPHA },
       });
     }
-    this.darkness.update(delta, lights);
+    this.darkness.update(delta, lights, this.night.amount);
   }
 
   private showCaption(text: string, ms: number): void {
@@ -435,6 +513,10 @@ export class CutsceneScene extends Phaser.Scene {
 
   /** The world fades in where the game state says the boys are, then play begins. */
   private goOn(): void {
+    if (this.def.setsFlag) {
+      setFlag(getState(), this.def.setsFlag);
+      saves.save(getState());
+    }
     modes.transition('Transition');
     this.scene.start('World', { fadeIn: true } satisfies WorldSceneData);
   }

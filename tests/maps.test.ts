@@ -2408,9 +2408,9 @@ describe("Morty's Cloud Tower, rooms 1 to 14 and the pantry", () => {
       setsFlag: 'd3_cleared',
       givesItem: 'glow_stone_3',
     });
-    const all = () => true;
+    const all = (flag: string) => flag !== 'lamp_lit';
     expect(resolveDialogue('grandpa', DIALOGUE_VARIANTS, all)).toBe('grandpa_after_d3');
-    expect(resolveDialogue('pip', DIALOGUE_VARIANTS, all)).toBe('pip_after_d3');
+    expect(resolveDialogue('pip', DIALOGUE_VARIANTS, all)).toBe('pip_all_stones');
   });
 
   describe('the bolt gallery', () => {
@@ -2666,7 +2666,10 @@ describe.each(['test-boss-4', 'tower-roof'] as const)('the hall for Morty, %s', 
 describe('used-up keys', () => {
   // Test rooms can't be reached in the game, so a second lock there doesn't count.
   const locks = keys.filter((k) => !k.startsWith('test-')).flatMap((k) => rooms[k].objects.locks);
-  const usedUp = Object.values(ITEMS as Record<string, ItemDef>).filter((i) => i.usedUpBy);
+  // The Glow Stones go into the lighthouse lamp, not a lock.
+  const usedUp = Object.values(ITEMS as Record<string, ItemDef>).filter(
+    (i) => i.usedUpBy && i.usedUpBy !== 'lamp_lit',
+  );
 
   it.each(usedUp.map((i) => [i.id, i] as const))(
     '%s is used up by the flag of the one lock it opens',

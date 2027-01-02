@@ -1191,9 +1191,20 @@ they're done, and keep this section in sync with it.
   `cloud` door is the one-way way down to the peak. Beaten, he sits in a heap and says
   `morty_defeated`, which sets `d3_cleared` and gives `glow_stone_3` (an item only, never a
   pickup): when a beaten boss's lines give an item, `bossSays` has the leader hold it up first.
-  Then he cheers up (`morty-happy`) and poofs away. Grandpa (`grandpa_after_d3`) and Pip
-  (`pip_after_d3`) know; lighting the lamp, the festival and `game_complete` are ROADMAP step 20.
+  Then he cheers up (`morty-happy`) and poofs away. Grandpa (`grandpa_after_d3`)
+  sends the boys to Pip, who takes the stones (the ending, below).
   Next: step 11, the playthroughs of the whole tower on PC and a phone.
+- The ending (ROADMAP step 20, in progress; plan `docs/plans/ending.md`, approved 2027-01-01 with the
+  recommended answers). Build step 1, the lamp: with `d3_cleared` and all three Glow Stones Pip's talk
+  starts the cutscene `lamp_lit` (a `Conversation` may have `startsCutscene`; the game comes back to
+  where the boys stood); with one left behind in its dungeon he says which (`DIALOGUE_VARIANTS`' `when`
+  may be a list: all must be set). The scene plays on the storm's map (marks `lamp-*` in
+  `build_storm.py`), starts `foggy`, and has three new steps: `fog-lift`, `night` (how much dark is
+  left) and `beam` (the lighthouse beam turning, `BEAM` in `src/data/cutscenes/effects.ts`,
+  `systems/lighthouseBeam.ts`; `sparesTower` keeps it dark towards Morty's tower, due east). A
+  cutscene's `setsFlag` (`lamp_lit`) is set and saved when it ends or is skipped, and takes the
+  stones off the Pause list (`usedUpBy`). Lines in `src/data/dialogue/ending.ts`. Next: step 2, the
+  festival.
 - Pebble Cove and Morty's lookout (ROADMAP step 19b, build step 1 done): `pebble-cove` and
   `morty-lookout` (20x22 each, optional, a dead end) are in the game, brought in by
   `assets-source/maps/import-cove-lookout.py`; edit them in `public/assets/maps` from now on. New
